@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 60745 Safety of hand-held motor-operated electric tools - Power Tools Knowledge Base</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .standard-header {
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .standard-code {
+            font-size: 14px;
+            color: #1e3c72;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .standard-title {
+            font-size: 28px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .standard-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: #666;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section h2 .section-num {
+            background: #1e3c72;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .clause {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #1e3c72;
+        }
+        .clause-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .clause-num {
+            background: #2a5298;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .clause-title {
+            font-weight: 600;
+            color: #333;
+        }
+        .test-steps {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .test-steps ol {
+            margin-left: 20px;
+        }
+        .test-steps li {
+            margin-bottom: 10px;
+            color: #555;
+            line-height: 1.7;
+        }
+        .test-steps li strong {
+            color: #333;
+        }
+        .judgment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .judgment-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+        }
+        .judgment-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .judgment-table tr:last-child td {
+            border-bottom: none;
+        }
+        .equipment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .equipment-item {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .equipment-item h4 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .equipment-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        .warning-box p {
+            color: #856404;
+            font-size: 14px;
+        }
+        .related-standards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .related-standards a {
+            background: #1e3c72;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .related-standards a:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc3545;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .pdf-link:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        .toc {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 8px;
+        }
+        .toc-list a {
+            color: #1e3c72;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toc-list a:hover {
+            background: rgba(30, 60, 114, 0.1);
+        }
+        .toc-list a::before {
+            content: "📋";
+            font-size: 12px;
+        }
+        @media (max-width: 768px) {
+            .detail-container {
+                padding: 20px;
+            }
+            .standard-title {
+                font-size: 22px;
+            }
+            .equipment-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← Back to Knowledge Base Home</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 60745-1:2008</div>
+            <h1 class="standard-title">Safety of hand-held motor-operated electric tools - Part 1: General requirements</h1>
+            <div class="standard-meta">
+                <span>📅 Publication Date: 2008</span>
+                <span>🔄 Implementation Date: 2010</span>
+                <span>🌍 Standard Type: International Standard (IEC)</span>
+            </div>
+        </div>
+
+        <a href="../../0000 标准库/IEC 60745-1.pdf" target="_blank" class="pdf-link">📄 View Standard PDF</a>
+
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. Scope</a></li>
+                <li><a href="#normative">2. Normative references</a></li>
+                <li><a href="#terms">3. Terms and definitions</a></li>
+                <li><a href="#general">4. General requirements</a></li>
+                <li><a href="#conditions">5. General test conditions</a></li>
+                <li><a href="#protection">6. Protection against electric shock</a></li>
+                <li><a href="#insulation">7. Insulation requirements and tests</a></li>
+                <li><a href="#temperature">8. Temperature rise tests</a></li>
+                <li><a href="#load">9. Leakage current tests</a></li>
+                <li><a href="#grounding">10. Earthing continuity tests</a></li>
+                <li><a href="#dust">11. Dustproof tests</a></li>
+                <li><a href="#moisture">12. Moisture resistance tests</a></li>
+                <li><a href="#mechanical">13. Mechanical strength tests</a></li>
+                <li><a href="#structure">14. Construction requirements</a></li>
+                <li><a href="#components">15. Component tests</a></li>
+                <li><a href="#motor">16. Motor tests</a></li>
+                <li><a href="#appendix">Appendix</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> Scope</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">General</span>
+                </div>
+                <p>This part of IEC 60745 applies to the safety requirements for hand-held motor-operated electric tools, including single-phase AC or DC tools with a rated voltage not exceeding 250V, and three-phase AC tools with a rated voltage not exceeding 440V.</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">Tool Types</span>
+                </div>
+                <p>This standard applies to the following types of hand-held electric tools:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Drills and impact drills</li>
+                    <li>Screwdrivers and impact wrenches</li>
+                    <li>Grinders, sanders and polishers</li>
+                    <li>Circular saws and jig saws</li>
+                    <li>Rotary hammers and demolition hammers</li>
+                    <li>Shears and nibblers</li>
+                    <li>Planers and routers</li>
+                    <li>Chain saws</li>
+                    <li>Spray guns</li>
+                    <li>Staplers and nailers</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">02</span> Insulation Requirements and Tests</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 13</span>
+                    <span class="clause-title">Insulation Resistance Test</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 13</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Pre-test Conditions:</strong> The specimen shall be placed in an atmosphere of 20±5°C and 93±3% relative humidity for 48 hours</li>
+                        <li><strong>Voltage Application:</strong> Apply DC 500V for basic insulation; apply DC 500V for reinforced insulation</li>
+                        <li><strong>Measurement Time:</strong> Read insulation resistance value 1 minute after voltage application</li>
+                        <li><strong>Measurement Locations:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Between live parts and tool body (basic insulation)</li>
+                                <li>Between live parts and reinforced insulation of Class II tools</li>
+                                <li>Between live parts of different potentials</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria:</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Insulation Type</th>
+                        <th>Minimum Insulation Resistance</th>
+                    </tr>
+                    <tr>
+                        <td>Basic Insulation</td>
+                        <td>≥ 2MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>Double Insulation</td>
+                        <td>≥ 5MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>Reinforced Insulation</td>
+                        <td>≥ 7MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>Between live parts and metal foil on Class II tools</td>
+                        <td>≥ 5MΩ</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Insulation Resistance Tester (Megohmmeter)</h4>
+                        <p>Output Voltage: DC 500V / 1000V<br>Measurement Range: 0.01MΩ ~ 500MΩ<br>Accuracy: ±5%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Environmental Chamber</h4>
+                        <p>Temperature Range: 0~50°C<br>Humidity Range: 30%~98%RH<br>Accuracy: ±0.5°C / ±2%RH</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Environmental Monitor</h4>
+                        <p>Temperature Accuracy: ±0.5°C<br>Humidity Accuracy: ±2%RH</p>
+                    </div>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Environmental Setup:</h4>
+                <p>Tests shall be performed under test atmospheric conditions of 20±5°C and 93±3% relative humidity. Air shall circulate within the test chamber, but the air velocity shall not exceed 0.5m/s.</p>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 14</span>
+                    <span class="clause-title">Dielectric Strength Test (Electric Strength Test)</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 14</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Pre-test Conditions:</strong> The specimen shall be placed in an atmosphere of 20±5°C and 93±3% relative humidity for 48 hours</li>
+                        <li><strong>Voltage Application:</strong> Apply test voltage across the insulation being tested or between insulation surface and metal foil</li>
+                        <li><strong>Voltage Rise:</strong> Increase voltage from zero gradually to specified value, taking not less than 10 seconds</li>
+                        <li><strong>Duration:</strong> Maintain specified voltage for 60 seconds (manufacturers may use 10-second quick test)</li>
+                        <li><strong>Acceptance:</strong> No breakdown or flashover shall occur during the test</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria (Test Voltage):</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Insulation Type</th>
+                        <th>Rated Voltage ≤ 150V</th>
+                        <th>Rated Voltage > 150V</th>
+                    </tr>
+                    <tr>
+                        <td>Basic Insulation</td>
+                        <td>1250VAC</td>
+                        <td>1250VAC</td>
+                    </tr>
+                    <tr>
+                        <td>Double Insulation</td>
+                        <td>2500VAC</td>
+                        <td>2500VAC</td>
+                    </tr>
+                    <tr>
+                        <td>Reinforced Insulation</td>
+                        <td>3750VAC</td>
+                        <td>3750VAC</td>
+                    </tr>
+                    <tr>
+                        <td>Between live parts and metal foil on Class II tools</td>
+                        <td>2500VAC</td>
+                        <td>2500VAC</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ Notes</h4>
+                    <p>1. For hot state tests, test voltage shall be 75% of specified value<br>
+                    2. Test transformer capacity: not less than 0.5kVA<br>
+                    3. Residual current device (30mA) shall not operate<br>
+                    4. Insulation may degrade slightly after test, but shall not affect safety</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Dielectric Strength Tester</h4>
+                        <p>Output Voltage: AC 0~5kV<br>Transformer Capacity: ≥0.5kVA<br>Leakage Current Setting: 100mA<br>Timer Accuracy: ±1%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>High Voltage Test Transformer</h4>
+                        <p>Rated Capacity: ≥0.5kVA<br>Output Voltage: 0~5kV continuously adjustable<br>Protection Resistance: 500kΩ</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Leakage Current Meter</h4>
+                        <p>Measurement Range: 0.1~100mA<br>Accuracy: ±5%<br>Frequency Response: 15~100Hz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">03</span> Temperature Rise Tests</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 11</span>
+                    <span class="clause-title">Temperature Rise Under Normal Load</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 11</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Environmental Conditions:</strong> Test in an environment of 20±5°C with no significant air movement</li>
+                        <li><strong>Operating Condition:</strong> Tool operates continuously at rated voltage until reaching stable state (temperature change ≤ 5°C/hour)</li>
+                        <li><strong>Load Condition:</strong> Apply normal load (100% of rated power), following rated duty cycle for intermittent operation</li>
+                        <li><strong>Temperature Measurement:</strong> Measure temperature of each component using thermocouples or resistance method</li>
+                        <li><strong>Measurement Locations:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Winding temperature rise (stator, rotor)</li>
+                                <li>Handle surface temperature rise</li>
+                                <li>Housing surface temperature rise</li>
+                                <li>Switch temperature rise</li>
+                                <li>Power cord temperature rise</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria (Maximum Temperature Rise Limits):</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Component</th>
+                        <th>Temperature Rise Limit (K)</th>
+                        <th>Measurement Method</th>
+                    </tr>
+                    <tr>
+                        <td>Class A insulation winding (105°C)</td>
+                        <td>75</td>
+                        <td>Resistance method</td>
+                    </tr>
+                    <tr>
+                        <td>Class E insulation winding (120°C)</td>
+                        <td>90</td>
+                        <td>Resistance method</td>
+                    </tr>
+                    <tr>
+                        <td>Class B insulation winding (130°C)</td>
+                        <td>95</td>
+                        <td>Resistance method</td>
+                    </tr>
+                    <tr>
+                        <td>Class F insulation winding (155°C)</td>
+                        <td>115</td>
+                        <td>Resistance method</td>
+                    </tr>
+                    <tr>
+                        <td>Handle, operating lever (metal)</td>
+                        <td>30</td>
+                        <td>Thermocouple method</td>
+                    </tr>
+                    <tr>
+                        <td>Handle, operating lever (non-metallic)</td>
+                        <td>45</td>
+                        <td>Thermocouple method</td>
+                    </tr>
+                    <tr>
+                        <td>Housing (accessible during normal use)</td>
+                        <td>45</td>
+                        <td>Thermocouple method</td>
+                    </tr>
+                    <tr>
+                        <td>Battery pack housing</td>
+                        <td>35</td>
+                        <td>Thermocouple method</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Temperature Data Logger</h4>
+                        <p>Channels: ≥20 channels<br>Measurement Accuracy: ±0.5°C<br>Sampling Rate: 1 sample/second</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Thermocouples</h4>
+                        <p>Type: K or T<br>Accuracy: ±1.5°C<br>Response Time: <1 second</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>DC Resistance Bridge</h4>
+                        <p>Measurement Range: 0.01mΩ~1MΩ<br>Accuracy: ±0.1%<br>For winding resistance measurement</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Power Analyzer</h4>
+                        <p>Power Measurement Accuracy: ±0.5%<br>Voltage Range: 0~300V<br>Current Range: 0~20A</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">04</span> Protection Against Electric Shock</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 8</span>
+                    <span class="clause-title">Leakage Current Test</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 8</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Test Conditions:</strong> Tool operates at rated voltage and frequency until temperature reaches stable state</li>
+                        <li><strong>Measurement Locations:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Between live parts and accessible metal parts</li>
+                                <li>Between live parts and insulation material surface (covered with metal foil)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Measurement Circuit:</strong> Use human body simulation network to measure leakage current</li>
+                        <li><strong>Measurement Time:</strong> Read maximum value when stable after power on</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria:</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Tool Class</th>
+                        <th>AC Leakage Current Limit</th>
+                        <th>DC Leakage Current Limit</th>
+                    </tr>
+                    <tr>
+                        <td>Class I tools</td>
+                        <td>≤ 0.75mA</td>
+                        <td>≤ 2.5mA (≤0.25mA without rectifier)</td>
+                    </tr>
+                    <tr>
+                        <td>Class II tools</td>
+                        <td>≤ 0.25mA</td>
+                        <td>≤ 0.5mA</td>
+                    </tr>
+                    <tr>
+                        <td>Class III tools</td>
+                        <td>≤ 0.25mA</td>
+                        <td>≤ 0.5mA</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ Human Body Simulation Network</h4>
+                    <p>Measurement circuit shall comply with the human body simulation network (weighted network) specified in IEC 60990 to simulate human perception and reaction to electric current.</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Leakage Current Tester</h4>
+                        <p>Measurement Range: 0.001~10mA<br>Frequency Range: 15~100Hz<br>Built-in human body simulation network</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Isolation Transformer</h4>
+                        <p>Capacity: ≥3kVA<br>Input/Output: 220V/220V<br>For Class I tool testing</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Metal Foil (20cm×10cm)</h4>
+                        <p>Covers insulation material surface<br>Connected to measurement circuit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 6</span>
+                    <span class="clause-title">Earthing Continuity Test</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 6</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Test Current:</strong> Apply AC 25A or DC 50A (manufacturer's choice)</li>
+                        <li><strong>Measurement Locations:</strong> Between earthing terminal or pin and all accessible metal parts that should be earthed</li>
+                        <li><strong>Measurement Time:</strong> Measure resistance value of earthing circuit after power on</li>
+                        <li><strong>Measurement Points:</strong> For tools with power cord, also measure resistance between earthing pin of plug and earthing terminal</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria:</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Measurement Location</th>
+                        <th>Maximum Resistance</th>
+                    </tr>
+                    <tr>
+                        <td>Between earthing terminal and accessible metal parts</td>
+                        <td>≤ 0.1Ω</td>
+                    </tr>
+                    <tr>
+                        <td>Between earthing pin of power cord plug and earthing terminal (with cord)</td>
+                        <td>≤ 0.2Ω</td>
+                    </tr>
+                    <tr>
+                        <td>Overall earthing resistance</td>
+                        <td>≤ 0.1Ω</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Earthing Resistance Tester</h4>
+                        <p>Test Current: AC 25A or DC 50A<br>Measurement Range: 0~500mΩ<br>Accuracy: ±3%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Low Resistance Meter</h4>
+                        <p>Measurement Range: 0.01~200mΩ<br>Accuracy: ±0.5%<br>For precise measurement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="mechanical">
+            <h2><span class="section-num">05</span> Mechanical Strength Tests</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 17</span>
+                    <span class="clause-title">Impact Test</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 17</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Impact Energy:</strong> Use spring impact tester with impact energy of 0.5±0.05J</li>
+                        <li><strong>Test Points:</strong> Select weak points of housing (display, buttons, tool chuck, etc.)</li>
+                        <li><strong>Impact Count:</strong> 3 impacts at each test point</li>
+                        <li><strong>Post-test Inspection:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>No significant deformation affecting safety</li>
+                                <li>Live parts shall not become accessible</li>
+                                <li>Insulation washers, wire ducts shall not loosen or fall off</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria:</h4>
+                <p>After impact test, housing shall have no safety-affecting damage, live parts shall not become accessible, and switches, operating levers shall not affect safety functions.</p>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Spring Impact Tester</h4>
+                        <p>Impact Energy: 0.5J<br>Hammer Radius: 10mm<br>Complies with IEC 60068-2-75</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Steel Ball Impact Tester</h4>
+                        <p>Steel Ball Mass: 1kg<br>Drop Height: 1m<br>For small housing testing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 18</span>
+                    <span class="clause-title">Drop Test</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 18</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Drop Height:</strong> Hand-held electric tools free fall from 1m height onto hard surface (concrete or steel plate)</li>
+                        <li><strong>Drop Orientation:</strong> Normal position, random orientation, most unfavorable orientation</li>
+                        <li><strong>Drop Count:</strong> 1 drop per orientation, total 3 drops</li>
+                        <li><strong>Post-test Inspection:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>No safety-affecting damage</li>
+                                <li>Live parts shall not become accessible</li>
+                                <li>Tool shall still operate normally</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria:</h4>
+                <p>After drop test, tool shall maintain safety functions and shall not have damage that causes electric shock hazard.</p>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Hard Surface</h4>
+                        <p>Concrete floor or steel plate<br>Mass ≥ 50 times tool mass<br>Flat, non-elastic surface</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Height Measuring Device</h4>
+                        <p>Measurement Accuracy: ±5mm<br>Ensures 1m drop height</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="structure">
+            <h2><span class="section-num">06</span> Creepage Distance and Clearance</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Clause 28</span>
+                    <span class="clause-title">Creepage Distance and Clearance Measurement</span>
+                </div>
+                <p><strong>Standard Clause:</strong> IEC 60745-1 Clause 28; Reference IEC 60664-1</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Procedure:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Measurement Objects:</strong> Between live parts of different potentials, between live parts and earthed parts, between live parts and accessible parts</li>
+                        <li><strong>Measurement Locations:</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>Between traces on printed circuit boards</li>
+                                <li>Between component leads and solder joints</li>
+                                <li>Between switch contacts</li>
+                                <li>Between motor windings and iron core</li>
+                                <li>Between live parts and housing</li>
+                            </ul>
+                        </li>
+                        <li><strong>Measurement Method:</strong> Use caliper, feeler gauge or dedicated measuring instrument to measure shortest distance</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Acceptance Criteria (Rated Voltage ≤ 250V):</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Insulation Type</th>
+                        <th>Creepage Distance (mm)</th>
+                        <th>Clearance (mm)</th>
+                    </tr>
+                    <tr>
+                        <td>Basic Insulation (Pollution Degree 1)</td>
+                        <td>0.4</td>
+                        <td>0.4</td>
+                    </tr>
+                    <tr>
+                        <td>Basic Insulation (Pollution Degree 2)</td>
+                        <td>1.0</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>Basic Insulation (Pollution Degree 3)</td>
+                        <td>1.6</td>
+                        <td>0.8</td>
+                    </tr>
+                    <tr>
+                        <td>Reinforced Insulation (Pollution Degree 2)</td>
+                        <td>2.0</td>
+                        <td>1.0</td>
+                    </tr>
+                    <tr>
+                        <td>Reinforced Insulation (Pollution Degree 3)</td>
+                        <td>3.2</td>
+                        <td>1.6</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ Important Notes</h4>
+                    <p>1. Creepage distance and clearance requirements shall be satisfied simultaneously<br>
+                    2. Consider manufacturing tolerances and aging effects during measurement<br>
+                    3. Insulation material CTI (Comparative Tracking Index) shall be considered<br>
+                    4. Determine specific pollution degree and material group according to IEC 60664-1</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> Related Standards</h2>
+            <div class="related-standards">
+                <a href="iec-60335-en.html">IEC 60335 Household Appliances Safety</a>
+                <a href="#">IEC 60664 Clearance & Creepage</a>
+                <a href="en-55014-en.html">EN IEC 55014 EMC Emission</a>
+                <a href="#">IEC 61000 EMC Immunity</a>
+                <a href="iec-60745.html" style="background: #28a745;">中文版本 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

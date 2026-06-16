@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB/T 17625.1-2022 电磁兼容 限值 谐波电流发射限值 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); min-height: 100vh; padding: 15px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #4facfe; text-decoration: none; font-weight: 500; margin-bottom: 20px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #4facfe; color: white; }
+        .standard-header { border-bottom: 3px solid #4facfe; padding-bottom: 18px; margin-bottom: 25px; }
+        .standard-code { font-size: 14px; color: #4facfe; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+        .standard-meta { display: flex; gap: 15px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 35px; }
+        .section h2 { color: #333; font-size: 19px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #4facfe; color: white; padding: 4px 10px; border-radius: 18px; font-size: 13px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 18px; margin-bottom: 14px; border-left: 4px solid #4facfe; }
+        .clause-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .clause-num { background: #0984e3; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .clause p { color: #555; line-height: 1.7; margin-bottom: 12px; }
+        .clause ul, .clause ol { margin-left: 20px; margin-top: 10px; }
+        .clause li { color: #555; margin-bottom: 8px; line-height: 1.6; }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .toc h3 { margin-bottom: 14px; color: #333; font-size: 16px; }
+        .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 15px; }
+        .toc-list li { margin-bottom: 8px; break-inside: avoid; }
+        .toc-list a { color: #4facfe; text-decoration: none; padding: 5px 8px; border-radius: 5px; transition: background 0.2s ease; display: inline-block; }
+        .toc-list a:hover { background: rgba(79, 172, 254, 0.15); }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .judgment-table th { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 12px 14px; text-align: left; font-weight: 500; font-size: 14px; }
+        .judgment-table td { padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-standards a { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; }
+        .related-standards a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3); }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .detail-container { padding: 18px; }
+            .standard-title { font-size: 18px; }
+            .toc-list { columns: 1; }
+            .section h2 { font-size: 17px; }
+            .clause { padding: 14px; }
+        }
+        @media (max-width: 480px) {
+            .detail-container { padding: 14px; }
+            .standard-title { font-size: 16px; }
+            .section h2 { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="standards.html" class="back-link">← 返回标准文库</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">GB/T 17625.1-2022</div>
+            <h1 class="standard-title">电磁兼容 限值 谐波电流发射限值（设备每相输入电流≤16A）</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2022年</span>
+                <span>🔄 代替标准：GB/T 17625.1-2012</span>
+                <span>🌍 标准类型：国家标准（推荐性）</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#terms">2. 术语和定义</a></li>
+                <li><a href="#limits">3. 限值要求</a></li>
+                <li><a href="#testing">4. 测试方法</a></li>
+                <li><a href="#measurement">5. 测量仪器</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准规定了电气设备接入低压供电系统时产生的谐波电流发射限值，适用于每相输入电流≤16A的电气设备。</p>
+                <p>不适用于：</p>
+                <ul>
+                    <li>额定功率≤75W的设备</li>
+                    <li>专用设备（如电焊机）</li>
+                    <li>医用电气设备</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="terms">
+            <h2><span class="section-num">02</span> 术语和定义</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">2.1</span>
+                    <span class="clause-title">基本术语</span>
+                </div>
+                <ul>
+                    <li><strong>谐波(Harmonic)：</strong>频率为基波频率整数倍的正弦分量</li>
+                    <li><strong>谐波次数：</strong>谐波频率与基波频率的比值</li>
+                    <li><strong>总谐波畸变率(THD)：</strong>谐波含量与基波含量的百分比</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">03</span> 限值要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.1</span>
+                    <span class="clause-title">谐波电流限值（A类设备）</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>谐波次数</th>
+                        <th>限值 (A)</th>
+                        <th>谐波次数</th>
+                        <th>限值 (A)</th>
+                    </tr>
+                    <tr><td>3</td><td>2.30</td><td>11</td><td>0.15</td></tr>
+                    <tr><td>5</td><td>1.14</td><td>13</td><td>0.12</td></tr>
+                    <tr><td>7</td><td>0.77</td><td>15</td><td>0.10</td></tr>
+                    <tr><td>9</td><td>0.40</td><td>&gt;15</td><td>0.07</td></tr>
+                </table>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.2</span>
+                    <span class="clause-title">设备分类</span>
+                </div>
+                <ul>
+                    <li><strong>A类：</strong>平衡三相设备、家用电器（不包括D类）</li>
+                    <li><strong>B类：</strong>便携式工具</li>
+                    <li><strong>C类：</strong>照明设备</li>
+                    <li><strong>D类：</strong>功率≤600W的设备（如PC、电视）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="testing">
+            <h2><span class="section-num">04</span> 测试方法</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.1</span>
+                    <span class="clause-title">测试条件</span>
+                </div>
+                <ol>
+                    <li><strong>电源电压：</strong>220V±10%，50Hz</li>
+                    <li><strong>环境温度：</strong>20±5℃</li>
+                    <li><strong>测试负载：</strong>额定负载或最大负载</li>
+                    <li><strong>测量时间：</strong>至少10个周期</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section" id="measurement">
+            <h2><span class="section-num">05</span> 测量仪器</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.1</span>
+                    <span class="clause-title">仪器要求</span>
+                </div>
+                <ul>
+                    <li><strong>谐波分析仪：</strong>测量范围至少2-40次谐波</li>
+                    <li><strong>电流传感器：</strong>带宽≥2kHz，精度≥0.5%</li>
+                    <li><strong>功率分析仪：</strong>支持谐波分析功能</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="gb-17625-1.html">GB 17625.2 闪烁限值</a>
+                <a href="iec-61000-3-2-en.html">IEC 61000-3-2 国际标准</a>
+                <a href="../emc/harmonic-current.html">谐波电流测试详解</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="电动工具+家电+园林工具全领域测试专家知识库，涵盖安规、EMC、可靠性、环保、电池等测试知识">
+    <meta name="keywords" content="电动工具测试,安规测试,EMC测试,可靠性测试,电池安全,IEC标准,GB标准">
+    <title>电动工具测试专家知识库</title>
+    <link rel="preload" href="assets/css/style.css" as="style">
+    <link rel="preload" href="assets/js/performance.js" as="script">
+    <style>
+        /* ===== 性能优化基础 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; contain: layout style paint; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background: linear-gradient(135deg, #f5e6ff 0%, #e6f3ff 50%, #fff0e6 100%); 
+            background-attachment: fixed;
+            min-height: 100vh;
+            will-change: transform;
+            opacity: 0;
+            animation: fadeInBody 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInBody {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== 加载进度条 ===== */
+        #loadingProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        #loadingProgress .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a8d8ea 0%, #ffd3b6 50%, #ffaaa5 100%);
+            background-size: 200% 100%;
+            animation: progressAnimation 1.5s ease-in-out infinite;
+            width: 0%;
+        }
+
+        @keyframes progressAnimation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== 加载遮罩 ===== */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5e6ff 0%, #e6f3ff 50%, #fff0e6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #loadingOverlay .loading-icon {
+            font-size: 64px;
+            animation: bounce 1s ease-in-out infinite;
+            color: #ffaaa5;
+        }
+
+        #loadingOverlay .loading-text {
+            color: #6b7280;
+            font-size: 18px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        #loadingOverlay .loading-text {
+            color: white;
+            font-size: 18px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        #loadingOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ===== 全局容器 ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 18px;
+        }
+
+        /* ===== Header优化 ===== */
+        header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            padding: 35px; 
+            background: rgba(255,255,255,0.98); 
+            border-radius: 20px; 
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            backdrop-filter: blur(10px);
+            will-change: box-shadow;
+            transition: all 0.3s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        header:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.15); }
+
+        h1 { 
+            color: #1a202c; 
+            margin-bottom: 12px; 
+            font-size: clamp(26px, 4vw, 36px); 
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .subtitle { 
+            color: #5a6672; 
+            font-size: clamp(15px, 2vw, 17px); 
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* ===== 核心模块特色样式 ===== */
+        .core-module { 
+            background: linear-gradient(135deg, #ffd3b6 0%, #ffaaa5 100%); 
+            padding: 35px; 
+            border-radius: 20px; 
+            box-shadow: 0 12px 40px rgba(255, 170, 165, 0.35); 
+            margin-bottom: 30px; 
+            text-align: center; 
+            color: #5c4033;
+            will-change: transform;
+            transition: all 0.3s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .core-module:hover { transform: translateY(-3px); }
+
+        .core-module h2 { font-size: 24px; margin-bottom: 15px; }
+        .core-module p { font-size: 16px; margin-bottom: 20px; opacity: 0.9; }
+
+        .core-enter-btn { 
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 50px; 
+            background: rgba(255,255,255,0.95); 
+            color: #ffaaa5; 
+            text-decoration: none; 
+            border-radius: 40px; 
+            font-weight: 700; 
+            font-size: 18px; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            will-change: transform, box-shadow;
+        }
+
+        .core-enter-btn:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            background: white; 
+        }
+
+        /* ===== 搜索框样式 ===== */
+        .search-container { 
+            margin-bottom: 30px; 
+            text-align: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-box { 
+            width: auto;
+            min-width: 400px;
+            max-width: 600px; 
+            flex: 1;
+            padding: 16px 24px; 
+            font-size: 16px; 
+            border: 2px solid #ffd3b6; 
+            border-radius: 40px; 
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(255, 170, 165, 0.15);
+            font-family: inherit;
+            background: rgba(255,255,255,0.9);
+            vertical-align: middle;
+        }
+
+        .search-box:focus { 
+            border-color: #ffaaa5; 
+            box-shadow: 0 0 0 5px rgba(255, 170, 165, 0.2); 
+            background: white;
+        }
+
+        .search-btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #a8d8ea 0%, #ffd3b6 100%);
+            color: #4a5568;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(168, 216, 234, 0.35);
+            font-weight: 600;
+            will-change: transform, box-shadow;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .search-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 216, 234, 0.45);
+        }
+
+        .search-btn:active { transform: translateY(-1px); }
+
+        /* ===== 导航网格 ===== */
+        .nav-grid { 
+            display: grid; 
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 15px;
+        }
+
+        .nav-item { 
+            background: rgba(255,255,255,0.92); 
+            padding: 22px; 
+            border-radius: 18px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); 
+            text-align: center; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            border-top: 4px solid transparent;
+            will-change: transform, box-shadow;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 170, 165, 0.4), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .nav-item:hover { 
+            transform: translateY(-6px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+
+        .nav-item:hover::before { transform: translateX(100%); }
+
+        .nav-item a { text-decoration: none; color: inherit; }
+
+        .nav-item h3 { 
+            color: #4a5568; 
+            margin-bottom: 18px; 
+            font-size: 17px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .nav-item ul { list-style: none; padding: 0; margin: 0; }
+
+        .nav-item li { 
+            padding: 9px 0; 
+            border-bottom: 1px solid #f5f5f5; 
+            transition: background 0.2s ease;
+        }
+
+        .nav-item li:last-child { border-bottom: none; }
+
+        .nav-item li:hover { background: #fff0f0; }
+
+        .nav-item li a { 
+            color: #ff8a80; 
+            font-size: 13.5px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item li a:hover { color: #ff5252; }
+
+        .icon { font-size: 42px; }
+
+        /* ===== 模块颜色 (马卡龙配色) ===== */
+        .nav-item.standards { border-top-color: #a8d8ea; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); }
+        .nav-item.knowledge { border-top-color: #ffd3b6; background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%); }
+        .nav-item.emc { border-top-color: #ffaaa5; background: linear-gradient(135deg, #fff0f0 0%, #ffffff 100%); }
+        .nav-item.reliability { border-top-color: #dcedc1; background: linear-gradient(135deg, #f0fff0 0%, #ffffff 100%); }
+        .nav-item.companies { border-top-color: #ffd93d; background: linear-gradient(135deg, #fffef0 0%, #ffffff 100%); }
+        .nav-item.system { border-top-color: #c56cf0; background: linear-gradient(135deg, #f5f0ff 0%, #ffffff 100%); }
+        .nav-item.exam { border-top-color: #ff9ff3; background: linear-gradient(135deg, #fff0ff 0%, #ffffff 100%); }
+        .nav-item.cae { border-top-color: #54a0ff; background: linear-gradient(135deg, #f0f5ff 0%, #ffffff 100%); }
+        .nav-item.functional { border-top-color: #5f27cd; background: linear-gradient(135deg, #f5f0ff 0%, #ffffff 100%); }
+        .nav-item.basics { border-top-color: #48dbfb; background: linear-gradient(135deg, #f0ffff 0%, #ffffff 100%); }
+        .nav-item.environmental { border-top-color: #1dd1a1; background: linear-gradient(135deg, #f0fff5 0%, #ffffff 100%); }
+        .nav-item.electronic { border-top-color: #54a0ff; background: linear-gradient(135deg, #f0f5ff 0%, #ffffff 100%); }
+        .nav-item.electromechanical { border-top-color: #ff9f43; background: linear-gradient(135deg, #fff8f0 0%, #ffffff 100%); }
+        .nav-item.appliance { border-top-color: #00d2d3; background: linear-gradient(135deg, #f0ffff 0%, #ffffff 100%); }
+        .nav-item.other { border-top-color: #ff6b6b; background: linear-gradient(135deg, #fff0f0 0%, #ffffff 100%); }
+
+        .tag-icon { font-size: 16px; }
+
+        /* ===== 两列布局 ===== */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .two-columns ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        .two-columns li {
+            padding: 8px 5px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        /* ===== 分区标题 ===== */
+        .section-title {
+            color: #5c4033;
+            font-size: clamp(18px, 3vw, 22px);
+            margin: 35px 0 22px 0;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(255, 211, 182, 0.5), rgba(168, 216, 234, 0.5));
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* ===== 搜索结果弹窗 ===== */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10%;
+        }
+
+        .search-overlay.show {
+            display: flex;
+            animation: fadeInOverlay 0.2s ease-out;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .search-results-panel {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 60vh;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .search-results-header {
+            padding: 20px 24px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-results-header h3 {
+            color: #2c3e50;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-close-btn {
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            line-height: 1;
+        }
+
+        .search-close-btn:hover { color: #333; }
+
+        .search-results-list {
+            padding: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-result-item:last-child { border-bottom: none; }
+
+        .search-result-item:hover { background: #f8fafc; }
+
+        .search-result-item .result-icon { font-size: 28px; }
+
+        .search-result-item .result-info {
+            flex: 1;
+        }
+
+        .search-result-item .result-title {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .search-result-item .result-url {
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        .search-no-results {
+            padding: 40px;
+            text-align: center;
+            color: #95a5a6;
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 50px;
+            padding: 24px;
+            font-size: 14px;
+        }
+
+        /* ===== 响应式设计 ===== */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            h1 { font-size: 22px; }
+            .search-box { width: 75%; min-width: auto; }
+            .search-btn { 
+                margin-left: 8px;
+                padding: 14px 24px;
+            }
+            .core-module { padding: 22px; }
+            .core-enter-btn { padding: 14px 35px; font-size: 16px; }
+            .nav-grid { grid-template-columns: 1fr; gap: 15px; }
+            .nav-item { padding: 20px; }
+            .icon { font-size: 36px; }
+            .section-title { padding: 12px; font-size: 18px; }
+            .two-columns { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 15px; }
+            h1 { font-size: 18px; }
+            .search-box { width: 100%; min-width: auto; padding: 12px 16px; }
+            .search-btn { display: block; margin: 12px auto 0; }
+            .core-module { padding: 18px; }
+            .nav-item { padding: 16px; }
+            .nav-item h3 { font-size: 16px; }
+            .nav-item li a { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载进度条 -->
+    <div id="loadingProgress">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div id="loadingOverlay">
+        <div class="loading-icon">⚡</div>
+        <div class="loading-text">正在加载知识库...</div>
+    </div>
+
+    <div id="content" style="display: none;">
+        <div class="container">
+        <header>
+            <h1>⚡ 电动工具、园林工具、家用电器等 全领域测试专家知识库</h1>
+            <p class="subtitle">一站式掌握EMC、安规、可靠性、环保、电池、功能、电子等全品类测试</p>
+            <p style="color: #95a5a6; font-size: 14px; margin-top: 8px;">Designed by Wang Kun</p>
+            
+            <!-- 全局搜索框 -->
+            <div class="search-container" style="margin-top: 20px;">
+                <input type="text" id="searchInput" class="search-box" placeholder="搜索知识词条...">
+                <button class="search-btn" onclick="search()">🔍 搜索</button>
+            </div>
+        </header>
+
+        <!-- 核心模块 - 测试中心知识库 -->
+        <div class="core-module">
+            <h2>🏆 测试中心知识库</h2>
+            <p>ISO17025体系核心载体 · 整合所有测试相关内容 · 全品类测试库</p>
+            <a href="pages/test-center/test-center.html" class="core-enter-btn">
+                <span>进入核心模块</span>
+                <span>→</span>
+            </a>
+        </div>
+
+        <h3 class="section-title">📚 基础知识库</h3>
+        <div class="nav-grid">
+            <div class="nav-item standards">
+                <div class="icon">📚</div>
+                <h3><a href="pages/standards/standards.html">标准文库</a></h3>
+                <ul>
+                    <li><a href="pages/standards/iec-61841.html">🚀 IEC 61841（新版）</a></li>
+                    <li><a href="pages/standards/gb-3883.html">📜 GB 3883</a></li>
+                    <li><a href="pages/standards/iec-60745.html">📑 IEC 60745</a></li>
+                    <li><a href="pages/standards/iec-60335.html">📋 IEC 60335</a></li>
+                    <li><a href="pages/standards/en-55014.html">📊 EN 55014</a></li>
+                    <li><a href="pages/standards/gb-4706.html">📝 GB 4706</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item basics">
+                <div class="icon">📖</div>
+                <h3><a href="pages/basics/basics.html">基础知识</a></h3>
+                <ul>
+                    <li><a href="pages/basics/category.html">📦 工具分类</a></li>
+                    <li><a href="pages/basics/principle.html">⚙️ 工作原理</a></li>
+                    <li><a href="pages/basics/safety.html">🛡️ 使用安全</a></li>
+                    <li><a href="pages/basics/maintenance.html">🔧 维护保养</a></li>
+                    <li><a href="pages/basics/trends.html">📈 发展趋势</a></li>
+                    <li><a href="pages/basics/terminology.html">📚 术语解释</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item companies">
+                <div class="icon">🏭</div>
+                <h3><a href="pages/companies/companies.html">大厂规范</a></h3>
+                <div class="two-columns">
+                    <ul>
+                        <li><a href="pages/companies/bosch.html">🔷 博世标准</a></li>
+                        <li><a href="pages/companies/dewalt.html">🔶 得伟标准</a></li>
+                        <li><a href="pages/companies/makita.html">🔵 牧田标准</a></li>
+                        <li><a href="pages/companies/hilti.html">🔴 喜利得标准</a></li>
+                        <li><a href="pages/companies/hitachi.html">🟢 日立标准</a></li>
+                        <li><a href="pages/companies/milwaukee.html">🟡 米沃奇标准</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="pages/companies/dongcheng.html">🇨🇳 东成标准</a></li>
+                        <li><a href="pages/companies/dayou.html">🔧 大有标准</a></li>
+                        <li><a href="pages/companies/worx.html">⚡ 威克士标准</a></li>
+                        <li><a href="pages/companies/kaifeng.html">🔩 锐奇标准</a></li>
+                        <li><a href="pages/companies/jcb.html">🔨 泉峰标准</a></li>
+                        <li><a href="pages/companies/ttigroup.html">🛠️ TTI创科标准</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item system">
+                <div class="icon">📋</div>
+                <h3><a href="pages/system/system.html">体系审核</a></h3>
+                <ul>
+                    <li><a href="pages/system/cnas.html">🏅 CNAS认可</a></li>
+                    <li><a href="pages/system/iso17025.html">📊 ISO 17025</a></li>
+                    <li><a href="pages/system/iso9001.html">📋 ISO 9001</a></li>
+                    <li><a href="pages/system/iso14001.html">🌍 ISO 14001</a></li>
+                    <li><a href="pages/system/iso45001.html">🛡️ ISO 45001</a></li>
+                    <li><a href="pages/system/audit.html">🔍 内审流程</a></li>
+                    <li><a href="pages/system/external-audit.html">🌐 外审流程</a></li>
+                    <li><a href="pages/system/factory-audit.html">🏭 验厂流程</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item exam">
+                <div class="icon">📝</div>
+                <h3><a href="pages/exam/exam.html">每日考试</a></h3>
+                <ul>
+                    <li><a href="pages/exam/single.html">✅ 单选题</a></li>
+                    <li><a href="pages/exam/judge.html">❓ 判断题</a></li>
+                    <li><a href="pages/exam/multiple.html">☑️ 多选题</a></li>
+                    <li><a href="pages/exam/essay.html">📝 简答题</a></li>
+                    <li><a href="pages/exam/case.html">📊 案例分析</a></li>
+                    <li><a href="pages/exam/simulation.html">🎯 模拟测试</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="section-title">🧪 核心测试库</h3>
+        <div class="nav-grid">
+            <div class="nav-item knowledge">
+                <div class="icon">🔒</div>
+                <h3><a href="pages/knowledge/knowledge.html">安规测试</a></h3>
+                <ul>
+                    <li><a href="pages/knowledge/temperature.html">🌡️ 温升测试</a></li>
+                    <li><a href="pages/knowledge/voltage-test.html">⚡ 耐压测试</a></li>
+                    <li><a href="pages/knowledge/insulation.html">🔌 绝缘电阻</a></li>
+                    <li><a href="pages/knowledge/grounding.html">⚙️ 接地测试</a></li>
+                    <li><a href="pages/knowledge/creepage.html">📏 爬电距离</a></li>
+                    <li><a href="pages/knowledge/single-fault.html">⚠️ 单一故障</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item reliability">
+                <div class="icon">🛠️</div>
+                <h3><a href="pages/reliability/reliability.html">可靠性测试</a></h3>
+                <ul>
+                    <li><a href="pages/reliability/high-low-temp.html">🌡️ 高低温测试</a></li>
+                    <li><a href="pages/reliability/vibration-test.html">🔄 振动测试</a></li>
+                    <li><a href="pages/reliability/salt-spray.html">🧂 盐雾测试</a></li>
+                    <li><a href="pages/reliability/life-test.html">⏱️ 寿命测试</a></li>
+                    <li><a href="pages/reliability/thermal-shock.html">❄️ 冷热冲击</a></li>
+                    <li><a href="pages/reliability/battery-cycle.html">🔋 电池循环</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item emc">
+                <div class="icon">⚡</div>
+                <h3><a href="pages/emc/emc.html">EMC测试</a></h3>
+                <ul>
+                    <li><a href="pages/emc/radiated-emission.html">📡 辐射骚扰</a></li>
+                    <li><a href="pages/emc/conducted-emission.html">🔌 传导骚扰</a></li>
+                    <li><a href="pages/emc/esd.html">⚡ ESD静电</a></li>
+                    <li><a href="pages/emc/eft.html">💥 EFT脉冲</a></li>
+                    <li><a href="pages/emc/surge.html">🌊 浪涌抗扰</a></li>
+                    <li><a href="pages/emc/emc-fix.html">🔧 EMC整改</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item environmental">
+                <div class="icon">🌍</div>
+                <h3><a href="pages/environmental/environmental.html">环保测试</a></h3>
+                <ul>
+                    <li><a href="pages/environmental/rohs.html">🇪🇺 欧盟RoHS</a></li>
+                    <li><a href="pages/environmental/reach.html">📋 欧盟REACH</a></li>
+                    <li><a href="pages/environmental/china-rohs.html">🇨🇳 中国RoHS</a></li>
+                    <li><a href="pages/environmental/prop65.html">🇺🇸 加州65提案</a></li>
+                    <li><a href="pages/environmental/weee.html">♻️ WEEE指令</a></li>
+                    <li><a href="pages/environmental/test-methods.html">🔬 测试方法</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item electronic">
+                <div class="icon">🔌</div>
+                <h3><a href="pages/electronic/electronic.html">电子测试</a></h3>
+                <ul>
+                    <li><a href="pages/electronic/pcb-test.html">🔍 PCB测试</a></li>
+                    <li><a href="pages/electronic/component-test.html">📦 元器件测试</a></li>
+                    <li><a href="pages/electronic/ic-test.html">🔲 IC芯片测试</a></li>
+                    <li><a href="pages/battery/battery-safety.html">🔐 锂电池安全</a></li>
+                    <li><a href="pages/battery/charger-safety.html">🔌 充电器测试</a></li>
+                    <li><a href="pages/reliability/battery-cycle.html">🔄 电池循环</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="section-title">🔧 更多测试模块</h3>
+        <div class="nav-grid">
+            <div class="nav-item functional">
+                <div class="icon">⚙️</div>
+                <h3><a href="pages/functional/mechanical.html">功能测试</a></h3>
+                <ul>
+                    <li><a href="pages/functional/mechanical-strength.html">💪 机械强度</a></li>
+                    <li><a href="pages/functional/locked-rotor.html">🔒 堵转测试</a></li>
+                    <li><a href="pages/functional/ip-test.html">💧 IP防护</a></li>
+                    <li><a href="pages/functional/switch-life.html">🔘 开关寿命</a></li>
+                    <li><a href="pages/functional/wire-break.html">🔗 线材弯折</a></li>
+                    <li><a href="pages/functional/drop-test.html">⬇️ 跌落测试</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item cae">
+                <div class="icon">💻</div>
+                <h3><a href="pages/cae/cae-test.html">CAE仿真测试</a></h3>
+                <ul>
+                    <li><a href="pages/cae/cae-static.html">🏗️ 结构力学分析</a></li>
+                    <li><a href="pages/cae/cae-thermal-structural.html">🌡️ 热仿真分析</a></li>
+                    <li><a href="pages/cae/cae-magnetic.html">⚡ 电磁仿真</a></li>
+                    <li><a href="pages/cae/cae-flow.html">💨 流体分析</a></li>
+                    <li><a href="pages/cae/cae-electric-tool.html">🔧 电动工具仿真</a></li>
+                    <li style="color: #e74c3c; font-weight: bold;">
+                        <a href="pages/test-equipment/index.html" style="color: #e74c3c;">🔧 测试设备与软件教程</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-item electromechanical">
+                <div class="icon">⚙️</div>
+                <h3><a href="pages/electromechanical/electromechanical.html">机电产品测试</a></h3>
+                <ul>
+                    <li><a href="pages/electromechanical/compressor-test.html">💨 空压机测试</a></li>
+                    <li><a href="pages/electromechanical/welder-test.html">⚡ 电焊机测试</a></li>
+                    <li><a href="pages/electromechanical/pump-test.html">💧 水泵测试</a></li>
+                    <li><a href="pages/electromechanical/generator-test.html">🔋 发电机测试</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item appliance">
+                <div class="icon">🏠</div>
+                <h3><a href="pages/appliance/appliance.html">家电产品测试</a></h3>
+                <ul>
+                    <li><a href="pages/appliance/white-goods-test.html">❄️ 白电测试</a></li>
+                    <li><a href="pages/appliance/tv-test.html">📺 黑电测试</a></li>
+                    <li><a href="pages/appliance/kitchen-appliance-test.html">🔌 小家电测试</a></li>
+                    <li><a href="pages/appliance/smart-appliance-test.html">🤖 智能家电测试</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-item other">
+                <div class="icon">🚀</div>
+                <h3><a href="pages/other/other.html">更多测试</a></h3>
+                <ul>
+                    <li><a href="pages/other/industrial-robot-test.html">🏭 工业机器人</a></li>
+                    <li><a href="pages/other/automotive-electronic-test.html">🔌 汽车电子</a></li>
+                    <li><a href="pages/other/uav-test.html">✈️ 飞行器测试</a></li>
+                    <li><a href="pages/other/ai-test.html">🤖 AI辅助测试</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+
+        <footer>
+            <p>© 2026 电动工具测试专家知识库 · 一站式测试知识平台</p>
+        </footer>
+    </div>
+
+    <!-- 搜索结果弹窗 -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-results-panel">
+            <div class="search-results-header">
+                <h3>🔍 搜索结果</h3>
+                <span class="search-close-btn" onclick="closeSearch()">×</span>
+            </div>
+            <div class="search-results-list" id="searchResultsList"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 页面加载优化 =====
+        (function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const loadingProgress = document.getElementById('loadingProgress');
+            const content = document.getElementById('content');
+
+            // 模拟加载进度
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 90) progress = 90;
+                
+                const progressFill = loadingProgress.querySelector('.progress-fill');
+                if (progressFill) {
+                    progressFill.style.width = `${progress}%`;
+                }
+            }, 150);
+
+            // 页面加载完成
+            window.addEventListener('load', () => {
+                clearInterval(progressInterval);
+                
+                // 完成进度条
+                const progressFill = loadingProgress.querySelector('.progress-fill');
+                if (progressFill) {
+                    progressFill.style.width = '100%';
+                }
+
+                // 隐藏加载遮罩
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                    loadingProgress.style.display = 'none';
+                    content.style.display = 'block';
+                    
+                    // 预加载关键图片
+                    preloadImages([
+                        'assets/images/test-safety.jpg',
+                        'assets/images/test-emc.png',
+                        'assets/images/test-reliability.jpg'
+                    ]);
+                }, 300);
+            });
+
+            // 图片预加载
+            function preloadImages(urls) {
+                urls.forEach(url => {
+                    const img = new Image();
+                    img.src = url;
+                });
+            }
+        })();
+
+        // ===== 搜索功能 =====
+        function search() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) {
+                alert('请输入搜索关键词');
+                return;
+            }
+
+            const searchResults = [];
+            const keywords = keyword.toLowerCase();
+
+            const knowledgeBase = [
+                // 测试中心知识库
+                { title: '测试中心知识库', url: 'pages/test-center/test-center.html', icon: '🏆', tags: ['ISO17025', '测试中心', '核心模块'] },
+                { title: 'ISO 17025通用要求', url: 'pages/test-center/4-1-general/test-center.html', icon: '📋', tags: ['ISO17025', '通用要求'] },
+                { title: '资源要求', url: 'pages/test-center/4-2-resources/test-center.html', icon: '📦', tags: ['资源', '人员', '设备'] },
+                { title: '过程要求', url: 'pages/test-center/4-3-process/test-center.html', icon: '🔄', tags: ['过程', '测试流程'] },
+                { title: '管理要求', url: 'pages/test-center/4-4-management/test-center.html', icon: '📊', tags: ['管理', '质量'] },
+                
+                // 标准文库
+                { title: 'IEC 61841电动工具安全标准', url: 'pages/standards/iec-61841.html', icon: '🚀', tags: ['IEC', '电动工具', '安全'] },
+                { title: 'IEC 62841电动工具安全标准', url: 'pages/standards/iec-62841.html', icon: '🚀', tags: ['IEC', '电动工具', '安全'] },
+                { title: 'GB 3883电动工具安全标准', url: 'pages/standards/gb-3883.html', icon: '📜', tags: ['国标', '电动工具', '安全'] },
+                { title: 'IEC 60745手持电动工具标准', url: 'pages/standards/iec-60745.html', icon: '📑', tags: ['IEC', '手持工具', '安全'] },
+                { title: 'IEC 60335家用电器安全标准', url: 'pages/standards/iec-60335.html', icon: '📋', tags: ['IEC', '家电', '安全'] },
+                { title: 'GB 4706家用电器安全标准', url: 'pages/standards/gb-4706.html', icon: '📝', tags: ['国标', '家电', '安全'] },
+                { title: 'EN 55014电磁兼容标准', url: 'pages/standards/en-55014.html', icon: '📊', tags: ['EN', 'EMC', '电磁兼容'] },
+                { title: 'IEC 61000电磁兼容通用标准', url: 'pages/standards/iec-61000-cn.html', icon: '⚡', tags: ['IEC', 'EMC', '电磁兼容'] },
+                { title: 'CISPR 14-1电磁兼容发射标准', url: 'pages/standards/cispr-14-1-cn.html', icon: '📡', tags: ['CISPR', 'EMC', '发射'] },
+                { title: 'CISPR 14-2电磁兼容抗扰标准', url: 'pages/standards/cispr-14-2-cn.html', icon: '🛡️', tags: ['CISPR', 'EMC', '抗扰'] },
+                
+                // 安规测试
+                { title: '温升测试', url: 'pages/knowledge/temperature.html', icon: '🌡️', tags: ['温升', '温度', '安全'] },
+                { title: '耐压测试', url: 'pages/knowledge/voltage-test.html', icon: '⚡', tags: ['耐压', '介电', '安全'] },
+                { title: '绝缘电阻测试', url: 'pages/knowledge/insulation.html', icon: '🔌', tags: ['绝缘', '电阻', '安全'] },
+                { title: '接地连续性测试', url: 'pages/knowledge/grounding.html', icon: '⚙️', tags: ['接地', '安全'] },
+                { title: '爬电距离与电气间隙', url: 'pages/knowledge/creepage.html', icon: '📏', tags: ['爬电', '间隙', '安全'] },
+                { title: '单一故障测试', url: 'pages/knowledge/single-fault.html', icon: '⚠️', tags: ['故障', '安全'] },
+                { title: '泄漏电流测试', url: 'pages/knowledge/leakage-current.html', icon: '💧', tags: ['泄漏', '电流', '安全'] },
+                { title: '灼热丝测试', url: 'pages/knowledge/glow-wire-test.html', icon: '🔥', tags: ['灼热丝', '阻燃', '安全'] },
+                { title: '针焰测试', url: 'pages/knowledge/needle-flame-test.html', icon: '💉', tags: ['针焰', '阻燃', '安全'] },
+                { title: 'IP防护等级测试', url: 'pages/knowledge/ip-rating.html', icon: '💧', tags: ['IP', '防护', '防水'] },
+                
+                // EMC测试
+                { title: '辐射骚扰测试', url: 'pages/emc/radiated-emission.html', icon: '📡', tags: ['辐射', '发射', 'EMC'] },
+                { title: '传导骚扰测试', url: 'pages/emc/conducted-emission.html', icon: '🔌', tags: ['传导', '发射', 'EMC'] },
+                { title: 'ESD静电放电测试', url: 'pages/emc/esd.html', icon: '⚡', tags: ['ESD', '静电', 'EMC'] },
+                { title: 'EFT电快速脉冲测试', url: 'pages/emc/eft.html', icon: '💥', tags: ['EFT', '脉冲', 'EMC'] },
+                { title: '浪涌抗扰度测试', url: 'pages/emc/surge.html', icon: '🌊', tags: ['浪涌', '抗扰', 'EMC'] },
+                { title: '电压跌落测试', url: 'pages/emc/voltage-dips.html', icon: '📉', tags: ['电压', '跌落', 'EMC'] },
+                { title: '谐波电流测试', url: 'pages/emc/harmonic-current.html', icon: '🔄', tags: ['谐波', '电流', 'EMC'] },
+                { title: '电压闪烁测试', url: 'pages/emc/voltage-flicker.html', icon: '✨', tags: ['闪烁', 'EMC'] },
+                { title: 'EMC整改方案', url: 'pages/emc/emc-fix.html', icon: '🔧', tags: ['整改', 'EMC', '解决方案'] },
+                { title: '滤波器设计', url: 'pages/emc/filter-design.html', icon: '🔌', tags: ['滤波器', 'EMC', '设计'] },
+                
+                // 可靠性测试
+                { title: '高低温测试', url: 'pages/reliability/high-low-temp.html', icon: '🌡️', tags: ['高低温', '环境', '可靠性'] },
+                { title: '振动测试', url: 'pages/reliability/vibration-test.html', icon: '🔄', tags: ['振动', '可靠性'] },
+                { title: '盐雾测试', url: 'pages/reliability/salt-spray.html', icon: '🧂', tags: ['盐雾', '腐蚀', '可靠性'] },
+                { title: '冷热冲击测试', url: 'pages/reliability/thermal-shock.html', icon: '❄️', tags: ['热冲击', '可靠性'] },
+                { title: '温度湿度测试', url: 'pages/reliability/temp-humidity.html', icon: '💧', tags: ['温湿度', '可靠性'] },
+                { title: '寿命测试', url: 'pages/reliability/life-test.html', icon: '⏱️', tags: ['寿命', '可靠性'] },
+                { title: '电池循环测试', url: 'pages/reliability/battery-cycle.html', icon: '🔋', tags: ['电池', '循环', '可靠性'] },
+                { title: '加速老化测试', url: 'pages/reliability/accelerated-test.html', icon: '⚡', tags: ['老化', '可靠性'] },
+                
+                // 电池安全
+                { title: '锂电池安全测试', url: 'pages/battery/battery-safety.html', icon: '🔐', tags: ['锂电池', '安全', '电池'] },
+                { title: '充电器安全测试', url: 'pages/battery/charger-safety.html', icon: '🔌', tags: ['充电器', '安全'] },
+                { title: '电池管理系统BMS', url: 'pages/battery/bms.html', icon: '💻', tags: ['BMS', '电池管理'] },
+                { title: 'IEC 62133电池标准', url: 'pages/standards/iec-62133-2-cn.html', icon: '🔋', tags: ['IEC', '电池', '安全'] },
+                
+                // 功能测试
+                { title: '机械强度测试', url: 'pages/functional/mechanical-strength.html', icon: '💪', tags: ['机械', '强度', '功能'] },
+                { title: 'IP防护测试', url: 'pages/functional/ip-test.html', icon: '💧', tags: ['IP', '防护', '防水'] },
+                { title: '堵转测试', url: 'pages/functional/locked-rotor.html', icon: '🔒', tags: ['堵转', '电机'] },
+                { title: '开关寿命测试', url: 'pages/functional/switch-life.html', icon: '🔘', tags: ['开关', '寿命'] },
+                { title: '线材弯折测试', url: 'pages/functional/wire-break.html', icon: '🔗', tags: ['线材', '弯折'] },
+                { title: '跌落测试', url: 'pages/functional/drop-test.html', icon: '⬇️', tags: ['跌落', '冲击'] },
+                
+                // 环保测试
+                { title: '欧盟RoHS指令', url: 'pages/environmental/rohs.html', icon: '🇪🇺', tags: ['RoHS', '环保', '有害物质'] },
+                { title: '欧盟REACH法规', url: 'pages/environmental/reach.html', icon: '📋', tags: ['REACH', '环保', '化学品'] },
+                { title: '中国RoHS标准', url: 'pages/environmental/china-rohs.html', icon: '🇨🇳', tags: ['中国RoHS', '环保'] },
+                { title: '加州65提案', url: 'pages/environmental/prop65.html', icon: '🇺🇸', tags: ['Prop65', '环保'] },
+                { title: 'WEEE指令', url: 'pages/environmental/weee.html', icon: '♻️', tags: ['WEEE', '回收'] },
+                
+                // 电子测试
+                { title: 'PCB测试', url: 'pages/electronic/pcb-test.html', icon: '🔍', tags: ['PCB', '电路板', '电子'] },
+                { title: '元器件测试', url: 'pages/electronic/component-test.html', icon: '📦', tags: ['元器件', '电子'] },
+                { title: 'IC芯片测试', url: 'pages/electronic/ic-test.html', icon: '🔲', tags: ['IC', '芯片', '电子'] },
+                
+                // 机电产品测试
+                { title: '空压机测试', url: 'pages/electromechanical/compressor-test.html', icon: '💨', tags: ['空压机', '机电'] },
+                { title: '电焊机测试', url: 'pages/electromechanical/welder-test.html', icon: '⚡', tags: ['电焊机', '机电'] },
+                { title: '水泵测试', url: 'pages/electromechanical/pump-test.html', icon: '💧', tags: ['水泵', '机电'] },
+                { title: '发电机测试', url: 'pages/electromechanical/generator-test.html', icon: '🔋', tags: ['发电机', '机电'] },
+                
+                // 家电产品测试
+                { title: '白电测试', url: 'pages/appliance/white-goods-test.html', icon: '❄️', tags: ['白电', '家电'] },
+                { title: '黑电测试', url: 'pages/appliance/tv-test.html', icon: '📺', tags: ['黑电', '家电'] },
+                { title: '厨房电器测试', url: 'pages/appliance/kitchen-appliance-test.html', icon: '🍳', tags: ['厨房', '家电'] },
+                { title: '智能家电测试', url: 'pages/appliance/smart-appliance-test.html', icon: '🤖', tags: ['智能', '家电'] },
+                
+                // 其他测试
+                { title: '工业机器人测试', url: 'pages/other/industrial-robot-test.html', icon: '🤖', tags: ['机器人', '工业'] },
+                { title: '汽车电子测试', url: 'pages/other/automotive-electronic-test.html', icon: '🚗', tags: ['汽车', '电子'] },
+                { title: '飞行器测试', url: 'pages/other/uav-test.html', icon: '✈️', tags: ['无人机', '飞行器'] },
+                { title: 'AI辅助测试', url: 'pages/other/ai-test.html', icon: '🧠', tags: ['AI', '测试'] },
+                
+                // CAE仿真
+                { title: 'CAE仿真测试', url: 'pages/cae/cae-test.html', icon: '💻', tags: ['CAE', '仿真'] },
+                { title: '结构力学分析', url: 'pages/cae/cae-static.html', icon: '🏗️', tags: ['结构', '力学'] },
+                { title: '热仿真分析', url: 'pages/cae/cae-thermal-structural.html', icon: '🌡️', tags: ['热仿真', '温度'] },
+                { title: '电磁仿真', url: 'pages/cae/cae-magnetic.html', icon: '⚡', tags: ['电磁', '仿真'] },
+                { title: '流体分析', url: 'pages/cae/cae-flow.html', icon: '💨', tags: ['流体', '仿真'] },
+                
+                // 大厂规范
+                { title: '博世标准', url: 'pages/companies/bosch.html', icon: '🔷', tags: ['博世', '大厂', '规范'] },
+                { title: '得伟标准', url: 'pages/companies/dewalt.html', icon: '🔶', tags: ['得伟', '大厂', '规范'] },
+                { title: '牧田标准', url: 'pages/companies/makita.html', icon: '🔵', tags: ['牧田', '大厂', '规范'] },
+                { title: '东成标准', url: 'pages/companies/dongcheng.html', icon: '🇨🇳', tags: ['东成', '大厂', '规范'] },
+                
+                // 体系审核
+                { title: 'CNAS认可', url: 'pages/system/cnas.html', icon: '🏅', tags: ['CNAS', '认可', '体系'] },
+                { title: 'ISO 9001质量管理', url: 'pages/system/iso9001.html', icon: '📊', tags: ['ISO9001', '质量', '体系'] },
+                { title: 'ISO 14001环境管理', url: 'pages/system/iso14001.html', icon: '🌍', tags: ['ISO14001', '环境', '体系'] },
+                { title: 'ISO 45001职业健康', url: 'pages/system/iso45001.html', icon: '🛡️', tags: ['ISO45001', '健康', '体系'] },
+                { title: '内部审核', url: 'pages/system/audit.html', icon: '🔍', tags: ['内审', '审核'] },
+                
+                // 基础知识
+                { title: '电动工具分类', url: 'pages/basics/category.html', icon: '📦', tags: ['分类', '基础知识'] },
+                { title: '工作原理', url: 'pages/basics/principle.html', icon: '⚙️', tags: ['原理', '基础知识'] },
+                { title: '使用安全', url: 'pages/basics/safety.html', icon: '🛡️', tags: ['安全', '基础知识'] },
+                { title: '维护保养', url: 'pages/basics/maintenance.html', icon: '🔧', tags: ['维护', '基础知识'] },
+                { title: '术语解释', url: 'pages/basics/terminology.html', icon: '📚', tags: ['术语', '基础知识'] },
+                { title: '电机类型', url: 'pages/basics/structure-motor-types.html', icon: '🔌', tags: ['电机', '结构'] },
+                { title: '传动系统', url: 'pages/basics/structure-power-system.html', icon: '⚙️', tags: ['传动', '结构'] },
+                
+                // 每日考试
+                { title: '单选题练习', url: 'pages/exam/single.html', icon: '✅', tags: ['考试', '单选'] },
+                { title: '判断题练习', url: 'pages/exam/judge.html', icon: '❓', tags: ['考试', '判断'] },
+                { title: '多选题练习', url: 'pages/exam/multiple.html', icon: '☑️', tags: ['考试', '多选'] },
+                { title: '模拟测试', url: 'pages/exam/simulation.html', icon: '🎯', tags: ['考试', '模拟'] },
+                
+                // 测试设备
+                { title: '测试设备与软件', url: 'pages/test-equipment/index.html', icon: '🔧', tags: ['设备', '软件', '测试设备'] },
+                { title: '示波器使用', url: 'pages/test-equipment/instruments/oscilloscope.html', icon: '📊', tags: ['示波器', '仪器', '测量'] },
+                { title: '频谱分析仪', url: 'pages/test-equipment/instruments/spectrum-analyzer.html', icon: '📡', tags: ['频谱', '仪器', 'EMC'] },
+                { title: '网络分析仪', url: 'pages/test-equipment/instruments/network-analyzer.html', icon: '🔗', tags: ['网络', '仪器', '射频'] },
+                { title: '信号发生器', url: 'pages/test-equipment/instruments/signal-generator.html', icon: '📶', tags: ['信号', '仪器'] },
+                { title: '电源供应器', url: 'pages/test-equipment/instruments/power-supply.html', icon: '🔌', tags: ['电源', '仪器'] },
+                { title: '电子负载', url: 'pages/test-equipment/instruments/electronic-load.html', icon: '⚡', tags: ['负载', '仪器'] },
+                { title: '耐压测试仪', url: 'pages/test-equipment/instruments/hipot-tester.html', icon: '🔴', tags: ['耐压', '安全', '仪器'] },
+                { title: '接地电阻测试仪', url: 'pages/test-equipment/instruments/ground-tester.html', icon: '🌍', tags: ['接地', '安全', '仪器'] },
+                { title: '绝缘电阻测试仪', url: 'pages/test-equipment/instruments/insulation-tester.html', icon: '🔬', tags: ['绝缘', '安全', '仪器'] },
+                { title: '温升测试仪', url: 'pages/test-equipment/instruments/temperature-tester.html', icon: '🌡️', tags: ['温升', '温度', '仪器'] },
+                { title: '振动测试台', url: 'pages/test-equipment/instruments/vibration-table.html', icon: '🔄', tags: ['振动', '可靠性', '仪器'] },
+                { title: '环境试验箱', url: 'pages/test-equipment/instruments/environment-chamber.html', icon: '❄️', tags: ['环境', '可靠性', '仪器'] },
+                { title: '盐雾试验箱', url: 'pages/test-equipment/instruments/salt-spray-chamber.html', icon: '🧂', tags: ['盐雾', '腐蚀', '仪器'] },
+                { title: 'ESD测试枪', url: 'pages/test-equipment/instruments/esd-gun.html', icon: '⚡', tags: ['ESD', 'EMC', '仪器'] },
+                { title: 'EMC测试暗室', url: 'pages/test-equipment/instruments/emc-chamber.html', icon: '📡', tags: ['EMC', '暗室', '仪器'] },
+                { title: 'ANSYS仿真软件', url: 'pages/test-equipment/software/ansys-mechanical.html', icon: '💻', tags: ['ANSYS', '软件', '仿真'] },
+                { title: 'COMSOL仿真', url: 'pages/test-equipment/software/comsol.html', icon: '🧪', tags: ['COMSOL', '软件', '仿真'] },
+                { title: 'MATLAB测试', url: 'pages/test-equipment/software/matlab.html', icon: '📊', tags: ['MATLAB', '软件', '数据分析'] },
+                { title: 'LabVIEW测试', url: 'pages/test-equipment/software/labview.html', icon: '🔧', tags: ['LabVIEW', '软件', '自动化'] },
+                
+                // 标准文库扩展
+                { title: 'IEC 60065音视频标准', url: 'pages/standards/iec-60065-cn.html', icon: '📺', tags: ['IEC', '音视频', '安全'] },
+                { title: 'IEC 62368音视频标准', url: 'pages/standards/iec-62368-cn.html', icon: '🎬', tags: ['IEC', '音视频', '安全'] },
+                { title: 'IEC 61000-4-2 ESD标准', url: 'pages/standards/iec-61000-4-2-cn.html', icon: '⚡', tags: ['IEC', 'ESD', 'EMC'] },
+                { title: 'IEC 61000-4-4 EFT标准', url: 'pages/standards/iec-61000-4-4-cn.html', icon: '💥', tags: ['IEC', 'EFT', 'EMC'] },
+                { title: 'IEC 61000-4-5浪涌标准', url: 'pages/standards/iec-61000-4-5-cn.html', icon: '🌊', tags: ['IEC', '浪涌', 'EMC'] },
+                { title: 'IEC 61000-4-6传导抗扰标准', url: 'pages/standards/iec-61000-4-6-cn.html', icon: '🔌', tags: ['IEC', '传导', 'EMC'] },
+                { title: 'GB/T 17626 EMC标准', url: 'pages/standards/gbt-17626-cn.html', icon: '📑', tags: ['国标', 'EMC', '测试'] },
+                { title: 'UL 62368安全标准', url: 'pages/standards/ul-62368-cn.html', icon: '🇺🇸', tags: ['UL', '美国', '安全'] },
+                { title: 'UL 1012工业控制标准', url: 'pages/standards/ul-1012-cn.html', icon: '🏭', tags: ['UL', '工业', '控制'] },
+                { title: 'UL 508A控制柜标准', url: 'pages/standards/ul-508a-cn.html', icon: '⚙️', tags: ['UL', '控制柜', '安全'] },
+                { title: 'EN 60335欧盟家电标准', url: 'pages/standards/en-60335-cn.html', icon: '🇪🇺', tags: ['EN', '欧盟', '家电'] },
+                { title: 'EN 60745欧盟工具标准', url: 'pages/standards/en-60745-cn.html', icon: '🔧', tags: ['EN', '欧盟', '工具'] },
+                
+                // 大厂规范扩展
+                { title: '喜利得标准', url: 'pages/companies/hilti.html', icon: '🔴', tags: ['喜利得', '大厂', '规范'] },
+                { title: '威克士标准', url: 'pages/companies/worx.html', icon: '🟢', tags: ['威克士', '大厂', '规范'] },
+                { title: '锐奇标准', url: 'pages/companies/ken.html', icon: '⚪', tags: ['锐奇', '大厂', '规范'] },
+                { title: '大有标准', url: 'pages/companies/dayou.html', icon: '🔴', tags: ['大有', '大厂', '规范'] },
+                { title: '日立标准', url: 'pages/companies/hitachi.html', icon: '🟢', tags: ['日立', '大厂', '规范'] },
+                { title: '博世电动工具标准', url: 'pages/companies/bosch-power-tools.html', icon: '🔷', tags: ['博世', '电动工具', '规范'] },
+                { title: '得伟电动工具标准', url: 'pages/companies/dewalt-power-tools.html', icon: '🔶', tags: ['得伟', '电动工具', '规范'] },
+                
+                // 体系审核扩展
+                { title: 'CNAS认证流程', url: 'pages/system/cnas-process.html', icon: '📋', tags: ['CNAS', '认证', '流程'] },
+                { title: 'CNAS监督评审', url: 'pages/system/cnas-surveillance.html', icon: '🔍', tags: ['CNAS', '监督', '评审'] },
+                { title: 'CNAS复评审', url: 'pages/system/cnas-renewal.html', icon: '🔄', tags: ['CNAS', '复评', '认证'] },
+                { title: '实验室认可准则', url: 'pages/system/iso17025-cn.html', icon: '📚', tags: ['ISO17025', '准则', '认可'] },
+                { title: '质量手册', url: 'pages/system/quality-manual.html', icon: '📖', tags: ['质量', '手册', '体系'] },
+                { title: '程序文件', url: 'pages/system/procedures.html', icon: '📋', tags: ['程序', '文件', '体系'] },
+                { title: '作业指导书', url: 'pages/system/work-instructions.html', icon: '📝', tags: ['作业', '指导', '体系'] },
+                { title: '记录管理', url: 'pages/system/records-management.html', icon: '📁', tags: ['记录', '管理', '体系'] },
+                
+                // 基础知识扩展
+                { title: '电动工具结构', url: 'pages/basics/structure.html', icon: '🔧', tags: ['结构', '基础知识'] },
+                { title: '电机原理', url: 'pages/basics/motor-principle.html', icon: '🔌', tags: ['电机', '原理'] },
+                { title: '电池技术', url: 'pages/basics/battery-tech.html', icon: '🔋', tags: ['电池', '技术'] },
+                { title: '充电器原理', url: 'pages/basics/charger-principle.html', icon: '⚡', tags: ['充电器', '原理'] },
+                { title: '电子电路基础', url: 'pages/basics/electronics.html', icon: '🔬', tags: ['电子', '电路', '基础'] },
+                { title: '机械传动', url: 'pages/basics/mechanical-drive.html', icon: '⚙️', tags: ['机械', '传动'] },
+                { title: '材料科学', url: 'pages/basics/materials.html', icon: '🧪', tags: ['材料', '科学'] },
+                { title: '热处理工艺', url: 'pages/basics/heat-treatment.html', icon: '🔥', tags: ['热处理', '工艺'] },
+                
+                // 安规测试扩展
+                { title: '电源线拉力测试', url: 'pages/knowledge/cord-pull-test.html', icon: '💪', tags: ['电源线', '拉力', '安全'] },
+                { title: '插头力矩测试', url: 'pages/knowledge/plug-torque.html', icon: '🔧', tags: ['插头', '力矩', '安全'] },
+                { title: '开关耐久性测试', url: 'pages/knowledge/switch-durability.html', icon: '🔘', tags: ['开关', '耐久', '安全'] },
+                { title: '电源线弯曲测试', url: 'pages/knowledge/cord-bending.html', icon: '🔄', tags: ['电源线', '弯曲', '安全'] },
+                { title: '非正常测试', url: 'pages/knowledge/abnormal-test.html', icon: '⚠️', tags: ['非正常', '安全'] },
+                { title: '机械危险防护', url: 'pages/knowledge/mechanical-hazard.html', icon: '🛡️', tags: ['机械', '危险', '防护'] },
+                { title: '电气间隙', url: 'pages/knowledge/clearance.html', icon: '📏', tags: ['间隙', '安全'] },
+                { title: '加强绝缘', url: 'pages/knowledge/reinforced-insulation.html', icon: '🔒', tags: ['绝缘', '安全'] },
+                
+                // EMC测试扩展
+                { title: '辐射抗扰度测试', url: 'pages/emc/radiated-immunity.html', icon: '🛡️', tags: ['辐射', '抗扰', 'EMC'] },
+                { title: '传导抗扰度测试', url: 'pages/emc/conducted-immunity.html', icon: '🔌', tags: ['传导', '抗扰', 'EMC'] },
+                { title: '磁场抗扰度测试', url: 'pages/emc/magnetic-immunity.html', icon: '🧲', tags: ['磁场', '抗扰', 'EMC'] },
+                { title: '工频磁场测试', url: 'pages/emc/mains-frequency.html', icon: '🔄', tags: ['工频', '磁场', 'EMC'] },
+                { title: 'ESD测试等级', url: 'pages/emc/esd-levels.html', icon: '⚡', tags: ['ESD', '等级', 'EMC'] },
+                { title: 'EMI滤波器设计', url: 'pages/emc/emi-filter-design.html', icon: '🔌', tags: ['EMI', '滤波器', '设计'] },
+                { title: '屏蔽设计', url: 'pages/emc/shielding-design.html', icon: '🛡️', tags: ['屏蔽', 'EMC', '设计'] },
+                { title: '接地设计', url: 'pages/emc/grounding-design.html', icon: '🌍', tags: ['接地', 'EMC', '设计'] },
+                
+                // 可靠性测试扩展
+                { title: '冲击测试', url: 'pages/reliability/shock-test.html', icon: '💥', tags: ['冲击', '可靠性'] },
+                { title: '跌落测试', url: 'pages/reliability/drop-test.html', icon: '⬇️', tags: ['跌落', '可靠性'] },
+                { title: '插拔测试', url: 'pages/reliability/insertion-test.html', icon: '🔌', tags: ['插拔', '可靠性'] },
+                { title: '按键寿命测试', url: 'pages/reliability/button-life.html', icon: '🔘', tags: ['按键', '寿命', '可靠性'] },
+                { title: '转轴寿命测试', url: 'pages/reliability/hinge-life.html', icon: '🔄', tags: ['转轴', '寿命', '可靠性'] },
+                { title: '耐磨测试', url: 'pages/reliability/wear-test.html', icon: '🧵', tags: ['耐磨', '可靠性'] },
+                { title: '腐蚀测试', url: 'pages/reliability/corrosion-test.html', icon: '🧪', tags: ['腐蚀', '可靠性'] },
+                { title: '防尘测试', url: 'pages/reliability/dust-test.html', icon: '🌫️', tags: ['防尘', 'IP', '可靠性'] },
+                
+                // 电池安全扩展
+                { title: '电池过充测试', url: 'pages/battery/overcharge-test.html', icon: '⚡', tags: ['电池', '过充', '安全'] },
+                { title: '电池过放测试', url: 'pages/battery/overdischarge-test.html', icon: '🔋', tags: ['电池', '过放', '安全'] },
+                { title: '电池短路测试', url: 'pages/battery/short-circuit-test.html', icon: '⚠️', tags: ['电池', '短路', '安全'] },
+                { title: '电池挤压测试', url: 'pages/battery/crush-test.html', icon: '🔨', tags: ['电池', '挤压', '安全'] },
+                { title: '电池穿刺测试', url: 'pages/battery/puncture-test.html', icon: '💉', tags: ['电池', '穿刺', '安全'] },
+                { title: '电池热滥用测试', url: 'pages/battery/thermal-abuse.html', icon: '🔥', tags: ['电池', '热滥用', '安全'] },
+                { title: '电池低温测试', url: 'pages/battery/low-temp-test.html', icon: '❄️', tags: ['电池', '低温', '安全'] },
+                { title: '电池Pack设计', url: 'pages/battery/pack-design.html', icon: '📦', tags: ['电池Pack', '设计'] },
+                
+                // 功能测试扩展
+                { title: '转速测试', url: 'pages/functional/speed-test.html', icon: '🔄', tags: ['转速', '功能'] },
+                { title: '扭矩测试', url: 'pages/functional/torque-test.html', icon: '🔧', tags: ['扭矩', '功能'] },
+                { title: '功率测试', url: 'pages/functional/power-test.html', icon: '⚡', tags: ['功率', '功能'] },
+                { title: '效率测试', url: 'pages/functional/efficiency-test.html', icon: '📊', tags: ['效率', '功能'] },
+                { title: '噪声测试', url: 'pages/functional/noise-test.html', icon: '🔊', tags: ['噪声', '功能'] },
+                { title: '振动测试', url: 'pages/functional/vibration-test.html', icon: '🌀', tags: ['振动', '功能'] },
+                { title: '温升测试', url: 'pages/functional/temperature-rise.html', icon: '🌡️', tags: ['温升', '功能'] },
+                { title: '防水测试', url: 'pages/functional/waterproof-test.html', icon: '💧', tags: ['防水', 'IP', '功能'] },
+                
+                // 环保测试扩展
+                { title: '卤素测试', url: 'pages/environmental/halogen-test.html', icon: '🧪', tags: ['卤素', '环保'] },
+                { title: 'PFOS/PFOA测试', url: 'pages/environmental/pfos-test.html', icon: '⚗️', tags: ['PFOS', 'PFOA', '环保'] },
+                { title: '甲醛测试', url: 'pages/environmental/formaldehyde.html', icon: '🌬️', tags: ['甲醛', '环保'] },
+                { title: 'VOC测试', url: 'pages/environmental/voc-test.html', icon: '💨', tags: ['VOC', '环保'] },
+                { title: '能效测试', url: 'pages/environmental/energy-efficiency.html', icon: '⚡', tags: ['能效', '环保'] },
+                { title: '碳足迹', url: 'pages/environmental/carbon-footprint.html', icon: '🌍', tags: ['碳足迹', '环保'] },
+                
+                // 电子测试扩展
+                { title: 'SMT工艺', url: 'pages/electronic/smt-process.html', icon: '🔧', tags: ['SMT', '工艺', '电子'] },
+                { title: 'BGA焊接', url: 'pages/electronic/bga-soldering.html', icon: '🔲', tags: ['BGA', '焊接', '电子'] },
+                { title: 'PCBA测试', url: 'pages/electronic/pcba-test.html', icon: '🔍', tags: ['PCBA', '测试', '电子'] },
+                { title: 'ICT测试', url: 'pages/electronic/ict-test.html', icon: '🔌', tags: ['ICT', '测试', '电子'] },
+                { title: 'FCT测试', url: 'pages/electronic/fct-test.html', icon: '🧪', tags: ['FCT', '测试', '电子'] },
+                { title: '边界扫描测试', url: 'pages/electronic/boundary-scan.html', icon: '🔗', tags: ['边界扫描', '测试', '电子'] },
+                { title: 'EMC设计', url: 'pages/electronic/emc-design.html', icon: '📡', tags: ['EMC', '设计', '电子'] },
+                { title: '热设计', url: 'pages/electronic/thermal-design.html', icon: '🌡️', tags: ['热设计', '电子'] },
+                
+                // 机电产品测试扩展
+                { title: '变频器测试', url: 'pages/electromechanical/vfd-test.html', icon: '⚡', tags: ['变频器', '机电'] },
+                { title: '伺服电机测试', url: 'pages/electromechanical/servo-test.html', icon: '🔧', tags: ['伺服', '电机', '机电'] },
+                { title: 'PLC测试', url: 'pages/electromechanical/plc-test.html', icon: '💻', tags: ['PLC', '控制', '机电'] },
+                { title: '传感器测试', url: 'pages/electromechanical/sensor-test.html', icon: '🔍', tags: ['传感器', '机电'] },
+                { title: '编码器测试', url: 'pages/electromechanical/encoder-test.html', icon: '📐', tags: ['编码器', '机电'] },
+                { title: '液压系统测试', url: 'pages/electromechanical/hydraulic-test.html', icon: '💧', tags: ['液压', '机电'] },
+                { title: '气动系统测试', url: 'pages/electromechanical/pneumatic-test.html', icon: '💨', tags: ['气动', '机电'] },
+                { title: '齿轮箱测试', url: 'pages/electromechanical/gearbox-test.html', icon: '⚙️', tags: ['齿轮箱', '机电'] },
+                
+                // 家电产品测试扩展
+                { title: '冰箱测试', url: 'pages/appliance/refrigerator-test.html', icon: '❄️', tags: ['冰箱', '白电', '家电'] },
+                { title: '洗衣机测试', url: 'pages/appliance/washing-machine-test.html', icon: '💧', tags: ['洗衣机', '白电', '家电'] },
+                { title: '空调测试', url: 'pages/appliance/air-conditioner-test.html', icon: '❄️', tags: ['空调', '白电', '家电'] },
+                { title: '微波炉测试', url: 'pages/appliance/microwave-test.html', icon: '🧊', tags: ['微波炉', '厨房', '家电'] },
+                { title: '电饭煲测试', url: 'pages/appliance/rice-cooker-test.html', icon: '🍚', tags: ['电饭煲', '厨房', '家电'] },
+                { title: '洗碗机测试', url: 'pages/appliance/dishwasher-test.html', icon: '🧼', tags: ['洗碗机', '厨房', '家电'] },
+                { title: '吸尘器测试', url: 'pages/appliance/vacuum-cleaner-test.html', icon: '🌀', tags: ['吸尘器', '小家电', '家电'] },
+                { title: '电吹风测试', url: 'pages/appliance/hair-dryer-test.html', icon: '💨', tags: ['电吹风', '小家电', '家电'] },
+                
+                // 其他测试扩展
+                { title: '医疗器械测试', url: 'pages/other/medical-device-test.html', icon: '🏥', tags: ['医疗', '器械', '测试'] },
+                { title: '照明产品测试', url: 'pages/other/lighting-test.html', icon: '💡', tags: ['照明', 'LED', '测试'] },
+                { title: '玩具测试', url: 'pages/other/toy-test.html', icon: '🧸', tags: ['玩具', '安全', '测试'] },
+                { title: '纺织品测试', url: 'pages/other/textile-test.html', icon: '🧵', tags: ['纺织品', '测试'] },
+                { title: '食品接触材料测试', url: 'pages/other/food-contact-test.html', icon: '🍽️', tags: ['食品接触', '材料', '测试'] },
+                { title: '包装材料测试', url: 'pages/other/packaging-test.html', icon: '📦', tags: ['包装', '材料', '测试'] },
+                { title: '建筑材料测试', url: 'pages/other/building-materials-test.html', icon: '🏗️', tags: ['建筑', '材料', '测试'] },
+                { title: '新能源测试', url: 'pages/other/new-energy-test.html', icon: '⚡', tags: ['新能源', '测试'] },
+                
+                // CAE仿真扩展
+                { title: '多物理场仿真', url: 'pages/cae/cae-multiphysics.html', icon: '🔮', tags: ['多物理场', '仿真'] },
+                { title: '疲劳分析', url: 'pages/cae/cae-fatigue.html', icon: '💪', tags: ['疲劳', '分析', '仿真'] },
+                { title: '模态分析', url: 'pages/cae/cae-modal.html', icon: '🎵', tags: ['模态', '分析', '仿真'] },
+                { title: '拓扑优化', url: 'pages/cae/cae-topology.html', icon: '🔧', tags: ['拓扑', '优化', '仿真'] },
+                { title: '计算流体力学', url: 'pages/cae/cae-cfd.html', icon: '💨', tags: ['CFD', '流体', '仿真'] },
+                { title: '电磁场仿真', url: 'pages/cae/cae-electromagnetic.html', icon: '⚡', tags: ['电磁场', '仿真'] },
+                { title: '电路仿真', url: 'pages/cae/cae-circuit.html', icon: '🔌', tags: ['电路', '仿真'] },
+                { title: '热传导仿真', url: 'pages/cae/cae-heat-transfer.html', icon: '🌡️', tags: ['热传导', '仿真'] },
+                
+                // 每日考试扩展
+                { title: '安规题库', url: 'pages/exam/safety-questions.html', icon: '🛡️', tags: ['考试', '安规', '题库'] },
+                { title: 'EMC题库', url: 'pages/exam/emc-questions.html', icon: '📡', tags: ['考试', 'EMC', '题库'] },
+                { title: '可靠性题库', url: 'pages/exam/reliability-questions.html', icon: '🔄', tags: ['考试', '可靠性', '题库'] },
+                { title: '电池题库', url: 'pages/exam/battery-questions.html', icon: '🔋', tags: ['考试', '电池', '题库'] },
+                { title: '标准题库', url: 'pages/exam/standards-questions.html', icon: '📚', tags: ['考试', '标准', '题库'] },
+                { title: '面试题', url: 'pages/exam/interview-questions.html', icon: '💼', tags: ['考试', '面试', '题库'] }
+            ];
+
+            // 增强搜索：支持标题和标签搜索
+            knowledgeBase.forEach(item => {
+                const titleMatch = item.title.toLowerCase().includes(keywords);
+                const tagMatch = item.tags && item.tags.some(tag => tag.toLowerCase().includes(keywords));
+                if (titleMatch || tagMatch) {
+                    searchResults.push(item);
+                }
+            });
+
+            const resultsList = document.getElementById('searchResultsList');
+            
+            if (searchResults.length > 0) {
+                let html = '';
+                searchResults.forEach(item => {
+                    html += `
+                        <div class="search-result-item" onclick="navigateTo('${item.url}')">
+                            <div class="result-icon">${item.icon}</div>
+                            <div class="result-info">
+                                <div class="result-title">${item.title}</div>
+                                <div class="result-url">${item.url}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                resultsList.innerHTML = html;
+                document.getElementById('searchOverlay').classList.add('show');
+            } else {
+                resultsList.innerHTML = '<div class="search-no-results">未找到相关内容，请尝试其他关键词</div>';
+                document.getElementById('searchOverlay').classList.add('show');
+            }
+        }
+
+        function closeSearch() {
+            document.getElementById('searchOverlay').classList.remove('show');
+        }
+
+        function navigateTo(url) {
+            closeSearch();
+            window.location.href = url;
+        }
+
+        // 回车键搜索
+        document.getElementById('searchInput').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                search();
+            }
+        });
+
+        // 点击遮罩关闭搜索
+        document.getElementById('searchOverlay').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSearch();
+            }
+        });
+    </script>
+
+    <!-- 性能优化脚本 -->
+    <script src="assets/js/performance.js" defer></script>
+</body>
+</html>

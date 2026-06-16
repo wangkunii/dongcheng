@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品路线图规划 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .section h3 { color: var(--text-primary); margin: 20px 0 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--color-primary); }
+    .timeline-item { position: relative; margin-bottom: 20px; }
+    .timeline-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-primary); }
+    .timeline-item h4 { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📅 产品路线图规划</h1>
+    <p>产品战略规划与版本管理方法论</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="requirement-analysis.html">需求分析方法</a>
+    <a href="competitive-analysis.html">竞品分析框架</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、产品路线图概述</h2>
+      <p>产品路线图是产品战略的可视化表达，展示了产品在未来一段时间内的发展方向、关键里程碑和功能规划。它帮助团队对齐目标、协调资源，并向利益相关者传达产品愿景。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、路线图规划步骤</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 第一步：明确产品愿景和目标</h4>
+        <ul>
+          <li>定义产品使命和长期愿景</li>
+          <li>设定核心业务目标（收入、用户增长、市场份额）</li>
+          <li>明确成功标准和关键指标</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 第二步：收集和分析需求</h4>
+        <ul>
+          <li>用户需求收集（用户调研、反馈分析）</li>
+          <li>市场趋势分析（竞品动态、技术发展）</li>
+          <li>内部需求（业务战略、技术架构）</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 第三步：需求优先级排序</h4>
+        <ul>
+          <li><strong>MoSCoW方法：</strong>Must-have（必须）、Should-have（应该）、Could-have（可以）、Won't-have（不做）</li>
+          <li><strong>RICE评分：</strong>影响力(Reach)、影响度(Impact)、置信度(Confidence)、投入(Effort)</li>
+          <li><strong>KANO模型：</strong>基本型需求、期望型需求、兴奋型需求</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 第四步：规划版本和里程碑</h4>
+        <ul>
+          <li>确定版本周期（通常4-12周）</li>
+          <li>分配功能到各个版本</li>
+          <li>定义每个版本的核心目标和交付物</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、路线图类型</h2>
+      <div class="tool-card">
+        <h4>🔹 时间导向型路线图</h4>
+        <p>按时间顺序展示产品发展，适合向管理层和外部 stakeholders 展示长期规划。</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 目标导向型路线图</h4>
+        <p>围绕核心目标组织功能，强调"为什么"而非"何时"，适合敏捷团队。</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 功能导向型路线图</h4>
+        <p>以功能模块为核心，展示各功能的开发计划，适合技术团队。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、路线图示例</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>Q1 2024 - 基础功能完善</h4>
+          <p>核心功能优化、性能提升、Bug修复</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Q2 2024 - 用户体验升级</h4>
+          <p>界面重新设计、交互体验优化、移动端适配</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Q3 2024 - 新功能上线</h4>
+          <p>数据分析模块、API开放、第三方集成</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Q4 2024 - 生态建设</h4>
+          <p>合作伙伴计划、开发者社区、品牌升级</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>五、路线图管理要点</h2>
+      <ul>
+        <li><strong>保持灵活性：</strong>根据市场变化和用户反馈及时调整</li>
+        <li><strong>定期回顾：</strong>每月/每季度评估路线图执行情况</li>
+        <li><strong>透明沟通：</strong>与团队和利益相关者保持良好沟通</li>
+        <li><strong>聚焦重点：</strong>避免功能蔓延，保持核心目标清晰</li>
+      </ul>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

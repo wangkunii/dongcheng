@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可靠性概论 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #27ae60; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #27ae60; color: white; }
+        .knowledge-header { border-bottom: 3px solid #27ae60; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #27ae60; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .concept-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #27ae60; }
+        .concept-box h4 { color: #27ae60; margin-bottom: 10px; }
+        .concept-box p { color: #555; line-height: 1.7; }
+        .formula-box { background: #fff3e0; border-radius: 8px; padding: 16px; margin: 16px 0; font-family: 'Consolas', monospace; font-size: 14px; }
+        .indicator-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+        .indicator-card { background: #e8f5e9; padding: 16px; border-radius: 8px; border: 1px solid #c8e6c9; }
+        .indicator-card h4 { color: #27ae60; margin-bottom: 8px; }
+        .indicator-card p { color: #555; font-size: 14px; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #27ae60; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #2ecc71; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性原理</div>
+            <h1 class="knowledge-title">可靠性概论</h1>
+            <div class="knowledge-meta">
+                <span>📖 核心概念：可靠性、失效、MTBF、MTTF</span>
+                <span>🏷️ 分类：可靠性基础</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 可靠性定义</h2>
+            <div class="concept-box">
+                <h4>什么是可靠性？</h4>
+                <p><strong>可靠性</strong>是指产品在规定的条件下、规定的时间内，完成规定功能的能力。它是产品质量的重要指标，反映了产品在实际使用中的稳定性和耐用性。</p>
+            </div>
+            <div class="concept-box">
+                <h4>可靠性三要素</h4>
+                <ul>
+                    <li><strong>规定条件：</strong>包括环境条件（温度、湿度、振动等）、工作条件（负载、电压等）</li>
+                    <li><strong>规定时间：</strong>产品预期的使用寿命周期</li>
+                    <li><strong>规定功能：</strong>产品应具备的性能指标和功能要求</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="indicators">
+            <h2><span class="section-num">02</span> 可靠性指标体系</h2>
+            <div class="indicator-grid">
+                <div class="indicator-card">
+                    <h4>📊 可靠度 (Reliability)</h4>
+                    <p>产品在规定条件下和规定时间内正常工作的概率。公式：R(t) = e^(-λt)</p>
+                </div>
+                <div class="indicator-card">
+                    <h4>⏱️ 平均无故障时间 (MTBF)</h4>
+                    <p>产品两次故障之间的平均时间间隔。MTBF = 1/λ，单位为小时</p>
+                </div>
+                <div class="indicator-card">
+                    <h4>⏳ 平均失效时间 (MTTF)</h4>
+                    <p>不可修复产品从开始使用到失效的平均时间</p>
+                </div>
+                <div class="indicator-card">
+                    <h4>📈 失效率 (Failure Rate)</h4>
+                    <p>产品在单位时间内发生故障的概率。λ = 1/MTBF</p>
+                </div>
+                <div class="indicator-card">
+                    <h4>🔧 维修度 (Maintainability)</h4>
+                    <p>产品在规定条件下和规定时间内修复的概率</p>
+                </div>
+                <div class="indicator-card">
+                    <h4>🎯 可用度 (Availability)</h4>
+                    <p>产品在任意时刻处于可工作状态的概率</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="failure-curve">
+            <h2><span class="section-num">03</span> 浴盆曲线</h2>
+            <div class="concept-box">
+                <h4>产品寿命周期三阶段</h4>
+                <p>产品的失效率随时间变化呈现典型的"浴盆曲线"特征：</p>
+                <ol>
+                    <li><strong>早期失效期：</strong>失效率较高，主要由于制造缺陷和装配问题，随时间下降</li>
+                    <li><strong>偶然失效期：</strong>失效率稳定，是产品的主要工作期，符合指数分布</li>
+                    <li><strong>耗损失效期：</strong>失效率随时间上升，由于老化和磨损</li>
+                </ol>
+            </div>
+            <div class="formula-box">
+                λ(t) = λ₀ + λ₁·t + λ₂·e^(-t/τ)
+                <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：λ₀为早期失效率，λ₁为耗损失效率，λ₂为偶然失效率</p>
+            </div>
+        </div>
+
+        <div class="section" id="failure-analysis">
+            <h2><span class="section-num">04</span> 失效分析方法</h2>
+            <div class="concept-box">
+                <h4>常用失效分析技术</h4>
+                <ul>
+                    <li><strong>FMEA（失效模式与影响分析）：</strong>系统性地分析潜在失效模式及其影响</li>
+                    <li><strong>FTA（故障树分析）：</strong>从顶事件向下追溯到基本事件</li>
+                    <li><strong>鱼骨图：</strong>分析失效原因的因果关系</li>
+                    <li><strong>可靠性框图：</strong>分析系统可靠性结构</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="fatigue-life.html">疲劳寿命</a>
+                <a href="accelerated-test.html">加速测试</a>
+                <a href="parallel-test.html">并行测试</a>
+                <a href="durability-test.html">耐久测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

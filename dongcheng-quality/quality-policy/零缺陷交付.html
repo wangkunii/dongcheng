@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零缺陷交付</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .hero {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin: 1.5rem 0 1rem;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        .section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .section li {
+            line-height: 2;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        .standard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .standard-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        .standard-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .standard-table tr:last-child td {
+            border-bottom: none;
+        }
+        .standard-table tr:hover td {
+            background: #f8f9fa;
+        }
+        .delivery-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .delivery-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.3rem;
+        }
+        .step-content p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        footer {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .standard-table {
+                font-size: 0.85rem;
+            }
+            .standard-table th, .standard-table td {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">质量方针</div>
+            <ul>
+                <li><a href="index.html">总览</a></li>
+                <li><a href="一次做对.html">一次做对</a></li>
+                <li><a href="预防为主.html">预防为主</a></li>
+                <li><a href="零缺陷交付.html" class="active">零缺陷交付</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>零缺陷交付</h1>
+            <p>"零缺陷交付"是我们对质量的最高追求和庄严承诺。零缺陷不仅是一个目标，更是一种态度和文化。它要求我们在产品交付的每一个环节都严格把关，确保交付给客户的每一件产品、每一项服务都达到完美无瑕的品质标准。</p>
+        </div>
+
+        <div class="section">
+            <h2>含义解释</h2>
+            <h3>什么是零缺陷</h3>
+            <p>零缺陷（Zero Defect）最初由质量管理大师菲利普·克劳士比提出，其核心理念是：质量是做出来的，不是检验出来的。零缺陷不是绝对意义上的完美无缺，而是一种工作态度——即不接受缺陷、不制造缺陷、不传递缺陷。</p>
+            <h3>零缺陷的内涵</h3>
+            <ul>
+                <li><strong>第一次就把事情做对：</strong>强调预防的重要性，从源头杜绝缺陷</li>
+                <li><strong>"缺陷"心态：</strong>不存在" допустимый"（可接受的）缺陷，任何偏差都是不可接受的</li>
+                <li><strong>持续改进：</strong>通过不断消除变异和浪费，逐步接近完美</li>
+                <li><strong>客户导向：</strong>以满足并超越客户期望为最终目标</li>
+            </ul>
+            <h3>零缺陷的意义</h3>
+            <p>追求零缺陷能够显著降低质量成本，提高生产效率，增强客户信任，提升企业竞争力。零缺陷不仅是一种质量标准，更是一种精益求精的企业精神。</p>
+        </div>
+
+        <div class="section">
+            <h2>质量标准</h2>
+            <p>为实现零缺陷交付目标，我们建立了严格的质量标准体系：</p>
+            <table class="standard-table">
+                <thead>
+                    <tr>
+                        <th>标准类别</th>
+                        <th>具体指标</th>
+                        <th>目标值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>产品性能</td>
+                        <td>功能测试合格率</td>
+                        <td>≥99.5%</td>
+                    </tr>
+                    <tr>
+                        <td>外观质量</td>
+                        <td>外观检验合格率</td>
+                        <td>≥99.8%</td>
+                    </tr>
+                    <tr>
+                        <td>包装运输</td>
+                        <td>运输损坏率</td>
+                        <td>≤0.1%</td>
+                    </tr>
+                    <tr>
+                        <td>交付准时</td>
+                        <td>准时交付率</td>
+                        <td>≥99%</td>
+                    </tr>
+                    <tr>
+                        <td>客户满意度</td>
+                        <td>客户满意度评分</td>
+                        <td>≥95分</td>
+                    </tr>
+                    <tr>
+                        <td>售后服务</td>
+                        <td>一次解决率</td>
+                        <td>≥95%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>交付流程</h2>
+            <p>为确保零缺陷交付，我们建立了完善的交付流程：</p>
+            <div class="delivery-flow">
+                <div class="delivery-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>订单确认</h4>
+                        <p>仔细核对订单信息，确保产品规格、数量、交期等要求清晰准确</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>生产计划</h4>
+                        <p>合理安排生产计划，确保资源充足，工序协调有序</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>过程检验</h4>
+                        <p>在各关键工序设置检验点，严格执行首件确认和巡检制度</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>最终检验</h4>
+                        <p>按照质量标准进行全面检验，确保产品各项指标达标</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>包装确认</h4>
+                        <p>采用符合标准的包装方式，确保产品在运输过程中不受损坏</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>出库审核</h4>
+                        <p>出库前再次核对产品信息，检查包装完整性，办理出库手续</p>
+                    </div>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h4>交付确认</h4>
+                        <p>安全准时交付客户，获取客户签收确认，完成交付闭环</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>模块导航</h2>
+            <div class="nav-links" style="justify-content: center; margin-top: 1rem;">
+                <a href="预防为主.html">« 预防为主</a>
+                <a href="index.html">返回总览</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 质量方针 | 持续改进，追求卓越</p>
+    </footer>
+</body>
+</html>

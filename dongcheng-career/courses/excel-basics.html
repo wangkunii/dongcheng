@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel基础教程 - 学习课程</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .lesson-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary); }
+    .lesson-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    .lesson-card ul { margin-left: 20px; }
+    .lesson-card li { margin-bottom: 8px; }
+    .practice-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Excel基础教程</h1>
+    <p>从零开始学习Excel，掌握职场必备技能</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="excel-advanced.html">Excel高级</a>
+    <a href="sql-basics.html">SQL入门</a>
+    <a href="ppt-design.html">PPT设计</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>课程概述</h2>
+      <p>本课程将帮助您掌握Excel的基本操作和常用功能，包括数据录入、格式化、公式计算、图表制作等核心技能。适合零基础学员学习。</p>
+    </div>
+
+    <div class="section">
+      <h2>课程目录</h2>
+      
+      <div class="lesson-card">
+        <h4>📚 第1课：Excel界面介绍</h4>
+        <ul>
+          <li>Excel窗口组成：标题栏、菜单栏、工具栏、编辑栏、工作表区域</li>
+          <li>工作簿、工作表、单元格的概念</li>
+          <li>基本操作：新建、保存、打开文件</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📝 第2课：数据录入与编辑</h4>
+        <ul>
+          <li>单元格选中和数据输入</li>
+          <li>数据类型：文本、数字、日期、时间</li>
+          <li>复制、粘贴、剪切操作</li>
+          <li>撤销和重做功能</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🎨 第3课：格式化技巧</h4>
+        <ul>
+          <li>字体设置：字号、颜色、加粗、斜体</li>
+          <li>单元格格式：对齐方式、边框、背景色</li>
+          <li>数字格式：数值、货币、百分比、日期</li>
+          <li>条件格式的应用</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔢 第4课：基础公式与函数</h4>
+        <ul>
+          <li>公式的基本语法</li>
+          <li>常用函数：SUM、AVERAGE、MAX、MIN</li>
+          <li>文本函数：CONCATENATE、LEFT、RIGHT</li>
+          <li>日期函数：TODAY、NOW、DATEDIF</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📊 第5课：图表制作</h4>
+        <ul>
+          <li>图表类型选择：柱状图、折线图、饼图、散点图</li>
+          <li>图表创建步骤</li>
+          <li>图表美化：标题、图例、数据标签</li>
+          <li>图表更新和修改</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔍 第6课：数据处理技巧</h4>
+        <ul>
+          <li>排序和筛选功能</li>
+          <li>数据透视表基础</li>
+          <li>查找和替换</li>
+          <li>数据验证</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>课后练习</h2>
+      <div class="practice-box">
+        <h4>练习任务：销售数据报表制作</h4>
+        <p><strong>任务描述：</strong>创建一个销售数据报表，包含以下内容：</p>
+        <ul>
+          <li>录入5个产品的销售数据（产品名称、数量、单价、销售额）</li>
+          <li>使用公式计算总销售额和平均单价</li>
+          <li>设置合适的单元格格式</li>
+          <li>创建一个柱状图展示各产品销售额</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

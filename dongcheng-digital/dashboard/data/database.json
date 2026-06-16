@@ -1,0 +1,12 @@
+{
+  "instances": 8,
+  "totalStorage": "2.5TB",
+  "availability": 99.9,
+  "responseTime": 50,
+  "databases": [
+    {"name": "MySQL-主库", "type": "关系型", "capacity": "500GB", "status": "运行中"},
+    {"name": "PostgreSQL", "type": "关系型", "capacity": "800GB", "status": "运行中"},
+    {"name": "Redis集群", "type": "缓存", "capacity": "150GB", "status": "运行中"},
+    {"name": "ClickHouse", "type": "时序", "capacity": "1TB", "status": "运行中"}
+  ]
+}

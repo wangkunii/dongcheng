@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电压暂降与中断测试 - EMC专题</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; padding-bottom: 12px; border-bottom: 2px solid #f39c12; }
+        .content-box h3 { color: #f39c12; font-size: 17px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .content-box table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-box th { background: #f39c12; color: white; padding: 10px; text-align: left; }
+        .content-box td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+        .icon { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚡ 电压暂降与中断测试</h1>
+        <p>Voltage Dips and Interruptions Test</p>
+    </header>
+    <a href="emc.html" class="back-link">← 返回EMC专题首页</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试概述</h2>
+        <p><strong>电压暂降与中断测试</strong>用于评估设备在电网电压突然下降或中断时的抗扰能力，确保设备在电网故障时能正常工作或安全停机。</p>
+        <h3>标准依据</h3>
+        <ul>
+            <li>IEC 61000-4-11:2004 《电磁兼容 试验和测量技术 电压暂降、短时中断和电压变化的抗扰度试验》</li>
+            <li>CISPR 14-2:2020 《家用电器、电动工具和类似器具的电磁兼容要求 第2部分：抗扰度》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔍</span> 测试方法</h2>
+        <h3>测试原理</h3>
+        <p>模拟电网故障（如短路、开关操作等）导致的电压暂降和中断，评估设备在这些异常条件下的工作稳定性和恢复能力。</p>
+        
+        <h3>测试等级</h3>
+        <table>
+            <tr><th>测试类型</th><th>电压下降幅度</th><th>持续时间</th></tr>
+            <tr><td>电压暂降</td><td>40% U<sub>n</sub></td><td>5个周期</td></tr>
+            <tr><td>电压暂降</td><td>70% U<sub>n</sub></td><td>25个周期</td></tr>
+            <tr><td>短时中断</td><td>100%（中断）</td><td>0.5-5秒</td></tr>
+        </table>
+        
+        <h3>测试步骤</h3>
+        <ol>
+            <li>将被测设备连接到电压暂降测试系统</li>
+            <li>设置测试等级和持续时间</li>
+            <li>设备在正常工作模式下运行</li>
+            <li>施加电压暂降或中断</li>
+            <li>观察设备的响应和恢复情况</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <p>根据设备类型和使用场景，判定标准分为以下几类：</p>
+        <ul>
+            <li><strong>A类：</strong>设备在测试过程中和测试后均正常工作</li>
+            <li><strong>B类：</strong>设备在测试过程中允许性能下降，但测试后能自动恢复</li>
+            <li><strong>C类：</strong>设备在测试过程中允许停机，但测试后能手动恢复</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 整改措施</h2>
+        <h3>常见整改方法</h3>
+        <ul>
+            <li><strong>增加储能电容：</strong>在电源电路中增加大容量电容</li>
+            <li><strong>使用UPS：</strong>对于关键设备，配备不间断电源</li>
+            <li><strong>优化电源管理：</strong>设计合理的电源管理电路</li>
+            <li><strong>增加欠压保护：</strong>设置合理的欠压保护阈值</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一次做对</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .hero {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin: 1.5rem 0 1rem;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        .section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .section li {
+            line-height: 2;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        .case-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+        .case-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        .case-card p {
+            margin-bottom: 0.5rem;
+        }
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .method-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .method-item h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+        }
+        footer {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">质量方针</div>
+            <ul>
+                <li><a href="index.html">总览</a></li>
+                <li><a href="一次做对.html" class="active">一次做对</a></li>
+                <li><a href="预防为主.html">预防为主</a></li>
+                <li><a href="零缺陷交付.html">零缺陷交付</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>一次做对</h1>
+            <p>"一次做对"是质量管理的核心理念之一，强调在第一次就将工作做对、做到位。这不仅是效率的体现，更是质量文化的根本要求。通过预防错误、减少返工，我们能够为客户提供更优质的产品和服务，同时也能显著降低时间和成本浪费。</p>
+        </div>
+
+        <div class="section">
+            <h2>含义解释</h2>
+            <p>"一次做对"包含以下几个层面的含义：</p>
+            <h3>理念层面</h3>
+            <p>一次做对是一种工作态度，它要求每位员工在执行任务时，全神贯注、严谨细致，确保每一个步骤都符合标准要求。这是一种追求卓越的精神体现，拒绝"差不多"的心态。</p>
+            <h3>方法层面</h3>
+            <p>一次做对需要建立标准化的工作流程，明确每个环节的操作规范和质量标准。通过规范化、标准化作业，最大程度减少人为错误的发生概率。</p>
+            <h3>结果层面</h3>
+            <p>一次做对追求的是零返工、零缺陷的工作成果。每一次重复工作都是资源的浪费，每一次错误都会增加成本和风险。</p>
+        </div>
+
+        <div class="section">
+            <h2>实施方法</h2>
+            <div class="method-grid">
+                <div class="method-item">
+                    <h4>标准化作业</h4>
+                    <p>制定详细的作业指导书，明确每一步操作的标准和要点，确保任何人都能按照统一标准执行任务。</p>
+                </div>
+                <div class="method-item">
+                    <h4>首件确认</h4>
+                    <p>在批量生产前，首先制作一件产品进行确认，及时发现和纠正可能存在的问题。</p>
+                </div>
+                <div class="method-item">
+                    <h4>过程检验</h4>
+                    <p>在关键工序设置检验点，实时监控产品质量，及时发现异常并采取措施。</p>
+                </div>
+                <div class="method-item">
+                    <h4>防错机制</h4>
+                    <p>采用防错技术，从根本上预防错误的发生，如使用限位装置、颜色标识等。</p>
+                </div>
+            </div>
+            <h3>关键措施</h3>
+            <ul>
+                <li>建立完善的工作标准和检查清单</li>
+                <li>实施关键工序的连续监控</li>
+                <li>建立问题追溯和反馈机制</li>
+                <li>定期进行技能培训和认证</li>
+                <li>鼓励员工主动发现和报告问题</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>成功案例</h2>
+            <div class="case-card">
+                <h4>案例一：生产线质量改进</h4>
+                <p><strong>背景：</strong>某生产线产品不良率长期维持在3%左右，每年因返工和报废造成较大损失。</p>
+                <p><strong>措施：</strong>引入"一次做对"理念，实施首件确认制度，在每班次开始生产时对首件产品进行全面检验。</p>
+                <p><strong>结果：</strong>不良率下降至0.5%以下，每年节约成本约50万元。</p>
+            </div>
+            <div class="case-card">
+                <h4>案例二：客户服务一次解决</h4>
+                <p><strong>背景：</strong>客户服务部门客户投诉率偏高，很多问题需要多次处理才能解决。</p>
+                <p><strong>措施：</strong>建立客户服务一次解决机制，优化问题处理流程，加强客服人员技能培训。</p>
+                <p><strong>结果：</strong>客户问题一次解决率从65%提升至92%，客户满意度显著提高。</p>
+            </div>
+            <div class="case-card">
+                <h4>案例三：文档编写一次通过</h4>
+                <p><strong>背景：</strong>技术文档编写返工率高，审核通过率不足40%。</p>
+                <p><strong>措施：</strong>制定文档编写规范，建立文档模板，开展编写培训，建立同行评审机制。</p>
+                <p><strong>结果：</strong>文档一次审核通过率提升至85%，节省返工时间约60%。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>模块导航</h2>
+            <div class="nav-links" style="justify-content: center; margin-top: 1rem;">
+                <a href="index.html">« 返回总览</a>
+                <a href="预防为主.html">预防为主 »</a>
+                <a href="零缺陷交付.html">零缺陷交付 »</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 质量方针 | 持续改进，追求卓越</p>
+    </footer>
+</body>
+</html>

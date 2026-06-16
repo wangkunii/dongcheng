@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据分析师 - 职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;
+    --color-secondary: #D4A574;
+    --color-accent: #E8C4A0;
+    --color-accent2: #F5E6D3;
+    --color-accent3: #C9A86C;
+    --color-accent4: #A67B5B;
+    --color-accent5: #FDF6E9;
+    --bg-primary: #FFF8F0;
+    --bg-secondary: #FDF6E9;
+    --bg-card: #FFFFFF;
+    --text-primary: #4A3728;
+    --text-secondary: #7A6553;
+    --text-light: #B5A08A;
+    --border-color: #E8D4C0;
+}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.9; margin-top: 5px; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .level-tabs { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .level-tab { padding: 12px 24px; border-radius: 25px; cursor: pointer; border: 2px solid transparent; font-weight: bold; font-size: 1rem; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .level-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .level-tab.active { background: var(--color-primary); color: white; border-color: #B52121; box-shadow: 0 4px 15px rgba(215, 40, 40, 0.4); transform: translateY(-2px); }
+    .level-tab.beginner { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .level-tab.intermediate { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .level-tab.advanced { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .level-tab.manager { background: #e9d5ff; color: #6d28d9; border-color: #d8b4fe; }
+    .level-content { display: none; }
+    .level-content.active { display: block; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill-item { background: #f8f9fa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .resource-card { background: #f8f9fa; border-radius: 8px; padding: 15px; text-decoration: none; color: var(--text-primary); border-left: 4px solid var(--color-primary); transition: transform 0.3s; }
+    .resource-card:hover { transform: translateY(-2px); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1rem; }
+    .resource-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; }
+    .section p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>数据分析师</h1>
+    <p>数据洞察专家 - 职业学习指南</p>
+  </header>
+
+  <nav>
+    <a href="index.html">← 返回首页</a>
+    <a href="tech-manager.html">技术经理</a>
+    <a href="hr-manager.html">人力资源经理</a>
+    <a href="supply-chain-manager.html">供应链经理</a>
+    <a href="quality-manager.html">质量经理</a>
+  </nav>
+
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p><strong>数据分析师</strong>是企业数据驱动决策的核心角色，负责业务数据采集、分析和可视化，为业务决策提供数据支撑和洞察。通过数据发现问题、识别机会，推动业务持续增长和优化。</p>
+      <p>作为数据分析师，您需要：</p>
+      <ul>
+        <li><strong>数据分析：</strong>使用SQL、Python等工具进行数据查询和分析</li>
+        <li><strong>报表开发：</strong>设计和开发业务分析报表和看板</li>
+        <li><strong>数据可视化：</strong>用图表直观展示数据洞察</li>
+        <li><strong>业务洞察：</strong>从数据中发现业务规律和改进机会</li>
+        <li><strong>数据建模：</strong>建立业务数据模型，支持业务预测</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      <div class="level-tabs">
+        <button class="level-tab beginner active" onclick="showLevel('beginner')">🎓 初级入门</button>
+        <button class="level-tab intermediate" onclick="showLevel('intermediate')">📈 中级进阶</button>
+        <button class="level-tab advanced" onclick="showLevel('advanced')">🚀 高级精通</button>
+        <button class="level-tab manager" onclick="showLevel('manager')">👔 管理者</button>
+      </div>
+
+      <div id="beginner" class="level-content active">
+        <h3>🎓 初级入门学习内容</h3>
+        <ul>
+          <li><strong>Excel进阶：</strong>数据透视表、高级函数、VBA基础</li>
+          <li><strong>SQL基础：</strong>数据查询、表连接、聚合函数</li>
+          <li><strong>数据清洗：</strong>数据预处理、缺失值处理</li>
+          <li><strong>基础统计：</strong>描述统计、相关性分析</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">Excel进阶</span>
+          <span class="skill-item">SQL基础</span>
+          <span class="skill-item">数据清洗</span>
+          <span class="skill-item">基础统计</span>
+        </div>
+      </div>
+
+      <div id="intermediate" class="level-content">
+        <h3>📈 中级进阶学习内容</h3>
+        <ul>
+          <li><strong>Python数据分析：</strong>Pandas、NumPy数据处理</li>
+          <li><strong>数据可视化：</strong>Tableau、Power BI、ECharts</li>
+          <li><strong>SQL高级：</strong>窗口函数、性能优化</li>
+          <li><strong>业务分析：</strong>销售、运营、产品数据分析方法</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">Python分析</span>
+          <span class="skill-item">数据可视化</span>
+          <span class="skill-item">SQL高级</span>
+          <span class="skill-item">业务分析</span>
+        </div>
+      </div>
+
+      <div id="advanced" class="level-content">
+        <h3>🚀 高级精通学习内容</h3>
+        <ul>
+          <li><strong>数据建模：</strong>建立业务预测模型</li>
+          <li><strong>机器学习：</strong>分类、聚类、回归分析</li>
+          <li><strong>数据仓库：</strong>数据建模和ETL流程</li>
+          <li><strong>A/B测试：</strong>实验设计和效果评估</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">数据建模</span>
+          <span class="skill-item">机器学习</span>
+          <span class="skill-item">数据仓库</span>
+          <span class="skill-item">AB测试</span>
+        </div>
+      </div>
+
+      <div id="manager" class="level-content">
+        <h3>👔 管理者学习内容</h3>
+        <ul>
+          <li><strong>数据战略：</strong>制定企业数据驱动战略</li>
+          <li><strong>团队管理：</strong>建立和管理数据分析团队</li>
+          <li><strong>数据治理：</strong>建立数据质量和安全体系</li>
+          <li><strong>数据文化：</strong>推动企业数据文化建设</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">数据战略</span>
+          <span class="skill-item">团队管理</span>
+          <span class="skill-item">数据治理</span>
+          <span class="skill-item">数据文化</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心技能清单</h2>
+      <div class="skill-list">
+        <span class="skill-item">数据分析</span>
+        <span class="skill-item">SQL查询</span>
+        <span class="skill-item">数据可视化</span>
+        <span class="skill-item">Python</span>
+        <span class="skill-item">业务洞察</span>
+        <span class="skill-item">Excel</span>
+        <span class="skill-item">统计学</span>
+        <span class="skill-item">BI工具</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLevel(level) {
+      document.querySelectorAll('.level-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.level-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(level).classList.add('active');
+      document.querySelector(`.level-tab.${level}`).classList.add('active');
+    }
+  </script>
+</body>
+</html>

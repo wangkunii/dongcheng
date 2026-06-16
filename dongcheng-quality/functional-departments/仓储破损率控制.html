@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仓储破损率控制</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        nav a.active {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border: 2px solid var(--border-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section h2 {
+            color: var(--color-primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+        }
+
+        .section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .section ul {
+            margin-left: 30px;
+            color: #555;
+            line-height: 2;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .info-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        .process-step {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .process-step h4 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>仓储破损率控制</h1>
+            <p>优化仓储管理，降低破损风险</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="设备CMK提升.html">设备CMK提升</a></li>
+                <li><a href="仓储破损率控制.html" class="active">仓储破损率控制</a></li>
+                <li><a href="售后失效回溯.html">售后失效回溯</a></li>
+                <li><a href="质量成本数据分析.html">质量成本数据分析</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="section">
+                <h2>仓储5S管理</h2>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>整理</h3>
+                        <p>区分必要与不必要物品，清除不必要物品</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>整顿</h3>
+                        <p>物品定置定位，标识清晰，便于取用</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>清扫</h3>
+                        <p>保持仓库干净整洁，定期清扫</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>清洁</h3>
+                        <p>维持整理、整顿、清扫的成果</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>素养</h3>
+                        <p>养成良好习惯，遵守规章制度</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>包装规范</h2>
+                <ul>
+                    <li><strong>材料选择：</strong>根据产品特性选择合适的包装材料（纸箱、泡沫、气垫等）</li>
+                    <li><strong>尺寸适配：</strong>包装尺寸与产品尺寸相匹配，避免空隙过大或过小</li>
+                    <li><strong>缓冲设计：</strong>易碎品需增加缓冲层，减少运输过程中的震动和冲击</li>
+                    <li><strong>标识清晰：</strong>包装外标注"轻放"、"防潮"、"向上"等警示标识</li>
+                    <li><strong>封口牢固：</strong>确保包装封口牢固，防止物品掉落</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>搬运流程</h2>
+                <div class="process-step">
+                    <h4>1. 搬运前检查</h4>
+                    <p>检查包装是否完好，确认搬运路线畅通</p>
+                </div>
+                <div class="process-step">
+                    <h4>2. 正确使用搬运工具</h4>
+                    <p>根据物品重量选择合适的搬运设备（叉车、手推车等）</p>
+                </div>
+                <div class="process-step">
+                    <h4>3. 轻拿轻放</h4>
+                    <p>严格遵守操作规程，避免野蛮操作</p>
+                </div>
+                <div class="process-step">
+                    <h4>4. 合理堆垛</h4>
+                    <p>按规定层数堆垛，不超高、不超重</p>
+                </div>
+                <div class="process-step">
+                    <h4>5. 搬运后确认</h4>
+                    <p>确认物品放置平稳，无倾倒风险</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>破损统计分析</h2>
+                <ul>
+                    <li><strong>数据记录：</strong>记录每次破损的时间、地点、物品、数量、原因等信息</li>
+                    <li><strong>分类统计：</strong>按破损原因（包装、搬运、存储、运输等）分类统计</li>
+                    <li><strong>趋势分析：</strong>定期分析破损率变化趋势，识别异常</li>
+                    <li><strong>根因分析：</strong>对高频破损问题进行深入分析，找出根本原因</li>
+                    <li><strong>报告生成：</strong>定期生成破损分析报告，提出改进建议</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>改进措施</h2>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>包装改进</h3>
+                        <p>优化包装设计，增加防护措施</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>流程优化</h3>
+                        <p>简化搬运流程，减少搬运次数</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>培训加强</h3>
+                        <p>定期培训员工，提升操作技能</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>设备升级</h3>
+                        <p>更新搬运设备，提升安全性</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-home">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

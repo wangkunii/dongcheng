@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>负载工况测试 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #34495e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #34495e; color: white; }
+        .knowledge-header { border-bottom: 3px solid #34495e; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #34495e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #34495e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .condition-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #34495e; }
+        .condition-box h4 { color: #34495e; margin-bottom: 10px; }
+        .condition-box p { color: #555; line-height: 1.7; }
+        .test-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .test-card { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .test-card h4 { color: #34495e; margin-bottom: 10px; }
+        .test-card p { color: #666; font-size: 14px; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #34495e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #2c3e50; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性测试</div>
+            <h1 class="knowledge-title">负载工况测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 模拟实际使用工况</span>
+                <span>🏷️ 分类：工况测试</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 测试概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                <strong>负载工况测试</strong>是模拟电动工具在实际使用过程中的负载变化情况，评估产品在不同负载条件下的性能和可靠性。通过模拟真实的工作场景，检验产品在各种工况下的适应性和稳定性。
+            </p>
+        </div>
+
+        <div class="section" id="working-conditions">
+            <h2><span class="section-num">02</span> 常见工况类型</h2>
+            <div class="test-types">
+                <div class="test-card">
+                    <h4>🔄 连续负载工况</h4>
+                    <p>产品在额定负载下连续运行，检验长期稳定工作能力。</p>
+                </div>
+                <div class="test-card">
+                    <h4>⚡ 冲击负载工况</h4>
+                    <p>产品承受瞬间冲击负载，检验抗冲击能力。</p>
+                </div>
+                <div class="test-card">
+                    <h4>📈 变负载工况</h4>
+                    <p>负载在一定范围内变化，检验产品适应能力。</p>
+                </div>
+                <div class="test-card">
+                    <h4>⏱️ 间歇负载工况</h4>
+                    <p>工作和休息交替进行，模拟实际使用模式。</p>
+                </div>
+                <div class="test-card">
+                    <h4>🔝 过载工况</h4>
+                    <p>超过额定负载运行，检验过载能力。</p>
+                </div>
+                <div class="test-card">
+                    <h4>🌡️ 高温负载工况</h4>
+                    <p>在高温环境下带负载运行，检验热稳定性。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="test-method">
+            <h2><span class="section-num">03</span> 测试方法</h2>
+            <div class="condition-box">
+                <h4>测试准备</h4>
+                <p>
+                    <strong>样品准备：</strong>准备测试样品，确保处于正常工作状态<br>
+                    <strong>负载设备：</strong>连接可调节负载设备<br>
+                    <strong>监测设备：</strong>连接功率分析仪、温度传感器等<br>
+                    <strong>工况设置：</strong>根据测试要求设置负载曲线
+                </p>
+            </div>
+            <div class="condition-box">
+                <h4>测试执行</h4>
+                <p>
+                    <strong>负载施加：</strong>按照设定的工况曲线施加负载<br>
+                    <strong>参数监测：</strong>实时监测功率、电流、温度、振动等参数<br>
+                    <strong>数据记录：</strong>记录测试过程中的关键数据<br>
+                    <strong>异常处理：</strong>如出现异常立即停止测试并记录
+                </p>
+            </div>
+            <div class="condition-box">
+                <h4>测试后评估</h4>
+                <p>
+                    <strong>性能评估：</strong>测试后产品功能和性能是否正常<br>
+                    <strong>安全评估：</strong>安全指标是否符合要求<br>
+                    <strong>寿命评估：</strong>根据测试数据评估产品寿命
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="durability-test.html">耐久测试</a>
+                <a href="continuous-run-test.html">连续运行测试</a>
+                <a href="impact-condition-test.html">冲击工况测试</a>
+                <a href="accelerated-test.html">加速测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

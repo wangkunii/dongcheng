@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万用表使用教程 - 测试仪器教程</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 28px; margin: 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #27ae60; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #27ae60; }
+        .content-box h3 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul, .content-box ol { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .warning p { color: #856404; margin: 0; }
+        .icon { font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #27ae60; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .step { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .step-number { display: inline-block; width: 30px; height: 30px; background: #27ae60; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📐 万用表使用教程</h1>
+        <p>基础电子测量必备工具</p>
+    </header>
+    
+    <a href="../index.html" class="back-link">← 返回测试仪器与软件首页</a>
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 仪器介绍</h2>
+        <p><strong>万用表</strong>是一种多功能电子测量仪器，可以测量电压、电流、电阻等多种电参数。根据显示方式可分为指针式万用表和数字万用表，目前数字万用表应用更为广泛。</p>
+        
+        <h3>主要功能</h3>
+        <ul>
+            <li><strong>直流电压测量 (DCV)：</strong>测量电池电压、电路节点电压等</li>
+            <li><strong>交流电压测量 (ACV)：</strong>测量市电电压、交流信号电压</li>
+            <li><strong>直流电流测量 (DCA)：</strong>测量电路中的直流电流</li>
+            <li><strong>交流电流测量 (ACA)：</strong>测量交流电路中的电流</li>
+            <li><strong>电阻测量 (Ω)：</strong>测量元器件电阻值</li>
+            <li><strong>二极管测试：</strong>检测二极管导通性和极性</li>
+            <li><strong>通断蜂鸣：</strong>快速检测电路是否导通</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🖥️</span> 仪器界面</h2>
+        <h3>控制面板布局</h3>
+        <ul>
+            <li><strong>功能选择旋钮：</strong>选择测量功能和量程</li>
+            <li><strong>显示屏：</strong>显示测量数值</li>
+            <li><strong>输入插孔：</strong>连接测试表笔</li>
+            <li><strong>电源开关：</strong>开启/关闭万用表</li>
+        </ul>
+
+        <h3>输入插孔说明</h3>
+        <table>
+            <tr><th>插孔标识</th><th>用途</th></tr>
+            <tr><td>COM</td><td>公共端，黑色表笔固定接此孔</td></tr>
+            <tr><td>VΩmA</td><td>电压、电阻、小电流测量</td></tr>
+            <tr><td>10A</td><td>大电流测量（通常10A以下）</td></tr>
+            <tr><td>hFE</td><td>晶体管放大倍数测量</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 使用方法</h2>
+        
+        <h3>一、直流电压测量</h3>
+        <div class="step">
+            <span class="step-number">1</span>将黑色表笔插入COM孔，红色表笔插入VΩmA孔
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>将功能旋钮旋至DCV档，选择合适量程
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>红表笔接被测点正极，黑表笔接负极
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>读取显示屏数值
+        </div>
+
+        <h3>二、电阻测量</h3>
+        <div class="step">
+            <span class="step-number">1</span>确保被测电路断电并放电
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>将旋钮旋至Ω档，选择合适量程
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>将表笔跨接在被测电阻两端
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>读取电阻值，注意单位换算
+        </div>
+
+        <h3>三、电流测量</h3>
+        <div class="step">
+            <span class="step-number">1</span>断开被测电路
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>根据电流大小选择mA或10A插孔
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>将旋钮旋至DCA或ACA档
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>将万用表串联接入电路
+        </div>
+        <div class="step">
+            <span class="step-number">5</span>接通电源，读取电流值
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 安全注意事项</h2>
+        <div class="warning">
+            <p><strong>⚠️ 重要提示：</strong>测量前务必选择正确的量程和功能，避免损坏万用表！</p>
+        </div>
+        <ul>
+            <li>测量电压时，量程应大于被测电压的预期值</li>
+            <li>测量电流时，必须将万用表串联接入电路</li>
+            <li>测量电阻时，必须断开电路电源</li>
+            <li>不要在电流档测量电压，否则会损坏仪表</li>
+            <li>测量高压时，注意人身安全，使用绝缘表笔</li>
+            <li>长期不使用时，取出电池</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 常见问题解决</h2>
+        <ul>
+            <li><strong>显示"1"或"OL"：</strong>量程选择过小，应增大量程</li>
+            <li><strong>显示不稳定：</strong>接触不良或被测信号不稳定</li>
+            <li><strong>蜂鸣器不响：</strong>检查功能旋钮是否在蜂鸣档</li>
+            <li><strong>读数偏差大：</strong>检查电池电量或校准仪表</li>
+        </ul>
+    </div>
+</body>
+</html>

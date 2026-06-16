@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>研发中心 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+
+.content {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 15px;
+}
+
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 250px; }
+
+.product-chart {
+  height: 200px;
+}
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">🔬 研发中心管理</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-value">320</div>
+      <div class="stat-label">在售产品型号</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔧</div>
+      <div class="stat-value">70</div>
+      <div class="stat-label">研发中型号</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-value">48</div>
+      <div class="stat-label">规划中型号</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-value">2540</div>
+      <div class="stat-label">专利数量</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="table-container">
+      <div class="table-title">📊 四大研发中心详情</div>
+      <table class="data-table">
+        <tr>
+          <th>研发中心</th>
+          <th>地址</th>
+          <th>成立时间</th>
+          <th>在售型号</th>
+          <th>研发中</th>
+          <th>规划中</th>
+          <th>研发人员</th>
+          <th>专利</th>
+        </tr>
+        <tr>
+          <td>天汾总部研发中心</td>
+          <td>江苏启东天汾镇</td>
+          <td>1995年</td>
+          <td>128</td>
+          <td>25</td>
+          <td>18</td>
+          <td>450</td>
+          <td>1280</td>
+        </tr>
+        <tr>
+          <td>苏州东成研发中心</td>
+          <td>苏州工业园区</td>
+          <td>2010年</td>
+          <td>86</td>
+          <td>18</td>
+          <td>12</td>
+          <td>280</td>
+          <td>560</td>
+        </tr>
+        <tr>
+          <td>上海东成研发中心</td>
+          <td>上海浦东新区</td>
+          <td>2015年</td>
+          <td>64</td>
+          <td>15</td>
+          <td>10</td>
+          <td>220</td>
+          <td>420</td>
+        </tr>
+        <tr>
+          <td>杭州东成研发中心</td>
+          <td>杭州滨江区</td>
+          <td>2018年</td>
+          <td>42</td>
+          <td>12</td>
+          <td>8</td>
+          <td>180</td>
+          <td>280</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-title">📈 产品阶段分布</div>
+      <canvas class="product-chart" id="productChart"></canvas>
+    </div>
+  </div>
+
+  <div class="content" style="margin-top:15px;">
+    <div class="chart-container">
+      <div class="chart-title">🏢 各研发中心专利分布</div>
+      <canvas class="chart-canvas" id="patentChart"></canvas>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">👥 研发人员分布</div>
+      <canvas class="chart-canvas" id="staffChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+function drawBarChart(canvasId, labels, values, color) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const w = canvas.offsetWidth;
+  const h = canvas.offsetHeight;
+  
+  canvas.width = w; canvas.height = h;
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+  ctx.fillRect(0, 0, w, h);
+  
+  const max = Math.max(...values) * 1.2;
+  const gap = w / (labels.length + 1);
+  
+  values.forEach((val, i) => {
+    const barW = gap * 0.6;
+    const barH = (val / max) * (h - 40);
+    const x = gap * (i + 1) - barW / 2;
+    const y = h - 40 - barH;
+    
+    const gradient = ctx.createLinearGradient(x, y, x, h - 40);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, color + '40');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, barH, 5);
+    ctx.fill();
+    
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '11px Microsoft YaHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i], gap * (i + 1), h - 8);
+  });
+}
+
+function drawPieChart(canvasId, labels, values, colors) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.offsetWidth / 2;
+  const cy = canvas.offsetHeight / 2;
+  const radius = Math.min(canvas.offsetWidth, canvas.offsetHeight) / 2 - 25;
+  
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  let total = values.reduce((a, b) => a + b, 0);
+  let start = -Math.PI / 2;
+  
+  values.forEach((val, i) => {
+    const angle = (val / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, start, start + angle);
+    ctx.closePath();
+    ctx.fillStyle = colors[i];
+    ctx.fill();
+    start += angle;
+  });
+  
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 0.5, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.95)';
+  ctx.fill();
+  
+  ctx.fillStyle = '#4A90D9';
+  ctx.font = 'bold 16px Microsoft YaHei';
+  ctx.textAlign = 'center';
+  ctx.fillText(total, cx, cy + 4);
+  
+  labels.forEach((label, i) => {
+    const angle = (Math.PI * 2 / labels.length) * i + Math.PI / 4;
+    const x = cx + (radius + 25) * Math.cos(angle);
+    const y = cy + (radius + 25) * Math.sin(angle);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '10px Microsoft YaHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, y);
+  });
+}
+
+function drawProductChart() {
+  const canvas = document.getElementById('productChart');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.offsetWidth;
+  const h = canvas.offsetHeight;
+  
+  canvas.width = w; canvas.height = h;
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+  ctx.fillRect(0, 0, w, h);
+  
+  const stages = ['在售', '研发中', '规划中'];
+  const values = [320, 70, 48];
+  const colors = ['#5CB85C', '#4A90D9', '#FFB347'];
+  const gap = w / 5;
+  
+  values.forEach((val, i) => {
+    const barW = gap * 0.7;
+    const barH = (val / 350) * (h - 50);
+    const x = gap * (i + 1.5) - barW / 2;
+    const y = h - 50 - barH;
+    
+    const gradient = ctx.createLinearGradient(x, y, x, h - 50);
+    gradient.addColorStop(0, colors[i]);
+    gradient.addColorStop(1, colors[i] + '30');
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barW, barH, 6);
+    ctx.fill();
+    
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = 'bold 14px Microsoft YaHei';
+    ctx.textAlign = 'center';
+    ctx.fillText(val, gap * (i + 1.5), y - 8);
+    
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '11px Microsoft YaHei';
+    ctx.fillText(stages[i], gap * (i + 1.5), h - 10);
+  });
+}
+
+window.addEventListener('load', () => {
+  drawBarChart('patentChart', ['天汾', '苏州', '上海', '杭州'], [1280, 560, 420, 280], '#4A90D9');
+  drawBarChart('staffChart', ['天汾', '苏州', '上海', '杭州'], [450, 280, 220, 180], '#5CB85C');
+  drawProductChart();
+});
+</script>
+</body>
+</html>

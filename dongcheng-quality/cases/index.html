@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>质量改善典型案例总览 - 东成质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%); color: white; padding: 40px 20px; text-align: center; }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; color: var(--color-accent); }
+        .header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .summary { background: var(--bg-card); border-radius: 12px; padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid var(--border-color); }
+        .summary h2 { color: var(--color-primary); margin-bottom: 15px; font-size: 1.5em; }
+        .summary p { color: var(--text-secondary); font-size: 1.05em; }
+        .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .case-card { background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; border: 2px solid var(--border-color); }
+        .case-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(255, 107, 107, 0.15); border-color: var(--color-primary); }
+        .case-card-header { padding: 25px; color: white; }
+        .case-card-header.case1 { background: linear-gradient(135deg, var(--color-secondary), #3DB8A0); }
+        .case-card-header.case2 { background: linear-gradient(135deg, var(--color-accent), #FFD93D); color: var(--text-primary); }
+        .case-card-header.case3 { background: linear-gradient(135deg, var(--color-accent4), #9B6EC3); }
+        .case-card-header h3 { font-size: 1.3em; margin-bottom: 8px; }
+        .case-card-header p { font-size: 0.95em; opacity: 0.9; }
+        .case-card-body { padding: 25px; }
+        .case-card-body h4 { color: var(--text-primary); margin-bottom: 10px; font-size: 1.1em; }
+        .case-card-body ul { list-style: none; padding-left: 0; }
+        .case-card-body li { padding: 8px 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); }
+        .case-card-body li:last-child { border-bottom: none; }
+        .case-card-body li::before { content: "✓ "; color: var(--color-secondary); font-weight: bold; }
+        .result-highlight { background: var(--bg-secondary); padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid var(--border-color); }
+        .result-highlight p { color: var(--color-primary); font-weight: bold; font-size: 1.1em; }
+        .factors-section { background: var(--bg-card); border-radius: 12px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid var(--border-color); }
+        .factors-section h2 { color: var(--color-primary); margin-bottom: 25px; font-size: 1.5em; }
+        .factors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .factor-item { background: var(--bg-secondary); padding: 20px; border-radius: 10px; border-left: 4px solid var(--color-primary); }
+        .factor-item h4 { color: var(--color-primary); margin-bottom: 8px; }
+        .factor-item p { color: var(--text-secondary); font-size: 0.95em; }
+        .btn { display: inline-block; padding: 12px 25px; background: linear-gradient(135deg, var(--color-primary), var(--color-accent3)); color: white; text-decoration: none; border-radius: 6px; margin-top: 15px; transition: all 0.3s; box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3); }
+        .btn:hover { background: linear-gradient(135deg, var(--color-accent3), var(--color-primary)); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+        .footer { text-align: center; padding: 30px; background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%); color: white; }
+        .footer p { opacity: 0.95; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html" style="color: white; text-decoration: none; font-size: 1rem; display: inline-block; margin-bottom: 15px;">← 返回首页</a>
+        <h1>质量改善典型案例总览</h1>
+        <p>三大核心案例 · 系统化改善方法 · 量化成果展示</p>
+    </div>
+    
+    <div class="container">
+        <div class="summary">
+            <h2>项目概述</h2>
+            <p>本案例集展示了三个不同领域的质量改善成功实践，涵盖生产良率提升、供应链质量优化和研发设计质量改进。通过运用DMAIC、DFMEA等科学方法论，结合数据分析与流程优化，实现显著的质量改善效果。</p>
+        </div>
+        
+        <div class="cases-grid">
+            <div class="case-card">
+                <div class="case-card-header case1">
+                    <h3>案例一：良率提升</h3>
+                    <p>某产品线良率提升项目</p>
+                </div>
+                <div class="case-card-body">
+                    <h4>核心成果</h4>
+                    <ul>
+                        <li>良率从92%提升至99.2%</li>
+                        <li>返修率降低85%</li>
+                        <li>交付准时率显著提升</li>
+                    </ul>
+                    <div class="result-highlight">
+                        <p>改善幅度: +7.2%</p>
+                    </div>
+                    <a href="案例一-良率提升.html" class="btn">查看详情 →</a>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-card-header case2">
+                    <h3>案例二：供应链优化</h3>
+                    <p>供应链质量提升项目</p>
+                </div>
+                <div class="case-card-body">
+                    <h4>核心成果</h4>
+                    <ul>
+                        <li>来料不良率降低70%</li>
+                        <li>交付周期稳定性提升</li>
+                        <li>供应商绩效体系建立</li>
+                    </ul>
+                    <div class="result-highlight">
+                        <p>改善幅度: -70%</p>
+                    </div>
+                    <a href="案例二-供应链优化.html" class="btn">查看详情 →</a>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-card-header case3">
+                    <h3>案例三：研发质量优化</h3>
+                    <p>研发设计质量优化项目</p>
+                </div>
+                <div class="case-card-body">
+                    <h4>核心成果</h4>
+                    <ul>
+                        <li>客户投诉降低55%</li>
+                        <li>设计缺陷早期发现率提升</li>
+                        <li>产品可靠性显著改善</li>
+                    </ul>
+                    <div class="result-highlight">
+                        <p>改善幅度: -55%</p>
+                    </div>
+                    <a href="案例三-研发质量优化.html" class="btn">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="factors-section">
+            <h2>成功要素分析</h2>
+            <div class="factors-grid">
+                <div class="factor-item">
+                    <h4>方法论应用</h4>
+                    <p>系统运用DMAIC、DFMEA、DOE等国际通用质量工具，确保改善过程科学规范。</p>
+                </div>
+                <div class="factor-item">
+                    <h4>数据驱动决策</h4>
+                    <p>基于SPC监控和数据分析，精准定位问题根因，避免凭经验决策。</p>
+                </div>
+                <div class="factor-item">
+                    <h4>跨部门协作</h4>
+                    <p>整合研发、生产、供应链等多部门资源，形成合力推进改善。</p>
+                </div>
+                <div class="factor-item">
+                    <h4>持续改进机制</h4>
+                    <p>建立长效监控机制，将改善成果固化并持续优化。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>东成质量管理战略 | 质量改善案例集 · 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

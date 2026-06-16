@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>供应链 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 300px; }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">🔗 供应链</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">❤️</div><div class="stat-value">92%</div><div class="stat-label">健康度</div></div>
+    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">45天</div><div class="stat-label">平均交期</div></div>
+    <div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-value">12次</div><div class="stat-label">库存周转</div></div>
+    <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value">0.8%</div><div class="stat-label">缺货率</div></div>
+  </div>
+  <div class="table-container">
+    <div class="table-title">📊 供应商状态</div>
+    <table class="data-table">
+      <tr><th>供应商</th><th>物料类别</th><th>平均交期(天)</th><th>准时交付率</th><th>质量合格率</th><th>健康度</th><th>状态</th></tr>
+      <tr><td>博世（中国）</td><td>电机</td><td>30</td><td>99.5%</td><td>99.2%</td><td>优秀</td><td>稳定</td></tr>
+      <tr><td>日本电产</td><td>轴承</td><td>35</td><td>98.8%</td><td>99.0%</td><td>优秀</td><td>稳定</td></tr>
+      <tr><td>三星SDI</td><td>锂电池</td><td>40</td><td>99.2%</td><td>98.8%</td><td>优秀</td><td>稳定</td></tr>
+      <tr><td>国内供应商</td><td>五金件</td><td>15</td><td>97.5%</td><td>98.5%</td><td>良好</td><td>稳定</td></tr>
+      <tr><td>进口供应商</td><td>芯片</td><td>45</td><td>98.0%</td><td>99.5%</td><td>良好</td><td>关注</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

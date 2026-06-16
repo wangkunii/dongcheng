@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5W1H 分析法 · 问题诊断工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .wh-tool-section .tool-detail h2 { font-size: 30px; }
+        .wh-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+        .wh-tool-section .sub-block { background-color: #ffffff; border: 1px solid #ebe6de; border-radius: 10px; padding: 24px 26px; margin: 18px 0 26px; }
+        .wh-tool-section .sub-block h3 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid #7a8a9a; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; }
+        .wh-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .wh-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .wh-tool-section .sub-block li::before { display: none; }
+        .dim-card { background: linear-gradient(135deg, #eef2f5 0%, #dde3e8 100%); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+        .dim-card h5 { font-size: 15.5px; color: #3a4a5e; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; }
+        .dim-card p { font-size: 13.5px; color: #4a4a5a; line-height: 1.7; margin-bottom: 6px; }
+        .dim-card ul { padding-left: 20px; margin-top: 6px; }
+        .dim-card li { font-size: 13px; color: #3a4a5a; line-height: 1.7; }
+        .analysis-table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 13px; }
+        .analysis-table th, .analysis-table td { border: 1px solid #d4cbc0; padding: 10px 12px; text-align: left; line-height: 1.7; vertical-align: top; }
+        .analysis-table th { background-color: #ebe6de; color: #3a4a5e; font-weight: 700; font-size: 13px; }
+        .analysis-table td.w-label { background-color: #eef2f5; color: #3a4a5e; font-weight: 700; width: 15%; }
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+        .practice-box { background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%); border-radius: 10px; padding: 22px 26px; margin: 16px 0 10px; }
+        .practice-box h5 { font-size: 16px; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+        .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-tools a { display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #f5f2ed, #ebe6de); color: #3a4a5e; border-radius: 20px; font-size: 13.5px; text-decoration: none; border: 1px solid #d4cbc0; transition: all 0.3s; }
+        .related-tools a:hover { background: linear-gradient(135deg, #7a8a9a, #5a6a7a); color: #fff; }
+        .mistake-card { background-color: #fafaf7; border: 1px solid #ebe6de; border-left: 4px solid #7a8a9a; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+        .mistake-card h6 { font-size: 14px; color: #5a6a7a; font-weight: 700; margin-bottom: 6px; }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header"><div class="container site-header-inner"><div class="brand"><div class="brand-logo" aria-hidden="true">管</div><div class="brand-text"><h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1><p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p></div></div><div class="header-extra"><span class="tagline">面向一线 / 中层 / 高层管理者</span></div></div></header>
+    <nav class="main-nav"><div class="container"><ul class="nav-list"><li><a href="../index.html">首页</a></li><li class="dropdown"><a href="#">基础概念</a><ul class="dropdown-content"><li><a href="concept.html">管理定义</a></li><li><a href="roles.html">管理者角色</a></li><li><a href="responsibilities.html">核心职责</a></li><li><a href="work-content.html">工作内容</a></li></ul></li><li class="dropdown"><a href="#" class="active">工具方法</a><ul class="dropdown-content"><li><a href="tools.html" class="active">管理工具</a></li><li><a href="templates.html">实用模板</a></li></ul></li><li class="dropdown"><a href="#">管理层级</a><ul class="dropdown-content"><li><a href="top-management.html">高层管理</a></li><li><a href="middle-management.html">中层管理</a></li><li><a href="first-line.html">一线管理</a></li></ul></li><li><a href="cases.html">实战案例</a></li><li><a href="learning-path.html">学习路径</a></li><li><a href="recommendations.html">资源推荐</a></li></ul></div></nav>
+
+    <section class="content-section wh-tool-section">
+        <div class="container tool-detail">
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>5W1H 分析法 · 问题结构化诊断工具</h2>
+            <p class="tool-intro">
+                5W1H 是最经典的问题分析框架之一，由六个英文单词的首字母组成：<strong>Why（为什么）、What（是什么）、Where（在哪里）、When（在何时）、Who（是谁）、How（怎么做）</strong>。看似简单，却是管理者日常<strong>描述问题、澄清事实、分析原因、制定方案</strong>时最实用的工具。<br>
+                很多管理问题"越讨论越混乱"，根本原因不是问题复杂，而是<strong>讨论的人对"问题是什么"的理解根本不一致</strong>。5W1H 的价值在于：它强制每个人从六个维度"对齐事实"，然后才讨论原因和解决方案——这一步跳过，后面都是浪费时间。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、六个维度详解</h3>
+                <p>每个维度都有其特定的"提问方向"。真正掌握 5W1H 的人不是"记得六个字母"，而是"知道在每个维度下该问什么问题"。</p>
+
+                <div class="dim-card">
+                    <h5>① Why · 为什么</h5>
+                    <p><strong>核心：</strong>追问问题的根源动机和根本原因。Why 是六个维度中最重要的一个——很多人对 Why 的回答停留在表面，真正的原因藏在第三、第四层追问之后。</p>
+                    <ul>
+                        <li>为什么会发生这个问题？直接原因 vs 根本原因分别是什么？</li>
+                        <li>为什么在这时发生，而不是之前？有什么触发因素？</li>
+                        <li>为什么是这个团队/这个人出了问题？是能力问题、流程问题、还是资源问题？</li>
+                        <li>为什么我们之前没有预防？现有的检查/预警机制为什么失效？</li>
+                        <li>为什么这个问题值得我们花时间解决？它的影响范围和严重程度如何？</li>
+                    </ul>
+                </div>
+
+                <div class="dim-card">
+                    <h5>② What · 是什么</h5>
+                    <p><strong>核心：</strong>精确描述问题本身。"什么东西出了什么问题？"——越具体越好，避免模糊的形容词。</p>
+                    <ul>
+                        <li>具体发生了什么事情？可以用"主语 + 动词 + 宾语 + 数据"描述吗？</li>
+                        <li>问题的表现形式是什么？（产品缺陷的具体症状 / 客户投诉的原话 / 数据异常的指标）</li>
+                        <li>问题涉及的范围是什么？影响了多少用户 / 多少订单 / 哪些部门？</li>
+                        <li>哪些部分是正常的，哪些部分是异常的？把"正常"和"异常"区分开。</li>
+                        <li>有哪些数据/证据可以证明问题确实存在？</li>
+                    </ul>
+                </div>
+
+                <div class="dim-card">
+                    <h5>③ Where · 在哪里</h5>
+                    <p><strong>核心：</strong>定位问题发生的物理/逻辑位置。有时候"在哪里发生"本身就是最重要的线索。</p>
+                    <ul>
+                        <li>问题是在哪个环节 / 哪个流程节点 / 哪个系统模块发生的？</li>
+                        <li>是在某个特定地区/特定客户群体/特定设备上发生的吗？</li>
+                        <li>问题发生在"生产环节"、"销售环节"、"交付环节"还是"售后环节"？</li>
+                        <li>哪些地方"没有"发生这个问题？对比"有问题的地方"和"没问题的地方"。</li>
+                    </ul>
+                </div>
+
+                <div class="dim-card">
+                    <h5>④ When · 在何时</h5>
+                    <p><strong>核心：</strong>时间维度的分析。时间轴分析是发现问题规律的最有效方法之一。</p>
+                    <ul>
+                        <li>问题首次发生是什么时候？是否有明确的时间点？</li>
+                        <li>是周期性的还是偶发的？（每天都发生？每周固定时间？只在周末？）</li>
+                        <li>问题发生的频率如何？上升趋势还是下降趋势？</li>
+                        <li>问题发生时间和某个事件（发布 / 活动 / 系统升级）是否有关联？</li>
+                        <li>持续了多久？目前仍在发生还是已经停止？</li>
+                    </ul>
+                </div>
+
+                <div class="dim-card">
+                    <h5>⑤ Who · 是谁</h5>
+                    <p><strong>核心：</strong>问题相关的人员。注意——分析 Who 的目的是"澄清责任和影响"，不是"找人背锅"。</p>
+                    <ul>
+                        <li>谁直接导致/参与了这个问题？（注意：描述角色，不要指责）</li>
+                        <li>谁受到了影响？（客户、用户、内部团队、合作伙伴）</li>
+                        <li>谁应该负责解决这个问题？谁有权做决定？</li>
+                        <li>之前处理过类似问题的人是谁？有什么经验可以复用？</li>
+                        <li>谁需要被通知到？（内部 + 外部相关方）</li>
+                    </ul>
+                </div>
+
+                <div class="dim-card">
+                    <h5>⑥ How · 怎么做</h5>
+                    <p><strong>核心：</strong>问题发生的具体过程/机制，以及"怎么解决"。很多人跳过前面五个 W 直接到 H，结果是"方案很漂亮，但问题定义错了"。</p>
+                    <ul>
+                        <li>问题是怎么发生的？一步一步还原过程（操作流程 / 数据流程 / 决策流程）</li>
+                        <li>现有机制下是如何处理的？流程中哪些环节失效了？</li>
+                        <li>有哪些可行的解决方案？每个方案的成本、风险、见效时间如何？</li>
+                        <li>最佳方案是什么？分几步执行？每一步的负责人和时间节点？</li>
+                        <li>如何验证问题已经被解决？如何防止再次发生？</li>
+                    </ul>
+                </div>
+
+                <p style="background-color: #e8eee0; padding: 14px 18px; border-radius: 8px; color: #3a5a3a; margin-top: 12px;">
+                    <strong>扩展：5W2H</strong> — 有些场合会增加第七个维度 <strong>How much（多少）</strong>，专门回答"问题的量化影响"：损失了多少钱？影响了多少用户？修复成本是多少？预期收益是多少？如果你发现前面六个 W 中缺乏量化数据，把 How much 加上会让分析更完整。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、七步法使用 5W1H 分析问题</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 定义问题（What）：</strong>用一句话清晰描述问题。例："近两周（7月15日-7月28日）用户在 A 产品上的支付转化率从 3.5% 下降到 2.1%。"</li>
+                    <li><strong>第二步 · 收集基本事实（Who/Where/When）：</strong>明确谁受影响、在哪里发生、发生的时间规律。这一步的核心是<strong>只收集事实，不分析原因</strong>。</li>
+                    <li><strong>第三步 · 量化影响（How much）：</strong>问题的经济影响 / 用户影响 / 运营影响分别是什么？有数据支撑吗？这一步决定"这个问题值不值得花大力气解决"。</li>
+                    <li><strong>第四步 · 追问根本原因（Why，连问 5 次）：</strong>"为什么转化率下降？" → "因为支付失败率升高" → "为什么失败率升高？" → "因为第三方接口超时" → "为什么会超时？" → "因为流量峰值时没有扩容机制" → ...一直追问到不能再追问。</li>
+                    <li><strong>第五步 · 生成解决方案（How）：</strong>基于根本原因，列出 2-3 个可行方案。每个方案包括：具体措施、负责人、时间节点、预期效果、风险评估。</li>
+                    <li><strong>第六步 · 验证与执行：</strong>如果可能，先做小范围试点验证方案有效性；确认后全面执行。</li>
+                    <li><strong>第七步 · 复盘与沉淀：</strong>问题解决后，输出 5W1H 问题报告 + 预防机制，确保同类问题不再重复发生。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、完整案例：某产品缺陷率升高的 5W1H 分析</h3>
+                <table class="analysis-table">
+                    <thead>
+                        <tr><th>维度</th><th>分析内容</th><th>关键结论</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="w-label">Why</td><td>缺陷率从 1.2% 上升到 3.8%，已导致 3 起客户投诉；近两周有 3 位资深工程师离职，新人缺乏产品经验；代码审查覆盖率从 85% 下降到 52%</td><td>人员变动 + 审查流程松弛是主要原因</td></tr>
+                        <tr><td class="w-label">What</td><td>新增的"多渠道订单合并"模块缺陷率 7.5%，远高于平均；主要缺陷类型是数据同步延迟和边界条件遗漏</td><td>问题集中在新模块，类型明确</td></tr>
+                        <tr><td class="w-label">Where</td><td>缺陷发生在"多渠道订单合并"模块的同步逻辑层，不涉及核心交易系统；影响 B 端企业客户，不影响 C 端用户</td><td>影响范围可控，集中在特定模块</td></tr>
+                        <tr><td class="w-label">When</td><td>缺陷报告从 7 月 18 日开始显著增加，对应 7 月 15 日 v2.3 版本发布；每日上午 10-12 点高峰期缺陷报告最多</td><td>与新版本发布直接相关，高峰期更严重</td></tr>
+                        <tr><td class="w-label">Who</td><td>3 名工程师离职（含该模块原负责人）；接手的 2 名工程师入职不满 3 个月；QA 团队新成员缺乏该模块测试经验</td><td>关键人员流失是深层原因</td></tr>
+                        <tr><td class="w-label">How</td><td>短期：加派资深工程师回扫该模块代码（本周完成）；中期：补全自动化测试用例 + 恢复代码审查要求（2 周内）；长期：建立关键模块的知识文档和交接流程（1 个月内）</td><td>分短期/中期/长期三层解决方案</td></tr>
+                        <tr><td class="w-label">How much</td><td>预计影响 150 家 B 端客户；当前已造成约 ¥50,000 直接损失；修复+预防投入约 80 人日，约 ¥120,000 成本</td><td>问题严重度"中"，值得投入资源彻底解决</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、常见错误与误区</h3>
+                <div class="mistake-card"><h6>❌ 错误 1：跳过 5W 直接讨论 H（解决方案）</h6><p>会议刚开始 5 分钟就有人说"我觉得应该上 X 系统"——这是典型的"有药方没诊断"。正确做法：前 60% 的时间讨论 5W（事实和原因），后 40% 讨论 How（方案）。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 2：Why 只问一次，停留在表面原因</h6><p>"为什么转化率下降？因为支付失败率升高。好，那我们去优化支付流程。"——这只是解决了症状。真正的根本原因可能是"流量扩容机制缺失"或"支付接口合同条款有漏洞"。至少连问 3-5 个 Why。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 3：Who 变成"找人背锅"</h6><p>5W1H 的 Who 是为了澄清角色和责任，不是为了指责。一旦讨论变成"都是某某的错"，团队就会进入防御模式，真正的信息会被隐藏。讨论规则：先分析问题，再谈责任，最后才讨论惩罚（如果有的话）。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 4：What 描述不清，全团队对"问题是什么"没有共识</h6><p>团队 A 认为是"转化率下降"、团队 B 认为是"用户体验差"、团队 C 认为是"市场活动没跟上"——三个团队对同一个问题有三种完全不同的定义，然后各自去解决自己理解的问题。这是最常见也最隐蔽的错误。解决方法：会议一开始，先用 5 分钟在白板上写下"我们今天要解决的问题是：..."，确保所有人对齐。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 5：分析完就结束，没有 5W1H 报告沉淀</h6><p>5W1H 的最大附加价值是"可复用的知识资产"——把这次问题分析写成标准文档，下次遇到类似问题时，任何人接手都能快速了解来龙去脉。没有文档化的 5W1H 分析等于"只解决了一次问题"。</p></div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：用 5W1H 重新分析你团队最近一个棘手问题</h5>
+                <p>选择你团队最近一个讨论过但没彻底解决的问题（可以是客户投诉、数据异常、团队协作痛点等任何问题），用 30 分钟做一次完整的 5W1H 分析：</p>
+                <ol>
+                    <li><strong>用一句话描述问题（What）：</strong>写在笔记本上。这一步最难——强迫自己用 20 字以内描述清楚。</li>
+                    <li><strong>列出六个维度的问题清单：</strong>每个维度写 3-5 个具体的小问题。不知道怎么写？参考上面"六个维度详解"中的提问清单。</li>
+                    <li><strong>连续追问 Why 至少 5 次：</strong>把每次"为什么"的回答写下来。你会发现第 3、4 次之后才开始触达真正的根本原因。</li>
+                    <li><strong>生成 2-3 个候选解决方案：</strong>每个方案写一句话描述 + 预期效果 + 成本/时间。</li>
+                    <li><strong>把分析结果发给相关同事讨论：</strong>对比你的分析和团队之前的讨论，看看有什么之前被忽略的信息浮现出来。</li>
+                </ol>
+                <p><strong>关键收获：</strong>做完这次练习，你会获得一份"可讨论、可决策、可追溯"的问题分析文档。这份文档的价值，远大于你花 2 小时在会议上漫无目的地讨论。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-fishbone.html">鱼骨图（因果图）</a>
+                    <a href="tool-8d.html">8D 问题解决法</a>
+                    <a href="tool-pdca.html">PDCA 循环</a>
+                    <a href="tool-raci.html">RACI 矩阵</a>
+                    <a href="tool-smart.html">SMART 原则</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="container site-footer-inner"><div class="footer-brand"><div class="brand-logo" aria-hidden="true">管</div><div class="footer-brand-text"><h3 class="brand-title">管理者学习平台</h3><p>系统化学习 · 从业务骨干到卓越管理者</p></div></div><p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p></div></footer>
+</body>
+</html>

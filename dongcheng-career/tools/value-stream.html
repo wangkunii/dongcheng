@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>价值流分析 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .vsm-steps { display: flex; flex-wrap: wrap; gap: 10px; }
+    .vsm-step { flex: 1; min-width: 200px; background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }
+    .vsm-step h5 { color: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔄 价值流分析</h1>
+    <p>精益生产核心工具 - 识别浪费与优化流程</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="5s-method.html">5S管理法</a>
+    <a href="kaizen.html">持续改善Kaizen</a>
+    <a href="pdca.html">PDCA循环</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、价值流分析概述</h2>
+      <p>价值流分析（Value Stream Mapping, VSM）是精益生产中的核心工具，通过绘制价值流图，可视化产品从原材料到成品的整个流程，识别其中的浪费和改进机会，从而优化生产流程，提高效率。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、价值流分析的步骤</h2>
+      <div class="vsm-steps">
+        <div class="vsm-step">
+          <h5>1️⃣ 定义范围</h5>
+          <p>确定分析的产品族和边界</p>
+        </div>
+        <div class="vsm-step">
+          <h5>2️⃣ 绘制现状图</h5>
+          <p>记录当前流程的实际状态</p>
+        </div>
+        <div class="vsm-step">
+          <h5>3️⃣ 识别浪费</h5>
+          <p>找出流程中的七大浪费</p>
+        </div>
+        <div class="vsm-step">
+          <h5>4️⃣ 设计未来图</h5>
+          <p>规划理想的流程状态</p>
+        </div>
+        <div class="vsm-step">
+          <h5>5️⃣ 制定计划</h5>
+          <p>确定改进措施和时间表</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、价值流图符号</h2>
+      <div class="tool-card">
+        <h4>🔹 流程符号</h4>
+        <ul>
+          <li><strong>加工（Process）：</strong>改变产品形状或特性的活动</li>
+          <li><strong>库存（Inventory）：</strong>原材料、在制品或成品的存储</li>
+          <li><strong>运输（Transport）：</strong>物料的移动</li>
+          <li><strong>等待（Waiting）：</strong>物料或信息的等待</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 信息流符号</h4>
+        <ul>
+          <li><strong>电子信息：</strong>通过系统传递的信息</li>
+          <li><strong>纸质信息：</strong>通过文件传递的信息</li>
+          <li><strong>看板：</strong>拉动生产的信号</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、关键指标</h2>
+      <ul>
+        <li><strong>增值时间（Value-Added Time）：</strong>真正为客户创造价值的时间</li>
+        <li><strong>非增值时间（Non-Value-Added Time）：</strong>不创造价值的时间</li>
+        <li><strong>周期时间（Cycle Time）：</strong>完成一个产品的总时间</li>
+        <li><strong>增值率（Value-Added Ratio）：</strong>增值时间占总周期时间的比例</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：生产线价值流分析</h4>
+        <p><strong>现状：</strong>某产品生产周期为15天，增值时间仅为2小时，增值率约0.5%</p>
+        <p><strong>问题识别：</strong>大量等待时间、过多在制品库存、长距离运输</p>
+        <p><strong>改进措施：</strong>优化布局、减少库存、实施连续流生产</p>
+        <p><strong>效果：</strong>生产周期缩短至5天，增值率提升至3%</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

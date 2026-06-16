@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSYS Icepak 使用教程</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 28px; margin: 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #e74c3c; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e74c3c; }
+        .content-box h3 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul, .content-box ol { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .warning p { color: #856404; margin: 0; }
+        .icon { font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #e74c3c; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .step { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .step-number { display: inline-block; width: 30px; height: 30px; background: #e74c3c; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold; }
+        .module-box { background: #fdecea; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .module-box h4 { color: #e74c3c; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌡️ ANSYS Icepak 使用教程</h1>
+        <p>电子散热分析入门指南</p>
+    </header>
+    
+    <a href="../index.html" class="back-link">← 返回测试仪器与软件首页</a>
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 软件介绍</h2>
+        <p><strong>ANSYS Icepak</strong>是专业的电子散热分析软件，用于模拟电子产品的热性能。支持PCB级、板级和系统级热分析，广泛应用于电子设备散热设计。</p>
+        
+        <h3>主要功能模块</h3>
+        <div class="module-box">
+            <h4>PCB热分析</h4>
+            <p>分析PCB板的温度分布</p>
+        </div>
+        <div class="module-box">
+            <h4>元器件级热分析</h4>
+            <p>分析芯片、散热器等的热性能</p>
+        </div>
+        <div class="module-box">
+            <h4>系统级热分析</h4>
+            <p>分析整个电子系统的散热</p>
+        </div>
+        <div class="module-box">
+            <h4>热-流体耦合分析</h4>
+            <p>结合CFD分析热对流</p>
+        </div>
+        <div class="module-box">
+            <h4>参数化优化</h4>
+            <p>优化散热设计参数</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🖥️</span> 软件界面</h2>
+        <h3>主界面布局</h3>
+        <ul>
+            <li><strong>菜单栏：</strong>包含所有操作命令</li>
+            <li><strong>工具栏：</strong>常用操作按钮</li>
+            <li><strong>图形窗口：</strong>显示几何模型和温度分布</li>
+            <li><strong>Project Manager：</strong>项目管理面板</li>
+            <li><strong>Properties：</strong>属性设置面板</li>
+        </ul>
+
+        <h3>主要组件</h3>
+        <table>
+            <tr><th>组件</th><th>功能</th></tr>
+            <tr><td>Components</td><td>电子元器件</td></tr>
+            <tr><td>Heat Sources</td><td>热源设置</td></tr>
+            <tr><td>Heat Sinks</td><td>散热器</td></tr>
+            <tr><td>Ventilation</td><td>通风设置</td></tr>
+            <tr><td>Boundary Conditions</td><td>边界条件</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 使用步骤</h2>
+        
+        <h3>一、创建项目和建模</h3>
+        <div class="step">
+            <span class="step-number">1</span>打开ANSYS Electronics Desktop
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>创建Icepak项目
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>导入或创建几何模型
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>定义材料属性
+        </div>
+
+        <h3>二、设置热源和边界条件</h3>
+        <div class="step">
+            <span class="step-number">1</span>添加电子元器件
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>设置热源功率
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>添加散热器
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>设置边界条件（温度、对流等）
+        </div>
+
+        <h3>三、设置分析和求解</h3>
+        <div class="step">
+            <span class="step-number">1</span>创建分析设置
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>设置求解参数
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置收敛准则
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>运行求解
+        </div>
+
+        <h3>四、后处理</h3>
+        <div class="step">
+            <span class="step-number">1</span>查看温度分布
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>查看热流密度
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>分析风速分布
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>导出数据和报告
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 使用注意事项</h2>
+        <div class="warning">
+            <p><strong>⚠️ 重要提示：</strong>热源功率设置必须准确！</p>
+        </div>
+        <ul>
+            <li>准确设置元器件功率</li>
+            <li>合理设置边界条件</li>
+            <li>注意材料热导率设置</li>
+            <li>选择合适的网格密度</li>
+            <li>验证计算结果</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 常用技巧</h2>
+        <ul>
+            <li><strong>简化模型：</strong>合理简化模型减少计算量</li>
+            <li><strong>网格控制：</strong>在关键区域加密网格</li>
+            <li><strong>参数化设计：</strong>优化散热器尺寸和位置</li>
+            <li><strong>结果验证：</strong>与实验数据对比</li>
+            <li><strong>多方案对比：</strong>比较不同散热方案</li>
+        </ul>
+    </div>
+</body>
+</html>

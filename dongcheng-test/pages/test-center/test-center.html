@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试中心知识库 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 24px; padding-bottom: 12px; border-bottom: 3px solid #e74c3c; display: flex; align-items: center; gap: 10px; }
+        .content-box h3 { color: #e74c3c; font-size: 20px; margin-bottom: 20px; margin-top: 25px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 12px; line-height: 1.6; color: #555; }
+        .section-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .section-card { background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #e74c3c; transition: all 0.3s; }
+        .section-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .section-card h4 { color: #333; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .section-card p { font-size: 14px; color: #666; line-height: 1.6; }
+        .section-card a { color: #e74c3c; text-decoration: none; display: inline-block; margin-top: 12px; font-weight: 500; }
+        .section-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #fdecea; color: #e74c3c; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .tag.resource { background: #e3f2fd; color: #1976d2; }
+        .tag.management { background: #f3e5f5; color: #7b1fa2; }
+        .icon { font-size: 24px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
+        .stat-card { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 28px; font-weight: bold; color: #e74c3c; }
+        .stat-label { font-size: 14px; color: #666; }
+        .subsection-box { background: #fafafa; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .subsection-box h4 { color: #333; margin-top: 0; font-size: 18px; }
+        .subsection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+        .subsection-card { background: #fff; padding: 20px; border-radius: 8px; border-left: 3px solid #1976d2; }
+        .subsection-card h5 { color: #333; margin-top: 0; margin-bottom: 10px; }
+        .subsection-card p { font-size: 13px; color: #666; margin-bottom: 10px; }
+        .subsection-card a { color: #1976d2; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏆 测试中心知识库</h1>
+        <p>ISO17025体系核心载体 · 整合所有测试相关内容</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试中心知识库概述</h2>
+        <p><strong>测试中心知识库</strong>严格遵循ISO17025:2017《检测和校准实验室能力的通用要求》（CASCO框架），覆盖"通用要求、资源要求、过程要求、管理要求"四大核心维度，确保知识库贴合实验室认可规范。</p>
+        <h3>核心原则</h3>
+        <ul>
+            <li><span class="tag">通用要求</span> 公正性、保密性、投诉处理</li>
+            <li><span class="tag resource">资源要求</span> 人员、设备、设施环境、标准物质</li>
+            <li><span class="tag">过程要求</span> 测试申请、方法验证、抽样管理、专项测试</li>
+            <li><span class="tag management">管理要求</span> 文件控制、风险管理、内审管理、持续改进</li>
+        </ul>
+        <div class="stat-grid">
+            <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">ISO17025核心模块</div></div>
+            <div class="stat-card"><div class="stat-value">6+</div><div class="stat-label">全品类测试类型</div></div>
+            <div class="stat-card"><div class="stat-value">100+</div><div class="stat-label">测试细则要点</div></div>
+            <div class="stat-card"><div class="stat-value">18+</div><div class="stat-label">专项内容页面</div></div>
+        </div>
+    </div>
+
+    <!-- ISO17025四大核心模块 -->
+    <div class="content-box">
+        <h2><span class="icon">📚</span> ISO17025四大核心模块</h2>
+        
+        <!-- 通用要求 -->
+        <div class="subsection-box">
+            <h4>📋 通用要求</h4>
+            <p>公正性管理、保密性管理、投诉处理、术语与定义</p>
+            <a href="4-1-general/test-center.html">查看详情 →</a>
+        </div>
+        
+        <!-- 资源要求 -->
+        <div class="subsection-box">
+            <h4>🔧 资源要求</h4>
+            <p>人员资源、设备资源、设施与环境、标准物质与耗材</p>
+            <div class="subsection-grid">
+                <div class="subsection-card">
+                    <h5>📋 任命书</h5>
+                    <p>实验室关键岗位任命文件，包括质量负责人、技术负责人、授权签字人等</p>
+                    <a href="4-2-resources/appointment.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>📝 培训计划</h5>
+                    <p>年度培训计划、岗位培训、技能提升、考核评估等培训管理内容</p>
+                    <a href="4-2-resources/training.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🎓 人员资质</h5>
+                    <p>人员资质认证、能力评估、岗位职责、授权范围管理</p>
+                    <a href="4-2-resources/personnel.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>⚙️ 设备管理</h5>
+                    <p>设备校准、维护保养、设备台账、计量管理</p>
+                    <a href="4-2-resources/equipment.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🏢 设施环境</h5>
+                    <p>实验室环境控制、温湿度管理、安全设施、布局规划</p>
+                    <a href="4-2-resources/environment.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🧪 标准物质</h5>
+                    <p>标准物质管理、耗材控制、试剂管理、溯源体系</p>
+                    <a href="4-2-resources/reference.html">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 过程要求 -->
+        <div class="subsection-box">
+            <h4>⚙️ 过程要求</h4>
+            <p>合同评审、方法验证、抽样管理、全品类专项测试</p>
+            <a href="4-3-process/test-center.html">查看详情 →</a>
+        </div>
+        
+        <!-- 管理要求 -->
+        <div class="subsection-box">
+            <h4>� 管理要求</h4>
+            <p>文件控制、风险管理、审核改进、质量管理</p>
+            <div class="subsection-grid">
+                <div class="subsection-card">
+                    <h5>📖 质量手册</h5>
+                    <p>实验室质量管理体系的纲领性文件，规定质量方针、目标和总体要求</p>
+                    <a href="4-4-management/quality-manual.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>📋 三级文件</h5>
+                    <p>质量手册、程序文件、作业指导书（SOP）、记录表格等文件体系</p>
+                    <a href="4-4-management/documents.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🗂️ 文件控制</h5>
+                    <p>文件编制、审批、发布、修订、作废等全生命周期管理</p>
+                    <a href="4-4-management/control.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🔍 内部审核</h5>
+                    <p>内审计划、审核实施、不符合项整改、审核报告</p>
+                    <a href="4-4-management/internal-audit.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>📈 管理评审</h5>
+                    <p>管理评审计划、评审输入输出、持续改进措施</p>
+                    <a href="4-4-management/management-review.html">查看详情 →</a>
+                </div>
+                <div class="subsection-card">
+                    <h5>🎯 质量目标</h5>
+                    <p>质量目标设定、监控、统计分析、持续改进</p>
+                    <a href="4-4-management/quality-objectives.html">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🧪</span> 全品类测试库</h2>
+        <p>整合所有测试相关内容，按测试类型分类，包括安规测试库、EMC测试库、可靠性测试库、电池安全测试库、功能测试库、环保测试库等。</p>
+        <div class="section-grid">
+            <div class="section-card">
+                <h4>🔒 安规测试库</h4>
+                <p>温升测试、耐压测试、绝缘电阻、接地测试、爬电距离等</p>
+                <a href="4-3-process/tests/safety.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>⚡ EMC测试库</h4>
+                <p>辐射骚扰、传导骚扰、ESD静电、EFT脉冲、浪涌抗扰等</p>
+                <a href="4-3-process/tests/emc.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🛠️ 可靠性测试库</h4>
+                <p>高低温测试、振动测试、盐雾测试、寿命测试、冷热冲击等</p>
+                <a href="4-3-process/tests/reliability.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🔋 电池安全测试库</h4>
+                <p>锂电池安全、充电器安全、电池循环、BMS管理、跌落测试等</p>
+                <a href="4-3-process/tests/battery.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>⚙️ 功能测试库</h4>
+                <p>机械强度、堵转测试、IP防护、开关寿命、线材弯折等</p>
+                <a href="4-3-process/tests/mechanical.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🌍 环保测试库</h4>
+                <p>RoHS、REACH、WEEE、加州65、中国RoHS等</p>
+                <a href="4-3-process/tests/environmental.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🏢</span> 实验室管理</h2>
+        <p>实验室管理是测试中心知识库的重要组成部分，涵盖设备管理、人员管理、质量管理、安全管理等核心内容。</p>
+        <div class="section-grid">
+            <div class="section-card">
+                <h4>🔬 设备管理</h4>
+                <p>设备校准、维护保养、设备台账、计量管理</p>
+                <a href="../laboratory/equipment.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>👥 人员管理</h4>
+                <p>人员培训、资质认证、岗位职责、能力评估</p>
+                <a href="../laboratory/personnel.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>✅ 质量管理</h4>
+                <p>质量手册、程序文件、质量记录、质量目标</p>
+                <a href="../laboratory/quality.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🛡️ 安全管理</h4>
+                <p>实验室安全、化学品管理、应急预案、事故处理</p>
+                <a href="../laboratory/safety.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔗</span> 快速链接</h2>
+        <div class="section-grid">
+            <div class="section-card">
+                <h4>📚 标准文库</h4>
+                <p>IEC 61841、GB 3883、IEC 60745等标准详情</p>
+                <a href="../standards/standards.html">访问标准文库 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🏭 大厂规范</h4>
+                <p>博世、得伟、牧田、东成等企业标准</p>
+                <a href="../companies/companies.html">访问大厂规范 →</a>
+            </div>
+            <div class="section-card">
+                <h4>📝 每日考试</h4>
+                <p>10000+道题目，支持刷题和模拟考试</p>
+                <a href="../exam/exam.html">访问考试系统 →</a>
+            </div>
+            <div class="section-card">
+                <h4>📖 基础知识</h4>
+                <p>电动工具分类、工作原理、使用安全等</p>
+                <a href="../basics/basics.html">访问基础知识 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职能部门模块总览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        nav a.active {
+            background: white;
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>职能部门质量战略模块</h1>
+            <p>全面提升企业质量管理水平</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="../index.html">← 返回首页</a></li>
+                <li><a href="index.html" class="active">总览</a></li>
+                <li><a href="设备CMK提升.html">设备CMK提升</a></li>
+                <li><a href="仓储破损率控制.html">仓储破损率控制</a></li>
+                <li><a href="售后失效回溯.html">售后失效回溯</a></li>
+                <li><a href="质量成本数据分析.html">质量成本数据分析</a></li>
+            </ul>
+        </nav>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">⚙️</div>
+                <h2>设备CMK提升</h2>
+                <p>提升设备能力指数，建立完善的设备维护保养体系，优化OEE综合效率，确保生产设备稳定运行。</p>
+                <a href="设备CMK提升.html">查看详情 →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <h2>仓储破损率控制</h2>
+                <p>实施仓储5S管理，制定包装规范，优化搬运流程，通过数据统计分析持续降低仓储破损率。</p>
+                <a href="仓储破损率控制.html">查看详情 →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h2>售后失效回溯</h2>
+                <p>建立售后质量数据收集系统，实施8D报告流程，开展根本原因分析，形成改进闭环。</p>
+                <a href="售后失效回溯.html">查看详情 →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h2>质量成本数据分析</h2>
+                <p>分析预防成本、鉴定成本、内外部故障成本，优化质量成本结构，提升经济效益。</p>
+                <a href="质量成本数据分析.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传导骚扰测试 - EMC知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #16a085; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #16a085; color: white; }
+        .knowledge-header { border-bottom: 3px solid #16a085; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #16a085; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #16a085; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #16a085; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #1abc9c; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #16a085; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #16a085; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #16a085; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #1abc9c; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">EMC专题</div>
+            <h1 class="knowledge-title">传导骚扰测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：EN 55014-1 / CISPR 14-1 / GB 4343.1</span>
+                <span>🏷️ 分类：骚扰测试</span>
+                <span>📡 频率范围：150kHz～30MHz</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                传导骚扰测试用于测量电气电子设备通过电源线、信号线等导体传播的电磁骚扰信号。测试频率范围为150kHz～30MHz。传导骚扰通过电源线进入电网，可能影响同一电网中其他设备的正常工作。传导骚扰测试是EMC认证中最基本、最常见的测试项目之一。
+            </p>
+        </div>
+
+        <div class="section" id="principle">
+            <h2><span class="section-num">02</span> 测试原理</h2>
+            <p style="color: #555; line-height: 1.8;">
+                传导骚扰测试使用人工电源网络（LISN - Line Impedance Stabilization Network）将EUT与电网隔离，同时测量EUT通过电源线传导到电网的骚扰电压。LISN提供稳定的阻抗特性（50Ω/50μH），并过滤来自电网的干扰，确保测量结果反映的是EUT本身的骚扰特性。
+            </p>
+            <table class="judgment-table">
+                <tr>
+                    <th>频段</th>
+                    <th>主要骚扰源</th>
+                    <th>测量方式</th>
+                </tr>
+                <tr>
+                    <td>150kHz～500kHz</td>
+                    <td>开关电源初级谐波</td>
+                    <td>准峰值/平均值</td>
+                </tr>
+                <tr>
+                    <td>500kHz～5MHz</td>
+                    <td>功率器件开关谐波</td>
+                    <td>准峰值/平均值</td>
+                </tr>
+                <tr>
+                    <td>5MHz～30MHz</td>
+                    <td>寄生参数高频谐振</td>
+                    <td>平均值</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">布置要求</span>
+                    <span class="clause-title">EUT与LISN连接</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>LISN安装：</strong>在电源线和EUT之间串入LISN，LISN靠近EUT放置</li>
+                        <li><strong>接地：</strong>LISN接地端应良好接地，接地线尽可能短</li>
+                        <li><strong>EUT放置：</strong>EUT放置在0.8m高的非导电桌上，距其他金属物体≥0.5m</li>
+                        <li><strong>电源线：</strong>电源线从LISN延伸至EUT，走线平直，长度为1m（标准规定）</li>
+                        <li><strong>测量端口：</strong>使用50Ω同轴电缆连接LISN测量端口至接收机</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">测量程序</span>
+                    <span class="clause-title">骚扰电压测量</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>预扫描：</strong>先用峰值检波器进行全频段快速扫描</li>
+                        <li><strong>峰值测量：</strong>记录所有峰值超过准峰值限值的频点</li>
+                        <li><strong>准峰值测量：</strong>对峰值较大的频点进行准峰值测量</li>
+                        <li><strong>平均值测量：</strong>对峰值接近限值的频点进行平均值测量</li>
+                        <li><strong>判定：</strong>准峰值和平均值均需满足限值要求</li>
+                        <li><strong>记录：</strong>记录超标的频率点和骚扰电平值</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">工作状态</span>
+                    <span class="clause-title">EUT运行条件</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>额定电压：</strong>230V/50Hz（或根据目标市场）</li>
+                        <li><strong>工作模式：</strong>选择骚扰最大的工作模式</li>
+                        <li><strong>负载条件：</strong>额定负载或正常负载</li>
+                        <li><strong>运行时间：</strong>测试前预运行至少5分钟，使EUT达到稳定工作状态</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 限值要求</h2>
+            
+            <h4 style="margin-bottom: 12px;">Class B（家用环境）- EN 55014-1：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>频率范围</th>
+                    <th>准峰值限值 dB(μV)</th>
+                    <th>平均值限值 dB(μV)</th>
+                </tr>
+                <tr>
+                    <td>150kHz～500kHz</td>
+                    <td>66～56（随频率对数递减）</td>
+                    <td>59～46（随频率对数递减）</td>
+                </tr>
+                <tr>
+                    <td>500kHz～5MHz</td>
+                    <td>56</td>
+                    <td>46</td>
+                </tr>
+                <tr>
+                    <td>5MHz～30MHz</td>
+                    <td>60</td>
+                    <td>50</td>
+                </tr>
+            </table>
+
+            <h4 style="margin: 20px 0 12px;">Class A（工业环境）- EN 55014-1：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>频率范围</th>
+                    <th>准峰值限值 dB(μV)</th>
+                    <th>平均值限值 dB(μV)</th>
+                </tr>
+                <tr>
+                    <td>150kHz～500kHz</td>
+                    <td>79～73（随频率对数递减）</td>
+                    <td>66～60（随频率对数递减）</td>
+                </tr>
+                <tr>
+                    <td>500kHz～5MHz</td>
+                    <td>73</td>
+                    <td>60</td>
+                </tr>
+                <tr>
+                    <td>5MHz～30MHz</td>
+                    <td>73</td>
+                    <td>60</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>人工电源网络（LISN）</h4>
+                    <p>
+                        阻抗：50Ω/50μH（±20%）<br>
+                        频率范围：9kHz～30MHz<br>
+                        隔离度：≥40dB<br>
+                        最大工作电流：满足被测样品要求
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>测量接收机</h4>
+                    <p>
+                        频率范围：9kHz～30MHz（传导）<br>
+                        检波器：峰值、准峰值、平均值<br>
+                        动态范围：≥60dB<br>
+                        符合CISPR 16-1-1要求
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>屏蔽室</h4>
+                    <p>
+                        屏蔽效能：≥100dB<br>
+                        用于减小外界电磁干扰影响<br>
+                        需配合LISN使用
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>阻抗稳定网络</h4>
+                    <p>
+                        AMN（人工电源网络）<br>
+                        V型网络（用于三相设备）<br>
+                        确保测量结果可重复性
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="environment">
+            <h2><span class="section-num">06</span> 环境布置要求</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>项目</th>
+                    <th>要求</th>
+                </tr>
+                <tr>
+                    <td>测试场地</td>
+                    <td>屏蔽室或开阔场</td>
+                </tr>
+                <tr>
+                    <td>参考接地平面</td>
+                    <td>金属地面，尺寸大于测试布置</td>
+                </tr>
+                <tr>
+                    <td>EUT高度</td>
+                    <td>0.8m非导电桌</td>
+                </tr>
+                <tr>
+                    <td>EUT与其他物体距离</td>
+                    <td>≥0.5m</td>
+                </tr>
+                <tr>
+                    <td>电源线长度</td>
+                    <td>1m（从LISN到EUT）</td>
+                </tr>
+                <tr>
+                    <td>LISN接地</td>
+                    <td>短而直的接地线</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="fix">
+            <h2><span class="section-num">07</span> 整改方向</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>超标频段</th>
+                    <th>可能原因</th>
+                    <th>整改措施</th>
+                </tr>
+                <tr>
+                    <td>150kHz～500kHz</td>
+                    <td>开关电源基本谐波</td>
+                    <td>增加输入滤波器、使用软开关技术</td>
+                </tr>
+                <tr>
+                    <td>500kHz～5MHz</td>
+                    <td>功率器件开关谐波</td>
+                    <td>优化驱动电路、增加吸收回路</td>
+                </tr>
+                <tr>
+                    <td>5MHz～30MHz</td>
+                    <td>寄生参数高频振荡</td>
+                    <td>改善PCB布局、增加去耦电容</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="pages/standards/en-55014.html">EN 55014-1 EMC骚扰标准</a>
+                <a href="pages/emc/radiated-emission.html">辐射骚扰测试</a>
+                <a href="pages/emc/harmonic-current.html">谐波电流测试</a>
+                <a href="pages/emc/conducted-emission-fix.html">传导骚扰整改</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

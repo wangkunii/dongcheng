@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空压机测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💨 空压机测试</h1>
+        <p>空气压缩机测试知识</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+    <a href="../electromechanical/electromechanical.html" class="back-link">← 返回机电产品测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 空压机测试概述</h2>
+        <p><strong>空压机测试</strong>是确保空气压缩机性能和安全的重要环节，主要包括性能测试、安全测试和噪声测试等。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">JB/T 8686-2013</span> 往复活塞空气压缩机</li>
+            <li><span class="tag">GB/T 15487-2015</span> 容积式压缩机流量测量方法</li>
+            <li><span class="tag">GB/T 3853-2017</span> 容积式压缩机验收试验</li>
+            <li><span class="tag">GB 4343.1-2024</span> 家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射</li>
+            <li><span class="tag">GB 17625.1-2022</span> 电磁兼容 限值 谐波电流发射限值</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 性能测试</h2>
+        <ul>
+            <li><strong>排气量测试：</strong>测量单位时间内的排气体积</li>
+            <li><strong>排气压力测试：</strong>测量额定压力和最大压力</li>
+            <li><strong>功率测试：</strong>测量输入功率和比功率</li>
+            <li><strong>效率测试：</strong>测量容积效率和机械效率</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 安全测试</h2>
+        <ul>
+            <li><strong>安全阀测试：</strong>验证安全阀的开启压力</li>
+            <li><strong>压力容器测试：</strong>验证容器的耐压能力</li>
+            <li><strong>温升测试：</strong>测量各部件的温升情况</li>
+            <li><strong>绝缘测试：</strong>测量电气系统的绝缘电阻</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> EMC电磁兼容测试</h2>
+        <h3>发射测试（EMI）</h3>
+        <ul>
+            <li><strong>传导发射测试：</strong>测量电源端子的传导骚扰（150kHz-30MHz），依据GB 4343.1-2024</li>
+            <li><strong>辐射发射测试：</strong>测量30MHz-1GHz频段的辐射骚扰场强</li>
+            <li><strong>谐波电流测试：</strong>测量谐波电流发射，依据GB 17625.1-2022（Class A限值）</li>
+            <li><strong>电压波动与闪烁：</strong>测量电压波动和闪烁值，依据GB 17625.2-2007</li>
+        </ul>
+        <h3>抗扰度测试（EMS）</h3>
+        <ul>
+            <li><strong>静电放电抗扰度：</strong>±4kV接触放电，±8kV空气放电，依据GB/T 17626.2</li>
+            <li><strong>射频电磁场辐射抗扰度：</strong>80MHz-1GHz，3V/m，依据GB/T 17626.3</li>
+            <li><strong>电快速瞬变脉冲群抗扰度：</strong>±1kV电源端口，依据GB/T 17626.4</li>
+            <li><strong>浪涌（冲击）抗扰度：</strong>±1kV线对地，依据GB/T 17626.5</li>
+            <li><strong>电压暂降、短时中断抗扰度：</strong>依据GB/T 17626.11</li>
+        </ul>
+    </div>
+</body>
+</html>

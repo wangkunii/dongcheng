@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEST分析 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .section h3 { color: var(--text-primary); margin: 20px 0 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PEST分析</h1>
+    <p>宏观环境分析工具详解</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="swot.html">SWOT分析</a>
+    <a href="five-forces.html">波特五力</a>
+    <a href="value-stream.html">价值流分析</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>什么是PEST分析</h2>
+      <p>PEST分析是一种宏观环境分析工具，用于分析企业外部环境的政治（Political）、经济（Economic）、社会（Social）和技术（Technological）因素。通过PEST分析，可以帮助企业了解外部环境变化对业务的影响，为战略规划提供依据。</p>
+    </div>
+
+    <div class="section">
+      <h2>PEST四个维度详解</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 P - 政治因素 (Political)</h4>
+        <ul>
+          <li>政府政策和法规</li>
+          <li>税收政策</li>
+          <li>贸易法规</li>
+          <li>政治稳定性</li>
+          <li>政府补贴和支持</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 E - 经济因素 (Economic)</h4>
+        <ul>
+          <li>经济增长率</li>
+          <li>通货膨胀率</li>
+          <li>利率和汇率</li>
+          <li>消费者收入水平</li>
+          <li>失业率</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 S - 社会因素 (Social)</h4>
+        <ul>
+          <li>人口结构和趋势</li>
+          <li>文化和价值观</li>
+          <li>生活方式变化</li>
+          <li>教育水平</li>
+          <li>消费习惯</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 T - 技术因素 (Technological)</h4>
+        <ul>
+          <li>技术创新速度</li>
+          <li>研发投入</li>
+          <li>新技术应用</li>
+          <li>自动化和数字化</li>
+          <li>知识产权保护</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>PEST分析步骤</h2>
+      <ol>
+        <li><strong>确定分析目标</strong>：明确分析的目的和范围</li>
+        <li><strong>收集信息</strong>：收集政治、经济、社会、技术各方面的信息</li>
+        <li><strong>分析因素</strong>：逐一分析每个因素对企业的影响</li>
+        <li><strong>评估影响</strong>：评估各因素的重要性和影响程度</li>
+        <li><strong>制定策略</strong>：根据分析结果制定应对策略</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>实战案例</h2>
+      <div class="example-box">
+        <h4>案例：电动工具行业PEST分析</h4>
+        <p><strong>政治因素</strong>：政府出台环保政策，推动电动工具替代传统燃油工具</p>
+        <p><strong>经济因素</strong>：消费升级，消费者愿意为高品质产品支付溢价</p>
+        <p><strong>社会因素</strong>：DIY文化兴起，家庭用户对电动工具需求增加</p>
+        <p><strong>技术因素</strong>：锂电池技术进步，提升产品性能和续航</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

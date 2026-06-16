@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供方CPK管控</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .content {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border: 2px solid var(--border-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--color-primary);
+            margin: 20px 0 15px;
+            font-size: 1.3em;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .case-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #764ba2;
+            margin-top: 20px;
+        }
+
+        .case-box h4 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>供方CPK管控</h1>
+        </div>
+
+        <div class="nav">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="供方CPK管控.html">供方CPK管控</a></li>
+                <li><a href="来料波动控制.html">来料波动控制</a></li>
+                <li><a href="DMAIC项目.html">DMAIC项目</a></li>
+                <li><a href="能力验证.html">能力验证</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>🔍 供方审核</h2>
+                <p>供方审核是CPK管控的基础环节，通过系统化的审核流程评估供应商的质量保证能力。</p>
+                
+                <h3>审核内容</h3>
+                <ul>
+                    <li><strong>质量管理体系审核</strong>：ISO9001体系运行情况、质量方针目标、文件控制、记录管理等</li>
+                    <li><strong>过程能力审核</strong>：关键工序控制、设备维护、人员资质、测量系统分析</li>
+                    <li><strong>产品质量审核</strong>：来料检验、过程检验、成品检验、不合格品控制</li>
+                    <li><strong>持续改进能力</strong>：纠正预防措施、内部审核、管理评审、改进项目</li>
+                </ul>
+
+                <h3>审核流程</h3>
+                <ol>
+                    <li>制定审核计划，确定审核范围和审核员</li>
+                    <li>开展现场审核，收集客观证据</li>
+                    <li>出具审核报告，识别不符合项</li>
+                    <li>跟踪整改验证，确认关闭</li>
+                    <li>定期复评，保持供方资质</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>📏 CPK要求</h2>
+                <p>过程能力指数（CPK）是衡量过程稳定性和能力的重要指标，用于评估供方生产过程满足规格要求的能力。</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CPK等级</th>
+                                <th>CPK值范围</th>
+                                <th>过程能力评价</th>
+                                <th>对应措施</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>特级</td>
+                                <td>CPK ≥ 1.67</td>
+                                <td>过程能力过高</td>
+                                <td>可考虑降低成本，简化检验</td>
+                            </tr>
+                            <tr>
+                                <td>一级</td>
+                                <td>1.33 ≤ CPK < 1.67</td>
+                                <td>过程能力充分</td>
+                                <td>保持现有控制方式</td>
+                            </tr>
+                            <tr>
+                                <td>二级</td>
+                                <td>1.0 ≤ CPK < 1.33</td>
+                                <td>过程能力一般</td>
+                                <td>需改进，加强监控</td>
+                            </tr>
+                            <tr>
+                                <td>三级</td>
+                                <td>0.67 ≤ CPK < 1.0</td>
+                                <td>过程能力不足</td>
+                                <td>立即改进，增加检验</td>
+                            </tr>
+                            <tr>
+                                <td>四级</td>
+                                <td>CPK < 0.67</td>
+                                <td>过程能力严重不足</td>
+                                <td>停产整顿，重新评估供方</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>CPK计算要求</h3>
+                <ul>
+                    <li>数据采集：连续25组以上，每组5个样本</li>
+                    <li>过程稳定：先验证过程处于统计控制状态</li>
+                    <li>正态分布：数据需符合或近似正态分布</li>
+                    <li>定期更新：每季度至少重新计算一次</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>✅ 能力验证</h2>
+                <p>通过定期的能力验证活动，确认供方持续满足CPK要求的能力。</p>
+
+                <h3>验证方式</h3>
+                <ul>
+                    <li><strong>现场验证</strong>：审核员现场见证数据采集和计算过程</li>
+                    <li><strong>样品验证</strong>：采购方对产品进行独立抽样检测</li>
+                    <li><strong>数据审查</strong>：审查供方SPC数据和CPK趋势图</li>
+                    <li><strong>比对试验</strong>：与采购方实验室进行比对测试</li>
+                </ul>
+
+                <h3>验证频次</h3>
+                <ul>
+                    <li>关键特性：每季度验证一次</li>
+                    <li>重要特性：每半年验证一次</li>
+                    <li>一般特性：每年验证一次</li>
+                    <li>新供方：首三个月每月验证</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📈 改进要求</h2>
+                <p>当CPK不满足要求时，供方必须制定并实施改进计划。</p>
+
+                <h3>改进流程</h3>
+                <ol>
+                    <li>问题识别：明确CPK不足的原因</li>
+                    <li>原因分析：使用鱼骨图、5Why等工具分析根本原因</li>
+                    <li>措施制定：制定具体的改进措施和时间表</li>
+                    <li>实施改进：按计划执行改进措施</li>
+                    <li>效果验证：重新计算CPK，验证改进效果</li>
+                    <li>标准化：将有效措施纳入标准文件</li>
+                </ol>
+
+                <h3>改进工具</h3>
+                <ul>
+                    <li>SPC控制图：监控过程变化趋势</li>
+                    <li>DOE试验设计：优化工艺参数</li>
+                    <li>FMEA失效模式分析：预防潜在问题</li>
+                    <li>8D报告：系统性解决问题</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📚 案例</h2>
+                
+                <div class="case-box">
+                    <h4>案例一：电机供应商CPK改进</h4>
+                    <p><strong>背景：</strong>某电机供应商的轴承内径CPK仅为0.85，不满足要求。</p>
+                    <p><strong>分析：</strong>通过SPC分析发现过程存在异常波动，设备工装磨损严重。</p>
+                    <p><strong>措施：</strong>更换工装夹具，优化加工参数，增加预防性维护。</p>
+                    <p><strong>结果：</strong>3个月后CPK提升至1.42，满足一级要求。</p>
+                </div>
+
+                <div class="case-box">
+                    <h4>案例二：塑胶件供方CPK提升</h4>
+                    <p><strong>背景：</strong>塑胶件尺寸波动大，CPK仅0.72，导致装配不良。</p>
+                    <p><strong>分析：</strong>注塑温度和压力不稳定，模具冷却不均。</p>
+                    <p><strong>措施：</strong>安装温度压力监控系统，优化模具水路，增加工艺参数SPC监控。</p>
+                    <p><strong>结果：</strong>CPK提升至1.35，装配不良率下降85%。</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-home">← 返回首页</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 供应链质量策略管理系统</p>
+        </div>
+    </div>
+</body>
+</html>

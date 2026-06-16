@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高低温试验 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .test-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+        .test-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .test-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .test-table tr:last-child td { border-bottom: none; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3498db; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2980b9; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性试验</div>
+            <h1 class="knowledge-title">高低温试验</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60068-2-1/-2-2</span>
+                <span>🏷️ 分类：环境试验</span>
+                <span>🌡️ 温度范围：-40°C～+85°C</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                高低温试验用于测试设备在极端温度环境下的工作能力，评估材料和元器件在温度变化环境中的可靠性。
+            </p>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">02</span> 测试步骤</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤</span>
+                    <span class="clause-title">测试流程</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>准备样品：</strong>确保样品处于正常状态</li>
+                        <li><strong>放置样品：</strong>将样品放入高低温试验箱</li>
+                        <li><strong>设置参数：</strong>设定测试温度和时间</li>
+                        <li><strong>执行测试：</strong>按程序进行高低温循环</li>
+                        <li><strong>恢复观察：</strong>测试后在常温下恢复并检查</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">03</span> 测试条件</h2>
+            <table class="test-table">
+                <tr>
+                    <th>试验类型</th>
+                    <th>温度范围</th>
+                    <th>保持时间</th>
+                </tr>
+                <tr>
+                    <td>高温试验</td>
+                    <td>+40°C ~ +85°C</td>
+                    <td>2~24小时</td>
+                </tr>
+                <tr>
+                    <td>低温试验</td>
+                    <td>-20°C ~ -40°C</td>
+                    <td>2~24小时</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">04</span> 测试设备</h2>
+            <div style="background: #f8f9fa; padding: 16px; border-radius: 8px;">
+                <strong>高低温试验箱</strong>
+                <ul style="margin-left: 20px; margin-top: 8px; color: #555;">
+                    <li>温度范围：-70°C ~ +150°C</li>
+                    <li>温度均匀度：≤±2°C</li>
+                    <li>降温速率：≥1°C/min</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="temp-humidity.html">温湿度循环</a>
+                <a href="thermal-shock.html">冷热冲击</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

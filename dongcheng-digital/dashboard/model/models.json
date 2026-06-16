@@ -1,0 +1,21 @@
+{
+  "factoryModels": 12,
+  "buildingModels": 45,
+  "equipmentModels": 230,
+  "sceneTemplates": 15,
+  "models": [
+    {"name": "天汾总部全景", "type": "厂区", "format": "GLB", "size": "12.5MB", "path": "tianfen_headquarters.glb"},
+    {"name": "南星桥车间", "type": "建筑", "format": "GLB", "size": "3.2MB", "path": "nanxingqiao_workshop.glb"},
+    {"name": "通州湾仓库", "type": "建筑", "format": "GLB", "size": "2.8MB", "path": "tongzhouwan_warehouse.glb"},
+    {"name": "CNC加工中心", "type": "设备", "format": "GLTF", "size": "850KB", "path": "cnc_machine.gltf"},
+    {"name": "装配线A", "type": "设备", "format": "GLTF", "size": "1.2MB", "path": "assembly_line_a.gltf"},
+    {"name": "质检设备", "type": "设备", "format": "GLTF", "size": "680KB", "path": "quality_inspection.gltf"},
+    {"name": "AGV小车", "type": "设备", "format": "GLB", "size": "420KB", "path": "agv_robot.glb"},
+    {"name": "货架系统", "type": "设备", "format": "GLTF", "size": "350KB", "path": "shelf_system.gltf"}
+  ],
+  "scenes": [
+    {"name": "标准厂房场景", "models": ["building_01", "equipment_01", "equipment_02"]},
+    {"name": "仓库场景", "models": ["warehouse_01", "shelf_system", "agv_robot"]},
+    {"name": "质检场景", "models": ["quality_center", "inspection_equipment"]}
+  ]
+}

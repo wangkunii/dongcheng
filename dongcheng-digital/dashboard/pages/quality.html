@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>质量管理 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.stat-trend { font-size: 11px; margin-top: 4px; }
+.trend-up { color: #5CB85C; }
+.trend-down { color: #FFB347; }
+.status-normal { color: #5CB85C; }
+.status-warning { color: #FFB347; }
+
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+
+.content-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(74, 144, 217, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+.progress-green { background: linear-gradient(90deg, #5CB85C, #4CAF50); }
+.progress-yellow { background: linear-gradient(90deg, #FFB347, #FFC107); }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">✅ 质量管理中心</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📥</div>
+      <div class="stat-value">0.12%</div>
+      <div class="stat-label">进料不良率</div>
+      <div class="stat-trend trend-down">↓0.03%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔍</div>
+      <div class="stat-value">1.85%</div>
+      <div class="stat-label">一检不良率</div>
+      <div class="stat-trend trend-down">↓0.15%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🆕</div>
+      <div class="stat-value">3.2%</div>
+      <div class="stat-label">新品不良率</div>
+      <div class="stat-trend trend-up">↑0.5%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">98.5%</div>
+      <div class="stat-label">成品合格率</div>
+      <div class="stat-trend trend-up">↑0.2%</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="table-container">
+      <div class="table-title">📊 质量指标概览</div>
+      <table class="data-table">
+        <tr>
+          <th>指标名称</th>
+          <th>当前值</th>
+          <th>目标值</th>
+          <th>趋势</th>
+          <th>状态</th>
+          <th>达成率</th>
+        </tr>
+        <tr>
+          <td>进料不良率</td>
+          <td>0.12%</td>
+          <td>&lt;0.2%</td>
+          <td><span class="trend-down">↓0.03%</span></td>
+          <td><span class="status-normal">正常</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-green" style="width: 95%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td>一检不良率</td>
+          <td>1.85%</td>
+          <td>&lt;2.0%</td>
+          <td><span class="trend-down">↓0.15%</span></td>
+          <td><span class="status-normal">正常</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-green" style="width: 92%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td>新品不良率</td>
+          <td>3.2%</td>
+          <td>&lt;4.0%</td>
+          <td><span class="trend-up">↑0.5%</span></td>
+          <td><span class="status-warning">关注</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-yellow" style="width: 75%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td>过程合格率</td>
+          <td>99.2%</td>
+          <td>&gt;99.0%</td>
+          <td><span class="trend-up">↑0.1%</span></td>
+          <td><span class="status-normal">正常</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-green" style="width: 99%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td>成品合格率</td>
+          <td>98.5%</td>
+          <td>&gt;98.0%</td>
+          <td><span class="trend-up">↑0.2%</span></td>
+          <td><span class="status-normal">正常</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-green" style="width: 97%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td>客户退货率</td>
+          <td>0.85%</td>
+          <td>&lt;1.0%</td>
+          <td><span class="trend-down">↓0.12%</span></td>
+          <td><span class="status-normal">正常</span></td>
+          <td>
+            <div class="progress-bar"><div class="progress-fill progress-green" style="width: 93%"></div></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="table-container">
+      <div class="table-title">🏭 过程检验统计</div>
+      <table class="data-table">
+        <tr>
+          <th>检验环节</th>
+          <th>检验次数</th>
+          <th>不良数</th>
+          <th>不良率</th>
+          <th>处置方式</th>
+        </tr>
+        <tr>
+          <td>来料检验(IQC)</td>
+          <td>12,580</td>
+          <td>15</td>
+          <td>0.12%</td>
+          <td>退货/特采</td>
+        </tr>
+        <tr>
+          <td>首件检验</td>
+          <td>3,240</td>
+          <td>45</td>
+          <td>1.39%</td>
+          <td>返工/报废</td>
+        </tr>
+        <tr>
+          <td>过程巡检</td>
+          <td>45,800</td>
+          <td>520</td>
+          <td>1.14%</td>
+          <td>返工/放行</td>
+        </tr>
+        <tr>
+          <td>成品检验(FQC)</td>
+          <td>25,600</td>
+          <td>395</td>
+          <td>1.54%</td>
+          <td>返工/入库</td>
+        </tr>
+        <tr>
+          <td>出货检验(OQC)</td>
+          <td>22,300</td>
+          <td>189</td>
+          <td>0.85%</td>
+          <td>放行/扣留</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="table-container">
+      <div class="table-title">🏢 供应商质量排名</div>
+      <table class="data-table">
+        <tr>
+          <th>排名</th>
+          <th>供应商</th>
+          <th>来料合格率</th>
+          <th>准时交付率</th>
+          <th>品质评分</th>
+          <th>等级</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>博世（中国）</td>
+          <td>99.85%</td>
+          <td>99.5%</td>
+          <td>99.6</td>
+          <td>A+</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>日本电产</td>
+          <td>99.72%</td>
+          <td>98.8%</td>
+          <td>99.2</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>三星SDI</td>
+          <td>99.68%</td>
+          <td>99.2%</td>
+          <td>99.4</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>江苏上上电缆</td>
+          <td>99.45%</td>
+          <td>98.5%</td>
+          <td>98.9</td>
+          <td>A</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>浙江正泰电器</td>
+          <td>99.12%</td>
+          <td>97.8%</td>
+          <td>98.4</td>
+          <td>B+</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="table-container">
+      <div class="table-title">⚠️ 质量异常记录</div>
+      <table class="data-table">
+        <tr>
+          <th>日期</th>
+          <th>类型</th>
+          <th>描述</th>
+          <th>严重程度</th>
+          <th>处理状态</th>
+        </tr>
+        <tr>
+          <td>2024-12-28</td>
+          <td>来料异常</td>
+          <td>某批次轴承尺寸偏差</td>
+          <td>一般</td>
+          <td>已处理</td>
+        </tr>
+        <tr>
+          <td>2024-12-25</td>
+          <td>过程异常</td>
+          <td>焊接不良率上升</td>
+          <td>严重</td>
+          <td>处理中</td>
+        </tr>
+        <tr>
+          <td>2024-12-22</td>
+          <td>客户投诉</td>
+          <td>产品外壳划伤</td>
+          <td>一般</td>
+          <td>已关闭</td>
+        </tr>
+        <tr>
+          <td>2024-12-20</td>
+          <td>来料异常</td>
+          <td>PCB板氧化</td>
+          <td>严重</td>
+          <td>已处理</td>
+        </tr>
+        <tr>
+          <td>2024-12-18</td>
+          <td>过程异常</td>
+          <td>螺丝松动</td>
+          <td>一般</td>
+          <td>已关闭</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

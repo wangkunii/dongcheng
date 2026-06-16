@@ -1,0 +1,15 @@
+node_modules
+.codebuddy
+*.ps1
+*.py
+DEPLOYMENT-GUIDE.md
+dongcheng-digital/lims/node_modules
+dongcheng-digital/lims/src
+dongcheng-digital/lims/public
+dongcheng-digital/lims/package.json
+dongcheng-digital/lims/vite.config.ts
+dongcheng-digital/lims/tsconfig*.json
+dongcheng-digital/lims/index.html
+dongcheng-digital/lims/auto-imports.d.ts
+dongcheng-digital/lims/components.d.ts
+dongcheng-digital/lims/.env*

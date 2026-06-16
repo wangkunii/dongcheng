@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研发技术学院 - 东成大学</title>
+    <link rel="stylesheet" href="../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #00acc1 0%, #00838f 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .course-card {
+            padding: 20px;
+            background: #f0fdfd;
+            border-radius: 8px;
+            border-left: 4px solid #00acc1;
+        }
+        .course-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">研发技术学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#academies">学院体系</a>
+                <a href="index.html" class="active">研发技术学院</a>
+                <a href="pages/ipd-process.html">IPD流程</a>
+                <a href="pages/triz-innovation.html">TRIZ创新</a>
+                <a href="pages/rd-project-management.html">项目管理</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">🔬 研发技术学院</h2>
+            <p>产品开发流程、技术创新、研发管理、知识产权保护等研发能力培养</p>
+        </div>
+    </section>
+
+    <section class="content-section" style="padding: 40px 0;">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 学院简介</h3>
+                <p>研发技术学院致力于培养研发人员的专业能力，从产品开发流程到技术创新，从研发管理到知识产权保护，全面提升研发团队的战斗力。</p>
+            </div>
+
+            <div class="section-content">
+                <h3>🎯 核心课程</h3>
+                <div class="course-list">
+                    <a href="pages/ipd-process.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">产品开发流程</div>
+                        <p>学习IPD集成产品开发流程，掌握从需求到上市的完整流程</p>
+                    </a>
+                    <a href="pages/triz-innovation.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">技术创新方法</div>
+                        <p>学习TRIZ等创新方法，提升技术创新能力</p>
+                    </a>
+                    <a href="pages/rd-project-management.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">研发项目管理</div>
+                        <p>掌握研发项目的计划、执行和控制方法</p>
+                    </a>
+                    <a href="pages/ip-protection.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">知识产权保护</div>
+                        <p>学习专利申请、商标保护、商业秘密保护等知识</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>💡 研发工具</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
+                    <a href="pages/design-tools.html" style="padding: 16px; background: #e0f7fa; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>🛠️ 设计工具</strong>
+                        <p>CAD/CAE/CAM等设计软件应用</p>
+                    </a>
+                    <a href="pages/simulation-tools.html" style="padding: 16px; background: #e0f7fa; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>🔧 仿真工具</strong>
+                        <p>有限元分析、流体仿真、可靠性分析</p>
+                    </a>
+                    <a href="pages/project-mgmt-tools.html" style="padding: 16px; background: #e0f7fa; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>📊 项目管理工具</strong>
+                        <p>JIRA、Confluence、Git等工具使用</p>
+                    </a>
+                    <a href="pages/doe-methods.html" style="padding: 16px; background: #e0f7fa; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>🧪 实验设计</strong>
+                        <p>DOE实验设计方法与应用</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 研发技术学院</h4>
+                    <p>技术创新驱动未来</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

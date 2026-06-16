@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环保测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #00b894; }
+        .content-box h3 { color: #00b894; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .content-box table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-box th { background: #00b894; color: white; padding: 10px; text-align: left; }
+        .content-box td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+        .environmental-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .environmental-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #00b894; }
+        .environmental-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .environmental-card p { font-size: 14px; color: #666; }
+        .environmental-card a { color: #00b894; text-decoration: none; }
+        .environmental-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8faf5; color: #00b894; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 环保测试</h1>
+        <p>全球环保法规与测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 环保测试概述</h2>
+        <p><strong>环保测试</strong>涵盖全球主要环保法规要求，包括欧盟RoHS/REACH、中国RoHS、美国加州65号提案等，确保产品符合环保要求。环保测试是产品进入国际市场的必备环节。</p>
+        <h3>引用标准（最新版本）</h3>
+        <table>
+            <tr><th>标准号</th><th>标准名称</th><th>适用范围</th></tr>
+            <tr><td>GB/T 26572-2011</td><td>电子电气产品中限用物质的限量要求</td><td>有害物质限量</td></tr>
+            <tr><td>SJ/T 11364-2014</td><td>电子电气产品有害物质限制使用标识要求</td><td>标识要求</td></tr>
+            <tr><td>IEC 62321系列</td><td>电子电气产品中限用物质的测定</td><td>测试方法</td></tr>
+            <tr><td>REACH (EC) 1907/2006</td><td>化学品注册、评估、授权和限制法规</td><td>化学品管控</td></tr>
+        </table>
+        <h3>主要法规分类</h3>
+        <ul>
+            <li><span class="tag">欧盟</span> RoHS、REACH、WEEE</li>
+            <li><span class="tag">中国</span> 中国RoHS、GB/T 26572</li>
+            <li><span class="tag">美国</span> 加州65号提案</li>
+            <li><span class="tag">管理体系</span> ISO 14001、QC 080000</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> 测试方法</h2>
+        <h3>常用检测方法</h3>
+        <ul>
+            <li><strong>XRF荧光光谱法：</strong>快速筛查铅、汞、镉、铬等重金属，非破坏性测试，适合初步筛选，检出限10-50ppm</li>
+            <li><strong>ICP-OES：</strong>电感耦合等离子体发射光谱法，精确测定重金属含量，检出限0.01-1ppm</li>
+            <li><strong>ICP-MS：</strong>电感耦合等离子体质谱法，超痕量重金属分析，检出限0.001-0.1ppm</li>
+            <li><strong>GC-MS：</strong>气相色谱-质谱联用，检测邻苯二甲酸酯、阻燃剂等有机化合物</li>
+            <li><strong>离子色谱法：</strong>测定六价铬等阴离子，检出限ppb级</li>
+            <li><strong>UV-Vis分光光度法：</strong>测定六价铬含量，波长范围190-900nm</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> 测试仪器</h2>
+        <table>
+            <tr><th>仪器名称</th><th>用途</th><th>关键参数</th><th>推荐厂家及型号</th><th>参考价格</th></tr>
+            <tr><td>XRF分析仪</td><td>快速筛查重金属</td><td>检出限：10-50ppm</td><td>Thermo Scientific Niton XL3t<br/>岛津EDX-LE Plus<br/>天瑞EDX1800B</td><td>30-80万元</td></tr>
+            <tr><td>ICP-OES</td><td>重金属定量分析</td><td>检出限：0.01-1ppm</td><td>Agilent 5110 ICP-OES<br/>PerkinElmer Optima 8300<br/>岛津ICPE-9800</td><td>80-150万元</td></tr>
+            <tr><td>ICP-MS</td><td>超痕量重金属分析</td><td>检出限：0.001-0.1ppm</td><td>Agilent 7900 ICP-MS<br/>Thermo iCAP Qc<br/>岛津ICPMS-2030</td><td>150-300万元</td></tr>
+            <tr><td>GC-MS</td><td>有机物分析</td><td>单位质量分辨</td><td>Agilent 7890B-5977B<br/>Shimadzu GCMS-QP2020<br/>PerkinElmer Clarus 680</td><td>60-120万元</td></tr>
+            <tr><td>离子色谱仪</td><td>阴离子分析</td><td>检出限：ppb级</td><td>Dionex ICS-6000<br/>Metrohm 883 Basic IC<br/>Shimadzu HIC-SP</td><td>40-80万元</td></tr>
+            <tr><td>UV-Vis分光光度计</td><td>六价铬测定</td><td>波长范围：190-900nm</td><td>Agilent Cary 60<br/>Shimadzu UV-2700<br/>PerkinElmer Lambda 365</td><td>10-30万元</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试步骤</h2>
+        <h3>通用测试流程</h3>
+        <ol>
+            <li><strong>样品准备：</strong>按照标准要求拆分产品，选取代表性部件</li>
+            <li><strong>初步筛查：</strong>使用XRF进行快速筛查，识别高风险部件</li>
+            <li><strong>样品消解：</strong>对高风险部件进行酸消解处理</li>
+            <li><strong>仪器分析：</strong>使用ICP-OES/ICP-MS等仪器进行定量分析</li>
+            <li><strong>有机物测试：</strong>对塑料部件进行溶剂萃取，GC-MS分析</li>
+            <li><strong>数据处理：</strong>计算各物质含量，与限值比较</li>
+            <li><strong>报告编制：</strong>出具检测报告，注明测试方法和结果</li>
+        </ol>
+        <h3>测试注意事项</h3>
+        <ul>
+            <li>样品需具有代表性，覆盖所有材料类型</li>
+            <li>严格按照标准方法进行测试</li>
+            <li>使用标准物质进行校准</li>
+            <li>测试环境需符合实验室要求</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🇪🇺</span> 欧盟环保法规</h2>
+        <div class="environmental-grid">
+            <div class="environmental-card">
+                <h4>🛡️ RoHS指令</h4>
+                <p>限制电气电子产品中有害物质的使用。包含申请条件、豁免条件、认证步骤。</p>
+                <a href="rohs.html">查看详情 →</a>
+            </div>
+            <div class="environmental-card">
+                <h4>📋 REACH法规</h4>
+                <p>欧盟化学品注册、评估、授权和限制法规。包含SVHC检测要求。</p>
+                <a href="reach.html">查看详情 →</a>
+            </div>
+            <div class="environmental-card">
+                <h4>♻️ WEEE指令</h4>
+                <p>废弃电气电子设备回收指令。包含回收目标和生产者责任。</p>
+                <a href="weee.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🇨🇳</span> 中国环保法规</h2>
+        <div class="environmental-grid">
+            <div class="environmental-card">
+                <h4>🇨🇳 中国RoHS</h4>
+                <p>中国电子信息产品污染控制管理办法。</p>
+                <a href="china-rohs.html">查看详情 →</a>
+            </div>
+            <div class="environmental-card">
+                <h4>📊 GB/T 26572</h4>
+                <p>电子电气产品中限用物质的限量要求。</p>
+                <a href="gb-26572.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🇺🇸</span> 美国环保法规</h2>
+        <div class="environmental-grid">
+            <div class="environmental-card">
+                <h4>⚠️ 加州65号提案</h4>
+                <p>加州关于化学品暴露的警告要求。</p>
+                <a href="prop65.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 管理体系</h2>
+        <div class="environmental-grid">
+            <div class="environmental-card">
+                <h4>🌍 ISO 14001</h4>
+                <p>环境管理体系标准。</p>
+                <a href="iso14001.html">查看详情 →</a>
+            </div>
+            <div class="environmental-card">
+                <h4>🔄 QC 080000</h4>
+                <p>有害物质过程管理体系。</p>
+                <a href="qc080000.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

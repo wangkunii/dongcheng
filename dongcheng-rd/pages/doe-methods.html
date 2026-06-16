@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOE实验设计 - 研发技术学院 - 东成大学</title>
+    <link rel="stylesheet" href="../../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #00acc1 0%, #00838f 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .content-section {
+            padding: 40px 0;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .method-card {
+            padding: 20px;
+            background: #f0fdfd;
+            border-radius: 8px;
+            border-left: 4px solid #00acc1;
+        }
+        .method-card h4 {
+            color: #00838f;
+            margin-bottom: 8px;
+        }
+        .highlight-box {
+            background: #e0f7fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #00acc1;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">研发技术学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../../index.html#academies">学院体系</a>
+                <a href="index.html">研发技术学院</a>
+                <a href="doe-methods.html" class="active">实验设计</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="padding: 16px 0 0 0;">
+        <div class="container">
+            <a href="../../index.html" style="color: #00acc1; text-decoration: none;">首页</a> &gt; 
+            <a href="index.html" style="color: #00acc1; text-decoration: none;">研发技术学院</a> &gt; 
+            <span>实验设计</span>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">🧪 DOE实验设计</h2>
+            <p>运用科学的实验设计方法，高效优化产品参数</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 什么是DOE？</h3>
+                <p>DOE（Design of Experiments，实验设计）是一种系统化的实验方法，通过合理安排实验方案，用最少的实验次数获得最多的信息，从而高效地进行参数优化和问题分析。</p>
+                
+                <div class="highlight-box">
+                    <strong>核心价值：</strong> 传统的"试错法"可能需要几十次甚至上百次实验，而DOE可能只需要几次或十几次实验就能找到最优方案。
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🎯 DOE的基本术语</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                    <thead>
+                        <tr style="background: #00acc1; color: #fff;">
+                            <th style="padding: 12px; text-align: left;">术语</th>
+                            <th style="padding: 12px; text-align: left;">说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>因子（Factor）</strong></td>
+                            <td style="padding: 12px;">实验中需要研究的变量，如温度、压力、转速等</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>水平（Level）</strong></td>
+                            <td style="padding: 12px;">每个因子取的不同数值，如高温/低温、高压/低压</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>响应（Response）</strong></td>
+                            <td style="padding: 12px;">实验要考察的指标，如扭矩、寿命、效率等</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>主效应</strong></td>
+                            <td style="padding: 12px;">单个因子对响应的影响</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>交互效应</strong></td>
+                            <td style="padding: 12px;">多个因子共同对响应的影响</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-content">
+                <h3>🔬 常用DOE方法</h3>
+                <div class="method-grid">
+                    <div class="method-card">
+                        <h4>全因子实验</h4>
+                        <p>所有因子的所有水平组合都进行实验，信息最全但实验次数多。</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>部分因子实验</h4>
+                        <p>只选择部分因子组合进行实验，适合筛选关键因子。</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>响应曲面法（RSM）</h4>
+                        <p>用于寻找最优参数组合，建立响应与因子的数学模型。</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>田口方法</h4>
+                        <p>注重稳健性设计，使产品对噪声因素不敏感。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🔧 电动工具中的DOE应用</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                    <thead>
+                        <tr style="background: #00acc1; color: #fff;">
+                            <th style="padding: 12px; text-align: left;">应用场景</th>
+                            <th style="padding: 12px; text-align: left;">因子</th>
+                            <th style="padding: 12px; text-align: left;">响应</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>电机效率优化</strong></td>
+                            <td style="padding: 12px;">绕组匝数、磁铁牌号、气隙长度</td>
+                            <td style="padding: 12px;">效率、扭矩、温升</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>齿轮寿命优化</strong></td>
+                            <td style="padding: 12px;">材料、热处理、润滑方式</td>
+                            <td style="padding: 12px;">疲劳寿命、噪音</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>电池续航优化</strong></td>
+                            <td style="padding: 12px;">电池容量、放电电流、工作模式</td>
+                            <td style="padding: 12px;">续航时间、温升</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>充电器效率优化</strong></td>
+                            <td style="padding: 12px;">开关频率、变压器参数、控制策略</td>
+                            <td style="padding: 12px;">效率、体积、成本</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-content">
+                <h3>📋 DOE实施步骤</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <ol>
+                        <li><strong>明确目标：</strong> 确定要优化的响应变量</li>
+                        <li><strong>选择因子：</strong> 识别可能影响响应的关键因子</li>
+                        <li><strong>确定水平：</strong> 为每个因子选择合适水平</li>
+                        <li><strong>选择DOE类型：</strong> 根据目标选择合适的实验设计方法</li>
+                        <li><strong>制定实验方案：</strong> 确定实验顺序和重复次数</li>
+                        <li><strong>执行实验：</strong> 严格按照方案进行实验，记录数据</li>
+                        <li><strong>数据分析：</strong> 使用统计软件分析实验结果</li>
+                        <li><strong>验证优化：</strong> 验证最优参数的实际效果</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>✅ DOE实施要点</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <ul>
+                        <li>✅ <strong>随机化：</strong> 实验顺序要随机，避免系统误差</li>
+                        <li>✅ <strong>重复性：</strong> 每个实验条件至少重复2-3次</li>
+                        <li>✅ <strong>区组化：</strong> 控制已知的噪声因素</li>
+                        <li>✅ <strong>残差分析：</strong> 检查模型假设是否成立</li>
+                        <li>✅ <strong>确认实验：</strong> 验证最优参数的实际效果</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 研发技术学院</h4>
+                    <p>技术创新驱动未来</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

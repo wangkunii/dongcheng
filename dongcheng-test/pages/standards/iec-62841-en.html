@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 62841-1 Electric Motor-Operated Tools Safety - Knowledge Base</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #11998e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #11998e; color: white; }
+        .standard-header { border-bottom: 3px solid #11998e; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #11998e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #11998e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #11998e; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #38ef7d; color: #1a1a1a; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #11998e; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #11998e; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #11998e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #0e7d73; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #11998e; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .toc-list a:hover { background: rgba(17, 153, 142, 0.1); }
+        .highlight-box { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 24px; }
+        .highlight-box h4 { margin-bottom: 8px; }
+        .highlight-box p { opacity: 0.95; }
+        .lang-badge { display: inline-block; padding: 4px 12px; background: #11998e; color: white; border-radius: 20px; font-size: 12px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 62841-1:2014+A1:2025 <span class="lang-badge">English Version</span></div>
+            <h1 class="standard-title">Electric Motor-Operated Hand-Held, Transportable Tools and Lawn and Garden Machinery - Safety - Part 1: General Requirements</h1>
+            <div class="standard-meta">
+                <span>📅 Publication Date: 2014-05-08</span>
+                <span>🔄 Amendment 1: 2025-03</span>
+                <span>🌍 Standard Type: International Standard</span>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>🚀 Important Update</h4>
+            <p>IEC 62841-1:2014+A1:2025 is the latest international standard for electric motor-operated tools, replacing the old IEC 60745 series. This standard covers hand-held tools, transportable tools, and lawn and garden machinery with rated voltage not more than 250V for single-phase AC/DC and 480V for three-phase AC tools.</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. Scope</a></li>
+                <li><a href="#normative">2. Normative References</a></li>
+                <li><a href="#terms">3. Terms and Definitions</a></li>
+                <li><a href="#general">4. General Requirements</a></li>
+                <li><a href="#classification">5. Classification</a></li>
+                <li><a href="#protection">6. Protection Against Electric Shock</a></li>
+                <li><a href="#insulation">7. Insulation Requirements</a></li>
+                <li><a href="#temperature">8. Temperature Rise</a></li>
+                <li><a href="#battery">9. Battery Tools</a></li>
+                <li><a href="#emc">10. EMC Requirements</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> Scope</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">Application</span>
+                </div>
+                <p>IEC 62841-1 deals with the safety of electric motor-operated or magnetically driven:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Hand-held tools (IEC 62841-2)</li>
+                    <li>Transportable tools (IEC 62841-3)</li>
+                    <li>Lawn and garden machinery (IEC 62841-4)</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Voltage Limits:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Single-phase AC or DC: not more than 250V</li>
+                    <li>Three-phase AC: not more than 480V</li>
+                    <li>Rated input: not more than 3700W</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">Standard Structure</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Part</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-1</td>
+                        <td>General requirements</td>
+                        <td>Published (2014+A1:2025)</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-2 series</td>
+                        <td>Particular requirements for hand-held tools</td>
+                        <td>Published (various years)</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-3 series</td>
+                        <td>Particular requirements for transportable tools</td>
+                        <td>Published (various years)</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-4 series</td>
+                        <td>Particular requirements for lawn and garden machinery</td>
+                        <td>Published (various years)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="classification">
+            <h2><span class="section-num">02</span> Classification</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 5</span>
+                    <span class="clause-title">Protection Class Classification</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Tool Class</th>
+                        <th>Protection Method</th>
+                        <th>Earthing Required</th>
+                        <th>Application</th>
+                    </tr>
+                    <tr>
+                        <td>Class I</td>
+                        <td>Basic insulation + protective earthing</td>
+                        <td>Required</td>
+                        <td>Dry locations</td>
+                    </tr>
+                    <tr>
+                        <td>Class II</td>
+                        <td>Double or reinforced insulation</td>
+                        <td>Not required</td>
+                        <td>Humid environments, household use</td>
+                    </tr>
+                    <tr>
+                        <td>Class III</td>
+                        <td>Safety Extra-Low Voltage (SELV)</td>
+                        <td>Not required</td>
+                        <td>Extra hazardous locations</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">03</span> Protection Against Electric Shock</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 6</span>
+                    <span class="clause-title">Protection Against Access to Live Parts</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Steps:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Visual Inspection:</strong> Verify that live parts are not accessible</li>
+                        <li><strong>Test Finger Test:</strong> Use standard test finger (13mm round tip) to probe openings</li>
+                        <li><strong>Leakage Current Measurement:</strong> Measure leakage current under normal operation</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Limits:</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Test Condition</th>
+                        <th>Class I Equipment</th>
+                        <th>Class II Equipment</th>
+                    </tr>
+                    <tr>
+                        <td>Normal operation</td>
+                        <td>≤ 0.75 mA</td>
+                        <td>≤ 0.25 mA</td>
+                    </tr>
+                    <tr>
+                        <td>Single fault condition</td>
+                        <td>≤ 3.5 mA</td>
+                        <td>≤ 0.5 mA</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">04</span> Insulation Requirements</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 13</span>
+                    <span class="clause-title">Insulation Class</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Insulation Class</th>
+                        <th>Max Operating Temperature</th>
+                        <th>Dielectric Test Voltage</th>
+                    </tr>
+                    <tr>
+                        <td>Class A</td>
+                        <td>105°C</td>
+                        <td>1250V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class E</td>
+                        <td>120°C</td>
+                        <td>1500V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class B</td>
+                        <td>130°C</td>
+                        <td>1700V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class F</td>
+                        <td>155°C</td>
+                        <td>2000V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class H</td>
+                        <td>180°C</td>
+                        <td>2500V AC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">05</span> Temperature Rise Requirements</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 10</span>
+                    <span class="clause-title">Temperature Limits</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Component</th>
+                        <th>Limit (K)</th>
+                        <th>Measurement Method</th>
+                    </tr>
+                    <tr>
+                        <td>Windings (Class A)</td>
+                        <td>75 K</td>
+                        <td>Resistance method</td>
+                    </tr>
+                    <tr>
+                        <td>Handles (metal)</td>
+                        <td>30 K</td>
+                        <td>Thermocouple</td>
+                    </tr>
+                    <tr>
+                        <td>Enclosure (non-metallic)</td>
+                        <td>45 K</td>
+                        <td>Thermocouple</td>
+                    </tr>
+                    <tr>
+                        <td>Battery pack surface</td>
+                        <td>50 K</td>
+                        <td>Thermocouple</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="battery">
+            <h2><span class="section-num">06</span> Battery Tools (Annex K & L)</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Annex K</span>
+                    <span class="clause-title">Rechargeable Battery-Powered Tools</span>
+                </div>
+                <p>Requirements for rechargeable battery-powered motor-operated or magnetically driven tools and battery packs:</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">New Test Items:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>🔋 Overcharge Protection Test</h4>
+                        <p>Battery packs shall have overcharge protection to prevent fire and explosion</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>🔥 Thermal Runaway Test</h4>
+                        <p>Simulate thermal runaway scenarios to evaluate safety</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>💧 Water Resistance Test</h4>
+                        <p>Battery packs shall meet at least IPX4 water resistance rating</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>⚡ Short Circuit Protection Test</h4>
+                        <p>Short circuit protection shall cut off circuit within specified time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="emc">
+            <h2><span class="section-num">07</span> EMC Requirements</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 14</span>
+                    <span class="clause-title">Electromagnetic Compatibility</span>
+                </div>
+                <p>EMC requirements are integrated into this standard:</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Phenomenon</th>
+                        <th>Standard</th>
+                        <th>Application</th>
+                    </tr>
+                    <tr>
+                        <td>Emissions</td>
+                        <td>IEC 55014-1 / CISPR 14-1</td>
+                        <td>Radiated and conducted emissions</td>
+                    </tr>
+                    <tr>
+                        <td>Immunity</td>
+                        <td>IEC 61000-6 series</td>
+                        <td>ESD, RF, Surge, etc.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> Related Standards</h2>
+            <div class="related-standards">
+                <a href="iec-60335-en.html">IEC 60335-1 Household Appliances</a>
+                <a href="en-55014-en.html">EN 55014-1 EMC Emission</a>
+                <a href="iec-60745-en.html">IEC 60745 (Superseded)</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

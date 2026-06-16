@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甘特图模板 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="back-link">
+                <a href="templates.html">← 返回模板列表</a>
+            </div>
+            
+            <h2>📊 甘特图模板</h2>
+            
+            <div class="section-card">
+                <h3>模板简介</h3>
+                <p>甘特图是项目进度管理的重要工具，通过时间轴可视化展示任务的开始时间、结束时间和进度状态。</p>
+            </div>
+
+            <div class="section-card">
+                <h3>甘特图示例</h3>
+                <div class="gantt-chart">
+                    <table class="template-table">
+                        <thead>
+                            <tr>
+                                <th>任务名称</th>
+                                <th>负责人</th>
+                                <th>开始日期</th>
+                                <th>结束日期</th>
+                                <th>进度</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>需求分析</td>
+                                <td>张三</td>
+                                <td>2024-07-01</td>
+                                <td>2024-07-15</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span>100%</span>
+                                </td>
+                                <td class="status completed">已完成</td>
+                            </tr>
+                            <tr>
+                                <td>UI设计</td>
+                                <td>李四</td>
+                                <td>2024-07-10</td>
+                                <td>2024-07-25</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span>80%</span>
+                                </td>
+                                <td class="status in-progress">进行中</td>
+                            </tr>
+                            <tr>
+                                <td>前端开发</td>
+                                <td>王五</td>
+                                <td>2024-07-20</td>
+                                <td>2024-08-15</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                    <span>40%</span>
+                                </td>
+                                <td class="status in-progress">进行中</td>
+                            </tr>
+                            <tr>
+                                <td>后端开发</td>
+                                <td>赵六</td>
+                                <td>2024-07-20</td>
+                                <td>2024-08-20</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                    <span>30%</span>
+                                </td>
+                                <td class="status in-progress">进行中</td>
+                            </tr>
+                            <tr>
+                                <td>测试验收</td>
+                                <td>钱七</td>
+                                <td>2024-08-15</td>
+                                <td>2024-08-30</td>
+                                <td>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span>0%</span>
+                                </td>
+                                <td class="status pending">未开始</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h4>管理者学习平台</h4>
+                <p>系统化学习 · 场景化实践 · 持续化成长</p>
+            </div>
+            <div class="footer-meta">
+                <span>&copy; 2026 管理者学习平台</span>
+                <span>·</span>
+                <span>仅供学习交流使用</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能测试 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e67e22; }
+        .content-box h3 { color: #e67e22; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .test-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #e67e22; }
+        .test-item strong { color: #e67e22; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚙️ 功能测试</h1>
+        <p>机械强度 · 防护等级 · 耐久性能</p>
+    </header>
+    <a href="tests.html" class="back-link">← 返回测试库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 功能测试概述</h2>
+        <p><strong>功能测试</strong>评估电动工具的机械结构强度、防护能力和耐久性能，确保产品在正常使用和可预见的滥用条件下不发生机械故障或伤害用户。</p>
+        <h3>测试依据标准</h3>
+        <ul>
+            <li>IEC 60745-1《手持式电动工具安全 通用要求》</li>
+            <li>GB 3883.1《手持式电动工具的安全 通用要求》</li>
+            <li>IEC 60068《环境试验》系列标准</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💪</span> 机械强度测试</h2>
+        
+        <div class="test-item">
+            <strong>1. 机械结构强度测试</strong>
+            <p>评估产品外壳、结构件的机械强度。测试方法：使用规定力量对外壳施加压力或冲击。判定：外壳不开裂、不变形，可触及部件不触及带电部件。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>2. 冲击测试</strong>
+            <p>评估产品承受意外冲击的能力。测试条件：使用冲击锤从规定高度冲击外壳。判定：外壳不开裂，安全性能保持。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>3. 跌落测试</strong>
+            <p>模拟产品意外跌落情况。测试高度：1m（手持式工具）或0.5m（重量超过7kg的工具）。判定：产品不开裂、安全性能保持。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>4. 柔性外壳测试</strong>
+            <p>评估塑料外壳的强度。测试方法：使用规定直径的钢球对塑料外壳施加压力。判定：外壳不开裂、不塌陷。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 防护等级测试</h2>
+        
+        <div class="test-item">
+            <strong>5. 防止触及带电部件的防护</strong>
+            <p>使用标准试验指、试验针检验产品外壳的防护能力。判定：带电部件不可被触及。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>6. IP防护等级测试</strong>
+            <p>IP2X：防止大于12.5mm的固体异物进入（如手指）。IP3X：防止大于2.5mm的固体异物进入（如工具）。IP4X：防止大于1mm的固体异物进入（如导线）。IPX4：防溅水。IPX7：防短时浸水。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>7. 潮湿环境防护测试</strong>
+            <p>将产品置于潮湿箱中（相对湿度93%±3%，温度20-30℃）48小时。判定：绝缘性能符合要求，无漏电或击穿。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> 耐久性能测试</h2>
+        
+        <div class="test-item">
+            <strong>8. 开关操作寿命测试</strong>
+            <p>验证开关在规定次数操作后的功能完整性。测试次数：5000-30000次（根据产品类型和用途）。判定：开关功能正常，无粘连、接触不良。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>9. 电源线弯折测试</strong>
+            <p>评估电源线连接部位的耐久能力。测试方法：弯折角度±45°或±90°，弯折次数5000-10000次。判定：电源线无断裂、绝缘层无破损。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>10. 软线固定装置测试</strong>
+            <p>验证软线固定装置承受规定拉力的能力。测试拉力：30-100N（根据产品重量）。判定：软线固定装置无松动、损坏。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>11. 轴承耐久测试</strong>
+            <p>评估电机轴承的长期运行能力。测试时间：500-2000小时。判定：轴承无异常磨损、噪音、温度正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>12. 碳刷磨损测试</strong>
+            <p>评估碳刷在规定工作时长后的磨损情况。判定：碳刷剩余长度≥原长度的50%，碳刷接触面正常。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔩</span> 结构安全测试</h2>
+        
+        <div class="test-item">
+            <strong>13. 螺钉连接检查</strong>
+            <p>检查关键螺钉连接是否可靠，防松措施是否得当。判定：螺钉无松动、脱落。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>14. 内部布线检查</strong>
+            <p>检查内部布线是否整齐、固定可靠、绝缘良好。判定：布线不松脱、不接触运动部件。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>15. 爬电距离和电气间隙检查</strong>
+            <p>测量带电部件与可触及部件之间的爬电距离和电气间隙。判定：爬电距离和电气间隙满足标准要求。</p>
+        </div>
+    </div>
+</body>
+</html>

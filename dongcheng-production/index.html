@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生产管理体系 - 精益求精，追求卓越</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .header {
+            background: rgba(255,255,255,0.95);
+            padding: 50px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .header h1 { color: #1b5e20; font-size: 2.5em; margin-bottom: 15px; border-bottom: 4px solid #43a047; display: inline-block; padding-bottom: 15px; }
+        .header p { color: #666; font-size: 1.1em; }
+
+        .section-group {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #43a047;
+        }
+        .section-icon { font-size: 1.8em; margin-right: 12px; }
+        .section-title { color: #1b5e20; font-size: 1.5em; font-weight: bold; }
+        .section-desc { color: #666; font-size: 0.95em; margin-left: 10px; }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+        .module-card {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2e7d32;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .module-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .module-icon { font-size: 2.2em; margin-bottom: 10px; }
+        .module-title { color: #1b5e20; font-size: 1.2em; font-weight: bold; margin-bottom: 8px; }
+        .module-desc { color: #666; font-size: 0.88em; line-height: 1.6; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #ff9800;
+        }
+        .concept-title { color: #e65100; font-size: 1.1em; font-weight: bold; margin-bottom: 12px; }
+        .concept-content ul { margin-left: 20px; }
+        .concept-content li { color: #555; margin-bottom: 6px; font-size: 0.9em; }
+
+        footer { text-align: center; color: white; padding: 30px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏭 生产管理体系</h1>
+            <p>精益生产 | 智能智造 | 持续改善 | 追求卓越</p>
+        </header>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">🎯</span>
+                <span class="section-title">生产战略</span>
+                <span class="section-desc">—— 建立生产方向与战略目标</span>
+            </div>
+            
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='production-strategy/lean.html'">
+                    <div class="module-icon">📚</div>
+                    <div class="module-title">精益生产</div>
+                    <div class="module-desc">精益屋体系、七大浪费、准时化生产、自働化、持续改善</div>
+                </div>
+                <div class="module-card" onclick="location.href='production-strategy/jit.html'">
+                    <div class="module-icon">⏰</div>
+                    <div class="module-title">准时生产JIT</div>
+                    <div class="module-desc">拉动式生产、看板系统、零库存、快速响应市场需求</div>
+                </div>
+                <div class="module-card" onclick="location.href='production-strategy/rouxing.html'">
+                    <div class="module-icon">🔄</div>
+                    <div class="module-title">柔性制造</div>
+                    <div class="module-desc">多品种小批量、快速换模SMED、单元生产、混流生产</div>
+                </div>
+                <div class="module-card" onclick="location.href='production-strategy/zhineng.html'">
+                    <div class="module-icon">🤖</div>
+                    <div class="module-title">智能制造</div>
+                    <div class="module-desc">工业4.0、物联网、大数据分析、数字孪生、智能工厂</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">💡</span>
+                <span class="section-title">核心理念</span>
+                <span class="section-desc">—— 生产管理的基础思想与方法</span>
+            </div>
+            
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-title">🏆 七大目标</div>
+                    <div class="concept-content">
+                        <ul>
+                            <li><strong>最佳品质</strong> - 零缺陷追求</li>
+                            <li><strong>最低成本</strong> - 消除浪费</li>
+                            <li><strong>最短交期</strong> - 准时交付</li>
+                            <li><strong>最佳安全</strong> - 零事故</li>
+                            <li><strong>最高士气</strong> - 全员参与</li>
+                            <li><strong>最大效率</strong> - 产能最大化</li>
+                            <li><strong>最优服务</strong> - 客户满意</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title">🚫 七大浪费</div>
+                    <div class="concept-content">
+                        <ul>
+                            <li><strong>过量生产</strong> - 生产多于需求</li>
+                            <li><strong>等待</strong> - 空闲等待上工序</li>
+                            <li><strong>搬运</strong> - 不必要的移动</li>
+                            <li><strong>库存</strong> - 过多的在制品</li>
+                            <li><strong>动作</strong> - 不必要的操作</li>
+                            <li><strong>加工</strong> - 超过需求的加工</li>
+                            <li><strong>不良</strong> - 缺陷产品返工</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title">🔄 PDCA循环</div>
+                    <div class="concept-content">
+                        <ul>
+                            <li><strong>Plan(计划)</strong> - 设定目标与方案</li>
+                            <li><strong>Do(执行)</strong> - 实施计划</li>
+                            <li><strong>Check(检查)</strong> - 评估效果</li>
+                            <li><strong>Act(行动)</strong> - 标准化与改进</li>
+                        </ul>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9em;">持续改进的基础方法，循环往复，螺旋上升</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">📋</span>
+                <span class="section-title">日常管理</span>
+                <span class="section-desc">—— 生产运营的核心环节</span>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='planning-scheduling/index.html'">
+                    <div class="module-icon">📅</div>
+                    <div class="module-title">计划与排程</div>
+                    <div class="module-desc">MPS主生产计划、MRP物料需求、产能规划、APS高级排程</div>
+                </div>
+                <div class="module-card" onclick="location.href='process-management/index.html'">
+                    <div class="module-icon">⚙️</div>
+                    <div class="module-title">过程管理</div>
+                    <div class="module-desc">标准作业SOP、工艺路线优化、节拍平衡、SMED快速换模</div>
+                </div>
+                <div class="module-card" onclick="location.href='equipment-management/index.html'">
+                    <div class="module-icon">🔧</div>
+                    <div class="module-title">设备管理</div>
+                    <div class="module-desc">TPM全员维保、OEE效率分析、预防性维护、设备点检</div>
+                </div>
+                <div class="module-card" onclick="location.href='material-management/index.html'">
+                    <div class="module-icon">📦</div>
+                    <div class="module-title">物料管理</div>
+                    <div class="module-desc">库存控制、ABC分类、安全库存、看板拉动、物料配送</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">🔒</span>
+                <span class="section-title">质量安全</span>
+                <span class="section-desc">—— 保障产品质量与人员安全</span>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='quality-control/index.html'">
+                    <div class="module-icon">✅</div>
+                    <div class="module-title">质量控制</div>
+                    <div class="module-desc">首件检验、过程巡检、不良品管理、防错技术、SPC分析</div>
+                </div>
+                <div class="module-card" onclick="location.href='safety-environment/index.html'">
+                    <div class="module-icon">🛡️</div>
+                    <div class="module-title">安全与环境</div>
+                    <div class="module-desc">安全生产责任制、危险源辨识、5S目视化、EHS体系</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">📊</span>
+                <span class="section-title">绩效成本</span>
+                <span class="section-desc">—— 衡量运营成果与成本控制</span>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='performance-kpi/index.html'">
+                    <div class="module-icon">📊</div>
+                    <div class="module-title">绩效指标</div>
+                    <div class="module-desc">生产KPI体系、OEE设备效率、人均产出、交付达成率</div>
+                </div>
+                <div class="module-card" onclick="location.href='cost-management/index.html'">
+                    <div class="module-icon">💰</div>
+                    <div class="module-title">成本管理</div>
+                    <div class="module-desc">标准成本、七大浪费、降本增效、价值工程VE</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">🔧</span>
+                <span class="section-title">工具方法</span>
+                <span class="section-desc">—— 持续改进的方法与工具</span>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='digital-tools/index.html'">
+                    <div class="module-icon">💻</div>
+                    <div class="module-title">数字化工具</div>
+                    <div class="module-desc">MES系统、WMS仓储、APS排程、SCADA数据采集</div>
+                </div>
+                <div class="module-card" onclick="location.href='improvement-tools/index.html'">
+                    <div class="module-icon">🔄</div>
+                    <div class="module-title">改善工具</div>
+                    <div class="module-desc">IE工业工程、动作分析、VSM价值流、持续改善Kaizen</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-group">
+            <div class="section-header">
+                <span class="section-icon">🚀</span>
+                <span class="section-title">创新迭代</span>
+                <span class="section-desc">—— 前沿生产理念与创新方法</span>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card" onclick="location.href='innovation/index.html'">
+                    <div class="module-icon">🚀</div>
+                    <div class="module-title">创新迭代</div>
+                    <div class="module-desc">敏捷制造、大规模定制、模块化制造、闭环供应链</div>
+                </div>
+                <div class="module-card" onclick="location.href='innovation/agile/index.html'">
+                    <div class="module-icon">⚡</div>
+                    <div class="module-title">敏捷制造</div>
+                    <div class="module-desc">敏捷思维、快速响应、迭代开发、精益敏捷结合</div>
+                </div>
+                <div class="module-card" onclick="location.href='innovation/mass-customization.html'">
+                    <div class="module-icon">🔧</div>
+                    <div class="module-title">大规模定制</div>
+                    <div class="module-desc">个性化定制+规模经济、模块化设计、延迟差异化</div>
+                </div>
+                <div class="module-card" onclick="location.href='innovation/modular.html'">
+                    <div class="module-icon">🧩</div>
+                    <div class="module-title">模块化制造</div>
+                    <div class="module-desc">产品模块化、即插即用、快速组合创新</div>
+                </div>
+                <div class="module-card" onclick="location.href='innovation/closed-loop.html'">
+                    <div class="module-icon">🔄</div>
+                    <div class="module-title">闭环供应链</div>
+                    <div class="module-desc">循环经济、产品回收、资源再利用、绿色制造</div>
+                </div>
+                <div class="module-card" onclick="location.href='innovation/cloud.html'">
+                    <div class="module-icon">☁️</div>
+                    <div class="module-title">云制造</div>
+                    <div class="module-desc">分布式制造、资源共享、按需生产、网络化协同</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>生产管理体系 | 精益生产 · 智能智造 · 持续改善</p>
+        </footer>
+    </div>
+</body>
+</html>

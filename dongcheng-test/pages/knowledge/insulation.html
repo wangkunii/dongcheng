@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绝缘等级详解 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #667eea; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #667eea; color: white; }
+        .knowledge-header { border-bottom: 3px solid #667eea; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #667eea; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #667eea; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #764ba2; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #667eea; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #667eea; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #764ba2; transform: translateY(-2px); }
+        .info-box { background: #e7f3ff; border: 1px solid #2196F3; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .info-box h4 { color: #1976D2; margin-bottom: 8px; }
+        .info-box p { color: #333; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">绝缘等级详解</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：GB 3883.1 / IEC 60745-1 第3章</span>
+                <span>🏷️ 分类：防电击保护</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 20px;">
+                绝缘等级是电动工具安全分类的基础，决定了工具的电击防护方式和使用场景。正确理解和选用绝缘等级对于确保工具安全使用至关重要。绝缘等级主要分为Class I（I类）、Class II（II类）和Class III（III类）三大类。
+            </p>
+        </div>
+
+        <div class="section" id="class1">
+            <h2><span class="section-num">02</span> Class I（I类）工具</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">定义</span>
+                    <span class="clause-title">基本绝缘 + 接地保护</span>
+                </div>
+                <p>Class I工具依靠基本绝缘和接地保护来确保安全。当基本绝缘失效时，接地系统会将漏电流引导至大地，防止人体触电。</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">结构特点：</h4>
+                <ul style="margin-left: 20px; color: #555; line-height: 1.8;">
+                    <li>带电部件与外壳之间有基本绝缘</li>
+                    <li>外壳应与接地端子连接</li>
+                    <li>电源线通常为三芯线（含接地线）</li>
+                    <li>插头必须为三脚插头（带接地插销）</li>
+                </ul>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">安全原理：</h4>
+                <div class="info-box">
+                    <h4>💡 工作原理</h4>
+                    <p>当基本绝缘损坏时，带电部件与外壳之间的绝缘被击穿，外壳会带电。此时接地系统形成故障电流回路，使得电路保护装置（如漏电保护器或过流保护）在极短时间内切断电源，保护人体安全。</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（依据GB 3883.1）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>测试项目</th>
+                        <th>要求</th>
+                        <th>测试条款</th>
+                    </tr>
+                    <tr>
+                        <td>接地连续性</td>
+                        <td>≤ 0.1Ω（冷态）</td>
+                        <td>第6章</td>
+                    </tr>
+                    <tr>
+                        <td>接地端子夹紧力</td>
+                        <td>应有足够的夹紧力防止意外松动</td>
+                        <td>第6章</td>
+                    </tr>
+                    <tr>
+                        <td>绝缘电阻</td>
+                        <td>≥ 2MΩ（基本绝缘）</td>
+                        <td>第13章</td>
+                    </tr>
+                    <tr>
+                        <td>耐压试验</td>
+                        <td>1250VAC（基本绝缘）</td>
+                        <td>第14章</td>
+                    </tr>
+                    <tr>
+                        <td>泄漏电流</td>
+                        <td>≤ 0.75mA（交流）</td>
+                        <td>第8章</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="class2">
+            <h2><span class="section-num">03</span> Class II（II类）工具</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">定义</span>
+                    <span class="clause-title">双重绝缘或加强绝缘</span>
+                </div>
+                <p>Class II工具依靠双重绝缘或加强绝缘来提供电击防护，不依赖接地保护。这类工具在设计上不需要接地，也称为"绝缘型"工具。</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">结构特点：</h4>
+                <ul style="margin-left: 20px; color: #555; line-height: 1.8;">
+                    <li>带电部件与外壳之间有双重绝缘或加强绝缘</li>
+                    <li>不需要接地保护</li>
+                    <li>电源线通常为两芯线</li>
+                    <li>插头为两脚插头</li>
+                    <li>外壳通常有"回"字标志（双重绝缘标志）</li>
+                </ul>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">双重绝缘结构：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>基本绝缘（Basic Insulation）：</strong>第一层绝缘，防止带电部件与中间金属部件接触</li>
+                        <li><strong>附加绝缘（Supplementary Insulation）：</strong>第二层绝缘，作为基本绝缘失效时的保护</li>
+                        <li><strong>保护阻抗（ Protective Impedance）：</strong>可选，用于限制泄漏电流</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（依据GB 3883.1）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>测试项目</th>
+                        <th>要求</th>
+                        <th>测试条款</th>
+                    </tr>
+                    <tr>
+                        <td>绝缘电阻</td>
+                        <td>≥ 5MΩ（双重绝缘）</td>
+                        <td>第13章</td>
+                    </tr>
+                    <tr>
+                        <td>耐压试验</td>
+                        <td>2500VAC（基本绝缘）+ 2500VAC（附加绝缘）或 3750VAC（加强绝缘）</td>
+                        <td>第14章</td>
+                    </tr>
+                    <tr>
+                        <td>泄漏电流</td>
+                        <td>≤ 0.25mA（交流）</td>
+                        <td>第8章</td>
+                    </tr>
+                    <tr>
+                        <td>外壳强度</td>
+                        <td>应能承受规定的机械冲击</td>
+                        <td>第17章</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ 注意事项</h4>
+                    <p>1. Class II工具不得有接地端子或接地装置<br>
+                    2. 绝缘材料应具有足够的机械强度和耐热性<br>
+                    3. 铭牌上应标注"回"字双重绝缘标志</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="class3">
+            <h2><span class="section-num">04</span> Class III（III类）工具</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">定义</span>
+                    <span class="clause-title">安全特低电压（SELV）</span>
+                </div>
+                <p>Class III工具依靠安全特低电压（SELV）供电来确保安全，工具内部不会产生高于安全特低电压的电压。</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">安全特低电压（SELV）要求：</h4>
+                <ul style="margin-left: 20px; color: #555; line-height: 1.8;">
+                    <li>额定电压：不超过50VAC或120VDC</li>
+                    <li>不得与高于SELV的电路连接</li>
+                    <li>不需要接地保护</li>
+                </ul>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>测试项目</th>
+                        <th>要求</th>
+                    </tr>
+                    <tr>
+                        <td>泄漏电流</td>
+                        <td>≤ 0.25mA（交流）</td>
+                    </tr>
+                    <tr>
+                        <td>绝缘电阻</td>
+                        <td>≥ 2MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>耐压试验</td>
+                        <td>500VAC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="test">
+            <h2><span class="section-num">05</span> 绝缘等级测试方法</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">测试一</span>
+                    <span class="clause-title">绝缘电阻测试</span>
+                </div>
+                <p><strong>依据标准：</strong>GB 3883.1-2014 第13条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>预处理：</strong>将工具在温度 20±2℃、相对湿度 93±3% 条件下放置48小时</li>
+                        <li><strong>测量电压：</strong>DC 500V（热态试验可用DC 250V）</li>
+                        <li><strong>测量位置：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>带电部件与外壳金属箔之间</li>
+                                <li>带电部件与II类工具的金属箔之间（加强绝缘）</li>
+                                <li>不同极性的带电部件之间</li>
+                            </ul>
+                        </li>
+                        <li><strong>测量时间：</strong>施加电压1分钟后读取</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘类型</th>
+                        <th>最小绝缘电阻</th>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘</td>
+                        <td>≥ 2MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>双重绝缘</td>
+                        <td>≥ 5MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘</td>
+                        <td>≥ 7MΩ</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">测试二</span>
+                    <span class="clause-title">耐压试验（电气强度）</span>
+                </div>
+                <p><strong>依据标准：</strong>GB 3883.1-2014 第14条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>预处理：</strong>在温度 20±5℃、相对湿度 93±3% 条件下放置48小时</li>
+                        <li><strong>升压方式：</strong>电压从零逐渐升高到规定值，升压时间5～10秒</li>
+                        <li><strong>保持时间：</strong>达到规定电压后保持60秒（或10秒快速试验）</li>
+                        <li><strong>判定：</strong>不应发生击穿或闪络</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（试验电压）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘类型</th>
+                        <th>额定电压≤150V</th>
+                        <th>额定电压>150V</th>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘</td>
+                        <td>1250VAC</td>
+                        <td>1250VAC</td>
+                    </tr>
+                    <tr>
+                        <td>双重绝缘</td>
+                        <td>2500VAC</td>
+                        <td>2500VAC</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘</td>
+                        <td>3750VAC</td>
+                        <td>3750VAC</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>兆欧表</h4>
+                        <p>输出电压：DC 250V/500V<br>测量范围：0.01MΩ～500MΩ<br>精度：1.0级</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>耐电压测试仪</h4>
+                        <p>输出电压：AC 0～5kV<br>变压器容量：≥0.5kVA<br>泄漏电流设定：5～100mA</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>恒温恒湿箱</h4>
+                        <p>温度：15～40℃<br>湿度：60%～98%RH</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="comparison">
+            <h2><span class="section-num">06</span> 绝缘等级对比</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>项目</th>
+                    <th>Class I</th>
+                    <th>Class II</th>
+                    <th>Class III</th>
+                </tr>
+                <tr>
+                    <td>防护方式</td>
+                    <td>基本绝缘+接地</td>
+                    <td>双重绝缘/加强绝缘</td>
+                    <td>安全特低电压</td>
+                </tr>
+                <tr>
+                    <td>接地要求</td>
+                    <td>必须接地</td>
+                    <td>不需要</td>
+                    <td>不需要</td>
+                </tr>
+                <tr>
+                    <td>电源线</td>
+                    <td>三芯线（含接地）</td>
+                    <td>两芯线</td>
+                    <td>两芯线</td>
+                </tr>
+                <tr>
+                    <td>插头</td>
+                    <td>三脚插头</td>
+                    <td>两脚插头</td>
+                    <td>两脚插头</td>
+                </tr>
+                <tr>
+                    <td>标志</td>
+                    <td>无特殊标志</td>
+                    <td>"回"字标志</td>
+                    <td>"III"标志</td>
+                </tr>
+                <tr>
+                    <td>绝缘电阻</td>
+                    <td>≥ 2MΩ</td>
+                    <td>≥ 5MΩ</td>
+                    <td>≥ 2MΩ</td>
+                </tr>
+                <tr>
+                    <td>耐压（基本）</td>
+                    <td>1250VAC</td>
+                    <td>1250VAC</td>
+                    <td>500VAC</td>
+                </tr>
+                <tr>
+                    <td>泄漏电流</td>
+                    <td>≤ 0.75mA</td>
+                    <td>≤ 0.25mA</td>
+                    <td>≤ 0.25mA</td>
+                </tr>
+                <tr>
+                    <td>典型应用</td>
+                    <td>大功率电动工具</td>
+                    <td>家用电动工具</td>
+                    <td>电池供电工具</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="pages/standards/gb-3883.html">GB 3883 电动工具安全</a>
+                <a href="pages/standards/iec-60745.html">IEC 60745 手持工具安全</a>
+                <a href="pages/knowledge/voltage-test.html">耐压测试详解</a>
+                <a href="pages/knowledge/leakage-current.html">泄漏电流测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

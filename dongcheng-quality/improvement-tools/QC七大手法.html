@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QC七大手法 - 华为质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2rem; margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        .nav-bar { background: rgba(255,255,255,0.1); padding: 12px 30px; }
+        .nav-bar a { color: white; text-decoration: none; margin-right: 25px; font-weight: 500; }
+        .nav-bar a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section-title { font-size: 1.5rem; color: #333; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 3px solid #667eea; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 50px; height: 3px; background: #764ba2; }
+        .            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .footer p { opacity: 0.8; }
+        .back-btn { display: inline-block; padding: 10px 25px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        .module-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .module-nav a { padding: 8px 16px; background: #f8f9fa; color: var(--color-primary); text-decoration: none; border-radius: 20px; font-size: 0.9rem; }
+        .module-nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+        .content-box h4 { color: #4a0080; margin-bottom: 15px; }
+        .content-box p { color: #555; line-height: 1.8; }
+        .content-box ul { list-style: none; padding-left: 0; }
+        .content-box li { padding: 8px 0; color: #555; border-bottom: 1px dotted #ddd; position: relative; padding-left: 20px; }
+        .content-box li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+        .content-box li:last-child { border-bottom: none; }
+        .tool-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
+        .tool-card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+        .tool-card .tool-desc { opacity: 0.9; font-size: 0.95rem; }
+        .tool-card .tool-use { margin-top: 12px; font-size: 0.9rem; opacity: 0.85; }
+        .table-box { overflow-x: auto; }
+        .content-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-table th, .content-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .content-table th { background: #667eea; color: white; }
+        .content-table tr:hover { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>QC七大手法</h1>
+        <p>Quality Control Seven Tools</p>
+    </div>
+    <div class="nav-bar">
+        <a href="../index.html">首页</a>
+        <a href="../improvement-tools/index.html">改善工具总览</a>
+        <a href="../quality-policy/index.html">质量方针</a>
+        <a href="../top-mechanism/index.html">高层机制</a>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="section">
+            <h2 class="section-title">概念定义</h2>
+            <div class="content-box">
+                <h4>什么是QC七大手法？</h4>
+                <p>QC七大手法是质量管理中最常用的七种基础工具，也被称为"旧七大工具"。它们是日本质量管理专家在20世纪50年代总结出来的一套简单实用的质量分析和改进工具，适用于解决日常质量问题。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">七大手法详解</h2>
+            
+            <div class="tool-card">
+                <h4>1. 检查表 (Check Sheet)</h4>
+                <p class="tool-desc">又称点检表，是一种用来收集和整理数据的表格工具，便于后续分析。</p>
+                <p class="tool-use"><strong>用途：</strong>数据收集、缺陷记录、现状调查</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>2. 分层法 (Stratification)</h4>
+                <p class="tool-desc">又称分类法，是将数据按不同类别进行分层，以便找出问题的根源。</p>
+                <p class="tool-use"><strong>用途：</strong>数据分类、问题定位、原因分析</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>3. 排列图 (Pareto Chart)</h4>
+                <p class="tool-desc">又称帕累托图，按频率从高到低排列问题，找出关键的少数问题。</p>
+                <p class="tool-use"><strong>用途：</strong>问题优先级排序、重点改善对象识别</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>4. 因果图 (Cause-Effect Diagram)</h4>
+                <p class="tool-desc">又称鱼骨图或石川图，用于分析问题与原因之间的关系。</p>
+                <p class="tool-use"><strong>用途：</strong>原因分析、问题追溯、团队讨论</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>5. 直方图 (Histogram)</h4>
+                <p class="tool-desc">用柱形图展示数据的分布情况，了解数据的集中趋势和离散程度。</p>
+                <p class="tool-use"><strong>用途：</strong>数据分布分析、过程能力评估</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>6. 控制图 (Control Chart)</h4>
+                <p class="tool-desc">又称管理图，用于监控过程是否处于稳定状态。</p>
+                <p class="tool-use"><strong>用途：</strong>过程监控、异常预警、质量控制</p>
+            </div>
+
+            <div class="tool-card">
+                <h4>7. 散布图 (Scatter Diagram)</h4>
+                <p class="tool-desc">用坐标图展示两个变量之间的相关关系。</p>
+                <p class="tool-use"><strong>用途：</strong>相关性分析、变量关系研究</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">应用流程</h2>
+            <div class="content-box">
+                <ol>
+                    <li><strong>收集数据：</strong>使用检查表收集相关数据</li>
+                    <li><strong>分类整理：</strong>使用分层法对数据进行分类</li>
+                    <li><strong>找出重点：</strong>使用排列图找出关键问题</li>
+                    <li><strong>分析原因：</strong>使用因果图分析问题原因</li>
+                    <li><strong>数据分布：</strong>使用直方图了解数据特征</li>
+                    <li><strong>监控过程：</strong>使用控制图监控过程稳定性</li>
+                    <li><strong>研究关系：</strong>使用散布图分析变量关系</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">新旧QC七大手法对比</h2>
+            <div class="table-box">
+                <table class="content-table">
+                    <tr>
+                        <th>类别</th>
+                        <th>特点</th>
+                        <th>适用场景</th>
+                    </tr>
+                    <tr>
+                        <td><strong>旧QC七大手法</strong></td>
+                        <td>以数据为主，注重定量分析</td>
+                        <td>日常质量控制、现场改善</td>
+                    </tr>
+                    <tr>
+                        <td><strong>新QC七大手法</strong></td>
+                        <td>以语言资料为主，注重定性分析</td>
+                        <td>复杂问题分析、方案策划</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">模块内导航</h2>
+            <div class="module-nav">
+                <a href="../improvement-tools/index.html">返回改善工具总览</a>
+                <a href="../improvement-tools/六西格玛.html">六西格玛</a>
+                <a href="../improvement-tools/DMAIC方法.html">DMAIC方法</a>
+                <a href="QCC小组.html">QCC小组</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>华为质量管理战略 | 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

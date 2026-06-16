@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应链质量策略总览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .content {
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #764ba2;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .module-card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .module-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .module-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>供应链质量策略</h1>
+            <p>构建高效、稳定、可持续的供应链质量管理体系</p>
+        </div>
+
+        <div class="nav">
+            <ul>
+                <li><a href="../index.html">← 返回首页</a></li>
+                <li><a href="index.html">总览</a></li>
+                <li><a href="供方CPK管控.html">供方CPK管控</a></li>
+                <li><a href="来料波动控制.html">来料波动控制</a></li>
+                <li><a href="DMAIC项目.html">DMAIC项目</a></li>
+                <li><a href="能力验证.html">能力验证</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <h2>核心模块总览</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #555; margin-bottom: 30px;">
+                供应链质量管理是企业质量体系的重要组成部分，通过系统化的方法对供应商、来料、过程和项目进行全面管控，
+                确保供应链的稳定性和可靠性，提升整体质量水平。
+            </p>
+
+            <div class="modules">
+                <div class="module-card" onclick="location.href='供方CPK管控.html'">
+                    <div class="icon">📊</div>
+                    <h3>供方CPK管控</h3>
+                    <p>通过供方审核、CPK要求设定、能力验证和改进要求，建立完善的供方过程能力管理体系，确保供应商持续稳定地提供高质量产品。</p>
+                </div>
+
+                <div class="module-card" onclick="location.href='来料波动控制.html'">
+                    <div class="icon">📈</div>
+                    <h3>来料波动控制</h3>
+                    <p>运用IQC检验、科学抽样方案、SPC统计过程控制和波动分析方法，有效控制来料质量波动，降低质量风险。</p>
+                </div>
+
+                <div class="module-card" onclick="location.href='DMAIC项目.html'">
+                    <div class="icon">🔄</div>
+                    <h3>供应链DMAIC项目</h3>
+                    <p>采用DMAIC方法论（定义、测量、分析、改进、控制），针对供货周期、质量问题、成本优化等典型问题开展持续改进项目。</p>
+                </div>
+
+                <div class="module-card" onclick="location.href='能力验证.html'">
+                    <div class="icon">✅</div>
+                    <h3>供方能力验证</h3>
+                    <p>通过验证方法、实验室比对、样品测试和资质认定，全面评估和验证供方的技术能力和质量保障水平。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 供应链质量策略管理系统</p>
+        </div>
+    </div>
+</body>
+</html>

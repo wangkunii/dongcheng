@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鱼骨图（因果图）· 根本原因分析工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .fish-tool-section .tool-detail h2 { font-size: 30px; }
+        .fish-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+        .fish-tool-section .sub-block { background-color: #ffffff; border: 1px solid #ebe6de; border-radius: 10px; padding: 24px 26px; margin: 18px 0 26px; }
+        .fish-tool-section .sub-block h3 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid #a87a5a; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; }
+        .fish-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .fish-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .fish-tool-section .sub-block li::before { display: none; }
+        .bone-group { background: linear-gradient(135deg, #f5ede5 0%, #ebe0d4 100%); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+        .bone-group h5 { font-size: 15.5px; color: #8a5a3a; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+        .bone-group ul { padding-left: 20px; }
+        .bone-group li { font-size: 13.5px; color: #5a4a3a; line-height: 1.8; }
+        .fishbone-demo { background-color: #fafaf7; border: 1px solid #d4cbc0; border-radius: 10px; padding: 20px; margin: 16px 0; font-family: monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; color: #5a4a3a; white-space: pre; }
+        .cause-table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 13px; }
+        .cause-table th, .cause-table td { border: 1px solid #d4cbc0; padding: 10px 12px; text-align: left; line-height: 1.7; vertical-align: top; }
+        .cause-table th { background-color: #ebe6de; color: #3a4a5e; font-weight: 700; }
+        .cause-table td.bone-label { background-color: #f5ede5; color: #8a5a3a; font-weight: 700; width: 15%; }
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+        .practice-box { background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%); border-radius: 10px; padding: 22px 26px; margin: 16px 0 10px; }
+        .practice-box h5 { font-size: 16px; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+        .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-tools a { display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #f5f2ed, #ebe6de); color: #3a4a5e; border-radius: 20px; font-size: 13.5px; text-decoration: none; border: 1px solid #d4cbc0; transition: all 0.3s; }
+        .related-tools a:hover { background: linear-gradient(135deg, #a87a5a, #8a5a3a); color: #fff; }
+        .mistake-card { background-color: #fafaf7; border: 1px solid #ebe6de; border-left: 4px solid #a87a5a; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+        .mistake-card h6 { font-size: 14px; color: #8a5a3a; font-weight: 700; margin-bottom: 6px; }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header"><div class="container site-header-inner"><div class="brand"><div class="brand-logo" aria-hidden="true">管</div><div class="footer-brand-text"><h3 class="brand-title">管理者学习平台</h3><p>系统化学习 · 从业务骨干到卓越管理者</p></div></div><p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p></div></footer>
+    <nav class="main-nav"><div class="container"><ul class="nav-list"><li><a href="../index.html">首页</a></li><li class="dropdown"><a href="#">基础概念</a><ul class="dropdown-content"><li><a href="concept.html">管理定义</a></li><li><a href="roles.html">管理者角色</a></li><li><a href="responsibilities.html">核心职责</a></li><li><a href="work-content.html">工作内容</a></li></ul></li><li class="dropdown"><a href="#" class="active">工具方法</a><ul class="dropdown-content"><li><a href="tools.html" class="active">管理工具</a></li><li><a href="templates.html">实用模板</a></li></ul></li><li class="dropdown"><a href="#">管理层级</a><ul class="dropdown-content"><li><a href="top-management.html">高层管理</a></li><li><a href="middle-management.html">中层管理</a></li><li><a href="first-line.html">一线管理</a></li></ul></li><li><a href="cases.html">实战案例</a></li><li><a href="learning-path.html">学习路径</a></li><li><a href="recommendations.html">资源推荐</a></li></ul></div></nav>
+
+    <section class="content-section fish-tool-section">
+        <div class="container tool-detail">
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>鱼骨图（因果图）· 根本原因分析工具</h2>
+            <p class="tool-intro">
+                鱼骨图（Fishbone Diagram）又称因果图（Cause-and-Effect Diagram）或石川图（Ishikawa Diagram），由日本质量管理大师<strong>石川馨博士于 1960 年代发明。它用一张"鱼的骨架"结构，帮助团队系统地梳理"从问题（鱼头）出发，层层展开到六大类可能原因（大鱼骨），再细分到具体的影响因素（小鱼骨）。<br>
+                鱼骨图最强大的地方在于：<strong>它是一个"发散 → 收敛的可视化的团队讨论工具</strong>——你可以在白板上和团队一起头脑风暴，每个人都能看到"原因如何汇聚到一个问题"，避免讨论从"混乱的想法"变成"结构化的分析"。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、鱼骨图结构说明</h3>
+                <p>鱼骨图的基本结构如下：</p>
+                <ul>
+                    <li><strong>鱼头（右边）：</strong>要解决的问题或要分析的问题——写在右侧（"问题陈述"</li>
+                    <li><strong>主骨（中间横线）：</strong>从鱼头向左延伸的主轴线</li>
+                    <li><strong>大骨（6 根主分支）：</strong>从主骨向上下发散出的 6 大类原因</li>
+                    <li><strong>中骨/小骨（细分原因）：</strong>每根大骨下继续细分的具体原因</li>
+                </ul>
+
+                <div class="fishbone-demo">
+┌────────────────────────────────────────────────────┐
+│                                                    │
+│  人员 ← 材料                                      │
+│   ↓                                                │
+│  ┌─── 机─────┐                                │
+│  │  设备老化        │                                │
+│  │  操作不熟练    │                                │
+│  │  培训不足     │  ← 流程                       │
+│  │                │                                │
+│  └────────────────┘                                │
+│                         ↘                           │
+│  方法 ← ────────────────────────────────────  问题：产品缺陷率高
+│                         ↗                           │
+│  ┌────────────────┐                                │
+│  │  流程设计不合理 │                                │
+│  │  操作流程混乱   │                                │
+│  │  SOP 缺失     │                                │
+│  │                │                                │
+│  └────────────────┘                                │
+│   ↑                                                │
+│  环境 ← 测量                                      │
+│                                                    │
+└────────────────────────────────────────────────────┘
+                </div>
+
+                <p style="margin-top: 12px; background-color: #e8eee0; padding: 14px 18px; border-radius: 8px; color: #3a5a3a;">
+                    <strong>六大类原因（经典 5M1E）：</strong>
+                    </p>
+                <ul style="margin-top: 8px;">
+                    <li><strong>人（Man / 人员）：</strong>人员的技能、培训、经验、态度、动机、组织</li>
+                    <li><strong>机（Machine / 机器设备）：</strong>设备、工具、系统、软件、硬件</li>
+                    <li><strong>料（Material / 物料）：</strong>原材料、半成品、组件、供应商质量</li>
+                    <li><strong>法（Method / 方法流程）：</strong>流程、SOP、工作方法、设计规范</li>
+                    <li><strong>测（Measurement / 测量）：</strong>数据采集方法、标准、工具、精度</li>
+                    <li><strong>环（Environment / 环境）：</strong>物理环境、组织氛围、市场环境、外部因素</li>
+                </ul>
+                <p style="margin-top: 12px;">
+                    <strong>注意：</strong>以上是制造业/质量管理场景下的经典分类。在非制造业场景（如软件、服务、管理）可以灵活调整分类。常见的替代方案包括但不限于：人、流程、技术、数据、客户、合规等。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、六大类原因详解</h3>
+
+                <div class="bone-group">
+                    <h5>① 人（人员）</h5>
+                    <ul>
+                        <li>新员工缺乏产品经验不足 / 培训不系统</li>
+                        <li>关键岗位人员流失</li>
+                        <li>职责不清 / 角色冲突</li>
+                        <li>沟通不畅 / 信息传递错误</li>
+                        <li>激励不足 / 动力不够</li>
+                        <li>能力不匹配 / 能力与岗位不匹配</li>
+                    </ul>
+                </div>
+
+                <div class="bone-group">
+                    <h5>② 机（机器/设备/系统）</h5>
+                    <ul>
+                        <li>设备老化 / 故障率高</li>
+                        <li>系统性能不足 / 响应慢</li>
+                        <li>工具缺失 / 工具不合适</li>
+                        <li>维护保养不当</li>
+                        <li>自动化程度低 / 依赖人工</li>
+                    </ul>
+                </div>
+
+                <div class="bone-group">
+                    <h5>③ 料（物料/输入）</h5>
+                    <ul>
+                        <li>供应商质量不稳定</li>
+                        <li>原材料规格不达标 / 标准不统一</li>
+                        <li>库存管理混乱</li>
+                        <li>物料搬运/信息缺失</li>
+                    </ul>
+                </div>
+
+                <div class="bone-group">
+                    <h5>④ 法（方法/流程）</h5>
+                    <ul>
+                        <li>SOP 缺失 / 流程不清晰 / 未文档化</li>
+                        <li>流程设计不合理 / 步骤冗余</li>
+                        <li>工作标准不统 / 标准不统一</li>
+                        <li>最佳实践未被有效推行</li>
+                        <li>流程变更频繁</li>
+                    </ul>
+                </div>
+
+                <div class="bone-group">
+                    <h5>⑤ 测（测量/数据）</h5>
+                    <ul>
+                        <li>数据采集不完整 / 不准确</li>
+                        <li>指标定义不清 / 指标口径不一致</li>
+                        <li>测量工具/方法不可靠</li>
+                        <li>数据审核机制缺失</li>
+                    </ul>
+                </div>
+
+                <div class="bone-group">
+                    <h5>⑥ 环（环境/环境）</h5>
+                    <ul>
+                        <li>工作环境差 / 温湿度、噪音</li>
+                        <li>组织氛围 / 团队协作环境</li>
+                        <li>市场环境变化 / 政策法规变化</li>
+                        <li>时间压力 / 截止日期压力</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、六步法绘制鱼骨图</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 明确问题陈述（鱼头）：</strong>在白板右侧写下要分析的问题，用一句话清晰陈述。问题要<strong>具体、可衡量、有时限。例：产品 A 在 7 月 15 日-7 月 28 日支付转化率从 3.5% 下降到 2.1%</strong></li>
+                    <li><strong>第二步 · 画主骨和大骨（6 大类）：</strong>从鱼头向左画一条主骨，然后从主骨向上下各画 3 根大骨，分别写上 6 大类原因。经典分类可以灵活调整，根据问题场景选最相关的 4-8 个分类。</li>
+                    <li><strong>第三步 · 头脑风暴，每个大骨下写可能原因）：</strong>让团队成员轮流发言，每个大骨下写下想到的可能原因。这一步是<strong>发散阶段</strong>，不批评、不讨论，鼓励"天马行空"。</li>
+                    <li><strong>第四步 · 细分原因（中骨/小骨）：</strong>对每个中骨下的原因继续追问"为什么"，细分到更具体的小骨。例："人" → "培训不足" → "培训内容过时" → "没有定期更新培训材料"</li>
+                    <li><strong>第五步 · 归类与合并相似原因，合并重复项）：</strong>把相似原因归类，合并重复项，合并成更精炼的原因清单。</li>
+                    <li><strong>第六步 · 识别根本原因（圈出最关键原因）：</strong>用投票或打分的方式，让团队成员识别出 2-3 个最可能的根本原因，圈出来。然后用<strong>5Why 或数据分析验证</strong>这些原因是否真的成立。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、完整案例：某产品次品率升高的鱼骨图分析</h3>
+                <p>以下是一个简化的鱼骨图分析，展示"产品 A 次品率从 1.2% 上升到 3.8% 的完整分析表格形式的鱼骨图（因为 HTML 中表格形式鱼骨图）：</p>
+
+                <table class="cause-table">
+                    <thead>
+                        <tr><th>大类原因</th><th>中原因</th><th>具体小骨（具体原因）</th><th>是否根本原因？</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="4" class="bone-label">人（人员）</td><td>经验不足</td><td>3 名资深工程师离职 + 2 名新工程师入职不满 3 个月</td><td><strong>✓ 是（主要原因）</strong></td></tr>
+                        <tr><td>培训不足</td><td>缺乏产品知识培训</td><td>✓ 是</td></tr>
+                        <tr><td>沟通不畅</td><td>新老工程师交接不完整</td><td>✓ 是</td></tr>
+                        <tr><td>角色不清</td><td>代码审查由谁负责不明确</td><td>—</td></tr>
+                        <tr><td rowspan="3" class="bone-label">机（系统/工具）</td><td>工具缺失</td><td>缺乏自动化测试工具覆盖新模块</td><td>✓ 是</td></tr>
+                        <tr><td>系统问题</td><td>CI/CD 流水线不稳定</td><td>—</td></tr>
+                        <tr><td>监控不足</td><td>生产环境监控缺失</td><td>—</td></tr>
+                        <tr><td rowspan="2" class="bone-label">料（输入/需求）</td><td>需求不清</td><td>需求文档不完整，边界条件描述模糊</td><td>✓ 是</td></tr>
+                        <tr><td>变更频繁</td><td>7 月需求变更 5 次</td><td>—</td></tr>
+                        <tr><td rowspan="3" class="bone-label">法（流程/方法）</td><td>流程设计问题</td><td>代码覆盖率从 85% 下降到 52%</td><td><strong>✓ 是（核心原因）</strong></td></tr>
+                        <tr><td>SOP 缺失</td><td>没有统一的代码审查 checklist</td><td>✓ 是</td></tr>
+                        <tr><td>测试方法</td><td>缺乏压力测试不充分</td><td>—</td></tr>
+                        <tr><td rowspan="2" class="bone-label">测（数据/测量）</td><td>数据缺失</td><td>缺陷率的自动化监控缺失</td><td>—</td></tr>
+                        <tr><td>指标定义</td><td>不同团队对"缺陷"定义不同</td><td>—</td></tr>
+                        <tr><td rowspan="2" class="bone-label">环（环境）</td><td>时间压力</td><td>v2.3 版本发布压力大，压缩测试时间</td><td>✓ 是</td></tr>
+                        <tr><td>组织氛围</td><td>离职潮导致团队士气下降</td><td>—</td></tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 12px; background-color: #e8eee0; padding: 14px 18px; border-radius: 8px; color: #3a5a3a;">
+                    <strong>根本原因总结：</strong>人员流失 + 流程松弛 + 时间压力是三个核心根本原因——这三个原因相互作用，导致了次品率的显著上升。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、与 5Why 根本原因分析的组合使用</h3>
+                <p>鱼骨图和 5Why 是完美搭档：<strong>鱼骨图帮助你"发现可能原因"（发散），5Why 帮助你"验证根本原因"（收敛）。流程是：</p>
+                <ol class="step-list">
+                    <li>先用鱼骨图和团队一起头脑风暴出所有可能原因（发散）</li>
+                    <li>从鱼骨图中圈出 2-3 个最可能的根本原因</li>
+                    <li>对每个候选根本原因用 5Why 连续追问"为什么"，直到找到最深层原因</li>
+                    <li>最后验证最深层原因后，讨论并制定解决方案</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>六、常见错误与注意事项</h3>
+                <div class="mistake-card"><h6>❌ 错误 1：问题陈述太宽泛——"我们的产品有问题"</h6><p>鱼头问题太宽泛的话，大骨下的原因也会跟着变宽泛。正确做法：<strong>问题陈述必须具体、可衡量、有时限。</strong>"产品 A 的支付转化率问题"比"产品有问题"好 10 倍。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 2：原因写得太笼统——"人有问题"</h6><p>"人有问题"是一个结论不是一个原因。应该写成"3 名工程师离职 + 新人入职不满 3 个月"这种<strong>具体事实</strong>，这样才会让分析有意义。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 3：只画图不验证</h6><p>鱼骨图画完了就结束了——这是最常见的错误。画完图只是分析的"开始"。必须通过数据验证、根本原因是否真的存在吗？有数据支持吗？有数据验证才是"完成"。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 4：鱼骨图不是"一人画完就完"</h6><p>鱼骨图是一个<strong>团队讨论工具</strong>，不是一个人的文档。最佳实践是在会议室的白板上和团队一起画——每个人的想法汇聚在一张图上，这样才能产生"集体智慧。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 5：把鱼骨图当"万能工具"</h6><p>鱼骨图适合"原因分析"，不适合"方案制定"。鱼骨图完成后还需要结合其他工具（如 PDCA、8D）来制定和执行方案。不要用鱼骨图来做所有事。</p></div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：用鱼骨图分析你团队的一个问题</h5>
+                <p>选择你团队最近一个"讨论了多次但没说不清楚"的问题，用 30 分钟做一次完整的鱼骨图分析：</p>
+                <ol>
+                    <li><strong>写问题陈述（5 分钟）：</strong>强迫自己用一句话写清楚问题。越具体越好。</li>
+                    <li><strong>画鱼骨图（20 分钟）：</strong>在白板或文档里画 6 大类原因 + 中骨 + 小骨。每个大类下至少写 3-5 个具体原因。</li>
+                    <li><strong>团队讨论识别根本原因（3-5 分钟）：</strong>让团队成员投票选出最可能的根本原因。</li>
+                    <li><strong>验证（后续跟进）：</strong>对每个根本原因用 5Why 追问"为什么"。</li>
+                </ol>
+                <p><strong>关键收获：</strong>你会得到一张"原因可视化的团队协作图——每个人都能看到"问题如何从各个方向汇聚到这个问题"。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>七、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-5w1h.html">5W1H 分析法</a>
+                    <a href="tool-8d.html">8D 问题解决法</a>
+                    <a href="tool-pdca.html">PDCA 循环</a>
+                    <a href="tool-smart.html">SMART 原则</a>
+                    <a href="tool-raci.html">RACI 矩阵</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="container site-footer-inner"><div class="footer-brand"><div class="brand-logo" aria-hidden="true">管</div><div class="footer-brand-text"><h3 class="brand-title">管理者学习平台</h3><p>系统化学习 · 从业务骨干到卓越管理者</p></div></div><p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p></div></footer>
+</body>
+</html>

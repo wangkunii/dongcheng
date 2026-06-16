@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT设计教程 - 学习课程</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .lesson-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary); }
+    .lesson-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    .lesson-card ul { margin-left: 20px; }
+    .lesson-card li { margin-bottom: 8px; }
+    .tip-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PPT设计教程</h1>
+    <p>打造专业演示文稿，提升职场表达能力</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="excel-basics.html">Excel基础</a>
+    <a href="excel-advanced.html">Excel高级</a>
+    <a href="sql-basics.html">SQL入门</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>课程概述</h2>
+      <p>本课程涵盖PPT设计的核心技巧，包括布局设计、配色方案、图文搭配、动画效果等内容，帮助您制作专业、美观的演示文稿。</p>
+    </div>
+
+    <div class="section">
+      <h2>课程目录</h2>
+      
+      <div class="lesson-card">
+        <h4>📚 第1课：PPT设计基础</h4>
+        <ul>
+          <li>演示文稿的目的和受众分析</li>
+          <li>PPT设计原则：简洁、清晰、专业</li>
+          <li>母版设置和统一风格</li>
+          <li>页面布局基础</li>
+        </ul>
+        <div class="tip-box">
+          <strong>设计原则：</strong>每张幻灯片只讲一个核心观点，文字不宜过多。
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🎨 第2课：配色与字体</h4>
+        <ul>
+          <li>色彩基础知识</li>
+          <li>专业配色方案推荐</li>
+          <li>字体选择原则</li>
+          <li>字体大小和行间距</li>
+        </ul>
+        <div class="tip-box">
+          <strong>配色建议：</strong>同一页面颜色不超过3种，使用对比度高的颜色搭配。
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🖼️ 第3课：图文排版技巧</h4>
+        <ul>
+          <li>图片选择和处理</li>
+          <li>图文比例和位置</li>
+          <li>图标和图表使用</li>
+          <li>留白的艺术</li>
+        </ul>
+        <div class="tip-box">
+          <strong>排版原则：</strong>遵循对齐、对比、亲密性、重复四大设计原则。
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📊 第4课：图表制作</h4>
+        <ul>
+          <li>图表类型选择</li>
+          <li>数据可视化技巧</li>
+          <li>图表美化</li>
+          <li>避免图表误区</li>
+        </ul>
+        <div class="tip-box">
+          <strong>图表选择：</strong>比较数据用柱状图，展示趋势用折线图，显示占比用饼图。
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>✨ 第5课：动画与过渡效果</h4>
+        <ul>
+          <li>动画效果类型</li>
+          <li>动画使用原则</li>
+          <li>幻灯片过渡效果</li>
+          <li>演讲者视图使用</li>
+        </ul>
+        <div class="tip-box">
+          <strong>动画原则：</strong>动画是辅助手段，不要过度使用，避免分散听众注意力。
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🎤 第6课：演示技巧</h4>
+        <ul>
+          <li>演讲结构设计</li>
+          <li>时间管理</li>
+          <li>互动技巧</li>
+          <li>常见问题应对</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

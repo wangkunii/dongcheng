@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFMEA失效模式分析 - 东成质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2rem; margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        .nav-bar { background: rgba(255,255,255,0.1); padding: 12px 30px; }
+        .nav-bar a { color: white; text-decoration: none; margin-right: 25px; font-weight: 500; }
+        .nav-bar a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section-title { font-size: 1.5rem; color: #333; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 3px solid #667eea; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 50px; height: 3px; background: #764ba2; }
+        .            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .footer p { opacity: 0.8; }
+        .back-btn { display: inline-block; padding: 10px 25px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        .module-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .module-nav a { padding: 8px 16px; background: #f8f9fa; color: var(--color-primary); text-decoration: none; border-radius: 20px; font-size: 0.9rem; }
+        .module-nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+        .content-box h4 { color: #4a0080; margin-bottom: 15px; }
+        .content-box p { color: #555; line-height: 1.8; }
+        .content-box ul { list-style: none; padding-left: 0; }
+        .content-box li { padding: 8px 0; color: #555; border-bottom: 1px dotted #ddd; position: relative; padding-left: 20px; }
+        .content-box li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+        .content-box li:last-child { border-bottom: none; }
+        .table-box { overflow-x: auto; }
+        .content-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-table th, .content-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .content-table th { background: #667eea; color: white; }
+        .content-table tr:hover { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>DFMEA失效模式分析</h1>
+        <p>Design Failure Mode and Effects Analysis</p>
+    </div>
+    <div class="nav-bar">
+        <a href="../index.html">首页</a>
+        <a href="index.html">设计阶段总览</a>
+        <a href="../quality-policy/index.html">质量方针</a>
+        <a href="../top-mechanism/index.html">高层机制</a>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="section">
+            <h2 class="section-title">概念定义</h2>
+            <div class="content-box">
+                <h4>什么是DFMEA？</h4>
+                <p>DFMEA（Design Failure Mode and Effects Analysis）即设计失效模式与影响分析，是一种系统化的可靠性分析方法，用于在产品设计阶段识别潜在的失效模式及其对产品性能的影响。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">发展历史</h2>
+            <div class="content-box">
+                <ul>
+                    <li>1950年代：起源于美国军方，用于军事装备的可靠性分析</li>
+                    <li>1970年代：被汽车行业广泛采用</li>
+                    <li>1980年代：成为ISO/TS16949认证的必备工具</li>
+                    <li>2000年代：随着六西格玛的推广，DFMEA得到更广泛应用</li>
+                    <li>现在：成为各大行业产品设计的标准流程</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">实施步骤</h2>
+            <div class="content-box">
+                <ol>
+                    <li><strong>定义系统范围：</strong>明确分析的产品或系统边界</li>
+                    <li><strong>绘制功能框图：</strong>建立产品的功能结构</li>
+                    <li><strong>识别失效模式：</strong>列出所有可能的失效方式</li>
+                    <li><strong>分析失效影响：</strong>评估失效对产品的影响程度</li>
+                    <li><strong>确定原因：</strong>找出导致失效的根本原因</li>
+                    <li><strong>风险评估（RPN）：</strong>计算风险优先级数</li>
+                    <li><strong>制定改进措施：</strong>针对高风险项制定预防措施</li>
+                    <li><strong>跟踪验证：</strong>验证措施的有效性</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">风险优先级（RPN）计算</h2>
+            <div class="content-box">
+                <p>RPN = 严重度(S) × 发生度(O) × 探测度(D)</p>
+                <div class="table-box">
+                    <table class="content-table">
+                        <tr>
+                            <th>指标</th>
+                            <th>定义</th>
+                            <th>评分范围</th>
+                        </tr>
+                        <tr>
+                            <td>严重度(S)</td>
+                            <td>失效后果的严重程度</td>
+                            <td>1-10</td>
+                        </tr>
+                        <tr>
+                            <td>发生度(O)</td>
+                            <td>失效发生的可能性</td>
+                            <td>1-10</td>
+                        </tr>
+                        <tr>
+                            <td>探测度(D)</td>
+                            <td>失效被检测到的难度</td>
+                            <td>1-10</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">应用案例</h2>
+            <div class="content-box">
+                <h4>某通信设备产品DFMEA应用案例</h4>
+                <p>在某型号基站设备设计阶段，通过DFMEA分析识别出电源模块存在过热风险（RPN=120）。通过优化散热设计和增加温度传感器，将RPN降低至30，有效预防了潜在的质量问题。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">模块内导航</h2>
+            <div class="module-nav">
+                <a href="index.html">返回设计阶段总览</a>
+                <a href="DOE实验设计.html">DOE实验设计</a>
+                <a href="DMADV设计优化.html">DMADV设计优化</a>
+                <a href="MSA测量系统分析.html">MSA测量系统分析</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>东成质量管理战略 | 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

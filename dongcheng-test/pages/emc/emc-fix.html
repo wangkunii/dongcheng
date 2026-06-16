@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMC整改 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #8e44ad; }
+        .content-box h3 { color: #8e44ad; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .emcfix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .emcfix-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #8e44ad; }
+        .emcfix-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .emcfix-card p { font-size: 14px; color: #666; }
+        .emcfix-card a { color: #8e44ad; text-decoration: none; }
+        .emcfix-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #8e44ad; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📡 EMC整改</h1>
+        <p>电磁兼容整改技术汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> EMC整改概述</h2>
+        <p><strong>EMC整改</strong>是指当产品EMC测试不合格时，采取的技术措施来解决电磁干扰问题</p>
+        <h3>整改分类</h3>
+        <ul>
+            <li><span class="tag">辐射整改</span> 解决辐射骚扰超标问题</li>
+            <li><span class="tag">传导整改</span> 解决传导骚扰超标问题</li>
+            <li><span class="tag">ESD整改</span> 解决ESD抗扰度问题</li>
+            <li><span class="tag">滤波屏蔽</span> 使用滤波器和屏蔽技术</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 整改技术</h2>
+        <div class="emcfix-grid">
+            <div class="emcfix-card">
+                <h4>📡 辐射整改</h4>
+                <p>解决辐射骚扰超标的方法和技术</p>
+                <a href="radiated-fix.html">查看详情 →</a>
+            </div>
+            <div class="emcfix-card">
+                <h4>🔌 传导整改</h4>
+                <p>解决传导骚扰超标的方法和技术</p>
+                <a href="conducted-fix.html">查看详情 →</a>
+            </div>
+            <div class="emcfix-card">
+                <h4>⚡ ESD整改</h4>
+                <p>提升ESD抗扰能力的方法</p>
+                <a href="esd-fix.html">查看详情 →</a>
+            </div>
+            <div class="emcfix-card">
+                <h4>💥 EFT整改</h4>
+                <p>提升EFT抗扰能力的方法</p>
+                <a href="eft-fix.html">查看详情 →</a>
+            </div>
+            <div class="emcfix-card">
+                <h4>🔧 滤波器设计</h4>
+                <p>EMI滤波器的设计和选型</p>
+                <a href="filter-design.html">查看详情 →</a>
+            </div>
+            <div class="emcfix-card">
+                <h4>🛡️ 屏蔽技术</h4>
+                <p>电磁屏蔽的原理和应用</p>
+                <a href="shielding.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

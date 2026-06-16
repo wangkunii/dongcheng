@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB 4706.1-2024 家用和类似用途电器的安全 第1部分：通用要求 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 15px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #667eea; text-decoration: none; font-weight: 500; margin-bottom: 20px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #667eea; color: white; }
+        .standard-header { border-bottom: 3px solid #667eea; padding-bottom: 18px; margin-bottom: 25px; }
+        .standard-code { font-size: 14px; color: #667eea; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+        .standard-meta { display: flex; gap: 15px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 35px; }
+        .section h2 { color: #333; font-size: 19px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #667eea; color: white; padding: 4px 10px; border-radius: 18px; font-size: 13px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 18px; margin-bottom: 14px; border-left: 4px solid #667eea; }
+        .clause-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .clause-num { background: #764ba2; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .clause p { color: #555; line-height: 1.7; margin-bottom: 12px; }
+        .clause ul, .clause ol { margin-left: 20px; margin-top: 10px; }
+        .clause li { color: #555; margin-bottom: 8px; line-height: 1.6; }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .toc h3 { margin-bottom: 14px; color: #333; font-size: 16px; }
+        .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 15px; }
+        .toc-list li { margin-bottom: 8px; break-inside: avoid; }
+        .toc-list a { color: #667eea; text-decoration: none; padding: 5px 8px; border-radius: 5px; transition: background 0.2s ease; display: inline-block; }
+        .toc-list a:hover { background: rgba(102, 126, 234, 0.15); }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .judgment-table th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 14px; text-align: left; font-weight: 500; font-size: 14px; }
+        .judgment-table td { padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .judgment-table tr:hover td { background: #f8f9fa; }
+        .test-steps { background: white; border-radius: 10px; padding: 16px; margin-top: 12px; border: 1px solid #eee; }
+        .test-steps ol { margin-left: 20px; padding: 0; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; font-size: 14px; }
+        .test-steps li strong { color: #333; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 15px; border-radius: 10px; border: 1px solid #eee; }
+        .equipment-item h4 { color: #667eea; margin-bottom: 8px; font-size: 14px; }
+        .equipment-item p { color: #666; font-size: 13px; line-height: 1.6; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-standards a { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; }
+        .related-standards a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+        .important-note { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-left: 4px solid #ff9800; border-radius: 0 10px 10px 0; padding: 15px; margin-top: 15px; }
+        .important-note h4 { color: #e65100; margin-bottom: 8px; font-size: 14px; }
+        .important-note p { color: #bf360c; font-size: 14px; line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .detail-container { padding: 18px; border-radius: 12px; }
+            .standard-title { font-size: 18px; }
+            .standard-meta { flex-direction: column; gap: 8px; font-size: 13px; }
+            .toc-list { columns: 1; }
+            .toc-list li { margin-bottom: 6px; }
+            .section h2 { font-size: 17px; }
+            .clause { padding: 14px; }
+            .judgment-table { font-size: 13px; }
+            .judgment-table th, .judgment-table td { padding: 10px 12px; }
+            .equipment-list { grid-template-columns: 1fr; }
+            .related-standards a { width: 100%; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .detail-container { padding: 14px; }
+            .standard-title { font-size: 16px; }
+            .section h2 { font-size: 15px; }
+            .clause { padding: 12px; }
+            .clause-header { flex-wrap: wrap; }
+            .clause-num { margin-bottom: 5px; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .detail-container { box-shadow: none; border: 1px solid #ddd; }
+            .back-link, .related-standards { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="standards.html" class="back-link">← 返回标准文库</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">GB 4706.1-2024</div>
+            <h1 class="standard-title">家用和类似用途电器的安全 第1部分：通用要求</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2024年</span>
+                <span>🔄 代替标准：GB 4706.1-2005</span>
+                <span>🌍 标准类型：国家标准（强制性）</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#normative">2. 规范性引用文件</a></li>
+                <li><a href="#terms">3. 术语和定义</a></li>
+                <li><a href="#classification">4. 分类</a></li>
+                <li><a href="#marking">5. 标志和说明书</a></li>
+                <li><a href="#protection">6. 电击防护</a></li>
+                <li><a href="#access-prevention">7. 触及带电部件的防护</a></li>
+                <li><a href="#starting">8. 起动</a></li>
+                <li><a href="#power-current">9. 输入功率和电流</a></li>
+                <li><a href="#temperature">10. 温升</a></li>
+                <li><a href="#heat-resistance">11. 耐热和耐燃</a></li>
+                <li><a href="#moisture">12. 防潮</a></li>
+                <li><a href="#transformer">13. 变压器和相关电路的过载保护</a></li>
+                <li><a href="#rust">14. 防锈</a></li>
+                <li><a href="#durability">15. 耐久性</a></li>
+                <li><a href="#abnormal">16. 不正常操作</a></li>
+                <li><a href="#mechanical-operation">17. 机械强度</a></li>
+                <li><a href="#structure">18. 结构</a></li>
+                <li><a href="#internal-wiring">19. 内部布线</a></li>
+                <li><a href="#components">20. 元器件</a></li>
+                <li><a href="#power-connection">21. 电源连接和外部软线</a></li>
+                <li><a href="#terminals">22. 外部导线的接线端子</a></li>
+                <li><a href="#grounding">23. 接地装置</a></li>
+                <li><a href="#screws">24. 螺钉和连接件</a></li>
+                <li><a href="#creepage">25. 爬电距离、电气间隙和绝缘穿透距离</a></li>
+                <li><a href="#insulation">26. 绝缘要求</a></li>
+                <li><a href="#appendix">附录</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准规定了家用和类似用途电器的安全通用要求。本标准适用于单相器具额定电压不超过250V，其他器具额定电压不超过480V的家用和类似用途电器。</p>
+                <p>本标准不适用于：</p>
+                <ul>
+                    <li>专门用于工业用途的器具</li>
+                    <li>医用电气设备</li>
+                    <li>音频、视频及类似电子设备</li>
+                    <li>电动车辆</li>
+                    <li>信息技术设备</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">危险防护</span>
+                </div>
+                <p>本标准涉及器具在正常使用和非正常使用条件下可能产生的下列危险：</p>
+                <ul>
+                    <li>电击危险</li>
+                    <li>火灾危险</li>
+                    <li>机械危险</li>
+                    <li>热危险</li>
+                    <li>化学危险</li>
+                    <li>辐射危险</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="classification">
+            <h2><span class="section-num">04</span> 分类</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.1</span>
+                    <span class="clause-title">防触电保护分类</span>
+                </div>
+                <p>器具按防触电保护分为以下几类：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>类别</th>
+                        <th>防护方式</th>
+                        <th>特点</th>
+                    </tr>
+                    <tr>
+                        <td>Class I</td>
+                        <td>基本绝缘 + 接地保护</td>
+                        <td>依赖接地保护，需要接地导线</td>
+                    </tr>
+                    <tr>
+                        <td>Class II</td>
+                        <td>双重绝缘或加强绝缘</td>
+                        <td>不依赖接地，安全性更高</td>
+                    </tr>
+                    <tr>
+                        <td>Class III</td>
+                        <td>安全特低电压(SELV)</td>
+                        <td>使用不超过42.4V峰值电压</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.2</span>
+                    <span class="clause-title">防潮分类</span>
+                </div>
+                <p>器具按防潮等级分类：</p>
+                <ul>
+                    <li><strong>IPX0：</strong>无特殊防护</li>
+                    <li><strong>IPX1：</strong>防垂直滴水</li>
+                    <li><strong>IPX4：</strong>防溅水</li>
+                    <li><strong>IPX5：</strong>防喷水</li>
+                    <li><strong>IPX7：</strong>防浸水</li>
+                    <li><strong>IPX8：</strong>防潜水</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="marking">
+            <h2><span class="section-num">05</span> 标志和说明书</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.1</span>
+                    <span class="clause-title">标志要求</span>
+                </div>
+                <p>器具应清晰、耐久地标有下列信息：</p>
+                <ul>
+                    <li>额定电压或电压范围（单位：V）</li>
+                    <li>电源性质符号（~表示交流）</li>
+                    <li>额定频率（单位：Hz）</li>
+                    <li>额定输入功率（单位：W）或额定电流（单位：A）</li>
+                    <li>制造商或责任经销商的名称、商标或识别标志</li>
+                    <li>器具型号或系列号</li>
+                    <li>防触电保护类别（Class I、Class II、Class III）</li>
+                    <li>防水等级（如IPX4）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">10</span> 温升</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">10.1</span>
+                    <span class="clause-title">温升测试要求</span>
+                </div>
+                <p>器具在正常使用条件下运行时，各部件的温度不应超过规定的限值。</p>
+                
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>环境条件：</strong>室温保持在20±5℃，无强制空气对流</li>
+                        <li><strong>样品准备：</strong>器具放置在正常使用位置，安装所有可拆卸部件</li>
+                        <li><strong>测量方法：</strong>使用热电偶或铂电阻温度计</li>
+                        <li><strong>工作条件：</strong>在额定电压下运行至热稳定状态</li>
+                        <li><strong>测量位置：</strong>绕组、开关触点、手柄、外壳表面、电源线等</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">温度限值：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部件</th>
+                        <th>温度限值</th>
+                        <th>备注</th>
+                    </tr>
+                    <tr>
+                        <td>绕组（电阻法）</td>
+                        <td>A级：105℃，E级：120℃，B级：130℃，F级：155℃，H级：180℃</td>
+                        <td>根据绝缘等级</td>
+                    </tr>
+                    <tr>
+                        <td>手柄（金属）</td>
+                        <td>≤ 60℃</td>
+                        <td>正常使用</td>
+                    </tr>
+                    <tr>
+                        <td>手柄（非金属）</td>
+                        <td>≤ 65℃</td>
+                        <td>正常使用</td>
+                    </tr>
+                    <tr>
+                        <td>外壳表面（金属）</td>
+                        <td>≤ 80℃</td>
+                        <td>正常使用</td>
+                    </tr>
+                    <tr>
+                        <td>外壳表面（非金属）</td>
+                        <td>≤ 95℃</td>
+                        <td>正常使用</td>
+                    </tr>
+                    <tr>
+                        <td>橡胶绝缘导线</td>
+                        <td>≤ 70℃</td>
+                        <td>引线</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">26</span> 绝缘要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">26.1</span>
+                    <span class="clause-title">绝缘电阻测试</span>
+                </div>
+                <p>测量器具的绝缘电阻，验证其是否符合安全要求。</p>
+                
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">试验设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>兆欧表</h4>
+                        <p>输出电压：DC 500V<br>测量范围：0～500MΩ</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>耐电压测试仪</h4>
+                        <p>输出电压：AC 0～5kV<br>容量：≥0.5kVA</p>
+                    </div>
+                </div>
+
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>测试项目</th>
+                        <th>Class I 器具</th>
+                        <th>Class II 器具</th>
+                    </tr>
+                    <tr>
+                        <td>绝缘电阻</td>
+                        <td>≥ 2MΩ</td>
+                        <td>≥ 7MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>耐压试验</td>
+                        <td>1250VAC/50Hz，1min</td>
+                        <td>3000VAC/50Hz，1min</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="creepage">
+            <h2><span class="section-num">25</span> 爬电距离和电气间隙</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">25.1</span>
+                    <span class="clause-title">基本要求</span>
+                </div>
+                <p>爬电距离和电气间隙应符合规定的最小距离要求，以防止漏电和电弧放电。</p>
+                
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">最小距离要求（污染等级2）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>电压等级（V）</th>
+                        <th>爬电距离（mm）</th>
+                        <th>电气间隙（mm）</th>
+                    </tr>
+                    <tr>
+                        <td>≤ 125</td>
+                        <td>1.0</td>
+                        <td>1.0</td>
+                    </tr>
+                    <tr>
+                        <td>126~250</td>
+                        <td>2.5</td>
+                        <td>2.0</td>
+                    </tr>
+                    <tr>
+                        <td>251~400</td>
+                        <td>3.2</td>
+                        <td>3.0</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="heat-resistance">
+            <h2><span class="section-num">11</span> 耐热和耐燃</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">11.1</span>
+                    <span class="clause-title">灼热丝测试</span>
+                </div>
+                <p>验证器具外壳和部件的耐热和耐燃性能。</p>
+                
+                <h4 style="margin: 14px 0 10px; color: #333; font-size: 15px;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>灼热丝温度：</strong>550℃或650℃，根据材料等级</li>
+                        <li><strong>施加时间：</strong>30±1秒</li>
+                        <li><strong>样品放置：</strong>水平放置，灼热丝与样品表面垂直</li>
+                        <li><strong>判定：</strong>样品不应起火，或火焰在30秒内自行熄灭</li>
+                    </ol>
+                </div>
+
+                <div class="important-note">
+                    <h4>⚠️ 重要提示</h4>
+                    <p>对于可能产生危险的部件（如开关、插座附近的塑料件），应采用V0级阻燃材料。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-60335.html">IEC 60335-1 国际标准</a>
+                <a href="gb-4706-2.html">GB 4706.2 特殊要求</a>
+                <a href="../knowledge/temperature.html">温升测试详解</a>
+                <a href="../knowledge/insulation.html">绝缘等级详解</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

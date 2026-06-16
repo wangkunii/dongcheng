@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贝尔宾团队角色 · 团队协作工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .belbin-tool-section .tool-detail h2 { font-size: 30px; }
+        .belbin-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+        .belbin-tool-section .sub-block { background-color: #ffffff; border: 1px solid #ebe6de; border-radius: 10px; padding: 24px 26px; margin: 18px 0 26px; }
+        .belbin-tool-section .sub-block h3 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid #8a9a7a; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; }
+        .belbin-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .belbin-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .belbin-tool-section .sub-block li::before { display: none; }
+        .role-table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 13px; }
+        .role-table th, .role-table td { border: 1px solid #d4cbc0; padding: 10px 12px; text-align: left; line-height: 1.7; vertical-align: top; }
+        .role-table th { background-color: #ebe6de; color: #3a4a5e; font-weight: 700; font-size: 13px; }
+        .role-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .role-group { background-color: #e8eee0; color: #3a5a3a; font-weight: 700; }
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+        .practice-box { background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%); border-radius: 10px; padding: 22px 26px; margin: 16px 0 10px; }
+        .practice-box h5 { font-size: 16px; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+        .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-tools a { display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #f5f2ed, #ebe6de); color: #3a4a5e; border-radius: 20px; font-size: 13.5px; text-decoration: none; border: 1px solid #d4cbc0; transition: all 0.3s; }
+        .related-tools a:hover { background: linear-gradient(135deg, #8a9a7a, #6a7a5a); color: #fff; }
+        .mistake-card { background-color: #fafaf7; border: 1px solid #ebe6de; border-left: 4px solid #8a9a7a; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+        .mistake-card h6 { font-size: 14px; color: #5a6a4a; font-weight: 700; margin-bottom: 6px; }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header"><div class="container site-header-inner"><div class="brand"><div class="brand-logo" aria-hidden="true">管</div><div class="brand-text"><h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1><p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p></div></div><div class="header-extra"><span class="tagline">面向一线 / 中层 / 高层管理者</span></div></div></header>
+    <nav class="main-nav"><div class="container"><ul class="nav-list"><li><a href="../index.html">首页</a></li><li class="dropdown"><a href="#">基础概念</a><ul class="dropdown-content"><li><a href="concept.html">管理定义</a></li><li><a href="roles.html">管理者角色</a></li><li><a href="responsibilities.html">核心职责</a></li><li><a href="work-content.html">工作内容</a></li></ul></li><li class="dropdown"><a href="#" class="active">工具方法</a><ul class="dropdown-content"><li><a href="tools.html" class="active">管理工具</a></li><li><a href="templates.html">实用模板</a></li></ul></li><li class="dropdown"><a href="#">管理层级</a><ul class="dropdown-content"><li><a href="top-management.html">高层管理</a></li><li><a href="middle-management.html">中层管理</a></li><li><a href="first-line.html">一线管理</a></li></ul></li><li><a href="cases.html">实战案例</a></li><li><a href="learning-path.html">学习路径</a></li><li><a href="recommendations.html">资源推荐</a></li></ul></div></nav>
+
+    <section class="content-section belbin-tool-section">
+        <div class="container tool-detail">
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>贝尔宾团队角色 · 团队协作诊断工具</h2>
+            <p class="tool-intro">
+                贝尔宾团队角色理论（Belbin Team Roles）由英国管理学家<strong>梅雷迪思·贝尔宾</strong>博士在 1960 年代通过大量团队实验研究提出。核心思想是：<strong>一个高效的团队，需要成员在 9 种关键角色上形成互补</strong>。一个人可以承担多个角色，但一个团队不能缺失关键角色——否则就会出现"团队结构性缺陷"。<br>
+                与 MBTI 关注"性格特质"不同，贝尔宾关注的是<strong>"在团队中发挥的功能性角色"</strong>——你在这个团队里"做什么贡献"，而不是"你是一个什么样的人"。这让它更适合用于团队组建、角色分配和协作优化。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、9 种团队角色详解</h3>
+                <p>贝尔宾将团队角色分为三大类：<strong>行动导向类</strong>（推动事情发生）、<strong>人际导向类</strong>（维系人际关系）、<strong>思维导向类</strong>（提供智慧输入）。每种角色有其独特贡献和可允许的弱点。</p>
+                <table class="role-table">
+                    <thead>
+                        <tr><th style="width:18%">角色</th><th style="width:10%">类别</th><th style="width:28%">典型贡献</th><th style="width:28%">可允许的弱点</th><th style="width:16%">适合工作</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="5" class="role-group">🛠 行动导向类 · Action-oriented</td></tr>
+                        <tr><td><strong>执行者 Implementer</strong></td><td>行动</td><td>将想法转化为可执行的计划和步骤，做事踏实可靠，擅长组织和执行</td><td>可能过于僵化，对新想法持保守态度，不容易接受未经验证的方案</td><td>项目经理、运营负责人</td></tr>
+                        <tr><td><strong>完成者 Completer-Finisher</strong></td><td>行动</td><td>关注细节、坚持到底，确保事情"真正完成"而不是"差不多"，是质量的最后一道防线</td><td>容易过度焦虑细节，不放心授权他人，可能因此延误整体进度</td><td>质量经理、审计、测试负责人</td></tr>
+                        <tr><td><strong>塑造者 Shaper</strong></td><td>行动</td><td>推动团队前进、挑战现状、带来紧迫感和行动力，擅长在混乱中建立秩序</td><td>可能过于强势、容易伤害他人感受，对失败的容忍度低</td><td>变革负责人、业务负责人</td></tr>
+                        <tr><td colspan="5" class="role-group">👥 人际导向类 · People-oriented</td></tr>
+                        <tr><td><strong>协调者 Coordinator</strong></td><td>人际</td><td>擅长组织资源和人员、倾听不同意见、推动共识形成，是天然的"主持人"</td><td>可能倾向于操纵他人、有时过于看重人际关系而牺牲效率</td><td>跨部门项目负责人、HR 负责人</td></tr>
+                        <tr><td><strong>团队工作者 Team Worker</strong></td><td>人际</td><td>维护团队和谐、善于支持和鼓励他人、是团队的"黏合剂"和情绪稳定器</td><td>在冲突面前容易优柔寡断，不善于做困难的决定</td><td>客户成功、团队协调、运营支持</td></tr>
+                        <tr><td><strong>资源调查者 Resource Investigator</strong></td><td>人际</td><td>外向、好奇、善于从外部获取信息和资源，天然的"连接者"和机会发现者</td><td>容易兴奋过头、三分钟热度，兴趣容易转移，不擅长跟进长期任务</td><td>BD、市场拓展、合作方管理</td></tr>
+                        <tr><td colspan="5" class="role-group">💡 思维导向类 · Thought-oriented</td></tr>
+                        <tr><td><strong>创新者 Plant</strong></td><td>思维</td><td>提出原创想法、解决复杂问题、擅长非传统思维，是团队的"创意源泉"</td><td>可能不善于沟通和推销自己的想法，容易忽视细节，对批评敏感</td><td>产品创新、研发、战略思考</td></tr>
+                        <tr><td><strong>监控评估者 Monitor-Evaluator</strong></td><td>思维</td><td>冷静分析、客观评估、擅长识别风险和漏洞，是团队的"理性刹车"</td><td>可能过于挑剔和悲观、缺乏激励他人的热情、容易让讨论变慢</td><td>数据分析、风险管理、审计</td></tr>
+                        <tr><td><strong>专家 Specialist</strong></td><td>思维</td><td>在特定领域有深度知识和技能，提供团队需要的专业能力，是"问题解决的最后依靠"</td><td>视野可能较窄、只关注自己的领域，对团队整体目标缺乏兴趣</td><td>技术专家、行业顾问、数据科学家</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、五步使用贝尔宾模型优化团队</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 识别角色：</strong>让每位团队成员完成一次贝尔宾自我评估测试（正版有 360 度评估版本，免费的简化版可做参考），了解自己的主要角色和次要角色。</li>
+                    <li><strong>第二步 · 绘制团队角色地图：</strong>把团队每个人的角色分布画在一张图上，识别"角色过剩"和"角色缺失"。比如：全团队都是执行者（Implementer），没人做创新者（Plant），团队会缺乏新想法。</li>
+                    <li><strong>第三步 · 识别结构风险：</strong>问自己三个问题：① 有没有关键角色缺失？② 有没有多个成员倾向于同一个"塑造者 Shaper"角色（容易产生权力冲突）？③ 有没有"完成者 Completer-Finisher"（没有这个角色，团队的事容易"做了但没做完"）？</li>
+                    <li><strong>第四步 · 重新分配任务和角色：</strong>基于角色地图来分配工作内容。让执行者负责执行、让创新者负责方案设计、让监控评估者负责风险审查——把工作交给"天然适合"的人，而不是按职级或部门随便分。</li>
+                    <li><strong>第五步 · 补足缺失角色或培养能力：</strong>如果某个关键角色在团队中没有人天然承担，可以：① 招聘时补足；② 培养现有成员的该角色能力；③ 从其他团队借调或外部顾问承担。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、案例：某 8 人产品团队的角色分布诊断</h3>
+                <table class="role-table">
+                    <thead>
+                        <tr><th>成员</th><th>主要角色</th><th>次要角色</th><th>对团队的贡献</th><th>需要注意的风险</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>产品总监</td><td>协调者 + 塑造者</td><td>创新者</td><td>推动团队前进、建立愿景</td><td>可能同时承担太多塑造者角色，与其他塑造者产生摩擦</td></tr>
+                        <tr><td>产品经理 A</td><td>创新者</td><td>资源调查者</td><td>提出突破性产品想法</td><td>需要有人帮他把想法落地到执行细节</td></tr>
+                        <tr><td>产品经理 B</td><td>执行者</td><td>完成者</td><td>把战略转化为可执行的路线图</td><td>可能对创新想法过于保守</td></tr>
+                        <tr><td>设计师</td><td>创新者 + 团队工作者</td><td>—</td><td>设计创新、维护团队氛围</td><td>有时忽视业务可行性</td></tr>
+                        <tr><td>技术负责人</td><td>专家 + 监控评估者</td><td>塑造者</td><td>技术方案评审、风险识别</td><td>可能过于悲观、拖慢决策</td></tr>
+                        <tr><td>前端工程师</td><td>执行者</td><td>完成者</td><td>高质量执行、注重细节</td><td>对新想法的接受度较低</td></tr>
+                        <tr><td>运营经理</td><td>资源调查者 + 团队工作者</td><td>—</td><td>连接用户和市场、带来外部信息</td><td>容易在不同方向间摇摆</td></tr>
+                        <tr><td>数据分析师</td><td>监控评估者 + 专家</td><td>—</td><td>数据驱动决策、识别模式</td><td>可能过于强调数据而忽略直觉</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 12px; background-color: #e8eee0; padding: 14px 18px; border-radius: 8px; color: #3a5a3a;">
+                    <strong>诊断结论：</strong>这个团队的角色分布整体比较健康——创新者（2 人）、执行者（2 人）、监控评估者（2 人）、塑造者（2 人）、资源调查者（1 人）、协调者（1 人）、团队工作者（2 人）、专家（2 人）。<strong>最大的缺失角色是：完成者 Completer-Finisher</strong>（只有 1 个前端工程师次要承担）。这意味着"事情做到 90 分就停下"的风险——产品的细节质量、用户体验的打磨可能是短板。建议：① 把完成者作为一种团队能力培养；② 在流程中设立专门的"完成检查"环节；③ 下一个招聘可以考虑有"完成者"特质的候选人（如项目管理、质量保障角色）。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、常见错误与注意事项</h3>
+                <div class="mistake-card"><h6>❌ 错误 1：把角色当标签</h6><p>"他是个创新者，所以他不应该做执行的工作"——贝尔宾角色描述的是"天然贡献方向"，不是"能力边界"。一个创新者同样可以做执行，只是他做创新时给团队的价值更大。不要用角色限制人的成长。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 2：期望一个人覆盖所有角色</h6><p>管理者尤其容易陷入"我要什么都能做"的误区——但你不可能同时是最佳的创新者、执行者、完成者和协调者。认识自己的角色边界，把不擅长的角色交给更适合的团队成员，这才是"团队"的意义。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 3：角色冲突意味着"必须有人走"</h6><p>两个塑造者（Shaper）在同一个团队并不意味着必然冲突——只要他们清楚各自的边界，并在冲突发生时有健康的沟通机制，两个塑造者反而能产生更强的前进动力。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 4：只看角色不看任务</h6><p>团队的角色需求取决于团队当前的任务阶段。一个"从 0 到 1 创业阶段"的团队最缺的是创新者 + 塑造者 + 资源调查者；一个"成熟运营阶段"的团队最缺的是执行者 + 完成者 + 监控评估者。不要脱离阶段谈角色。</p></div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：做一次团队角色地图</h5>
+                <p>花 60-90 分钟做一次团队角色诊断。建议在团队周会或一次 offsite 上完成：</p>
+                <ol>
+                    <li><strong>每个人做自我评估（15 分钟）：</strong>让每个人基于"9 种角色"的描述，自我评分（如 1-5 分，5 分代表"这就是我"）。</li>
+                    <li><strong>绘制角色地图（15 分钟）：</strong>把每个人的前 2 个高分角色写在一张大白纸上。你会立刻看到"哪些角色过剩、哪些角色缺失"。</li>
+                    <li><strong>团队讨论（20 分钟）：</strong>围绕三个问题讨论——① 我们当前的团队阶段（启动期 / 成长期 / 成熟期）最需要哪些角色？② 我们现在缺失什么？③ 我们如何补足？</li>
+                    <li><strong>制定行动计划（10 分钟）：</strong>从讨论中提炼 2-3 条具体行动。比如："下季度招聘时，我们优先考虑有'完成者'特质的候选人"或"产品B（执行者）和产品A（创新者）在新项目中结对工作"。</li>
+                </ol>
+                <p><strong>关键收获：</strong>做完这次练习，你会获得一张"团队能力地图"——谁天然擅长什么、团队结构性缺什么，一目了然。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-mbti.html">MBTI 性格类型</a>
+                    <a href="tool-raci.html">RACI 矩阵</a>
+                    <a href="tool-feedback.html">结构化反馈模型</a>
+                    <a href="tool-okr.html">OKR 目标与关键成果</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="container site-footer-inner"><div class="footer-brand"><div class="brand-logo" aria-hidden="true">管</div><div class="footer-brand-text"><h3 class="brand-title">管理者学习平台</h3><p>系统化学习 · 从业务骨干到卓越管理者</p></div></div><p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p></div></footer>
+</body>
+</html>

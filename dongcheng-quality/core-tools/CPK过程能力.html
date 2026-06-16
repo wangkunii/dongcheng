@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPK - 过程能力分析</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2.2em; color: #f87171; margin-bottom: 10px; }
+        .subtitle { color: #a0a0a0; font-size: 1.1em; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7c3aed;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { background: rgba(124, 58, 237, 0.2); }
+        .content-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #00d4ff;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        h3 { color: #a78bfa; font-size: 1.2em; margin: 20px 0 12px; }
+        p { margin-bottom: 12px; color: #c0c0c0; }
+        ul, ol { margin: 15px 0 15px 25px; color: #b0b0b0; }
+        li { margin-bottom: 8px; }
+        .formula-box {
+            background: rgba(124, 58, 237, 0.15);
+            border-left: 4px solid #7c3aed;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: "Consolas", monospace;
+            color: #e0e0e0;
+        }
+        .case-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .case-box h4 { color: #34d399; margin-bottom: 10px; }
+        .note-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        th { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .excellent { color: #10b981; font-weight: bold; }
+        .good { color: #22c55e; font-weight: bold; }
+        .acceptable { color: #f59e0b; font-weight: bold; }
+        .poor { color: #ef4444; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&#x2190; 返回总览</a>
+        
+        <header>
+            <h1>CPK - 过程能力分析</h1>
+            <p class="subtitle">Process Capability Index | 量化评估过程满足规格的能力</p>
+        </header>
+
+        <div class="content-section">
+            <h2>&#x1F4C5; 工具原理</h2>
+            <p>过程能力分析是衡量过程输出满足规格要求程度的统计技术。CPK（过程能力指数）是其中最核心的指标，用于量化描述过程产出合格品的概率和能力。</p>
+            
+            <h3>基本概念</h3>
+            <ul>
+                <li><strong>过程能力</strong>：过程本身产出合格产品的能力，与规格无关</li>
+                <li><strong>过程性能</strong>：实际过程表现出的性能水平</li>
+                <li><strong>规格上限 (USL)</strong>：技术上允许的最大值</li>
+                <li><strong>规格下限 (LSL)</strong>：技术上允许的最小值</li>
+                <li><strong>规格中心 (T)</strong>：(USL + LSL) / 2</li>
+            </ul>
+
+            <h3>过程能力与过程性能的区别</h3>
+            <table>
+                <tr><th>维度</th><th>过程能力 (Cp/Cpk)</th><th>过程性能 (Pp/Ppk)</th></tr>
+                <tr><td>数据来源</td><td>短期过程数据（组内变差）</td><td>长期过程数据（总变差）</td></tr>
+                <tr><td>σ来源</td><td>基于组内变差估计（X&#x0304;-R图）</td><td>基于所有数据计算（总体标准差）</td></tr>
+                <tr><td>用途</td><td>评估过程固有能力</td><td>评估过程实际表现</td></tr>
+                <tr><td>前提条件</td><td>过程处于受控状态</td><td>可不考虑过程是否受控</td></tr>
+                <tr><td>计算公式</td><td>Cp = USL - LSL / 6σ<sub>within</sub></td><td>Pp = USL - LSL / 6σ<sub>overall</sub></td></tr>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CA; 过程能力指数计算</h2>
+            
+            <h3> Cp指数（过程能力指数，潜在能力）</h3>
+            <div class="formula-box">
+                <strong>Cp = (USL - LSL) / 6σ</strong><br><br>
+                或单侧规格时：<br>
+                Cp(上) = (USL - μ) / 3σ<br>
+                Cp(下) = (μ - LSL) / 3σ<br><br>
+                其中σ为过程标准差（组内标准差估计值）
+            </div>
+            <p>Cp反映过程的潜在能力，即在过程均值恰好处于规格中心时的能力。当Cp=1时，表示3σ范围正好覆盖规格范围。</p>
+
+            <h3>Cpk指数（修正后的过程能力指数）</h3>
+            <div class="formula-box">
+                <strong>Cpk = min(Cpu, Cpl)</strong><br><br>
+                其中：<br>
+                Cpu = (USL - μ) / 3σ  （上过程能力指数）<br>
+                Cpl = (μ - LSL) / 3σ  （下过程能力指数）<br><br>
+                μ为过程均值
+            </div>
+            <p>Cpk考虑过程均值相对于规格中心的位置偏移，是实际能达到的能力水平。Cpk永远小于或等于Cp。</p>
+
+            <h3>Cp与Cpk的关系</h3>
+            <div class="formula-box">
+                <strong>Cpk = Cp × (1 - k)</strong><br><br>
+                其中k为偏移度：<br>
+                k = |μ - T| / (USL - LSL)/2<br>
+                T = (USL + LSL) / 2（规格中心）<br><br>
+                当μ = T时，k = 0，Cpk = Cp<br>
+                当μ偏离T时，k > 0，Cpk < Cp
+            </div>
+
+            <h3>Ca指数（过程准确度指数）</h3>
+            <div class="formula-box">
+                <strong>Ca = (μ - T) / (USL - LSL)/2</strong><br><br>
+                Ca反映过程均值与规格中心的接近程度<br>
+                Ca越接近0越好，通常要求|Ca| < 5%
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CB; CP与CPK区别</h2>
+            <p>CP和CPK虽然都是过程能力指数，但含义不同，使用场景也不同。</p>
+
+            <table>
+                <tr><th>对比维度</th><th>Cp（潜在能力）</th><th>Cpk（实际能力）</th></tr>
+                <tr><td>定义</td><td>过程的潜在最大能力</td><td>考虑均值偏移后的实际能力</td></tr>
+                <tr><td>前提假设</td><td>均值与规格中心重合</td><td>均值可能偏离规格中心</td></tr>
+                <tr><td>数值关系</td><td>Cp ≥ Cpk</td><td>Cpk ≤ Cp</td></tr>
+                <tr><td>意义</td><td>表示"如果居中，能达到的能力"</td><td>表示"当前实际达到的能力"</td></tr>
+                <tr><td>使用场景</td><td>评估改进潜力</td><td>评估当前满足要求的程度</td></tr>
+            </table>
+
+            <h3>解读示例</h3>
+            <div class="formula-box">
+                假设某零件规格为10.00&#xB1;0.10mm，过程标准差σ = 0.02mm<br><br>
+                情况1：均值μ = 10.00mm（居中）<br>
+                Cp = 0.20 / (6 × 0.02) = 1.67<br>
+                Cpk = Cp = 1.67<br>
+                解读：过程潜在能力和实际能力一致，非常优秀<br><br>
+                情况2：均值μ = 10.05mm（偏移0.05mm）<br>
+                Cp = 1.67（不变）<br>
+                Cpu = (10.10 - 10.05) / (3 × 0.02) = 0.83<br>
+                Cpl = (10.05 - 9.90) / (3 × 0.02) = 2.50<br>
+                Cpk = min(0.83, 2.50) = 0.83<br>
+                解读：虽然潜在能力很好，但因均值偏移，实际能力下降
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4C6; 能力等级判定</h2>
+            
+            <table>
+                <tr><th>Cpk值</th><th>等级</th><th> PPM不合格率估计</th><th>说明</th></tr>
+                <tr><td class="excellent">≥ 2.00</td><td class="excellent">六西格玛级</td><td class="excellent">0.00034% (3.4 PPM)</td><td>世界级领先水平</td></tr>
+                <tr><td class="excellent">1.67 ~ 2.00</td><td class="excellent">优秀</td><td class="excellent">0.006% (63 PPM)</td><td>达到航天/军事级别</td></tr>
+                <tr><td class="good">1.33 ~ 1.67</td><td class="good">良好</td><td class="good">0.07% (700 PPM)</td><td>工业优秀水平</td></tr>
+                <tr><td class="acceptable">1.00 ~ 1.33</td><td class="acceptable">合格</td><td class="acceptable">0.27% (2700 PPM)</td><td>基本满足要求</td></tr>
+                <tr><td class="poor">0.67 ~ 1.00</td><td class="poor">较差</td><td class="poor">0.45% (4500 PPM)</td><td>需要改进</td></tr>
+                <tr><td class="poor">< 0.67</td><td class="poor">很差</td><td class="poor">> 0.45%</td><td>严重问题，需立即整改</td></tr>
+            </table>
+
+            <h3>不同行业的CPK要求</h3>
+            <table>
+                <tr><th>行业</th><th>通常要求</th><th>说明</th></tr>
+                <tr><td>汽车行业</td><td>≥ 1.33</td><td>IATF 16949要求，关键特性通常≥ 1.67</td></tr>
+                <tr><td>航空航天</td><td>≥ 1.67</td><td>安全关键特性要求更高</td></tr>
+                <tr><td>医药行业</td><td>≥ 1.45</td><td>FDA要求，关键参数需达到</td></tr>
+                <tr><td>一般工业</td><td>≥ 1.00</td><td>满足基本质量要求</td></tr>
+                <tr><td>六西格玛</td><td>≥ 2.00</td><td>追求零缺陷目标</td></tr>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F6A8; 改进措施</h2>
+            <p>当过程能力不足时，需要系统性地分析和改进。</p>
+
+            <h3>改进方向</h3>
+            <table>
+                <tr><th>问题类型</th><th>根本原因</th><th>改进措施</th></tr>
+                <tr><td>Cp低，Cpk低</td><td>过程变异大</td><td>减少设备变差、改善工艺、优化参数</td></tr>
+                <tr><td>Cp高，Cpk低</td><td>过程均值偏移</td><td>调整工艺参数，使均值趋向规格中心</td></tr>
+                <tr><td>Cp=Cpk都很高</td><td>过程接近理想</td><td>维持现状，持续监控</td></tr>
+            </table>
+
+            <h3>提升CPK的系统方法</h3>
+            <ol>
+                <li><strong>分析现状：</strong>计算当前Cp和Cpk，识别是变异问题还是偏移问题</li>
+                <li><strong>减少变异（Cp改进）：</strong>
+                    <ul>
+                        <li>设备升级或维护，减少设备变差</li>
+                        <li>改善作业方法标准化</li>
+                        <li>减少原材料变异</li>
+                        <li>改善工作环境（温湿度等）</li>
+                    </ul>
+                </li>
+                <li><strong>调整均值（Cpk改进）：</strong>
+                    <ul>
+                        <li>调整工艺参数，使均值接近规格中心</li>
+                        <li>安装自动调心/调优系统</li>
+                    </ul>
+                </li>
+                <li><strong>扩大规格容差：</strong>（需与客户协商）
+                    <ul>
+                        <li>优化产品设计，增加容差范围</li>
+                    </ul>
+                </li>
+                <li><strong>持续监控：</strong>实施SPC，实时监控过程状态</li>
+            </ol>
+
+            <h3>Cp改进与Cpk改进的优先级</h3>
+            <div class="note-box">
+                <p><strong>建议改进顺序：</strong></p>
+                <ol>
+                    <li>首先调整均值偏移（Cpk改进相对容易）</li>
+                    <li>然后减少过程变异（Cp改进需要更多投入）</li>
+                    <li>若Cpk已达1.0以上但Cp不足，需系统性改进</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4C1; 应用案例</h2>
+            <div class="case-box">
+                <h4>案例：轴径加工过程能力分析</h4>
+                <p><strong>测量数据：</strong></p>
+                <p>规格要求：&#x00D8;25.00&#xB1;0.05mm (USL=25.05, LSL=24.95)</p>
+                <p>抽样方案：每班次抽取5件，共25组100个数据</p>
+                <p>计算得：X&#x0304;&#x0304; = 25.015mm（均值），σ<sub>within</sub> = 0.010mm</p>
+                
+                <p><strong>计算过程：</strong></p>
+                <div class="formula-box">
+                    规格中心 T = (25.05 + 24.95) / 2 = 25.00mm<br><br>
+                    Cpu = (25.05 - 25.015) / (3 × 0.010) = 0.035 / 0.030 = 1.17<br>
+                    Cpl = (25.015 - 24.95) / (3 × 0.010) = 0.065 / 0.030 = 2.17<br>
+                    Cpk = min(1.17, 2.17) = <strong>1.17</strong><br><br>
+                    Cp = (25.05 - 24.95) / (6 × 0.010) = 0.10 / 0.060 = <strong>1.67</strong>
+                </div>
+                
+                <p><strong>分析结论：</strong></p>
+                <ul>
+                    <li>Cp = 1.67：过程变异很小，潜在能力优秀</li>
+                    <li>Cpk = 1.17：均值偏向规格上限，实际能力仅达到合格水平</li>
+                    <li>Cpk < Cp：均值偏移了0.015mm，需进行调整</li>
+                </ul>
+                
+                <p><strong>改进措施：</strong></p>
+                <ol>
+                    <li>调整机床刀具补偿参数，将均值从25.015调整至25.00</li>
+                    <li>改进后Cpk预计可提升至1.67</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x26A0; 注意事项</h2>
+            <div class="note-box">
+                <h3>&#x1F6D1; 实施要点</h3>
+                <ul>
+                    <li><strong>数据要求：</strong>至少100个数据点，25组子组，才能可靠估计过程能力</li>
+                    <li><strong>过程受控：</strong>CPK计算前必须确认过程处于受控状态（SPC控制图稳定）</li>
+                    <li><strong>正态分布：</strong>数据应近似服从正态分布，否则结果不可靠</li>
+                    <li><strong>合理抽样：</strong>抽样应覆盖整个生产条件（时间、设备、人员等）</li>
+                    <li><strong>MSA先行：</strong>先确认测量系统可靠，再进行过程能力分析</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4DD; 常见误区</h3>
+                <ul>
+                    <li>用非受控状态的数据计算CPK，结果会夸大</li>
+                    <li>忽略数据分布形态，非正态数据直接计算</li>
+                    <li>抽样量不足或抽样不覆盖全条件</li>
+                    <li>将CPK与不合格率一一对应（CPK是指数，非直接概率）</li>
+                    <li>只关注CPK数值，不分析具体改进方向</li>
+                    <li>规格容差设置过松，导致虚高的CPK</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4BB; 最佳实践</h3>
+                <ul>
+                    <li>同时报告Cp、Cpk和过程均值，让相关方全面了解</li>
+                    <li>对关键特性建立能力档案，定期更新</li>
+                    <li>使用过程能力控制图(Pareto)识别重点改进对象</li>
+                    <li>结合DOE优化工艺参数，系统性提升CPK</li>
+                    <li>建立CPK预警机制，低于阈值自动触发改进</li>
+                    <li>将MSA、SPC、CPK三者结合，构建完整质量控制体系</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

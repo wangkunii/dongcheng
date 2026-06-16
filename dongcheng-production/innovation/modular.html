@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块化制造 - Modular Manufacturing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .grid-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; }
+        .grid-item { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .grid-item h4 { color: #1b5e20; margin-bottom: 10px; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        
+        .back-links { text-align: center; margin-bottom: 20px; }
+        .back-links a { color: white; text-decoration: none; margin: 0 15px; }
+        .back-links a:hover { text-decoration: underline; }
+        
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-links">
+            <a href="../index.html">← 返回总览</a>
+        </div>
+
+        <header class="header">
+            <h1>🧩 模块化制造</h1>
+            <p>Modular Manufacturing | 即插即用 · 快速组合</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 什么是模块化制造</h2>
+            <div class="highlight-box">
+                <p><strong>模块化制造(Modular Manufacturing)</strong>是将产品分解为独立的标准化模块，通过不同模块的组合实现多样化产品的生产模式。模块之间具有统一的接口标准，可以即插即用。</p>
+            </div>
+
+            <h2 class="section-title">🎯 核心特征</h2>
+            <div class="grid-box">
+                <div class="grid-item">
+                    <h4>标准化接口</h4>
+                    <p>模块间采用统一接口标准</p>
+                </div>
+                <div class="grid-item">
+                    <h4>即插即用</h4>
+                    <p>模块可以快速组合和更换</p>
+                </div>
+                <div class="grid-item">
+                    <h4>独立开发</h4>
+                    <p>各模块可独立开发和升级</p>
+                </div>
+                <div class="grid-item">
+                    <h4>灵活配置</h4>
+                    <p>支持多种配置组合</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💡 优势</h2>
+            <div class="highlight-box">
+                <ol>
+                    <li><strong>快速创新</strong> - 通过模块组合快速推出新产品</li>
+                    <li><strong>降低成本</strong> - 模块标准化降低生产成本</li>
+                    <li><strong>易于维护</strong> - 模块可独立维护和更换</li>
+                    <li><strong>灵活扩展</strong> - 方便添加新功能模块</li>
+                </ol>
+            </div>
+
+            <h2 class="section-title">📝 实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否定义了标准接口规范？</li>
+                    <li>☐ 是否实现模块独立测试？</li>
+                    <li>☐ 是否建立模块库？</li>
+                    <li>☐ 是否支持模块即插即用？</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>模块化制造 | 构建灵活、可扩展的产品体系</p>
+        </footer>
+    </div>
+</body>
+</html>

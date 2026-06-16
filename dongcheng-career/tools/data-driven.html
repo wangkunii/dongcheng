@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据驱动决策 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 数据驱动决策</h1>
+    <p>用户行为分析、A/B测试、数据指标体系</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="requirement-analysis.html">需求分析方法</a>
+    <a href="user-research.html">用户调研方法</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、数据驱动决策概述</h2>
+      <p>数据驱动决策是指基于数据和分析而非直觉来制定决策的过程。在产品管理中，数据驱动决策可以帮助产品经理更好地理解用户需求、评估功能效果、优化产品策略。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、用户行为分析</h2>
+      <div class="tool-card">
+        <h4>🔹 数据收集方法</h4>
+        <ul>
+          <li><strong>埋点：</strong>在产品中埋入数据采集点</li>
+          <li><strong>日志分析：</strong>分析用户操作日志</li>
+          <li><strong>用户访谈：</strong>定性研究补充定量数据</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 分析维度</h4>
+        <ul>
+          <li><strong>访问路径：</strong>用户从进入到离开的行为轨迹</li>
+          <li><strong>转化漏斗：</strong>各环节的转化率分析</li>
+          <li><strong>留存分析：</strong>用户留存率和活跃情况</li>
+          <li><strong>用户分群：</strong>按行为特征划分用户群体</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、A/B测试</h2>
+      <ol>
+        <li><strong>假设设定：</strong>提出明确的测试假设</li>
+        <li><strong>变量设计：</strong>设计测试变量和对照组</li>
+        <li><strong>测试执行：</strong>分配流量，收集数据</li>
+        <li><strong>结果分析：</strong>统计分析测试结果</li>
+        <li><strong>决策制定：</strong>根据结果做出决策</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>四、数据指标体系</h2>
+      <ul>
+        <li><strong>核心指标：</strong>DAU、MAU、留存率、转化率</li>
+        <li><strong>业务指标：</strong>收入、订单量、客单价</li>
+        <li><strong>产品指标：</strong>功能使用率、用户满意度</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：按钮颜色优化</h4>
+        <p><strong>假设：</strong>红色按钮比蓝色按钮转化率更高</p>
+        <p><strong>测试：</strong>50%用户看到红色按钮，50%看到蓝色按钮</p>
+        <p><strong>结果：</strong>红色按钮转化率提升15%</p>
+        <p><strong>决策：</strong>将按钮颜色统一改为红色</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简答题刷题 - 每日考试</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .question-box { background: #fff; padding: 30px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .question-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; }
+        .question-box .question { font-size: 18px; color: #333; margin: 20px 0; }
+        .answer-box { margin-top: 20px; }
+        .answer-box textarea { width: 100%; height: 150px; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .nav-btn { padding: 12px 30px; background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+        .nav-btn:hover { transform: translateY(-2px); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { height: 10px; background: #e0e0e0; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        .progress { height: 100%; background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); }
+        .result-box { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+        .result-box h2 { font-size: 28px; color: #2c3e50; }
+        .result-box .final-score { font-size: 48px; font-weight: bold; color: #27ae60; margin: 20px 0; }
+        .result-box .feedback { font-size: 18px; color: #666; }
+        .result-box .stats { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+        .result-box .stat-item { display: inline-block; margin: 0 20px; }
+        .result-box .stat-label { font-size: 14px; color: #666; }
+        .result-box .stat-value { font-size: 20px; font-weight: bold; color: #2c3e50; }
+        .restart-btn { padding: 15px 40px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        .explanation { margin-top: 20px; padding: 20px; background: #d4edda; border-radius: 8px; display: none; }
+        .explanation.show { display: block; }
+        .explanation h3 { color: #155724; margin-top: 0; }
+        .explanation p { color: #155724; line-height: 1.8; }
+        .loading { text-align: center; padding: 50px; font-size: 18px; color: #666; }
+        .hint { font-size: 14px; color: #666; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 简答题刷题</h1>
+        <p>共20题，一题一题做，查看参考答案和解析（从2000+题库随机抽取）</p>
+    </header>
+    <a href="exam.html" class="back-link">← 返回考试首页</a>
+    
+    <div class="progress-bar">
+        <div class="progress" id="progress" style="width: 0%"></div>
+    </div>
+
+    <div id="question-container">
+        <div class="loading">正在加载题目...</div>
+    </div>
+
+    <div class="nav-buttons" style="display: none;">
+        <button class="nav-btn" id="prev-btn" onclick="prevQuestion()" disabled>上一题</button>
+        <button class="nav-btn" id="confirm-btn" onclick="confirmAnswer()" style="display:block;">查看答案</button>
+        <button class="nav-btn" id="next-btn" onclick="nextQuestion()" style="display:none;">下一题 →</button>
+        <button class="nav-btn" id="submit-btn" onclick="submitExam()" style="display:none;">完成</button>
+    </div>
+
+    <script>
+        var questions = [];
+        var currentIndex = 0;
+        var showAnswer = false;
+        var TOTAL_QUESTIONS = 20;
+
+        function shuffleArray(array) {
+            var arr = [...array];
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function loadQuestion() {
+            var q = questions[currentIndex];
+            var container = document.getElementById('question-container');
+            container.innerHTML = `
+                <div class="question-box">
+                    <h2>题目 <span id="current">${currentIndex + 1}</span> / <span id="total">${questions.length}</span></h2>
+                    <div class="question" id="question">${q.question}</div>
+                    <div class="hint">💡 提示：请先思考答案，然后点击"查看答案"查看参考答案</div>
+                    <div class="answer-box">
+                        <textarea id="userAnswer" placeholder="请在此输入你的答案..."></textarea>
+                    </div>
+                    <div class="explanation" id="explanation">
+                        <h3>📌 参考答案：</h3>
+                        <p>${q.answer}</p>
+                        <h3>💡 解析：</h3>
+                        <p>${q.explain}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('explanation').classList.remove('show');
+            showAnswer = false;
+            
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('confirm-btn').style.display = showAnswer ? 'none' : 'block';
+            document.getElementById('next-btn').style.display = showAnswer ? 'block' : 'none';
+            document.getElementById('submit-btn').style.display = (showAnswer && currentIndex === questions.length - 1) ? 'block' : 'none';
+        }
+
+        function confirmAnswer() {
+            document.getElementById('explanation').classList.add('show');
+            showAnswer = true;
+            
+            document.getElementById('confirm-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = currentIndex === questions.length - 1 ? 'none' : 'block';
+            document.getElementById('submit-btn').style.display = currentIndex === questions.length - 1 ? 'block' : 'none';
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            loadQuestion();
+            updateProgress();
+        }
+
+        function prevQuestion() {
+            currentIndex--;
+            loadQuestion();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            var progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function submitExam() {
+            var container = document.getElementById('question-container');
+            container.innerHTML = `
+                <div class="result-box">
+                    <h2>🎉 刷题完成！</h2>
+                    <div class="feedback">你已完成所有${questions.length}道简答题的学习</div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-label">总题数</div>
+                            <div class="stat-value">${questions.length}题</div>
+                        </div>
+                    </div>
+                    <button class="restart-btn" onclick="restartExam()">继续学习</button>
+                </div>
+            `;
+            document.querySelector('.nav-buttons').style.display = 'none';
+        }
+
+        function restartExam() {
+            currentIndex = 0;
+            document.getElementById('progress').style.width = '0%';
+            loadQuestions();
+        }
+
+        async function loadQuestions() {
+            var allQuestions = [];
+            var files = [
+                'questions_essay.json',
+                'questions_system.json',
+                'questions_environmental.json',
+                'questions_basics.json',
+                'questions_laboratory.json',
+                'questions_safety.json',
+                'questions_emc.json', 
+                'questions_battery.json',
+                'questions_reliability.json',
+                'questions_standards.json'
+            ];
+            
+            for (var file of files) {
+                try {
+                    var response = await fetch('./data/' + file);
+                    if (response.ok) {
+                        var data = await response.json();
+                        var essayQs = data.filter(q => q.type === 'essay' || (!q.type && q.options === undefined && q.answer && typeof q.answer === 'string'));
+                        allQuestions = allQuestions.concat(essayQs);
+                    }
+                } catch (e) {
+                    console.log('Failed to load ' + file);
+                }
+            }
+            
+            if (allQuestions.length === 0) {
+                allQuestions = generateEssayQuestions();
+            }
+            
+            questions = shuffleArray(allQuestions).slice(0, Math.min(TOTAL_QUESTIONS, allQuestions.length));
+            
+            questions.forEach((q, idx) => {
+                q.explain = generateExplanation(q);
+            });
+            
+            document.querySelector('.loading').style.display = 'none';
+            document.querySelector('.nav-buttons').style.display = 'flex';
+            loadQuestion();
+        }
+        
+        function generateExplanation(q) {
+            var explanations = {
+                'IEC 61841': 'IEC 61841是电动工具的专用安全标准，于2023年发布，替代了旧版IEC 60745标准。',
+                'IP54': 'IP等级的第一个数字代表防尘等级，5表示完全防止有害粉尘进入；第二个数字代表防水等级，4表示防溅水。',
+                'GB 3883': 'GB 3883.1-2014是电动工具的通用安全要求国家标准，等同采用IEC 60745-1。',
+                '锂电池': '锂电池具有高能量密度、长循环寿命和低自放电率，是电动工具常用的充电电池类型。',
+                '爬电距离': '爬电距离是指两个导电部件之间沿绝缘表面的最短距离，是电气安全的重要指标。',
+                'RoHS': 'RoHS指令限制电子产品中有害物质的使用，包括铅、汞、镉、六价铬等10种物质。',
+                'REACH': 'REACH是欧盟的化学品法规，要求企业对化学品进行注册、评估和授权。',
+                'CNAS': 'CNAS是中国合格评定国家认可委员会，负责实验室和检验机构的认可工作。',
+                'ISO 17025': 'ISO/IEC 17025是检测和校准实验室能力的通用要求标准，是CNAS认可的依据。',
+                'ISO 9001': 'ISO 9001是质量管理体系标准，适用于所有类型和规模的组织。',
+                'ISO 14001': 'ISO 14001是环境管理体系标准，帮助组织减少环境影响，实现可持续发展。',
+                'ISO 45001': 'ISO 45001是职业健康安全管理体系标准，取代了OHSAS 18001。',
+                'ESD': 'ESD即静电放电测试，模拟人体或设备放电对电子产品的影响，是EMC测试的重要项目。',
+                'EMC': 'EMC即电磁兼容，包括电磁辐射和电磁抗扰度两个方面，确保设备在电磁环境中正常工作。',
+                '可靠性': '可靠性测试包括高低温测试、振动测试、寿命测试、盐雾测试等，验证产品的耐久性。'
+            };
+            
+            for (var key in explanations) {
+                if (q.question.includes(key)) {
+                    return explanations[key];
+                }
+            }
+            return '本题考查相关专业知识，请结合教材和实际工作经验进行理解。';
+        }
+
+        function generateEssayQuestions() {
+            return [
+                { question: '简述电动工具的安全防护措施有哪些？', answer: '电动工具的安全防护措施主要包括：1. 绝缘保护：确保工具外壳和手柄具有良好的绝缘性能；2. 接地保护：通过接地线将泄漏电流导入大地；3. 双重绝缘：采用双重绝缘结构，即使一层绝缘损坏，另一层仍能提供保护；4. 漏电保护器：安装漏电保护开关，在漏电时迅速切断电源；5. 机械防护：如防护罩、安全离合器等；6. 操作安全：佩戴个人防护装备，遵守操作规程。', explain: '电动工具的安全防护是保障操作人员安全的关键，需要从电气和机械两个方面综合考虑。' },
+                { question: '什么是IP等级？举例说明电动工具常见的IP等级。', answer: 'IP等级是国际防护等级标准，用于表示设备防尘和防水的能力。IP等级由两个数字组成：第一个数字表示防尘等级（0-6），第二个数字表示防水等级（0-8）。电动工具常见的IP等级包括：IP54（防尘防溅）、IP65（完全防尘防喷水）、IP67（完全防尘防短时浸水）等。', explain: 'IP等级是电动工具设计和选型的重要参考指标，根据使用环境选择合适的防护等级。' },
+                { question: '简述RoHS指令的主要内容和对电动工具的影响。', answer: 'RoHS指令是欧盟关于限制在电子电气设备中使用某些有害物质的指令。主要限制铅、汞、镉、六价铬、多溴联苯、多溴二苯醚等有害物质的使用。对电动工具的影响：1. 原材料采购需符合RoHS要求；2. 生产过程需控制有害物质含量；3. 产品需通过检测认证；4. 提高了产品的环保性能和市场准入门槛。', explain: 'RoHS指令是进入欧盟市场的强制性要求，电动工具企业必须确保产品符合该指令要求。' },
+                { question: '电动工具的电磁兼容（EMC）测试包括哪些项目？', answer: '电动工具的EMC测试主要包括：1. 电磁辐射测试（RE）：测量设备产生的电磁波强度；2. 电磁抗扰度测试（RS）：测试设备在电磁环境中的抗干扰能力；3. 静电放电测试（ESD）：模拟人体或设备放电对产品的影响；4. 电快速瞬变脉冲群测试（EFT）：测试电源线上的瞬变干扰；5. 浪涌测试（Surge）：测试雷击等过电压对设备的影响。', explain: 'EMC测试确保电动工具在电磁环境中正常工作，同时不对其他设备产生干扰。' },
+                { question: '简述锂电池的特点和在电动工具中的应用优势。', answer: '锂电池的特点：1. 高能量密度：体积小、重量轻；2. 长循环寿命：可充放电次数多；3. 低自放电率：长时间存放仍能保持电量；4. 无记忆效应：无需完全放电即可充电；5. 快速充电能力。应用优势：使电动工具更轻便、续航更长、使用更方便，提高了用户体验和工作效率。', explain: '锂电池已成为便携式电动工具的主流电源，推动了无绳电动工具的发展。' },
+                { question: '什么是爬电距离和电气间隙？它们在电动工具安全中有什么作用？', answer: '爬电距离是指两个导电部件之间沿绝缘表面的最短距离；电气间隙是指两个导电部件之间的直线空间距离。作用：1. 防止漏电和电弧放电；2. 保证电气安全距离；3. 防止短路和触电事故；4. 符合电气安全标准要求。', explain: '爬电距离和电气间隙是电气安全设计的重要参数，直接关系到产品的安全性能。' },
+                { question: '简述ISO 9001质量管理体系的核心要素。', answer: 'ISO 9001质量管理体系的核心要素包括：1. 质量管理体系范围；2. 管理职责；3. 资源管理；4. 产品实现；5. 测量、分析和改进。具体包括：质量方针和目标、文件控制、记录控制、内部审核、不合格品控制、纠正措施、预防措施等。', explain: 'ISO 9001是国际通用的质量管理标准，帮助组织建立有效的质量管理体系。' },
+                { question: '电动工具的可靠性测试包括哪些项目？', answer: '电动工具的可靠性测试主要包括：1. 寿命测试：模拟实际使用条件下的连续工作时间；2. 高低温测试：测试在极端温度环境下的性能；3. 振动测试：测试抗振动能力；4. 冲击测试：测试抗冲击能力；5. 盐雾测试：测试耐腐蚀性；6. 湿热测试：测试在潮湿环境下的性能。', explain: '可靠性测试确保电动工具在各种环境条件下稳定可靠地工作。' },
+                { question: '什么是CNAS认可？实验室为什么需要CNAS认可？', answer: 'CNAS认可是中国合格评定国家认可委员会对实验室的认可，证明实验室具备按国际标准开展检测和校准的能力。实验室需要CNAS认可的原因：1. 提高实验室的技术能力和管理水平；2. 增强客户信任；3. 获得国际互认；4. 满足市场准入要求；5. 提升品牌形象。', explain: 'CNAS认可是实验室能力的重要证明，对于检测机构至关重要。' },
+                { question: '简述电动工具的分类方法和常见类型。', answer: '电动工具的分类方法：1. 按用途分类：金属加工工具、木材加工工具、建筑工具、园艺工具等；2. 按电源分类：交流工具、直流工具（电池供电）；3. 按重量分类：重型、中型、轻型工具。常见类型：电钻、电锤、角磨机、砂轮机、切割机、打磨机、抛光机、螺丝刀等。', explain: '了解电动工具的分类有助于正确选择和使用工具。' },
+                { question: '简述ISO 14001环境管理体系的主要内容。', answer: 'ISO 14001环境管理体系的主要内容包括：1. 环境方针；2. 环境因素识别和评价；3. 目标、指标和方案；4. 资源、作用、职责和权限；5. 能力、培训和意识；6. 信息交流；7. 文件控制；8. 运行控制；9. 应急准备和响应；10. 监测和测量；11. 不符合、纠正措施和预防措施；12. 记录控制；13. 内部审核；14. 管理评审。', explain: 'ISO 14001帮助组织建立有效的环境管理体系，减少环境影响。' },
+                { question: '电动工具的安全标准有哪些？请列举主要标准。', answer: '电动工具的主要安全标准包括：1. IEC 61841：电动工具安全标准（国际标准）；2. GB 3883.1：电动工具通用安全要求（中国国家标准）；3. UL 60745：电动工具安全标准（美国标准）；4. EN 61841：电动工具安全标准（欧洲标准）。这些标准涵盖了电气安全、机械安全、热安全、电磁兼容等方面的要求。', explain: '遵守安全标准是电动工具设计、生产和销售的基本要求。' },
+                { question: '什么是REACH法规？它对电动工具企业有什么影响？', answer: 'REACH是欧盟关于化学品注册、评估、授权和限制的法规。主要内容包括：1. 化学品注册：超过1吨/年的化学品需注册；2. 评估：对化学品进行安全性评估；3. 授权：对高关注物质需获得授权才能使用；4. 限制：限制某些危险化学品的使用。对企业的影响：1. 增加化学品管理成本；2. 需要提供化学品安全信息；3. 可能需要寻找替代材料；4. 提高了供应链管理要求。', explain: 'REACH法规是欧盟化学品管理的核心法规，对电动工具生产企业影响深远。' },
+                { question: '简述电动工具的维护保养要点。', answer: '电动工具的维护保养要点包括：1. 定期清洁：清除灰尘和杂物；2. 检查电源线：确保无破损；3. 润滑保养：定期添加润滑油；4. 检查碳刷：及时更换磨损的碳刷；5. 检查刀片/钻头：保持锋利；6. 存放环境：干燥、通风、避免潮湿；7. 定期检查：发现问题及时维修；8. 使用后清洁：及时清理工具表面。', explain: '正确的维护保养能延长电动工具的使用寿命，保证使用安全。' },
+                { question: '什么是ISO 45001职业健康安全管理体系？它的核心目标是什么？', answer: 'ISO 45001是职业健康安全管理体系标准，取代了OHSAS 18001。核心目标：1. 预防工作相关的伤害和健康损害；2. 持续改进职业健康安全绩效；3. 遵守法律法规要求；4. 建立有效的职业健康安全管理体系；5. 保护员工的安全和健康。核心要素包括：职业健康安全方针、风险评估、目标设定、运行控制、应急准备和响应、监测和测量等。', explain: 'ISO 45001帮助组织建立安全的工作环境，保护员工健康。' },
+                { question: '电动工具的功率等级如何划分？不同功率等级适用于什么场景？', answer: '电动工具的功率等级通常按输入功率划分：1. 小型工具：功率小于500W，适用于轻型作业，如家用DIY、精细加工；2. 中型工具：功率500W-1000W，适用于中型作业，如建筑施工、家具制作；3. 大型工具：功率大于1000W，适用于重型作业，如大型建筑、工业加工。选择时需根据作业强度和要求选择合适功率的工具。', explain: '功率等级直接影响工具的工作能力和适用范围。' },
+                { question: '简述实验室管理的主要内容。', answer: '实验室管理的主要内容包括：1. 质量管理：确保检测结果准确可靠；2. 设备管理：仪器设备的校准、维护和保养；3. 人员管理：培训、考核和资质认定；4. 环境管理：温湿度控制、洁净度管理；5. 样品管理：样品的接收、标识、存储和处置；6. 文件管理：质量手册、程序文件、记录管理；7. 安全管理：化学品安全、电气安全、应急处理；8. 客户服务：沟通、报告和满意度调查。', explain: '良好的实验室管理是保证检测质量的基础。' },
+                { question: '电动工具的噪声测试标准是什么？如何降低电动工具的噪声？', answer: '电动工具的噪声测试标准主要参考IEC 60745-1和GB 3883.1。测试方法包括：1. 声功率级测试；2. 声压级测试。降低噪声的方法：1. 优化电机设计；2. 使用降噪材料；3. 改进传动系统；4. 优化空气动力学设计；5. 使用消声器；6. 提高加工精度减少振动。', explain: '噪声控制是电动工具设计的重要方面，关系到操作人员的健康。' },
+                { question: '简述电动工具的发展趋势。', answer: '电动工具的发展趋势主要包括：1. 无绳化：锂电池技术推动无绳工具发展；2. 智能化：集成智能控制、物联网功能；3. 轻量化：使用新材料减轻重量；4. 高效化：提高电机效率和电池续航；5. 环保化：符合RoHS、REACH等环保要求；6. 安全化：增强安全保护功能；7. 多功能化：一机多用，提高使用效率；8. 个性化：满足不同用户需求。', explain: '电动工具正朝着更智能、更便携、更环保的方向发展。' },
+                { question: '什么是ISO 17025？它对实验室有什么意义？', answer: 'ISO/IEC 17025是检测和校准实验室能力的通用要求标准。主要内容包括：1. 管理要求：组织、管理体系、文件控制等；2. 技术要求：人员、设施和环境、设备、测量溯源性等。对实验室的意义：1. 证明实验室具备检测能力；2. 提高检测结果的可信度；3. 获得CNAS认可的基础；4. 增强市场竞争力；5. 促进实验室管理规范化。', explain: 'ISO 17025是实验室能力认可的核心标准。' },
+                { question: '简述电动工具的包装和运输要求。', answer: '电动工具的包装和运输要求包括：1. 包装材料：使用坚固、防潮的包装材料；2. 防护措施：对易损部件进行特别保护；3. 标识清晰：标明产品名称、型号、规格、数量等；4. 运输方式：选择合适的运输工具，避免剧烈震动；5. 环境要求：避免高温、潮湿、暴晒；6. 符合法规：遵守运输安全法规；7. 附带文件：说明书、保修卡、合格证等。', explain: '良好的包装和运输能保护产品在流通过程中的完好性。' },
+                { question: '电动工具的发热原因有哪些？如何控制发热？', answer: '电动工具发热的主要原因：1. 电机损耗：铜损、铁损；2. 机械摩擦：轴承、齿轮等摩擦；3. 电流过大：负载过重；4. 散热不良：散热设计不佳。控制发热的方法：1. 优化电机设计：提高效率；2. 良好的散热设计：散热片、风扇；3. 合理的负载设计：避免过载；4. 使用耐高温材料；5. 温度保护：安装温度传感器，过热自动保护。', explain: '控制发热是保证电动工具长时间稳定工作的关键。' },
+                { question: '简述电动工具的认证流程。', answer: '电动工具的认证流程通常包括：1. 申请：向认证机构提交申请；2. 资料审核：提交产品资料、测试报告等；3. 样品测试：按标准进行安全、EMC等测试；4. 工厂检查：检查生产设施和质量控制体系；5. 证书颁发：通过审核后颁发认证证书；6. 监督检查：定期或不定期进行监督审核。主要认证包括：CCC认证（中国）、CE认证（欧盟）、UL认证（美国）等。', explain: '产品认证是电动工具进入市场的必要条件。' }
+            ];
+        }
+
+        window.onload = loadQuestions;
+    </script>
+</body>
+</html>

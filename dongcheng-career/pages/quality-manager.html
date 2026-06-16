@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>质量经理 - 职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;
+    --color-secondary: #D4A574;
+    --color-accent: #E8C4A0;
+    --color-accent2: #F5E6D3;
+    --color-accent3: #C9A86C;
+    --color-accent4: #A67B5B;
+    --color-accent5: #FDF6E9;
+    --bg-primary: #FFF8F0;
+    --bg-secondary: #FDF6E9;
+    --bg-card: #FFFFFF;
+    --text-primary: #4A3728;
+    --text-secondary: #7A6553;
+    --text-light: #B5A08A;
+    --border-color: #E8D4C0;
+}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.9; margin-top: 5px; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .level-tabs { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .level-tab { padding: 12px 24px; border-radius: 25px; cursor: pointer; border: 2px solid transparent; font-weight: bold; font-size: 1rem; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .level-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .level-tab.active { background: var(--color-primary); color: white; border-color: #B52121; box-shadow: 0 4px 15px rgba(215, 40, 40, 0.4); transform: translateY(-2px); }
+    .level-tab.beginner { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .level-tab.intermediate { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .level-tab.advanced { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .level-tab.manager { background: #e9d5ff; color: #6d28d9; border-color: #d8b4fe; }
+    .level-content { display: none; }
+    .level-content.active { display: block; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill-item { background: #f8f9fa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .resource-card { background: #f8f9fa; border-radius: 8px; padding: 15px; text-decoration: none; color: var(--text-primary); border-left: 4px solid var(--color-primary); transition: transform 0.3s; }
+    .resource-card:hover { transform: translateY(-2px); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1rem; }
+    .resource-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; }
+    .section p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>质量经理</h1>
+    <p>品质管理专家 - 职业学习指南</p>
+  </header>
+
+  <nav>
+    <a href="index.html">← 返回首页</a>
+    <a href="tech-manager.html">技术经理</a>
+    <a href="hr-manager.html">人力资源经理</a>
+    <a href="data-analyst.html">数据分析师</a>
+    <a href="supply-chain-manager.html">供应链经理</a>
+  </nav>
+
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p><strong>质量经理</strong>是企业质量管理的核心角色，负责质量管理体系建设、品质管控和持续改进，确保产品质量稳定可靠，提升客户满意度和市场竞争力。</p>
+      <p>作为质量经理，您需要：</p>
+      <ul>
+        <li><strong>质量体系：</strong>建立和维护ISO9001等质量管理体系</li>
+        <li><strong>品质管控：</strong>制定质量标准和检验规范</li>
+        <li><strong>持续改进：</strong>推动PDCA循环和质量改进活动</li>
+        <li><strong>供应商质量：</strong>管理供应商质量水平</li>
+        <li><strong>质量数据：</strong>质量数据统计分析和问题追溯</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      <div class="level-tabs">
+        <button class="level-tab beginner active" onclick="showLevel('beginner')">🎓 初级入门</button>
+        <button class="level-tab intermediate" onclick="showLevel('intermediate')">📈 中级进阶</button>
+        <button class="level-tab advanced" onclick="showLevel('advanced')">🚀 高级精通</button>
+        <button class="level-tab manager" onclick="showLevel('manager')">👔 管理者</button>
+      </div>
+
+      <div id="beginner" class="level-content active">
+        <h3>🎓 初级入门学习内容</h3>
+        <ul>
+          <li><strong>质量基础：</strong>了解质量管理基本概念</li>
+          <li><strong>检验方法：</strong>掌握抽样和检验方法</li>
+          <li><strong>统计工具：</strong>学习基本质量统计分析</li>
+          <li><strong>标准学习：</strong>了解相关行业质量标准</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">质量基础</span>
+          <span class="skill-item">检验方法</span>
+          <span class="skill-item">统计工具</span>
+          <span class="skill-item">标准学习</span>
+        </div>
+      </div>
+
+      <div id="intermediate" class="level-content">
+        <h3>📈 中级进阶学习内容</h3>
+        <ul>
+          <li><strong>体系管理：</strong>ISO9001/IATF16949体系建设</li>
+          <li><strong>质量工具：</strong>新旧QC七大手法、SPC、MSA</li>
+          <li><strong>问题解决：</strong>8D报告、鱼骨图、5Why分析</li>
+          <li><strong>供应商质量：</strong>供应商质量评估和管理</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">体系管理</span>
+          <span class="skill-item">质量工具</span>
+          <span class="skill-item">问题解决</span>
+          <span class="skill-item">供应商质量</span>
+        </div>
+      </div>
+
+      <div id="advanced" class="level-content">
+        <h3>🚀 高级精通学习内容</h3>
+        <ul>
+          <li><strong>六西格玛：</strong>DMAIC方法论和项目实施</li>
+          <li><strong>质量设计：</strong>DFMEA/PFMEA、APQP、PPAP</li>
+          <li><strong>质量成本：</strong>质量成本分析和优化</li>
+          <li><strong>风险评估：</strong>FMEA、风险矩阵分析方法</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">六西格玛</span>
+          <span class="skill-item">质量设计</span>
+          <span class="skill-item">质量成本</span>
+          <span class="skill-item">风险评估</span>
+        </div>
+      </div>
+
+      <div id="manager" class="level-content">
+        <h3>👔 管理者学习内容</h3>
+        <ul>
+          <li><strong>质量战略：</strong>制定企业质量发展战略</li>
+          <li><strong>团队管理：</strong>建立高效质量管理团队</li>
+          <li><strong>文化建设：</strong>塑造企业质量文化</li>
+          <li><strong>卓越绩效：</strong>全面质量管理和卓越绩效模式</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">质量战略</span>
+          <span class="skill-item">团队管理</span>
+          <span class="skill-item">文化建设</span>
+          <span class="skill-item">卓越绩效</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心技能清单</h2>
+      <div class="skill-list">
+        <span class="skill-item">质量体系</span>
+        <span class="skill-item">品质管控</span>
+        <span class="skill-item">持续改进</span>
+        <span class="skill-item">客户满意</span>
+        <span class="skill-item">统计分析</span>
+        <span class="skill-item">8D报告</span>
+        <span class="skill-item">FMEA</span>
+        <span class="skill-item">SPC</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLevel(level) {
+      document.querySelectorAll('.level-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.level-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(level).classList.add('active');
+      document.querySelector(`.level-tab.${level}`).classList.add('active');
+    }
+  </script>
+</body>
+</html>

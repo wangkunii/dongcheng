@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟测试 - 每日考试</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 26px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .question-box { background: #fff; padding: 30px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .question-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; }
+        .question-box .question { font-size: 18px; color: #333; margin: 20px 0; }
+        .question-box .type-tag { display: inline-block; padding: 5px 12px; background: #ffebee; color: #c0392b; border-radius: 20px; font-size: 12px; margin-bottom: 10px; }
+        .options { margin-top: 20px; }
+        .option { position: relative; padding: 15px 40px 15px 15px; margin-bottom: 10px; background: #f8f9fa; border-radius: 8px; border: 2px solid transparent; cursor: pointer; transition: all 0.3s; }
+        .option:hover { background: #ffebee; border-color: #e74c3c; }
+        .option.selected { background: #ffebee; border-color: #e74c3c; }
+        .option.selected::after { content: '✓'; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #e74c3c; font-weight: bold; font-size: 18px; }
+        .option.correct { background: #d4edda; border-color: #27ae60; }
+        .option.correct::after { content: '✓'; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #27ae60; font-weight: bold; font-size: 18px; }
+        .option.wrong { background: #f8d7da; border-color: #e74c3c; }
+        .option.wrong::after { content: '✗'; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #e74c3c; font-weight: bold; font-size: 18px; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .nav-btn { padding: 12px 30px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+        .nav-btn:hover { transform: translateY(-2px); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .progress-bar { height: 10px; background: #e0e0e0; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        .progress { height: 100%; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+        .score-panel { position: fixed; top: 20px; right: 20px; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .score-panel .label { font-size: 14px; color: #666; }
+        .score-panel .value { font-size: 24px; font-weight: bold; color: #e74c3c; }
+        .timer-panel { position: fixed; top: 80px; right: 20px; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .timer-panel .label { font-size: 14px; color: #666; }
+        .timer-panel .value { font-size: 24px; font-weight: bold; color: #f39c12; }
+        .result-box { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+        .result-box h2 { font-size: 28px; color: #2c3e50; }
+        .result-box .final-score { font-size: 48px; font-weight: bold; color: #27ae60; margin: 20px 0; }
+        .result-box .feedback { font-size: 18px; color: #666; }
+        .result-box .stats { margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+        .result-box .stat-item { display: inline-block; margin: 0 20px; }
+        .result-box .stat-label { font-size: 14px; color: #666; }
+        .result-box .stat-value { font-size: 20px; font-weight: bold; color: #2c3e50; }
+        .restart-btn { padding: 15px 40px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; margin-top: 20px; }
+        .view-analysis-btn { padding: 15px 40px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; margin-top: 10px; }
+        .explanation { margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; }
+        .answer-status { margin-top: 15px; padding: 10px; border-radius: 8px; font-weight: bold; }
+        .answer-status.correct { background: #d4edda; color: #155724; }
+        .answer-status.wrong { background: #f8d7da; color: #721c24; }
+        .question-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .nav-item { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .nav-item.correct { background: #d4edda; color: #155724; }
+        .nav-item.wrong { background: #f8d7da; color: #721c24; }
+        .nav-item.current { border: 2px solid #3498db; background: #e8f4fd; }
+        .loading { text-align: center; padding: 50px; font-size: 18px; color: #666; }
+        .start-exam-box { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+        .start-exam-btn { padding: 15px 60px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 20px; transition: all 0.3s; margin-top: 20px; }
+        .start-exam-btn:hover { transform: translateY(-2px); }
+        .exam-rules { text-align: left; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px; }
+        .exam-rules h3 { color: #c0392b; }
+        .exam-rules li { margin: 10px 0; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎯 综合模拟测试</h1>
+        <p>限时60分钟 | 共50题 | 满分100分 | 涵盖单选/多选/判断</p>
+    </header>
+    <a href="exam.html" class="back-link">← 返回考试首页</a>
+    
+    <div class="score-panel">
+        <div class="label">得分</div>
+        <div class="value" id="score">0</div>
+    </div>
+
+    <div class="timer-panel">
+        <div class="label">剩余时间</div>
+        <div class="value" id="timer">60:00</div>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress" style="width: 0%"></div>
+    </div>
+
+    <div id="question-container">
+        <div class="start-exam-box">
+            <h2>📋 模拟考试说明</h2>
+            <div class="exam-rules">
+                <h3>考试规则：</h3>
+                <ul>
+                    <li>⏱️ 考试时间：60分钟</li>
+                    <li>📝 题目数量：50道题（单选、多选、判断混合）</li>
+                    <li>💯 满分：100分（每题2分）</li>
+                    <li>✅ 及格线：60分</li>
+                    <li>⚠️ 考试过程中请保持页面打开，关闭页面将导致考试中断</li>
+                    <li>📊 考试结束后将显示详细成绩和答案解析</li>
+                </ul>
+            </div>
+            <button class="start-exam-btn" onclick="startExam()">开始考试</button>
+        </div>
+    </div>
+
+    <div class="nav-buttons" style="display: none;">
+        <button class="nav-btn" id="prev-btn" onclick="prevQuestion()" disabled>上一题</button>
+        <button class="nav-btn" id="next-btn" onclick="nextQuestion()">下一题</button>
+        <button class="nav-btn" id="submit-btn" onclick="submitExam()" style="display:none;">提交试卷</button>
+    </div>
+
+    <script>
+        var questions = [];
+        var currentIndex = 0;
+        var score = 0;
+        var answers = [];
+        var selectedOption = null;
+        var selectedOptions = [];
+        var showAnswer = false;
+        var timeLeft = 60 * 60;
+        var timer;
+        var TOTAL_QUESTIONS = 50;
+        var QUESTION_SCORE = 2;
+        var correctCount = 0;
+        var examStarted = false;
+
+        async function loadQuestions() {
+            var categories = ['single', 'multiple', 'judge', 'system', 'environmental', 'laboratory', 'basics', 'safety', 'emc', 'reliability', 'battery', 'standards'];
+            var allQuestions = [];
+            
+            for (var category of categories) {
+                try {
+                    var response = await fetch(`data/questions_${category}.json`);
+                    if (!response.ok) continue;
+                    var data = await response.json();
+                    allQuestions = allQuestions.concat(data.map(q => ({
+                        ...q,
+                        type: q.type === 'judge' ? '判断' : (q.type === 'multiple' ? '多选' : '单选')
+                    })));
+                } catch (e) {
+                    console.log(`Failed to load ${category} questions`);
+                }
+            }
+            
+            if (allQuestions.length === 0) {
+                var response = await fetch('data/questions_single.json');
+                var data = await response.json();
+                allQuestions = data.map(q => ({
+                    ...q,
+                    type: '单选'
+                }));
+            }
+            
+            questions = shuffleArray(allQuestions).slice(0, TOTAL_QUESTIONS);
+            
+            questions.forEach((q, idx) => {
+                if (q.options) {
+                    var options = q.options.map((opt, i) => `${String.fromCharCode(65 + i)}) ${opt}`);
+                    q.displayOptions = options;
+                }
+                q.explain = generateExplanation(q);
+            });
+        }
+
+        function shuffleArray(array) {
+            var arr = [...array];
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function generateExplanation(q) {
+            var explanations = {
+                'IEC 61841': 'IEC 61841是电动工具的专用安全标准，于2023年发布，替代了旧版IEC 60745标准。',
+                'IP54': 'IP等级的第一个数字代表防尘等级，5表示完全防止有害粉尘进入；第二个数字代表防水等级，4表示防溅水。',
+                'GB 3883': 'GB 3883.1-2014是电动工具的通用安全要求国家标准，等同采用IEC 60745-1。',
+                '锂电池': '锂电池具有高能量密度、长循环寿命和低自放电率，是电动工具常用的充电电池类型。',
+                '爬电距离': '爬电距离是指两个导电部件之间沿绝缘表面的最短距离，是电气安全的重要指标。',
+                'RoHS': 'RoHS指令限制电子产品中有害物质的使用，包括铅、汞、镉、六价铬等10种物质。',
+                'REACH': 'REACH是欧盟的化学品法规，要求企业对化学品进行注册、评估和授权。',
+                'CNAS': 'CNAS是中国合格评定国家认可委员会，负责实验室和检验机构的认可工作。',
+                'ISO 17025': 'ISO/IEC 17025是检测和校准实验室能力的通用要求标准，是CNAS认可的依据。',
+                'ISO 9001': 'ISO 9001是质量管理体系标准，适用于所有类型和规模的组织。',
+                'ISO 14001': 'ISO 14001是环境管理体系标准，帮助组织减少环境影响，实现可持续发展。',
+                'ISO 45001': 'ISO 45001是职业健康安全管理体系标准，取代了OHSAS 18001。',
+                'ESD': 'ESD即静电放电测试，模拟人体或设备放电对电子产品的影响，是EMC测试的重要项目。',
+                'EMC': 'EMC即电磁兼容，包括电磁辐射和电磁抗扰度两个方面，确保设备在电磁环境中正常工作。',
+                '可靠性': '可靠性测试包括高低温测试、振动测试、寿命测试、盐雾测试等，验证产品的耐久性。'
+            };
+            
+            for (var key in explanations) {
+                if (q.question.includes(key)) {
+                    return explanations[key];
+                }
+            }
+            return '本题考查相关专业知识。';
+        }
+
+        async function startExam() {
+            document.getElementById('question-container').innerHTML = '<div class="loading">正在加载题目...</div>';
+            await loadQuestions();
+            
+            document.querySelector('.loading').style.display = 'none';
+            document.querySelector('.nav-buttons').style.display = 'flex';
+            examStarted = true;
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            var q = questions[currentIndex];
+            var container = document.getElementById('question-container');
+            
+            if (q.type === '判断') {
+                container.innerHTML = `
+                    <div class="question-box">
+                        <div class="type-tag">${q.type}题</div>
+                        <h2>题目 <span id="current">${currentIndex + 1}</span> / <span id="total">${questions.length}</span></h2>
+                        <div class="question" id="question">${q.question}</div>
+                        <div class="options" id="options">
+                            <div class="option true" onclick="selectOption(this, true)">✅ 正确</div>
+                            <div class="option false" onclick="selectOption(this, false)">❌ 错误</div>
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === '多选') {
+                container.innerHTML = `
+                    <div class="question-box">
+                        <div class="type-tag">${q.type}题</div>
+                        <h2>题目 <span id="current">${currentIndex + 1}</span> / <span id="total">${questions.length}</span></h2>
+                        <div class="question" id="question">${q.question}</div>
+                        <div class="options" id="options">
+                            ${q.displayOptions.map((opt, i) => `<div class="option" onclick="selectOption(this, ${i})">${opt}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="question-box">
+                        <div class="type-tag">${q.type}题</div>
+                        <h2>题目 <span id="current">${currentIndex + 1}</span> / <span id="total">${questions.length}</span></h2>
+                        <div class="question" id="question">${q.question}</div>
+                        <div class="options" id="options">
+                            ${q.displayOptions.map((opt, i) => `<div class="option" onclick="selectOption(this, ${i})">${opt}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            selectedOption = null;
+            selectedOptions = [];
+            
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').style.display = currentIndex === questions.length - 1 ? 'none' : 'block';
+            document.getElementById('submit-btn').style.display = currentIndex === questions.length - 1 ? 'block' : 'none';
+            
+            if (answers[currentIndex] !== undefined) {
+                var options = document.querySelectorAll('.option');
+                if (q.type === '多选') {
+                    answers[currentIndex].forEach(idx => {
+                        options[idx].classList.add('selected');
+                        selectedOptions.push(idx);
+                    });
+                } else {
+                    if (q.type === '判断') {
+                        options[answers[currentIndex] ? 0 : 1].classList.add('selected');
+                    } else {
+                        options[answers[currentIndex]].classList.add('selected');
+                    }
+                    selectedOption = answers[currentIndex];
+                }
+            }
+        }
+
+        function selectOption(el, value) {
+            var q = questions[currentIndex];
+            
+            if (q.type === '多选') {
+                if (selectedOptions.includes(value)) {
+                    selectedOptions = selectedOptions.filter(i => i !== value);
+                    el.classList.remove('selected');
+                } else {
+                    selectedOptions.push(value);
+                    el.classList.add('selected');
+                }
+                answers[currentIndex] = [...selectedOptions];
+            } else {
+                document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedOption = value;
+                answers[currentIndex] = value;
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            loadQuestion();
+            updateProgress();
+        }
+
+        function prevQuestion() {
+            currentIndex--;
+            loadQuestion();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            var progress = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                var minutes = Math.floor(timeLeft / 60);
+                var seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function submitExam() {
+            clearInterval(timer);
+            
+            questions.forEach((q, idx) => {
+                if (q.type === '多选') {
+                    var userAnswer = answers[idx] || [];
+                    var correctAnswers = q.answer.sort((a, b) => a - b);
+                    var sortedUserAnswer = [...userAnswer].sort((a, b) => a - b);
+                    
+                    if (correctAnswers.length === sortedUserAnswer.length && 
+                        correctAnswers.every((val, i) => val === sortedUserAnswer[i])) {
+                        score += QUESTION_SCORE;
+                        correctCount++;
+                        q.isCorrect = true;
+                    } else {
+                        q.isCorrect = false;
+                    }
+                } else {
+                    if (answers[idx] === q.answer) {
+                        score += QUESTION_SCORE;
+                        correctCount++;
+                        q.isCorrect = true;
+                    } else {
+                        q.isCorrect = false;
+                    }
+                }
+                q.userAnswer = answers[idx];
+            });
+            
+            document.getElementById('score').textContent = score;
+            
+            var container = document.getElementById('question-container');
+            var percentage = Math.round((score / (questions.length * QUESTION_SCORE)) * 100);
+            var feedback = percentage >= 90 ? '🏆 优秀！' : percentage >= 80 ? '👍 良好！' : percentage >= 60 ? '😊 及格' : '💪 需要继续努力';
+            
+            container.innerHTML = `
+                <div class="result-box">
+                    <h2>🎉 测试完成！</h2>
+                    <div class="final-score">${score}分</div>
+                    <div class="feedback">${feedback}（正确率：${percentage}%）</div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-label">总题数</div>
+                            <div class="stat-value">${questions.length}题</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">正确</div>
+                            <div class="stat-value">${correctCount}题</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">错误</div>
+                            <div class="stat-value">${questions.length - correctCount}题</div>
+                        </div>
+                    </div>
+                    <button class="view-analysis-btn" onclick="viewAnalysis()">📝 查看答案解析</button>
+                    <button class="restart-btn" onclick="restartExam()">🔄 重新测试</button>
+                </div>
+            `;
+            document.querySelector('.nav-buttons').style.display = 'none';
+        }
+
+        function viewAnalysis() {
+            currentIndex = 0;
+            showAnalysisQuestion();
+        }
+
+        function showAnalysisQuestion() {
+            var q = questions[currentIndex];
+            var container = document.getElementById('question-container');
+            
+            var isCorrect = q.isCorrect;
+            var userAnswer = q.userAnswer;
+            
+            var correctText = '';
+            if (q.type === '判断') {
+                correctText = q.answer ? '正确' : '错误';
+            } else if (q.type === '多选') {
+                correctText = q.answer.map(i => q.displayOptions[i]).join('、');
+            } else {
+                correctText = q.displayOptions[q.answer];
+            }
+            
+            var userAnswerText = '';
+            if (q.type === '判断') {
+                userAnswerText = userAnswer ? '正确' : '错误';
+            } else if (q.type === '多选') {
+                if (userAnswer && userAnswer.length > 0) {
+                    userAnswerText = userAnswer.map(i => q.displayOptions[i]).join('、');
+                } else {
+                    userAnswerText = '未作答';
+                }
+            } else {
+                if (userAnswer !== undefined && userAnswer !== null) {
+                    userAnswerText = q.displayOptions[userAnswer];
+                } else {
+                    userAnswerText = '未作答';
+                }
+            }
+            
+            var optionsHtml = '';
+            if (q.type === '判断') {
+                optionsHtml = `
+                    <div class="options" id="options">
+                        <div class="option ${q.answer ? 'correct' : (userAnswer === true ? 'wrong' : '')}">✅ 正确</div>
+                        <div class="option ${!q.answer ? 'correct' : (userAnswer === false ? 'wrong' : '')}">❌ 错误</div>
+                    </div>
+                `;
+            } else {
+                optionsHtml = `
+                    <div class="options" id="options">
+                        ${q.displayOptions.map((opt, i) => {
+                            var className = '';
+                            if (q.type === '多选') {
+                                if (q.answer.includes(i)) className += ' correct';
+                                if (userAnswer && userAnswer.includes(i) && !q.answer.includes(i)) className += ' wrong';
+                            } else {
+                                if (i === q.answer) className += ' correct';
+                                if (i === userAnswer && i !== q.answer) className += ' wrong';
+                            }
+                            return `<div class="option${className}">${opt}</div>`;
+                        }).join('')}
+                    </div>
+                `;
+            }
+            
+            var navItems = questions.map((q, idx) => {
+                var className = q.isCorrect ? 'correct' : 'wrong';
+                if (idx === currentIndex) className += ' current';
+                return `<div class="nav-item ${className}" onclick="goToQuestion(${idx})">${idx + 1}</div>`;
+            }).join('');
+            
+            container.innerHTML = `
+                <div class="question-box">
+                    <div class="type-tag">${q.type}题</div>
+                    <h2>题目 <span id="current">${currentIndex + 1}</span> / <span id="total">${questions.length}</span></h2>
+                    <div class="question" id="question">${q.question}</div>
+                    ${optionsHtml}
+                    <div class="answer-status ${isCorrect ? 'correct' : 'wrong'}">
+                        ${isCorrect ? '✓ 回答正确！' : `✗ 回答错误！你的答案：${userAnswerText}，正确答案：${correctText}`}
+                    </div>
+                    <div class="explanation">
+                        <strong>💡 解析：</strong>${q.explain}
+                    </div>
+                </div>
+                <div class="question-nav">${navItems}</div>
+                <div class="nav-buttons" style="display:flex;">
+                    <button class="nav-btn" id="prev-btn" onclick="prevAnalysis()" ${currentIndex === 0 ? 'disabled' : ''}>上一题</button>
+                    <button class="nav-btn" id="next-btn" onclick="nextAnalysis()" ${currentIndex === questions.length - 1 ? 'disabled' : ''}>下一题</button>
+                    <button class="nav-btn" onclick="submitExam()">返回成绩</button>
+                </div>
+            `;
+        }
+
+        function prevAnalysis() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showAnalysisQuestion();
+            }
+        }
+
+        function nextAnalysis() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                showAnalysisQuestion();
+            }
+        }
+
+        function goToQuestion(idx) {
+            currentIndex = idx;
+            showAnalysisQuestion();
+        }
+
+        function restartExam() {
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            answers = [];
+            timeLeft = 60 * 60;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('timer').textContent = '60:00';
+            document.getElementById('progress').style.width = '0%';
+            examStarted = false;
+            
+            document.getElementById('question-container').innerHTML = `
+                <div class="start-exam-box">
+                    <h2>📋 模拟考试说明</h2>
+                    <div class="exam-rules">
+                        <h3>考试规则：</h3>
+                        <ul>
+                            <li>⏱️ 考试时间：60分钟</li>
+                            <li>📝 题目数量：50道题（单选、多选、判断混合）</li>
+                            <li>💯 满分：100分（每题2分）</li>
+                            <li>✅ 及格线：60分</li>
+                            <li>⚠️ 考试过程中请保持页面打开，关闭页面将导致考试中断</li>
+                            <li>📊 考试结束后将显示详细成绩和答案解析</li>
+                        </ul>
+                    </div>
+                    <button class="start-exam-btn" onclick="startExam()">开始考试</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>需求预测 - 供应链学院 - 东成大学</title>
+    <link rel="stylesheet" href="../../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #3f51b5 0%, #3949ab 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .content-section {
+            padding: 40px 0;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .forecast-card {
+            padding: 20px;
+            background: #f3f5ff;
+            border-radius: 8px;
+            border-left: 4px solid #3f51b5;
+        }
+        .forecast-card h4 {
+            color: #3949ab;
+            margin-bottom: 8px;
+        }
+        .highlight-box {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3f51b5;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">供应链学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../../index.html#academies">学院体系</a>
+                <a href="index.html">供应链学院</a>
+                <a href="demand-forecasting.html" class="active">需求预测</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="padding: 16px 0 0 0;">
+        <div class="container">
+            <a href="../../index.html" style="color: #3f51b5; text-decoration: none;">首页</a> &gt; 
+            <a href="index.html" style="color: #3f51b5; text-decoration: none;">供应链学院</a> &gt; 
+            <span>需求预测</span>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">📊 需求预测</h2>
+            <p>运用科学的预测方法，提高预测准确性，优化库存与生产计划</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 需求预测概述</h3>
+                <p>需求预测是供应链管理的起点。准确的需求预测可以帮助企业优化库存、合理安排生产、提高客户服务水平。预测不准确会导致库存积压或缺货，影响企业运营效率和客户满意度。</p>
+                
+                <div class="highlight-box">
+                    <strong>核心价值：</strong> 预测不是为了准确预知未来，而是为了降低不确定性，为决策提供参考。
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🔮 需求预测方法</h3>
+                <div class="forecast-grid">
+                    <div class="forecast-card">
+                        <h4>定性预测法</h4>
+                        <p>依靠专家判断、市场调研、销售人员意见等定性信息进行预测。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>时间序列法</h4>
+                        <p>基于历史数据，假设未来会延续过去的趋势。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>因果分析法</h4>
+                        <p>分析需求与影响因素之间的关系，建立预测模型。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>仿真模拟法</h4>
+                        <p>通过计算机仿真，模拟不同场景下的需求。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>📈 常用预测技术</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                    <thead>
+                        <tr style="background: #3f51b5; color: #fff;">
+                            <th style="padding: 12px; text-align: left;">技术</th>
+                            <th style="padding: 12px; text-align: left;">适用场景</th>
+                            <th style="padding: 12px; text-align: left;">优点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>移动平均法</strong></td>
+                            <td style="padding: 12px;">需求相对稳定</td>
+                            <td style="padding: 12px;">简单易懂</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>指数平滑法</strong></td>
+                            <td style="padding: 12px;">需求有趋势</td>
+                            <td style="padding: 12px;">对新数据更敏感</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>季节性预测</strong></td>
+                            <td style="padding: 12px;">需求有季节性波动</td>
+                            <td style="padding: 12px;">考虑季节性因素</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>回归分析</strong></td>
+                            <td style="padding: 12px;">需求与某些因素相关</td>
+                            <td style="padding: 12px;">考虑影响因素</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>机器学习</strong></td>
+                            <td style="padding: 12px;">数据量大、关系复杂</td>
+                            <td style="padding: 12px;">精度高、自适应</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-content">
+                <h3>📊 预测流程</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <ol>
+                        <li><strong>确定预测目标：</strong> 明确要预测什么（产品、时间、粒度）</li>
+                        <li><strong>收集数据：</strong> 收集历史销售数据、市场数据、促销计划等</li>
+                        <li><strong>选择方法：</strong> 根据数据特征和业务需求选择合适的预测方法</li>
+                        <li><strong>建立模型：</strong> 建立预测模型，进行初步预测</li>
+                        <li><strong>评估调整：</strong> 评估预测准确性，结合业务判断进行调整</li>
+                        <li><strong>生成预测：</strong> 生成最终预测结果</li>
+                        <li><strong>跟踪改进：</strong> 跟踪预测准确性，持续改进预测方法</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>📉 预测误差管理</h3>
+                <div class="forecast-grid">
+                    <div class="forecast-card">
+                        <h4>平均绝对误差（MAE）</h4>
+                        <p>预测值与实际值之差的绝对值的平均值。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>平均绝对百分比误差（MAPE）</h4>
+                        <p>误差占实际值的百分比的平均值，便于比较。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>均方误差（MSE）</h4>
+                        <p>预测值与实际值之差的平方的平均值。</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4>偏差分析</h4>
+                        <p>分析预测偏差的原因，持续改进。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>✅ 需求预测检查清单</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <h4>预测质量：</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>☐ 预测误差是否在可接受范围内？</li>
+                        <li>☐ 是否考虑了季节性因素？</li>
+                        <li>☐ 是否结合了定性和定量方法？</li>
+                        <li>☐ 是否定期评估预测准确性？</li>
+                    </ul>
+                    <h4 style="margin-top: 20px;">预测应用：</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>☐ 预测结果是否用于生产计划？</li>
+                        <li>☐ 预测结果是否用于采购计划？</li>
+                        <li>☐ 是否有应对预测偏差的预案？</li>
+                        <li>☐ 是否与销售、市场部门协同？</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 供应链学院</h4>
+                    <p>打造高效供应链体系</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

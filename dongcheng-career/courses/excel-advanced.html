@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel高级教程 - 学习课程</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .lesson-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary); }
+    .lesson-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    .lesson-card ul { margin-left: 20px; }
+    .lesson-card li { margin-bottom: 8px; }
+    .formula-box { background: #fff3e0; padding: 15px; border-radius: 8px; font-family: monospace; margin-top: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Excel高级教程</h1>
+    <p>掌握高级函数和数据分析技巧</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="excel-basics.html">Excel基础</a>
+    <a href="sql-basics.html">SQL入门</a>
+    <a href="ppt-design.html">PPT设计</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>课程概述</h2>
+      <p>本课程深入讲解Excel高级功能，包括复杂函数、数据透视表高级应用、VBA宏编程等内容，帮助您成为Excel高手。</p>
+    </div>
+
+    <div class="section">
+      <h2>课程目录</h2>
+      
+      <div class="lesson-card">
+        <h4>📚 第1课：逻辑函数进阶</h4>
+        <ul>
+          <li>IF函数嵌套使用</li>
+          <li>AND、OR、NOT逻辑判断</li>
+          <li>IFERROR错误处理</li>
+        </ul>
+        <div class="formula-box">=IF(AND(A1>100, B1="合格"), "优秀", IF(A1>50, "良好", "需改进"))</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔍 第2课：查找与引用函数</h4>
+        <ul>
+          <li>VLOOKUP垂直查找</li>
+          <li>HLOOKUP水平查找</li>
+          <li>INDEX和MATCH组合</li>
+          <li>OFFSET动态引用</li>
+        </ul>
+        <div class="formula-box">=INDEX(数据区域, MATCH(查找值, 查找列, 0), 列数)</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📊 第3课：数据透视表高级应用</h4>
+        <ul>
+          <li>多维度数据分析</li>
+          <li>计算字段和计算项</li>
+          <li>分组和筛选</li>
+          <li>数据透视表切片器</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📈 第4课：统计分析函数</h4>
+        <ul>
+          <li>COUNTIF和COUNTIFS条件计数</li>
+          <li>SUMIF和SUMIFS条件求和</li>
+          <li>AVERAGEIF条件平均</li>
+          <li>频率分布FREQUENCY</li>
+        </ul>
+        <div class="formula-box">=SUMIFS(金额列, 区域列, "华东", 产品列, "A类")</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔄 第5课：数据处理高级技巧</h4>
+        <ul>
+          <li>数据分列和快速填充</li>
+          <li>删除重复值</li>
+          <li>合并计算</li>
+          <li>Power Query数据清洗</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🤖 第6课：VBA宏基础</h4>
+        <ul>
+          <li>宏的录制和运行</li>
+          <li>VBA编辑器介绍</li>
+          <li>简单宏代码编写</li>
+          <li>按钮和快捷键设置</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

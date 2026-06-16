@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 60745 手持式电动工具安全 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 24px;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: #667eea;
+            color: white;
+        }
+        .standard-header {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .standard-code {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .standard-title {
+            font-size: 28px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .standard-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: #666;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section h2 .section-num {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .clause {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #667eea;
+        }
+        .clause-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .clause-num {
+            background: #764ba2;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .clause-title {
+            font-weight: 600;
+            color: #333;
+        }
+        .test-steps {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .test-steps ol {
+            margin-left: 20px;
+        }
+        .test-steps li {
+            margin-bottom: 10px;
+            color: #555;
+            line-height: 1.7;
+        }
+        .test-steps li strong {
+            color: #333;
+        }
+        .judgment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .judgment-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+        }
+        .judgment-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .judgment-table tr:last-child td {
+            border-bottom: none;
+        }
+        .equipment-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .equipment-item {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .equipment-item h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .equipment-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        .warning-box p {
+            color: #856404;
+            font-size: 14px;
+        }
+        .related-standards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .related-standards a {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .related-standards a:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc3545;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .pdf-link:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        .toc {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 8px;
+        }
+        .toc-list a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toc-list a:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        .toc-list a::before {
+            content: "📋";
+            font-size: 12px;
+        }
+        @media (max-width: 768px) {
+            .detail-container {
+                padding: 20px;
+            }
+            .standard-title {
+                font-size: 22px;
+            }
+            .equipment-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 60745</div>
+            <h1 class="standard-title">手持式电动工具安全 第一部分：通用要求</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2008年</span>
+                <span>🔄 实施日期：2010年</span>
+                <span>🌍 标准类型：国际标准</span>
+            </div>
+        </div>
+
+        <a href="../../0000 标准库/IEC 60745-1.pdf" target="_blank" class="pdf-link">📄 查看标准原文PDF</a>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#normative">2. 规范性引用文件</a></li>
+                <li><a href="#terms">3. 术语和定义</a></li>
+                <li><a href="#general">4. 一般要求</a></li>
+                <li><a href="#conditions">5. 试验一般条件</a></li>
+                <li><a href="#protection">6. 防止电击危险</a></li>
+                <li><a href="#insulation">7. 绝缘要求和试验</a></li>
+                <li><a href="#temperature">8. 温升试验</a></li>
+                <li><a href="#load">9. 泄漏电流试验</a></li>
+                <li><a href="#grounding">10. 接地连续性试验</a></li>
+                <li><a href="#dust">11. 防尘试验</a></li>
+                <li><a href="#moisture">12. 防潮试验</a></li>
+                <li><a href="#mechanical">13. 机械强度试验</a></li>
+                <li><a href="#structure">14. 结构要求</a></li>
+                <li><a href="#components">15. 组件试验</a></li>
+                <li><a href="#motor">16. 电机试验</a></li>
+                <li><a href="#appendix">附录</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">一般说明</span>
+                </div>
+                <p>本部分适用于手持式电动工具的安全要求，包括额定电压不超过250V的单相交流或直流工具，以及额定电压不超过440V的三相交流工具。</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">工具类型</span>
+                </div>
+                <p>本部分适用于以下类型的手持式电动工具：</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>电钻和冲击电钻</li>
+                    <li>螺丝刀和冲击扳手</li>
+                    <li>磨光机、砂光机和抛光机</li>
+                    <li>圆锯和曲线锯</li>
+                    <li>电锤和电镐</li>
+                    <li>电剪刀和冲孔机</li>
+                    <li>电刨和修边机</li>
+                    <li>电链锯</li>
+                    <li>电喷枪</li>
+                    <li>钉钉机和码钉枪</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">02</span> 绝缘要求和试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第13章</span>
+                    <span class="clause-title">绝缘电阻试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第13条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验前条件：</strong>试样在温度 20±5℃、相对湿度 93±3% 的条件下放置48小时</li>
+                        <li><strong>施加电压：</strong>对于基本绝缘，施加 DC 500V；对于加强绝缘，施加 DC 500V</li>
+                        <li><strong>测量时间：</strong>施加电压后1分钟读取绝缘电阻值</li>
+                        <li><strong>测量位置：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>带电部件与机身之间（基本绝缘）</li>
+                                <li>带电部件与II类工具的加强绝缘之间</li>
+                                <li>不同电位的带电部件之间</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘类型</th>
+                        <th>最小绝缘电阻值</th>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘</td>
+                        <td>≥ 2MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>双重绝缘</td>
+                        <td>≥ 5MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘</td>
+                        <td>≥ 7MΩ</td>
+                    </tr>
+                    <tr>
+                        <td>II类工具带电部件与金属箔之间</td>
+                        <td>≥ 5MΩ</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>绝缘电阻表（兆欧表）</h4>
+                        <p>输出电压：DC 500V / 1000V<br>测量范围：0.01MΩ ~ 500MΩ<br>精度：±5%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>恒温恒湿箱</h4>
+                        <p>温度范围：0~50℃<br>湿度范围：30%~98%RH<br>精度：±0.5℃ / ±2%RH</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>环境条件监测仪</h4>
+                        <p>温度精度：±0.5℃<br>湿度精度：±2%RH</p>
+                    </div>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">环境布置：</h4>
+                <p>试验应在温度 20±5℃、相对湿度 93±3% 的试验大气条件下进行，试验箱内空气应流通，但风速不应大于0.5m/s。</p>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第14章</span>
+                    <span class="clause-title">耐压试验（电气强度试验）</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第14条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验前条件：</strong>试样在温度 20±5℃、相对湿度 93±3% 的条件下放置48小时</li>
+                        <li><strong>电压施加：</strong>试验电压施加在被试绝缘的两端或绝缘表面与金属箔之间</li>
+                        <li><strong>升压方式：</strong>电压从零逐渐升高到规定值，升压时间不少于10秒</li>
+                        <li><strong>保持时间：</strong>达到规定电压后保持60秒（生产厂可采用10秒快速试验）</li>
+                        <li><strong>判定：</strong>试验期间不应发生击穿或闪络</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（试验电压）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘类型</th>
+                        <th>额定电压 ≤ 150V</th>
+                        <th>额定电压 > 150V</th>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘</td>
+                        <td>1250VAC</td>
+                        <td>1250VAC</td>
+                    </tr>
+                    <tr>
+                        <td>双重绝缘</td>
+                        <td>2500VAC</td>
+                        <td>2500VAC</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘</td>
+                        <td>3750VAC</td>
+                        <td>3750VAC</td>
+                    </tr>
+                    <tr>
+                        <td>II类工具带电部件与金属箔之间</td>
+                        <td>2500VAC</td>
+                        <td>2500VAC</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ 注意事项</h4>
+                    <p>1. 对于热态试验，试验电压应为规定值的75%<br>
+                    2. 试验变压器容量：不少于0.5kVA<br>
+                    3. 泄漏电流动作保护器（30mA）不应动作<br>
+                    4. 试验后绝缘可能略有降级，但不影响使用安全</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>耐电压测试仪</h4>
+                        <p>输出电压：AC 0~5kV<br>变压器容量：≥0.5kVA<br>泄漏电流设定：100mA<br>计时精度：±1%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>高压试验变压器</h4>
+                        <p>额定容量：≥0.5kVA<br>输出电压：0~5kV连续可调<br>保护电阻：500kΩ</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>泄漏电流表</h4>
+                        <p>测量范围：0.1~100mA<br>精度：±5%<br>频率响应：15~100Hz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">03</span> 温升试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第11章</span>
+                    <span class="clause-title">正常负载温升试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第11条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>环境条件：</strong>试验在温度 20±5℃、无明显空气流动的环境中进行</li>
+                        <li><strong>工作状态：</strong>工具在额定电压下连续运行，达到稳定状态（温度变化不超过5℃/h）</li>
+                        <li><strong>负载条件：</strong>施加正常负载（额定功率的100%），间歇工作时按额定工作周期</li>
+                        <li><strong>温度测量：</strong>使用热电偶或电阻法测量各部件温度</li>
+                        <li><strong>测量位置：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>绕组温升（定子、转子）</li>
+                                <li>手柄表面温升</li>
+                                <li>外壳表面温升</li>
+                                <li>开关温升</li>
+                                <li>电源线温升</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（最大温升限值）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部件</th>
+                        <th>温升限值（K）</th>
+                        <th>测量方法</th>
+                    </tr>
+                    <tr>
+                        <td>A级绝缘绕组（105℃）</td>
+                        <td>75</td>
+                        <td>电阻法</td>
+                    </tr>
+                    <tr>
+                        <td>E级绝缘绕组（120℃）</td>
+                        <td>90</td>
+                        <td>电阻法</td>
+                    </tr>
+                    <tr>
+                        <td>B级绝缘绕组（130℃）</td>
+                        <td>95</td>
+                        <td>电阻法</td>
+                    </tr>
+                    <tr>
+                        <td>F级绝缘绕组（155℃）</td>
+                        <td>115</td>
+                        <td>电阻法</td>
+                    </tr>
+                    <tr>
+                        <td>手柄、操作杆（金属）</td>
+                        <td>30</td>
+                        <td>热电偶法</td>
+                    </tr>
+                    <tr>
+                        <td>手柄、操作杆（非金属）</td>
+                        <td>45</td>
+                        <td>热电偶法</td>
+                    </tr>
+                    <tr>
+                        <td>外壳（正常使用可触及）</td>
+                        <td>45</td>
+                        <td>热电偶法</td>
+                    </tr>
+                    <tr>
+                        <td>电池包外壳</td>
+                        <td>35</td>
+                        <td>热电偶法</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>温度数据采集仪</h4>
+                        <p>通道数：≥20通道<br>测量精度：±0.5℃<br>采样速率：1次/秒</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>热电偶</h4>
+                        <p>类型：K型或T型<br>精度：±1.5℃<br>响应时间：<1秒</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>直流电阻电桥</h4>
+                        <p>测量范围：0.01mΩ~1MΩ<br>精度：±0.1%<br>用于绕组电阻测量</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>功率计/电能质量分析仪</h4>
+                        <p>功率测量精度：±0.5%<br>电压范围：0~300V<br>电流范围：0~20A</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">04</span> 防止电击危险</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第8章</span>
+                    <span class="clause-title">泄漏电流试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第8条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验条件：</strong>工具在额定电压、额定频率下运行，温度达到稳定状态</li>
+                        <li><strong>测量位置：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>带电部件与易触及金属部件之间</li>
+                                <li>带电部件与绝缘材料表面（用金属箔覆盖）之间</li>
+                            </ul>
+                        </li>
+                        <li><strong>测量电路：</strong>使用人体模拟网络（ measurement network ）测量泄漏电流</li>
+                        <li><strong>测量时间：</strong>通电后稳定状态下读取最大值</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>工具类别</th>
+                        <th>交流泄漏电流限值</th>
+                        <th>直流泄漏电流限值</th>
+                    </tr>
+                    <tr>
+                        <td>I类工具</td>
+                        <td>≤ 0.75mA</td>
+                        <td>≤ 2.5mA（无整流电路时≤0.25mA）</td>
+                    </tr>
+                    <tr>
+                        <td>II类工具</td>
+                        <td>≤ 0.25mA</td>
+                        <td>≤ 0.5mA</td>
+                    </tr>
+                    <tr>
+                        <td>III类工具</td>
+                        <td>≤ 0.25mA</td>
+                        <td>≤ 0.5mA</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ 人体模拟网络</h4>
+                    <p>测量电路应符合 IEC 60990 规定的人体模拟网络（加权网络），以模拟人体对电流的感知和反应。</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>泄漏电流测试仪</h4>
+                        <p>测量范围：0.001~10mA<br>频率范围：15~100Hz<br>内置人体模拟网络</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>隔离变压器</h4>
+                        <p>容量：≥3kVA<br>输入/输出：220V/220V<br>用于I类工具试验</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>金属箔（20cm×10cm）</h4>
+                        <p>覆盖绝缘材料表面<br>与测量电路连接</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第6章</span>
+                    <span class="clause-title">接地连续性试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第6条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验电流：</strong>施加交流25A或直流50A（生产厂家可选择）</li>
+                        <li><strong>测量位置：</strong>接地端子或接地插针与所有应接地的易触及金属部件之间</li>
+                        <li><strong>测量时间：</strong>通电后测量接地回路的电阻值</li>
+                        <li><strong>测量点：</strong>对于装有电源线的工具，还需测量电源线插头的接地插针与接地端子之间的电阻</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>测量位置</th>
+                        <th>最大电阻值</th>
+                    </tr>
+                    <tr>
+                        <td>接地端子与易触及金属部件之间</td>
+                        <td>≤ 0.1Ω</td>
+                    </tr>
+                    <tr>
+                        <td>电源线插头接地插针与接地端子之间（带电源线）</td>
+                        <td>≤ 0.2Ω</td>
+                    </tr>
+                    <tr>
+                        <td>整机接地电阻</td>
+                        <td>≤ 0.1Ω</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>接地电阻测试仪</h4>
+                        <p>试验电流：AC 25A 或 DC 50A<br>测量范围：0~500mΩ<br>精度：±3%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4">低电阻测量仪</h4>
+                        <p>测量范围：0.01~200mΩ<br>精度：±0.5%<br>用于精确测量</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="mechanical">
+            <h2><span class="section-num">05</span> 机械强度试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第17章</span>
+                    <span class="clause-title">冲击试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第17条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>冲击能量：</strong>使用弹簧冲击试验装置，冲击能量为 0.5±0.05J</li>
+                        <li><strong>试验点：</strong>选择外壳薄弱部位（显示屏、操作按钮、工具夹头等）</li>
+                        <li><strong>冲击次数：</strong>每个试验点冲击3次</li>
+                        <li><strong>试验后检查：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>外壳不应有明显变形影响安全</li>
+                                <li>带电部件不应变为易触及</li>
+                                <li>绝缘垫圈、线槽等不应松动或脱落</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <p>冲击试验后，外壳应无影响安全的损坏，带电部件不得变为可触及，开关、操作杆等部件不得影响安全功能。</p>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>弹簧冲击试验装置</h4>
+                        <p>冲击能量：0.5J<br>锤头半径：10mm<br>符合 IEC 60068-2-75</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>钢球冲击试验装置</h4>
+                        <p>钢球质量：1kg<br>跌落高度：1m<br>用于小型外壳试验</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第18章</span>
+                    <span class="clause-title">跌落试验</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第18条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>跌落高度：</strong>手持式电动工具从1m高度自由跌落到硬质平面（水泥地面或钢板）</li>
+                        <li><strong>跌落姿态：</strong>分别以正常放置、任意姿态、最不利姿态跌落</li>
+                        <li><strong>跌落次数：</strong>每个姿态跌落1次，共3次</li>
+                        <li><strong>试验后检查：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>不应有影响安全的损坏</li>
+                                <li>带电部件不应变为易触及</li>
+                                <li>工具仍能正常工作</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准：</h4>
+                <p>跌落试验后，工具应能保持安全功能，不得出现导致电击危险的损坏。</p>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>硬质地面</h4>
+                        <p>水泥地面或钢板<br>质量≥工具质量的50倍<br>表面平整无弹性</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>高度测量装置</h4>
+                        <p>测量精度：±5mm<br>确保1m跌落高度</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="structure">
+            <h2><span class="section-num">06</span> 爬电距离和电气间隙</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第28章</span>
+                    <span class="clause-title">爬电距离和电气间隙测量</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 60745-1 第28条；参考 IEC 60664-1</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>测量对象：</strong>不同电位的带电部件之间、带电部件与接地部件之间、带电部件与易触及部件之间</li>
+                        <li><strong>测量位置：</strong>
+                            <ul style="margin-top: 8px;">
+                                <li>印刷电路板上的走线之间</li>
+                                <li>元件引脚与焊点之间</li>
+                                <li>开关触点之间</li>
+                                <li>电机绕组与铁芯之间</li>
+                                <li>带电部件与外壳之间</li>
+                            </ul>
+                        </li>
+                        <li><strong>测量方法：</strong>使用卡尺、塞尺或专用测量仪器测量最短距离</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（额定电压 ≤ 250V）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘类型</th>
+                        <th>爬电距离（mm）</th>
+                        <th>电气间隙（mm）</th>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘（污染等级1）</td>
+                        <td>0.4</td>
+                        <td>0.4</td>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘（污染等级2）</td>
+                        <td>1.0</td>
+                        <td>0.5</td>
+                    </tr>
+                    <tr>
+                        <td>基本绝缘（污染等级3）</td>
+                        <td>1.6</td>
+                        <td>0.8</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘（污染等级2）</td>
+                        <td>2.0</td>
+                        <td>1.0</td>
+                    </tr>
+                    <tr>
+                        <td>加强绝缘（污染等级3）</td>
+                        <td>3.2</td>
+                        <td>1.6</td>
+                    </tr>
+                </table>
+
+                <div class="warning-box">
+                    <h4>⚠️ 重要说明</h4>
+                    <p>1. 爬电距离和电气间隙的要求应同时满足<br>
+                    2. 测量时考虑制造公差和老化影响<br>
+                    3. 需考虑绝缘材料CTI值（相比漏电起痕指数）<br>
+                    4. 依据 IEC 60664-1 确定具体的污染等级和材料组别</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-60335.html">IEC 60335 家电通用安全</a>
+                <a href="iec-60664.html">IEC 60664 电气间隙与爬电距离</a>
+                <a href="en-55014.html">EN 55014 EMC骚扰</a>
+                <a href="iec-61000.html">IEC 61000 EMC抗扰度</a>
+                <a href="iec-60745-en.html" style="background: #28a745;">English Version →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

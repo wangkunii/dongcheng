@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>耐久测试 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #1abc9c; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #1abc9c; color: white; }
+        .knowledge-header { border-bottom: 3px solid #1abc9c; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #1abc9c; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #1abc9c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .test-step { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #1abc9c; }
+        .test-step h4 { color: #1abc9c; margin-bottom: 10px; }
+        .test-step p { color: #555; line-height: 1.7; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .judgment-table th { background: #1abc9c; color: white; padding: 12px; text-align: left; }
+        .judgment-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #1abc9c; margin-bottom: 8px; }
+        .equipment-item p { color: #666; font-size: 14px; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #1abc9c; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #16a085; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性测试</div>
+            <h1 class="knowledge-title">耐久测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745-1 / GB 3883.1</span>
+                <span>🏷️ 分类：耐久性测试</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 测试概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                <strong>耐久测试</strong>是评估电动工具在长期负载条件下的耐久性和可靠性。通过模拟实际使用工况，使产品在规定的负载和环境条件下持续运行，检验产品的机械结构、电气性能和材料是否能够满足预期寿命要求。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 16</td>
+                    <td>耐久性</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第16章</td>
+                    <td>耐久性</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+            
+            <div class="test-step">
+                <h4>步骤1：测试准备</h4>
+                <p>
+                    <strong>样品状态：</strong>新机或经过预处理的样品<br>
+                    <strong>测试环境：</strong>标准测试环境（温度20±5℃，湿度45%-75%）<br>
+                    <strong>设备连接：</strong>连接负载设备、电源、数据采集系统<br>
+                    <strong>负载设置：</strong>设置额定负载或规定负载条件
+                </p>
+            </div>
+
+            <div class="test-step">
+                <h4>步骤2：测试执行</h4>
+                <p>
+                    <strong>运行模式：</strong>连续运行或按规定的工作/休息周期运行<br>
+                    <strong>测试时间：</strong>根据产品规格和标准要求确定（通常100-500小时）<br>
+                    <strong>监测项目：</strong>记录输入功率、电流、温升、振动、噪声等参数<br>
+                    <strong>定期检查：</strong>按规定时间间隔检查产品状态
+                </p>
+            </div>
+
+            <div class="test-step">
+                <h4>步骤3：测试后检查</h4>
+                <p>
+                    <strong>外观检查：</strong>检查外壳、手柄、开关等有无损坏<br>
+                    <strong>性能测试：</strong>测试产品功能是否正常<br>
+                    <strong>安全测试：</strong>进行绝缘电阻、耐压、接地等安全测试<br>
+                    <strong>数据记录：</strong>记录测试过程中的所有数据和观察结果
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>判定要求</th>
+                </tr>
+                <tr>
+                    <td>功能完整性</td>
+                    <td>测试后产品功能正常，无永久性损坏</td>
+                </tr>
+                <tr>
+                    <td>安全性能</td>
+                    <td>绝缘电阻、耐压、接地等安全指标符合标准</td>
+                </tr>
+                <tr>
+                    <td>外观状态</td>
+                    <td>无裂纹、变形、松动等影响安全的缺陷</td>
+                </tr>
+                <tr>
+                    <td>性能下降</td>
+                    <td>性能参数下降不超过规定限值</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>负载设备</h4>
+                    <p>模拟实际工作负载，提供稳定的负载条件</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>电源供应器</h4>
+                    <p>提供稳定的测试电压和电流</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>数据采集系统</h4>
+                    <p>监测和记录功率、电流、温度等参数</p>
+                </div>
+                <div class="equipment-item">
+                    <h4>环境测试箱</h4>
+                    <p>控制测试环境的温度和湿度</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="life-test.html">寿命测试</a>
+                <a href="load-condition-test.html">负载工况测试</a>
+                <a href="continuous-run-test.html">连续运行测试</a>
+                <a href="reliability-intro.html">可靠性概论</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可靠性验证 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .method-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+        .method-item { background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 4px solid #9b59b6; }
+        .method-item h4 { color: #9b59b6; margin-bottom: 10px; font-size: 16px; }
+        .method-item p { color: #555; font-size: 14px; line-height: 1.6; }
+        .method-item ul { margin-left: 20px; margin-top: 8px; }
+        .method-item li { color: #555; font-size: 14px; margin-bottom: 6px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #8e44ad; transform: translateY(-2px); }
+        .test-box { background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+        .test-box h4 { color: #2c3e50; margin-bottom: 12px; font-size: 18px; }
+        .test-box p { color: #555; line-height: 1.6; }
+        .test-box .test-params { background: #fff; padding: 15px; border-radius: 8px; margin-top: 10px; }
+        .test-box .test-params strong { color: #9b59b6; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性试验</div>
+            <h1 class="knowledge-title">可靠性验证</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 61508 / ISO 9001</span>
+                <span>🏷️ 分类：可靠性工程</span>
+                <span>🎯 目标：确保产品可靠性</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                可靠性验证是通过系统的测试和分析方法，评估产品在规定条件下和规定时间内完成规定功能的能力。
+            </p>
+        </div>
+
+        <div class="section" id="methods">
+            <h2><span class="section-num">02</span> 验证方法</h2>
+            <div class="method-list">
+                <div class="method-item">
+                    <h4>📊 可靠性预测</h4>
+                    <p>基于零部件可靠性数据，预测产品整体可靠性</p>
+                    <ul>
+                        <li>零件计数法</li>
+                        <li>应力分析法</li>
+                        <li>FMECA分析</li>
+                    </ul>
+                </div>
+                <div class="method-item">
+                    <h4>🧪 可靠性测试</h4>
+                    <p>通过加速寿命测试验证产品可靠性</p>
+                    <ul>
+                        <li>加速老化测试</li>
+                        <li>高加速应力测试(HASS)</li>
+                        <li>可靠性增长测试</li>
+                    </ul>
+                </div>
+                <div class="method-item">
+                    <h4>📈 数据分析</h4>
+                    <p>分析测试数据，评估可靠性指标</p>
+                    <ul>
+                        <li>MTBF计算</li>
+                        <li>故障模式分析</li>
+                        <li>可靠性指标评估</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="electrical">
+            <h2><span class="section-num">03</span> 电气性能测试</h2>
+            <div class="test-box">
+                <h4>⚡ 电气性能测试</h4>
+                <p>测试电动工具的电气参数，确保符合设计要求和安全标准。</p>
+                <div class="test-params">
+                    <p><strong>测试项目：</strong>额定功率、额定电流、空载转速、负载转速、功率因数、效率</p>
+                    <p><strong>测试方法：</strong>使用功率分析仪、转速计等专业设备</p>
+                    <p><strong>合格判据：</strong>符合产品规格书要求，满足国标限值</p>
+                    <p><strong>公司内控指标：</strong>效率≥85%，功率因数≥0.9</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="mechanical">
+            <h2><span class="section-num">04</span> 机械性能测试</h2>
+            <div class="test-box">
+                <h4>🔧 机械性能测试</h4>
+                <p>评估电动工具的机械结构强度和性能表现。</p>
+                <div class="test-params">
+                    <p><strong>测试项目：</strong>扭矩、冲击频率、钻孔直径、切割效率、振动值、噪声值</p>
+                    <p><strong>对应标准：</strong>IEC 60745、GB 3883系列</p>
+                    <p><strong>公司内控限值：</strong>振动≤2.5m/s²，噪声≤85dB(A)</p>
+                    <p><strong>优化经验：</strong>降噪、降振结构设计优化</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="battery">
+            <h2><span class="section-num">05</span> 电池性能测试（直流工具专属）</h2>
+            <div class="test-box">
+                <h4>🔋 电池性能测试</h4>
+                <p>验证锂电池的性能和安全性。</p>
+                <div class="test-params">
+                    <p><strong>测试项目：</strong>容量、充放电效率、循环寿命、高低温放电性能、短路保护、过充过放保护</p>
+                    <p><strong>测试方法：</strong>电池测试系统(CTS)</p>
+                    <p><strong>合格判据：</strong>容量≥标称容量的95%，循环寿命≥500次</p>
+                    <p><strong>公司验收标准：</strong>采用知名品牌电芯，保护板符合行业标准</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="reliability-life">
+            <h2><span class="section-num">06</span> 可靠性寿命测试</h2>
+            <div class="test-box">
+                <h4>⏱️ 可靠性寿命测试</h4>
+                <p>验证产品长期使用的可靠性和耐久性。</p>
+                <div class="test-params">
+                    <p><strong>测试项目：</strong>开关寿命、电机寿命、整机连续运行测试、跌落测试、模拟运输振动测试</p>
+                    <p><strong>测试周期：</strong>开关寿命≥10000次，电机寿命≥500小时</p>
+                    <p><strong>合格判据：</strong>无故障或性能下降≤10%</p>
+                    <p><strong>失效判定：</strong>功能丧失、性能超标、安全隐患</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="environmental">
+            <h2><span class="section-num">07</span> 环境适应性测试</h2>
+            <div class="test-box">
+                <h4>🌡️ 环境适应性测试</h4>
+                <p>评估产品在不同环境条件下的适应性。</p>
+                <div class="test-params">
+                    <p><strong>测试项目：</strong>高低温循环测试、湿热测试、低温启动测试、高温运行测试</p>
+                    <p><strong>测试条件：</strong>-40℃~+60℃，湿度10%~95%</p>
+                    <p><strong>合格判据：</strong>功能正常，无外观损坏</p>
+                    <p><strong>适配要求：</strong>根据出口地区调整测试规范</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">08</span> 关键指标</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+                <tr>
+                    <th style="background: #9b59b6; color: white; padding: 12px 16px; text-align: left;">指标</th>
+                    <th style="background: #9b59b6; color: white; padding: 12px 16px; text-align: left;">定义</th>
+                    <th style="background: #9b59b6; color: white; padding: 12px 16px; text-align: left;">计算公式</th>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">MTBF</td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">平均无故障时间</td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">总时间/故障数</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">MTTF</td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">平均失效前时间</td>
+                    <td style="padding: 12px 16px; border-bottom: 1px solid #e0e0e0;">总时间/失效数</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px 16px;">可靠性R(t)</td>
+                    <td style="padding: 12px 16px;">t时刻的可靠度</td>
+                    <td style="padding: 12px 16px;">e^(-t/MTBF)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="environmental-test.html">环境试验</a>
+                <a href="life-test.html">寿命测试</a>
+                <a href="high-low-temp.html">高低温测试</a>
+                <a href="vibration-test.html">振动测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

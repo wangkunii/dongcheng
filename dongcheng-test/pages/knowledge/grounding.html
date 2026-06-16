@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接地连续性 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3498db; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2980b9; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #3498db; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e7f3ff; border: 1px solid #3498db; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #2980b9; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">接地连续性</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745 / GB 3883</span>
+                <span>🏷️ 分类：电气安全测试</span>
+                <span>⚡ 限值要求：≤0.1Ω（或按标准）</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                接地连续性测试用于验证Class I电动工具的接地系统是否可靠。通过测量接地端子与易触及金属部件之间的电阻，确保故障电流能够迅速传导至大地，保护使用者免受电击危险。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 8</td>
+                    <td>接地措施要求</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第8章</td>
+                    <td>接地措施</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 27</td>
+                    <td>接地要求</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>断开电源：</strong>确保被测设备处于断电状态</li>
+                        <li><strong>连接测试夹：</strong>一端连接到电源插头的接地脚</li>
+                        <li><strong>连接测试点：</strong>另一端连接到易触及金属部件</li>
+                        <li><strong>选择测试模式：</strong>设置为接地电阻测试模式</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>启动测试：</strong>施加测试电流（通常10A或25A）</li>
+                        <li><strong>测量电阻：</strong>记录接地回路电阻值</li>
+                        <li><strong>多点测试：</strong>对所有易触及金属部件进行测试</li>
+                        <li><strong>记录结果：</strong>保存测试数据</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 限值要求</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准</th>
+                    <th>电阻限值</th>
+                    <th>测试电流</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>≤0.1Ω（或制造商规定）</td>
+                    <td>≥10A</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>≤0.1Ω</td>
+                    <td>≥10A</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>≤0.1Ω</td>
+                    <td>≥10A</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>接地电阻测试仪</h4>
+                    <p>
+                        测试电流：10A/25A可选<br>
+                        测量范围：0～1Ω<br>
+                        精度：±5%或更高<br>
+                        具备声光报警功能
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>测试线与夹具</h4>
+                    <p>
+                        低电阻测试线：≤0.05Ω<br>
+                        鳄鱼夹：大电流专用<br>
+                        探针：用于接触金属表面
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="judgment">
+            <h2><span class="section-num">06</span> 判定标准</h2>
+            <div class="warning-box">
+                <h4>✅ 合格判定条件：</h4>
+                <p>
+                    1. 接地电阻≤0.1Ω（或按标准规定）<br>
+                    2. 所有易触及金属部件与接地端子连通<br>
+                    3. 测试过程中无异常发热<br>
+                    4. 连接点无松动或锈蚀
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="../standards/gb-3883.html">GB 3883 国标</a>
+                <a href="voltage-test.html">耐压测试</a>
+                <a href="insulation.html">绝缘等级</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

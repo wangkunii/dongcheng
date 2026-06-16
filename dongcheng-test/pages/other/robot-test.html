@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机器人测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .robot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .robot-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #9b59b6; }
+        .robot-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .robot-card p { font-size: 14px; color: #666; }
+        .read-more { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #9b59b6; color: #fff !important; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .read-more:hover { background: #8e44ad; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 机器人测试</h1>
+        <p>工业机器人、服务机器人与清洁机器人的测试方法汇总</p>
+    </header>
+
+    <a href="other.html" class="back-link">← 返回更多测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 机器人测试概述</h2>
+        <p>机器人测试涵盖工业机器人、服务机器人、清洁机器人等各类机器人的性能、安全和功能测试，确保机器人在各种工作环境下可靠运行。不同类型的机器人有不同的测试标准和重点。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🏭</span> 工业机器人测试</h2>
+        <div class="robot-grid">
+            <div class="robot-card">
+                <h4>📐 运动精度测试</h4>
+                <p>定位精度、重复定位精度、路径精度测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>⚙️ 负载能力测试</h4>
+                <p>额定负载、最大负载、惯性负载测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>🛡️ 安全性测试</h4>
+                <p>安全停止、碰撞检测、协作安全测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="industrial-robot-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🤖</span> 服务机器人测试</h2>
+        <div class="robot-grid">
+            <div class="robot-card">
+                <h4>🧭 导航定位测试</h4>
+                <p>自主导航、避障能力、SLAM建图测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>💬 人机交互测试</h4>
+                <p>语音识别、语义理解、对话管理测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>🔋 续航测试</h4>
+                <p>续航时间、充电效率、工作可靠性测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="service-robot-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🧹</span> 清洁机器人测试</h2>
+        <div class="robot-grid">
+            <div class="robot-card">
+                <h4>✨ 清洁效率测试</h4>
+                <p>清扫覆盖率、清洁效果、边角清洁测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>🧭 导航规划测试</h4>
+                <p>房间识别、区域划分、自动回充测试。</p>
+            </div>
+            <div class="robot-card">
+                <h4>🔊 噪音测试</h4>
+                <p>工作噪音水平测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="cleaning-robot-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 测试标准对比</h2>
+        <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
+            <tr style="background: #f5eef8;">
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">机器人类型</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">主要标准</th>
+                <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">测试重点</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px;"><strong>工业机器人</strong></td>
+                <td style="border: 1px solid #ddd; padding: 12px;">GB 11291.1, ISO 10218-1</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">运动精度、负载能力、安全性</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px;"><strong>服务机器人</strong></td>
+                <td style="border: 1px solid #ddd; padding: 12px;">ISO 13482, GB/T 37414</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">导航能力、人机交互、续航</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 12px;"><strong>清洁机器人</strong></td>
+                <td style="border: 1px solid #ddd; padding: 12px;">QB/T 5200, GB/T 37414</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">清洁效率、导航规划、噪音</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

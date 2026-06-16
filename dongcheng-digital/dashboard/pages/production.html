@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>生产管理 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 300px; }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">🏭 生产管理</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">⚙️</div><div class="stat-value">75%</div><div class="stat-label">产能负荷</div></div>
+    <div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-value">88%</div><div class="stat-label">稼动率</div></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">85%</div><div class="stat-label">OEE</div></div>
+    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value">98.5%</div><div class="stat-label">良品率</div></div>
+  </div>
+  <div class="table-container">
+    <div class="table-title">📊 车间生产情况</div>
+    <table class="data-table">
+      <tr><th>车间</th><th>厂区</th><th>产量(万台)</th><th>产能负荷</th><th>稼动率</th><th>OEE</th><th>良品率</th><th>状态</th></tr>
+      <tr><td>东成科技</td><td>天汾总部</td><td>1250</td><td>82%</td><td>89%</td><td>85%</td><td>98.8%</td><td>运行中</td></tr>
+      <tr><td>东成机电</td><td>天汾总部</td><td>980</td><td>78%</td><td>85%</td><td>82%</td><td>98.2%</td><td>运行中</td></tr>
+      <tr><td>锂电车间</td><td>南星桥厂区</td><td>420</td><td>65%</td><td>78%</td><td>72%</td><td>97.5%</td><td>运行中</td></tr>
+      <tr><td>电机车间</td><td>南星桥厂区</td><td>147</td><td>58%</td><td>72%</td><td>68%</td><td>97.8%</td><td>运行中</td></tr>
+      <tr><td>组装车间</td><td>通州湾厂区</td><td>297</td><td>70%</td><td>82%</td><td>78%</td><td>98.1%</td><td>运行中</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

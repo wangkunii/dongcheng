@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>起动性能测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #9b59b6; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #8e44ad; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #9b59b6; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #9b59b6; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #f5f0ff; border: 1px solid #9b59b6; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #8e44ad; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #8e44ad; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">起动性能测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745-1 / GB 3883.1 第9章</span>
+                <span>🏷️ 分类：电气安全测试</span>
+                <span>⚡ 启动电流倍数</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                起动性能测试用于验证电动工具在额定电压下能否正常启动，并测量启动电流和起动时间。启动电流过大会导致电网电压下降、电机绕组过热、启动转矩不足等问题，影响产品的安全使用。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 9</td>
+                    <td>起动要求</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第9章</td>
+                    <td>起动</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 9</td>
+                    <td>起动</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>样品状态：</strong>冷态样品，环境温度20±5℃</li>
+                        <li><strong>设备连接：</strong>连接功率分析仪或电流表</li>
+                        <li><strong>电源设置：</strong>设定额定电压±1%</li>
+                        <li><strong>触发设置：</strong>设置示波器或记录仪的触发条件</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>施加电压：</strong>在额定电压下施加于工具端子</li>
+                        <li><strong>记录电流：</strong>记录启动瞬间的峰值电流</li>
+                        <li><strong>测量时间：</strong>测量从施加电压到达到稳定运行的时间</li>
+                        <li><strong>重复测试：</strong>连续启动3次，每次间隔足够时间使电机冷却</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>要求</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>启动电流</td>
+                    <td>≤ 额定电流的若干倍</td>
+                    <td>通常要求不超过额定电流的7倍</td>
+                </tr>
+                <tr>
+                    <td>启动时间</td>
+                    <td>≤ 规定时间</td>
+                    <td>通常不超过5秒</td>
+                </tr>
+                <tr>
+                    <td>启动转矩</td>
+                    <td>≥ 规定值</td>
+                    <td>确保能够克服负载启动</td>
+                </tr>
+                <tr>
+                    <td>电压降</td>
+                    <td>≤ 规定值</td>
+                    <td>不应影响其他电器正常工作</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>⚠️ 测试注意事项</h4>
+                <p>
+                    1. 启动测试应在额定电压下进行<br>
+                    2. 连续启动时需保证足够的冷却时间<br>
+                    3. 对于带有调速开关的工具，需在最高转速位置测试<br>
+                    4. 测试时注意安全，防止机械伤害
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>功率分析仪</h4>
+                    <p>
+                        电流范围：0.1A～100A<br>
+                        采样率：≥10kHz<br>
+                        存储功能<br>
+                        可记录瞬时值和有效值
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>示波器</h4>
+                    <p>
+                        带宽：≥100MHz<br>
+                        存储深度：大容量存储<br>
+                        电流探头<br>
+                        用于捕捉启动电流波形
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>可调电源</h4>
+                    <p>
+                        电压范围：0～300V<br>
+                        容量：≥标称功率的3倍<br>
+                        电压精度：±1%<br>
+                        具备过流保护
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="locked-rotor.html">堵转测试</a>
+                <a href="temperature.html">温升限值</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

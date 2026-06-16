@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>敏捷方法 - Agile Methods</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .method-card { background: #f8f9fa; padding: 25px; border-radius: 12px; margin-bottom: 20px; }
+        .method-card h3 { color: #1b5e20; margin-bottom: 15px; font-size: 1.3em; }
+        .method-card h4 { color: #2e7d32; margin-bottom: 10px; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        
+        .back-links { text-align: center; margin-bottom: 20px; }
+        .back-links a { color: white; text-decoration: none; margin: 0 15px; }
+        .back-links a:hover { text-decoration: underline; }
+        
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-links">
+            <a href="index.html">← 返回模块首页</a>
+            <span style="color: white;">|</span>
+            <a href="../index.html">← 返回总览</a>
+        </div>
+
+        <header class="header">
+            <h1>🔧 敏捷方法</h1>
+            <p>Agile Methods | Scrum | Kanban | XP | 精益敏捷</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 常见的敏捷方法</h2>
+            
+            <div class="method-card">
+                <h3>🚀 Scrum</h3>
+                <p>Scrum是最流行的敏捷框架之一，强调团队协作、迭代开发和持续改进。</p>
+                <h4>核心组件：</h4>
+                <ul>
+                    <li><strong>产品负责人(PO)</strong> - 负责产品愿景和优先级</li>
+                    <li><strong>Scrum Master</strong> - 引导团队践行Scrum价值观</li>
+                    <li><strong>开发团队</strong> - 自组织团队，负责交付产品增量</li>
+                    <li><strong>Sprint</strong> - 短周期迭代（通常2-4周）</li>
+                    <li><strong>每日站会</strong> - 15分钟同步进度</li>
+                    <li><strong>Sprint评审</strong> - 展示成果，收集反馈</li>
+                    <li><strong>Sprint回顾</strong> - 反思改进</li>
+                </ul>
+            </div>
+
+            <div class="method-card">
+                <h3>📋 Kanban</h3>
+                <p>Kanban是一种基于可视化的敏捷方法，源自丰田生产系统的看板系统。</p>
+                <h4>核心原则：</h4>
+                <ul>
+                    <li><strong>可视化工作流</strong> - 使用看板展示工作状态</li>
+                    <li><strong>限制在制品(WIP)</strong> - 避免过度并发</li>
+                    <li><strong>管理流动</strong> - 优化工作流转效率</li>
+                    <li><strong>流程改进</strong> - 持续优化工作流程</li>
+                </ul>
+            </div>
+
+            <div class="method-card">
+                <h3>⚡ XP (极限编程)</h3>
+                <p>XP是一种强调技术卓越和持续集成的敏捷方法。</p>
+                <h4>核心实践：</h4>
+                <ul>
+                    <li><strong>测试驱动开发(TDD)</strong> - 先写测试再写代码</li>
+                    <li><strong>持续集成(CI)</strong> - 频繁集成代码</li>
+                    <li><strong>结对编程</strong> - 两人协作开发</li>
+                    <li><strong>简单设计</strong> - 保持代码简洁</li>
+                    <li><strong>重构</strong> - 持续改进代码质量</li>
+                    <li><strong>小发布</strong> - 频繁交付</li>
+                </ul>
+            </div>
+
+            <div class="method-card">
+                <h3>🔄 精益敏捷(Lean-Agile)</h3>
+                <p>将精益思想与敏捷实践相结合，消除浪费，最大化价值。</p>
+                <h4>核心思想：</h4>
+                <ul>
+                    <li><strong>价值流分析</strong> - 识别和消除浪费</li>
+                    <li><strong>拉动生产</strong> - 按需生产</li>
+                    <li><strong>批量最小化</strong> - 减少批次大小</li>
+                    <li><strong>持续流动</strong> - 保持工作流畅</li>
+                    <li><strong>完美追求</strong> - 持续改进</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">💡 如何选择合适的方法</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">选择方法的考虑因素：</h3>
+                <ul>
+                    <li><strong>团队规模</strong> - Scrum适合小团队，Kanban适合各种规模</li>
+                    <li><strong>需求稳定性</strong> - 需求多变适合敏捷，需求稳定可选择传统方法</li>
+                    <li><strong>组织文化</strong> - 开放协作文化更适合敏捷</li>
+                    <li><strong>技术复杂度</strong> - 高复杂度适合XP的技术实践</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📝 实施建议</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 根据团队和项目特点选择合适的方法</li>
+                    <li>☐ 从简单开始，逐步引入实践</li>
+                    <li>☐ 定期回顾和调整方法</li>
+                    <li>☐ 关注交付价值而非流程合规</li>
+                    <li>☐ 保持灵活性，混合使用多种方法</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>敏捷方法 | 选择适合的敏捷实践</p>
+        </footer>
+    </div>
+</body>
+</html>

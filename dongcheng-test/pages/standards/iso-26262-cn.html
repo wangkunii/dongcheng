@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 26262:2018 道路车辆功能安全 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #e17055 0%, #fd79a8 100%); min-height: 100vh; padding: 15px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #e17055; text-decoration: none; font-weight: 500; margin-bottom: 20px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #e17055; color: white; }
+        .standard-header { border-bottom: 3px solid #e17055; padding-bottom: 18px; margin-bottom: 25px; }
+        .standard-code { font-size: 14px; color: #e17055; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+        .standard-meta { display: flex; gap: 15px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 35px; }
+        .section h2 { color: #333; font-size: 19px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #e17055; color: white; padding: 4px 10px; border-radius: 18px; font-size: 13px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 18px; margin-bottom: 14px; border-left: 4px solid #e17055; }
+        .clause-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .clause-num { background: #d35400; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .clause p { color: #555; line-height: 1.7; margin-bottom: 12px; }
+        .clause ul, .clause ol { margin-left: 20px; margin-top: 10px; }
+        .clause li { color: #555; margin-bottom: 8px; line-height: 1.6; }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .toc h3 { margin-bottom: 14px; color: #333; font-size: 16px; }
+        .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 15px; }
+        .toc-list li { margin-bottom: 8px; break-inside: avoid; }
+        .toc-list a { color: #e17055; text-decoration: none; padding: 5px 8px; border-radius: 5px; transition: background 0.2s ease; display: inline-block; }
+        .toc-list a:hover { background: rgba(225, 112, 85, 0.15); }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .judgment-table th { background: linear-gradient(135deg, #e17055 0%, #fd79a8 100%); color: white; padding: 12px 14px; text-align: left; font-weight: 500; font-size: 14px; }
+        .judgment-table td { padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-standards a { background: linear-gradient(135deg, #e17055 0%, #fd79a8 100%); color: white; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; }
+        .related-standards a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(225, 112, 85, 0.3); }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .detail-container { padding: 18px; }
+            .standard-title { font-size: 18px; }
+            .toc-list { columns: 1; }
+            .section h2 { font-size: 17px; }
+            .clause { padding: 14px; }
+        }
+        @media (max-width: 480px) {
+            .detail-container { padding: 14px; }
+            .standard-title { font-size: 16px; }
+            .section h2 { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="standards.html" class="back-link">← 返回标准文库</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">ISO 26262:2018</div>
+            <h1 class="standard-title">道路车辆 功能安全</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2018年</span>
+                <span>🔄 代替标准：ISO 26262:2011</span>
+                <span>🌍 标准类型：国际标准（推荐性）</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#terms">2. 术语和定义</a></li>
+                <li><a href="#asil">3. ASIL等级</a></li>
+                <li><a href="#process">4. 安全生命周期</a></li>
+                <li><a href="#requirements">5. 技术要求</a></li>
+                <li><a href="#testing">6. 测试要求</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准规定了道路车辆电气/电子系统的功能安全要求。适用于安装在量产乘用车上的安全相关电气/电子系统的所有安全生命周期阶段。</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">核心目标</span>
+                </div>
+                <ul>
+                    <li>避免不合理的风险</li>
+                    <li>确保系统在预期条件下安全运行</li>
+                    <li>确保系统在故障条件下进入安全状态</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="terms">
+            <h2><span class="section-num">02</span> 术语和定义</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">2.1</span>
+                    <span class="clause-title">关键术语</span>
+                </div>
+                <ul>
+                    <li><strong>功能安全(Functional Safety)：</strong>系统或设备在规定条件下正确执行其安全功能的能力</li>
+                    <li><strong>安全目标(Safety Goal)：</strong>避免不可接受风险的高层级安全要求</li>
+                    <li><strong>安全机制(Safety Mechanism)：</strong>用于检测或控制危险的措施</li>
+                    <li><strong>故障检测覆盖率(Fault Detection Coverage)：</strong>检测到的故障比例</li>
+                    <li><strong>单点故障(Single Point Fault)：</strong>单一故障导致危险的情况</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="asil">
+            <h2><span class="section-num">03</span> ASIL等级</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.1</span>
+                    <span class="clause-title">ASIL分类</span>
+                </div>
+                <p>ASIL（Automotive Safety Integrity Level）是ISO 26262定义的汽车安全完整性等级，分为四个等级：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>ASIL等级</th>
+                        <th>风险等级</th>
+                        <th>要求严格程度</th>
+                        <th>典型应用</th>
+                    </tr>
+                    <tr><td>ASIL A</td><td>最低</td><td>基础要求</td><td>车窗控制</td></tr>
+                    <tr><td>ASIL B</td><td>低</td><td>中等要求</td><td>电动座椅</td></tr>
+                    <tr><td>ASIL C</td><td>中</td><td>较高要求</td><td>防抱死制动</td></tr>
+                    <tr><td>ASIL D</td><td>最高</td><td>最严格要求</td><td>安全气囊、自动驾驶</td></tr>
+                </table>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.2</span>
+                    <span class="clause-title">ASIL分解</span>
+                </div>
+                <p>ASIL等级可以通过分解降低，但必须满足以下条件：</p>
+                <ul>
+                    <li>分解后的元素必须独立</li>
+                    <li>每个元素必须满足分配的ASIL等级</li>
+                    <li>不允许将ASIL D分解为多个ASIL A</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="process">
+            <h2><span class="section-num">04</span> 安全生命周期</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.1</span>
+                    <span class="clause-title">生命周期阶段</span>
+                </div>
+                <ol>
+                    <li><strong>概念阶段：</strong>定义安全目标和ASIL等级</li>
+                    <li><strong>系统阶段：</strong>系统级设计和验证</li>
+                    <li><strong>硬件阶段：</strong>硬件设计和验证</li>
+                    <li><strong>软件阶段：</strong>软件设计和验证</li>
+                    <li><strong>生产和运营阶段：</strong>生产、维护和报废</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section" id="requirements">
+            <h2><span class="section-num">05</span> 技术要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.1</span>
+                    <span class="clause-title">硬件安全要求</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>要求类型</th>
+                        <th>描述</th>
+                        <th>ASIL D要求</th>
+                    </tr>
+                    <tr><td>单点故障指标</td><td>单点故障导致危险的概率</td><td>&lt; 10^-8/h</td></tr>
+                    <tr><td>潜在故障指标</td><td>潜在故障未被检测的概率</td><td>&lt; 10^-9/h</td></tr>
+                    <tr><td>故障检测覆盖率</td><td>检测到的故障比例</td><td>&gt; 99%</td></tr>
+                    <tr><td>安全机制覆盖率</td><td>安全机制覆盖的故障比例</td><td>&gt; 99%</td></tr>
+                </table>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.2</span>
+                    <span class="clause-title">软件安全要求</span>
+                </div>
+                <ul>
+                    <li><strong>需求管理：</strong>完整的需求追踪</li>
+                    <li><strong>架构设计：</strong>安全相关软件的隔离</li>
+                    <li><strong>编码标准：</strong>MISRA C/C++</li>
+                    <li><strong>测试覆盖：</strong>语句覆盖、分支覆盖、MC/DC覆盖</li>
+                    <li><strong>验证：</strong>FMEA、FTA分析</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="testing">
+            <h2><span class="section-num">06</span> 测试要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">6.1</span>
+                    <span class="clause-title">测试覆盖要求</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>ASIL等级</th>
+                        <th>语句覆盖</th>
+                        <th>分支覆盖</th>
+                        <th>MC/DC覆盖</th>
+                    </tr>
+                    <tr><td>ASIL A</td><td>≥ 80%</td><td>≥ 80%</td><td>-</td></tr>
+                    <tr><td>ASIL B</td><td>≥ 90%</td><td>≥ 90%</td><td>-</td></tr>
+                    <tr><td>ASIL C</td><td>≥ 95%</td><td>≥ 95%</td><td>≥ 90%</td></tr>
+                    <tr><td>ASIL D</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-61508-cn.html">IEC 61508 功能安全</a>
+                <a href="iso-26262-cn.html">ISO 26262 完整标准</a>
+                <a href="../other/automotive-electronic-test.html">汽车电子测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

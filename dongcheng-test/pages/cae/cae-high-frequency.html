@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高频电磁场分析 - CAE仿真测试</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #9b59b6; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+        .software-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .software-card { background: #f9f5ff; padding: 20px; border-radius: 10px; border-left: 4px solid #9b59b6; }
+        .software-card h4 { color: #2c3e50; margin-top: 0; }
+        .software-card p { color: #666; font-size: 14px; line-height: 1.6; }
+        .features { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📡 高频电磁场分析</h1>
+        <p>CAE仿真测试</p>
+    </header>
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+    <a href="cae-test.html" class="back-link">← 返回CAE测试</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 概述</h2>
+        <p><strong>高频电磁场分析</strong>是分析高频电磁波的传播、辐射和散射特性，适用于天线、微波器件等设计。</p>
+        <h3>应用场景</h3>
+        <ul>
+            <li><span class="tag">天线设计</span> 优化天线辐射特性</li>
+            <li><span class="tag">微波器件</span> 设计微波电路和器件</li>
+            <li><span class="tag">EMC分析</span> 评估电磁辐射</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> 测试方法</h2>
+        <ul>
+            <li><strong>有限元法：</strong>适用于封闭域问题</li>
+            <li><strong>矩量法：</strong>适用于开放域辐射问题</li>
+            <li><strong>时域有限差分法：</strong>适用于宽带问题</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 分析步骤</h2>
+        <ol>
+            <li><strong>几何建模：</strong>创建天线或器件几何模型</li>
+            <li><strong>网格划分：</strong>划分计算网格（波长相关）</li>
+            <li><strong>材料定义：</strong>定义介电常数和电导率</li>
+            <li><strong>激励设置：</strong>设置端口激励或电流源</li>
+            <li><strong>边界条件：</strong>设置辐射边界条件</li>
+            <li><strong>求解计算：</strong>运行高频电磁场求解器</li>
+            <li><strong>结果分析：</strong>分析辐射方向图、S参数等</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <table>
+            <tr><th>分析项目</th><th>合格标准</th><th>不合格标准</th></tr>
+            <tr><td>天线增益</td><td>达到设计指标</td><td>未达到设计指标</td></tr>
+            <tr><td>驻波比</td><td>≤1.5</td><td>&gt;1.5</td></tr>
+            <tr><td>辐射效率</td><td>≥80%</td><td>&lt;80%</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💻</span> 常用测试软件</h2>
+        <div class="software-grid">
+            <div class="software-card">
+                <h4><a href="../test-equipment/software/ansys-hfss.html" style="color: #9b59b6; text-decoration: none;">🔗 ANSYS HFSS</a></h4>
+                <p>业界领先的高频电磁场仿真软件，在天线和微波器件设计中广泛应用。</p>
+                <div class="features">
+                    <span class="tag">高频</span>
+                    <span class="tag">天线设计</span>
+                    <span class="tag">S参数</span>
+                </div>
+            </div>
+            <div class="software-card">
+                <h4><a href="../test-equipment/software/cst-studio.html" style="color: #9b59b6; text-decoration: none;">🔗 CST Studio Suite</a></h4>
+                <p>集成的电磁仿真软件，支持时域和频域分析，适用于EMC/EMI分析。</p>
+                <div class="features">
+                    <span class="tag">时域分析</span>
+                    <span class="tag">EMC/EMI</span>
+                    <span class="tag">多物理场</span>
+                </div>
+            </div>
+            <div class="software-card">
+                <h4><a href="../test-equipment/software/feko.html" style="color: #9b59b6; text-decoration: none;">🔗 FEKO</a></h4>
+                <p>基于矩量法的高频仿真软件，适用于天线阵列和大型电磁问题。</p>
+                <div class="features">
+                    <span class="tag">矩量法</span>
+                    <span class="tag">天线阵列</span>
+                    <span class="tag">RCS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 关键技术要点</h2>
+        <ul>
+            <li><strong>网格尺寸：</strong>网格单元尺寸应小于1/10波长</li>
+            <li><strong>辐射边界：</strong>使用完美匹配层(PML)吸收边界</li>
+            <li><strong>激励设置：</strong>合理设置端口激励和电流源</li>
+            <li><strong>频率范围：</strong>根据应用需求确定分析频率范围</li>
+            <li><strong>结果提取：</strong>关注S参数、辐射方向图和增益</li>
+        </ul>
+    </div>
+</body>
+</html>

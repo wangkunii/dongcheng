@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传导骚扰整改 - EMC知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #9b59b6; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #8e44ad; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .solution-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+        .solution-item { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; }
+        .solution-item h4 { color: #9b59b6; margin-bottom: 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .solution-item p { color: #555; font-size: 14px; line-height: 1.7; }
+        .solution-item ul { margin-left: 20px; margin-top: 8px; }
+        .solution-item li { color: #555; font-size: 14px; margin-bottom: 6px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #8e44ad; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">EMC整改思路</div>
+            <h1 class="knowledge-title">传导骚扰整改</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：EN 55014-1</span>
+                <span>🏷️ 分类：EMC整改</span>
+                <span>🎯 目标：Class B限值</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 问题分析</h2>
+            <p style="color: #555; line-height: 1.8;">
+                传导骚扰超标通常由开关电源、电机驱动等产生的高频噪声通过电源线传导到电网。需要分析噪声源和传播路径。
+            </p>
+        </div>
+
+        <div class="section" id="solutions">
+            <h2><span class="section-num">02</span> 整改方案</h2>
+            <div class="solution-list">
+                <div class="solution-item">
+                    <h4>🔹 添加EMI滤波器</h4>
+                    <p>在电源端口添加滤波器</p>
+                    <ul>
+                        <li>选择合适的滤波器等级</li>
+                        <li>滤波器靠近电源入口</li>
+                        <li>注意接地和屏蔽</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 共模扼流圈</h4>
+                    <p>抑制共模噪声</p>
+                    <ul>
+                        <li>选择合适的电感值</li>
+                        <li>使用带屏蔽的扼流圈</li>
+                        <li>注意饱和电流</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 X/Y电容</h4>
+                    <p>添加滤波电容</p>
+                    <ul>
+                        <li>X电容：线-线滤波</li>
+                        <li>Y电容：线-地滤波</li>
+                        <li>注意安全认证</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 开关电源优化</h4>
+                    <p>优化开关电源设计</p>
+                    <ul>
+                        <li>使用软开关技术</li>
+                        <li>优化PCB布局</li>
+                        <li>添加缓冲电路</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 接地优化</h4>
+                    <p>优化接地布局</p>
+                    <ul>
+                        <li>单点接地</li>
+                        <li>增加接地面积</li>
+                        <li>注意地环路</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 屏蔽措施</h4>
+                    <p>对干扰源进行屏蔽</p>
+                    <ul>
+                        <li>屏蔽变压器</li>
+                        <li>屏蔽高频电路</li>
+                        <li>屏蔽电缆</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="conducted-emission.html">传导骚扰测试</a>
+                <a href="radiated-emission-fix.html">辐射骚扰整改</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

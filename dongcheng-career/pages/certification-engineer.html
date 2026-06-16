@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>认证工程师 - 职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.9; margin-top: 5px; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .level-tabs { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .level-tab { 
+      padding: 12px 24px; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      border: 2px solid transparent;
+      font-weight: bold; 
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .level-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .level-tab.active { 
+      background: var(--color-primary); 
+      color: white; 
+      border-color: #B52121;
+      box-shadow: 0 4px 15px rgba(215, 40, 40, 0.4);
+      transform: translateY(-2px);
+    }
+    .level-tab.beginner { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .level-tab.intermediate { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .level-tab.advanced { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .level-tab.manager { background: #e9d5ff; color: #6d28d9; border-color: #d8b4fe; }
+    .level-content { display: none; }
+    .level-content.active { display: block; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill-item { background: #f8f9fa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .resource-card { background: #f8f9fa; border-radius: 8px; padding: 15px; text-decoration: none; color: var(--text-primary); border-left: 4px solid var(--color-primary); transition: transform 0.3s; }
+    .resource-card:hover { transform: translateY(-2px); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1rem; }
+    .resource-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; }
+    .section p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>认证工程师</h1>
+    <p>产品合规专家 - 职业学习指南</p>
+  </header>
+  
+  <nav>
+    <a href="index.html">← 返回首页</a>
+    <a href="product-manager.html">产品经理</a>
+    <a href="project-manager.html">项目经理</a>
+    <a href="market-manager.html">市场经理</a>
+    <a href="account-manager.html">客户经理</a>
+    <a href="lean-engineer.html">精益工程师</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p><strong>认证工程师</strong>是企业产品合规性的守护者，负责确保公司产品符合国内外各类认证标准和法规要求，是产品顺利上市销售的关键保障。该岗位不仅涉及产品认证，还包括质量管理体系的建立和维护。</p>
+      <p>作为认证工程师，您需要：</p>
+      <ul>
+        <li><strong>产品认证：</strong>负责CCC、CE、CB、UL等国内外产品认证的申请、测试和证书维护</li>
+        <li><strong>标准解读：</strong>深入研究并解读各类认证标准，为产品设计和生产提供技术支持</li>
+        <li><strong>体系管理：</strong>建立和维护ISO 9001质量管理体系、ISO 14001环境管理体系</li>
+        <li><strong>审核支持：</strong>准备并配合认证机构的工厂检查和体系审核，处理不合格项</li>
+        <li><strong>合规保障：</strong>跟踪法规标准变化，确保公司产品持续符合最新要求</li>
+      </ul>
+      <p>该岗位需要具备扎实的技术知识、严谨的工作态度和良好的沟通能力，能够与认证机构、研发部门、生产部门有效协作，确保产品合规上市。</p>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      <div class="level-tabs">
+        <button class="level-tab beginner active" onclick="showLevel('beginner')">🎓 初级入门</button>
+        <button class="level-tab intermediate" onclick="showLevel('intermediate')">📈 中级进阶</button>
+        <button class="level-tab advanced" onclick="showLevel('advanced')">🚀 高级精通</button>
+        <button class="level-tab manager" onclick="showLevel('manager')">👔 管理者</button>
+      </div>
+
+      <div id="beginner" class="level-content active">
+        <h3>🎓 初级入门学习内容</h3>
+        <ul>
+          <li><strong>认证基础认知</strong>：了解CCC、CB、CE等产品认证基本概念</li>
+          <li><strong>体系认证基础</strong>：了解ISO 9001、ISO 14001等体系认证概念</li>
+          <li><strong>产品知识</strong>：学习电动工具产品结构和原理</li>
+          <li><strong>文档编写</strong>：掌握技术文档编写规范</li>
+          <li><strong>办公软件</strong>：Word、Excel、PPT高级应用</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">认证基础</span>
+          <span class="skill-item">体系基础</span>
+          <span class="skill-item">产品知识</span>
+          <span class="skill-item">文档编写</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>从了解产品结构开始，熟悉认证基本流程，多向资深工程师请教。
+        </div>
+      </div>
+
+      <div id="intermediate" class="level-content">
+        <h3>📈 中级进阶学习内容</h3>
+        <ul>
+          <li><strong>标准知识</strong>：深入学习GB、IEC、EN系列标准</li>
+          <li><strong>测试方法</strong>：掌握安全测试、EMC测试、性能测试方法</li>
+          <li><strong>认证流程</strong>：独立完成产品认证申请和跟进</li>
+          <li><strong>体系审核</strong>：参与ISO 9001体系内部审核</li>
+          <li><strong>工厂检查</strong>：准备工厂检查资料，处理不合格项</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">标准知识</span>
+          <span class="skill-item">测试方法</span>
+          <span class="skill-item">认证流程</span>
+          <span class="skill-item">体系审核</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>参与实际认证项目，积累项目经验，熟悉认证机构沟通流程。
+        </div>
+      </div>
+
+      <div id="advanced" class="level-content">
+        <h3>🚀 高级精通学习内容</h3>
+        <ul>
+          <li><strong>标准解读</strong>：深入解读国际标准，预判标准变化趋势</li>
+          <li><strong>技术支持</strong>：为研发部门提供认证技术支持</li>
+          <li><strong>体系建设</strong>：建立公司认证管理体系和ISO体系</li>
+          <li><strong>审核主导</strong>：主导ISO体系外部审核，处理审核问题</li>
+          <li><strong>团队指导</strong>：指导初级工程师，分享经验</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">标准解读</span>
+          <span class="skill-item">技术支持</span>
+          <span class="skill-item">体系建设</span>
+          <span class="skill-item">审核主导</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>关注国际标准动态，参加行业培训，提升专业影响力。
+        </div>
+      </div>
+
+      <div id="manager" class="level-content">
+        <h3>👔 管理者学习内容</h3>
+        <ul>
+          <li><strong>战略规划</strong>：制定公司认证战略规划</li>
+          <li><strong>团队管理</strong>：管理认证工程师团队，分配工作任务</li>
+          <li><strong>体系管理</strong>：全面负责ISO 9001、ISO 14001等体系运行</li>
+          <li><strong>资源协调</strong>：协调内部各部门，推动认证工作顺利开展</li>
+          <li><strong>供应商管理</strong>：管理认证测试机构和咨询公司</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">战略规划</span>
+          <span class="skill-item">团队管理</span>
+          <span class="skill-item">体系管理</span>
+          <span class="skill-item">资源协调</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>提升管理能力，关注行业发展趋势，建立行业人脉。
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心技能清单</h2>
+      <div class="skill-list">
+        <span class="skill-item">产品认证</span>
+        <span class="skill-item">体系认证</span>
+        <span class="skill-item">标准解读</span>
+        <span class="skill-item">测试方法</span>
+        <span class="skill-item">文档编写</span>
+        <span class="skill-item">质量管理</span>
+        <span class="skill-item">审核能力</span>
+        <span class="skill-item">沟通协调</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心工具方法</h2>
+      <p>以下工具方法是认证工程师必备的分析工具，按职级分类推荐学习：</p>
+      
+      <h3>🎓 初级入门工具</h3>
+      <div class="resource-grid">
+        <a href="tools/cert-standard.html" class="resource-card">
+          <h4>📖 认证基础认知</h4>
+          <p>CCC、CB、CE等认证基本概念、认证流程概述</p>
+        </a>
+        <a href="tools/document-writing.html" class="resource-card">
+          <h4>📝 技术文档编写</h4>
+          <p>Word文档规范、技术规格书编写、测试记录整理</p>
+        </a>
+        <div class="resource-card">
+          <h4>🔍 标准查询方法</h4>
+          <p>国内外标准数据库查询、标准版本管理</p>
+        </div>
+      </div>
+
+      <h3>📈 中级进阶工具</h3>
+      <div class="resource-grid">
+        <a href="tools/cert-standard.html" class="resource-card">
+          <h4>📖 认证标准解读</h4>
+          <p>深入理解GB、IEC、EN系列标准，关键条款分析</p>
+        </a>
+        <a href="tools/test-methods.html" class="resource-card">
+          <h4>🔬 测试方法指南</h4>
+          <p>电气安全测试、EMC测试、环境可靠性测试方法</p>
+        </a>
+        <a href="tools/document-writing.html" class="resource-card">
+          <h4>📝 认证文档编写</h4>
+          <p>产品描述、测试报告、技术规格书编写规范</p>
+        </a>
+        <a href="tools/audit-prepare.html" class="resource-card">
+          <h4>🏭 工厂检查准备</h4>
+          <p>审核资料准备、生产现场整理、不合格项整改</p>
+        </a>
+      </div>
+
+      <h3>🚀 高级精通工具</h3>
+      <div class="resource-grid">
+        <a href="tools/quality-system.html" class="resource-card">
+          <h4>🛡️ 质量管理体系</h4>
+          <p>ISO 9001体系建立与维护、内部审核方法</p>
+        </a>
+        <a href="tools/standard-trend.html" class="resource-card">
+          <h4>📊 标准趋势分析</h4>
+          <p>跟踪标准更新动态、预判技术发展趋势</p>
+        </a>
+        <a href="tools/cert-communication.html" class="resource-card">
+          <h4>🤝 认证机构沟通</h4>
+          <p>与认证机构有效沟通、处理技术分歧</p>
+        </a>
+      </div>
+
+      <h3>👔 管理者工具</h3>
+      <div class="resource-grid">
+        <a href="tools/system-management.html" class="resource-card">
+          <h4>📋 体系管理工具</h4>
+          <p>ISO 9001/14001体系全面管理、外部审核应对</p>
+        </a>
+        <a href="tools/cert-strategy.html" class="resource-card">
+          <h4>🎯 认证战略规划</h4>
+          <p>制定公司认证策略、资源配置规划</p>
+        </a>
+        <a href="tools/team-management.html" class="resource-card">
+          <h4>👥 团队管理工具</h4>
+          <p>认证工程师团队管理、任务分配与指导</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>推荐学习课程</h2>
+      <p>以下课程帮助您系统提升认证标准理解和文档编写能力</p>
+      <div class="resource-grid">
+        <a href="courses/excel-advanced.html" class="resource-card">
+          <h4>📊 测试数据分析</h4>
+          <p>测试报告制作、数据统计分析、合规性评估</p>
+        </a>
+        <a href="courses/sql-basics.html" class="resource-card">
+          <h4>📈 认证数据查询</h4>
+          <p>认证记录查询、证书管理、合规数据提取</p>
+        </a>
+        <a href="courses/ppt-design.html" class="resource-card">
+          <h4>🎯 认证汇报演示</h4>
+          <p>认证进度汇报、标准解读演示、审核准备材料</p>
+        </a>
+        <a href="courses/excel-basics.html" class="resource-card">
+          <h4>📗 认证文档整理</h4>
+          <p>测试数据记录、证书台账管理、标准清单整理</p>
+        </a>
+        <a href="courses/quality-management.html" class="resource-card">
+          <h4>🛡️ 质量管理基础</h4>
+          <p>ISO体系、质量控制、质量改进方法</p>
+        </a>
+        <a href="courses/project-management.html" class="resource-card">
+          <h4>📋 项目管理基础</h4>
+          <p>认证项目管理、进度控制、资源协调</p>
+        </a>
+        <a href="courses/data-analysis.html" class="resource-card">
+          <h4>📈 数据分析基础</h4>
+          <p>数据收集、统计分析、决策支持</p>
+        </a>
+        <a href="courses/communication.html" class="resource-card">
+          <h4>💬 商务沟通技巧</h4>
+          <p>与认证机构沟通、跨部门协调</p>
+        </a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← 返回首页</a>
+  </div>
+
+  <script>
+    function showLevel(level) {
+      document.querySelectorAll('.level-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.level-content').forEach(content => content.classList.remove('active'));
+      document.querySelector('.level-tab.' + level).classList.add('active');
+      document.getElementById(level).classList.add('active');
+    }
+  </script>
+</body>
+</html>

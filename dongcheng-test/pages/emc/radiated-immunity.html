@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辐射抗扰度测试 - EMC知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3498db; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2980b9; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #3498db; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e7f3ff; border: 1px solid #3498db; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #2980b9; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">EMC专题</div>
+            <h1 class="knowledge-title">辐射抗扰度测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 61000-4-3</span>
+                <span>🏷️ 分类：抗扰度测试</span>
+                <span>⚡ 频率范围：80MHz-1GHz</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                辐射抗扰度测试用于评估设备对辐射电磁场的抗扰能力。测试在电波暗室中进行，通过天线向设备辐射干扰信号。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>测试类型</th>
+                </tr>
+                <tr>
+                    <td>IEC 61000-4-3</td>
+                    <td>辐射电磁场抗扰度测试</td>
+                    <td>80MHz-1GHz</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤</span>
+                    <span class="clause-title">测试流程</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>布置场地：</strong>在电波暗室中放置EUT</li>
+                        <li><strong>连接设备：</strong>连接测试天线和信号源</li>
+                        <li><strong>设置参数：</strong>设置频率范围和场强</li>
+                        <li><strong>执行测试：</strong>扫频辐射干扰信号</li>
+                        <li><strong>评估结果：</strong>观察设备是否正常工作</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">04</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>电波暗室</h4>
+                    <p>
+                        尺寸：3m法/10m法<br>
+                        吸波材料：铁氧体/泡沫<br>
+                        屏蔽效能：≥100dB
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>测试天线</h4>
+                    <p>
+                        类型：双锥/对数周期<br>
+                        频率范围：80MHz-1GHz<br>
+                        增益：≥6dBi
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>信号源</h4>
+                    <p>
+                        频率范围：10kHz-6GHz<br>
+                        输出功率：≥1W<br>
+                        AM/FM调制
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/en-55014.html">EN 55014-2 EMC抗扰度</a>
+                <a href="esd.html">ESD静电放电测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

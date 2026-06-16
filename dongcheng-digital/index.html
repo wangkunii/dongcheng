@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字化学院 - 东成大学</title>
+    <link rel="stylesheet" href="../assets/css/academy.css">
+    <style>
+        :root {
+            --primary: #4A90D9;
+            --primary-dark: #2d5a8a;
+            --secondary: #00D4AA;
+            --accent: #FFB84D;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 32px rgba(74, 144, 217, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .site-header {
+            background: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.3);
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: -4px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--primary);
+            background: rgba(74, 144, 217, 0.08);
+        }
+
+        .main-nav a.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(74, 144, 217, 0.3);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 50%, #1E3A5F 100%);
+            padding: 80px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #fff, #8ec5fc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--accent), #FFA000);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 184, 77, 0.4);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 184, 77, 0.5);
+        }
+
+        .stats-section {
+            background: var(--bg-white);
+            padding: 20px 30px;
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(74, 144, 217, 0.05));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .course-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .course-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(0, 212, 170, 0.1));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .course-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .course-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .tools-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .tool-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .tool-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .tool-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(30, 58, 95, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(74, 144, 217, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .dashboard-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--secondary), #00B894);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.5);
+        }
+
+        .kanban-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .kanban-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .kanban-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .kanban-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .kanban-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(74, 144, 217, 0.05));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .kanban-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .kanban-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+            padding: 60px 30px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .footer-brand h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .kanban-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .kanban-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 28px;
+            }
+            .header-inner {
+                padding: 0 15px;
+            }
+            .main-nav a {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-logo">💻</div>
+                <div>
+                    <h1 class="brand-title">数字化学院</h1>
+                    <p class="brand-sub">Digital Academy</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html">返回首页</a>
+                <a href="dashboard/index.html">📊 数据仪表盘</a>
+                <a href="lims/dist/index.html">🧪 LIMS系统</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <h2 class="hero-title">数据驱动决策 · 智慧赋能未来</h2>
+        <p class="hero-subtitle">掌握数据分析技能，驱动业务增长，实现数字化转型</p>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <a href="dashboard/index.html" class="hero-btn">🚀 进入数据仪表盘</a>
+            <a href="lims/dist/index.html" class="hero-btn" style="background: linear-gradient(135deg, #FF6B35, #E55A2B); box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);">🧪 进入LIMS系统</a>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value">12+</div>
+                <div class="stat-label">业务看板</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value">500+</div>
+                <div class="stat-label">数据指标</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-value">实时</div>
+                <div class="stat-label">数据更新</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">覆盖业务</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">📚 学院简介</h2>
+        <p class="section-subtitle">数字化学院致力于培养员工的数字化能力，帮助企业实现数字化转型</p>
+        <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.8; margin-bottom: 60px;">
+            数字化学院致力于培养员工的数字化能力，帮助企业实现数字化转型。学院提供数据分析、业务看板、数字化战略等系统化课程，助力员工掌握数据驱动决策的能力，推动企业数据化运营升级。
+        </p>
+
+        <h2 class="section-title">🎯 核心课程体系</h2>
+        <p class="section-subtitle">系统化的数字化能力培养课程</p>
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">📊</div>
+                    <div class="course-title">数据分析基础</div>
+                </div>
+                <p class="course-desc">学习数据分析的基本方法和工具，掌握数据处理、清洗和解读能力，建立数据思维，学会从数据中发现问题和机会。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">📈</div>
+                    <div class="course-title">业务看板应用</div>
+                </div>
+                <p class="course-desc">学习如何使用业务看板实时掌握业务动态，理解指标体系，支持管理决策，让数据说话。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">🎯</div>
+                    <div class="course-title">数字化战略</div>
+                </div>
+                <p class="course-desc">理解数字化转型的战略意义，掌握数字化规划方法，推动组织变革，引领企业数字化升级。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">💻</div>
+                    <div class="course-title">IT系统应用</div>
+                </div>
+                <p class="course-desc">学习企业核心IT系统的使用，包括ERP、MES、WMS等，提升工作效率，实现业务流程数字化。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">🗄️</div>
+                    <div class="course-title">SQL数据分析</div>
+                </div>
+                <p class="course-desc">掌握SQL查询语言，能够从数据库中提取和分析业务数据，实现数据驱动的业务洞察。</p>
+            </div>
+            <div class="course-card">
+                <div class="course-header">
+                    <div class="course-icon">📝</div>
+                    <div class="course-title">Excel高级分析</div>
+                </div>
+                <p class="course-desc">深入学习Excel高级功能，包括数据透视表、高级公式、数据可视化，提升数据处理效率。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section tools-section">
+        <h2 class="section-title">🔧 数据工具矩阵</h2>
+        <p class="section-subtitle">掌握这些工具，成为数据达人</p>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">📊</div>
+                <div class="tool-title">BI工具</div>
+                <div class="tool-desc">Power BI、Tableau数据可视化</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🗄️</div>
+                <div class="tool-title">数据库</div>
+                <div class="tool-desc">MySQL、SQL Server数据管理</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">📈</div>
+                <div class="tool-title">报表系统</div>
+                <div class="tool-desc">自动化报表、数据订阅</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🔄</div>
+                <div class="tool-title">数据集成</div>
+                <div class="tool-desc">ETL、数据同步、接口对接</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🤖</div>
+                <div class="tool-title">AI分析</div>
+                <div class="tool-desc">机器学习、预测分析</div>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">🛡️</div>
+                <div class="tool-title">数据治理</div>
+                <div class="tool-desc">数据质量、安全合规</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">📊 业务数据看板</h2>
+        <p class="section-subtitle">数据仪表盘集成各业务部门的数据看板</p>
+        <div class="kanban-grid">
+            <div class="kanban-card" onclick="location.href='dashboard/pages/sales.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">📈</div>
+                    <div class="kanban-title">销售看板</div>
+                </div>
+                <p class="kanban-desc">实时监控销售数据、业绩达成情况、客户分析</p>
+            </div>
+            <div class="kanban-card" onclick="location.href='dashboard/pages/production.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">🏭</div>
+                    <div class="kanban-title">生产看板</div>
+                </div>
+                <p class="kanban-desc">生产进度、设备状态、产量指标、效率分析</p>
+            </div>
+            <div class="kanban-card" onclick="location.href='dashboard/pages/quality.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">✅</div>
+                    <div class="kanban-title">质量看板</div>
+                </div>
+                <p class="kanban-desc">不良率、合格率、客户投诉、质量成本</p>
+            </div>
+            <div class="kanban-card" onclick="location.href='dashboard/pages/warehouse.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">🏬</div>
+                    <div class="kanban-title">仓储看板</div>
+                </div>
+                <p class="kanban-desc">库存状态、物料周转、安全库存、呆滞分析</p>
+            </div>
+            <div class="kanban-card" onclick="location.href='dashboard/pages/purchase.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">🛒</div>
+                    <div class="kanban-title">采购看板</div>
+                </div>
+                <p class="kanban-desc">采购进度、供应商绩效、采购成本、交付准时率</p>
+            </div>
+            <div class="kanban-card" onclick="location.href='dashboard/pages/hr.html'">
+                <div class="kanban-header">
+                    <div class="kanban-icon">👥</div>
+                    <div class="kanban-title">HR看板</div>
+                </div>
+                <p class="kanban-desc">人员编制、考勤情况、培训进度、绩效分析</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">💻</div>
+            <div class="footer-brand">
+                <h4>数字化学院</h4>
+                <p>Digital Academy</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Digital Academy</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工厂检查准备 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏭 工厂检查准备</h1>
+    <p>审核资料准备、生产现场整理、不合格项整改</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="cert-standard.html">认证标准解读</a>
+    <a href="test-methods.html">测试方法指南</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、工厂检查概述</h2>
+      <p>工厂检查（Factory Inspection）是认证机构对生产企业进行的现场审核，验证企业是否具备持续生产符合标准要求产品的能力。工厂检查通常包括文件审核和现场检查两部分。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、检查前准备工作</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 文件资料准备</h4>
+        <ul>
+          <li><strong>质量手册：</strong>公司质量管理体系的纲领性文件</li>
+          <li><strong>程序文件：</strong>各部门的工作流程和规范</li>
+          <li><strong>作业指导书：</strong>各工序的操作指导文件</li>
+          <li><strong>记录表单：</strong>生产记录、检验记录、设备维护记录等</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 生产现场准备</h4>
+        <ul>
+          <li><strong>5S管理：</strong>整理、整顿、清扫、清洁、素养</li>
+          <li><strong>设备维护：</strong>设备保养记录、校准证书</li>
+          <li><strong>标识管理：</strong>原材料、半成品、成品标识清晰</li>
+          <li><strong>检验区域：</strong>检验设备齐全、检验记录完整</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 人员准备</h4>
+        <ul>
+          <li><strong>培训记录：</strong>员工培训计划和记录</li>
+          <li><strong>资质证书：</strong>关键岗位人员资质证明</li>
+          <li><strong>职责分工：</strong>各岗位职责明确</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、不合格项整改</h2>
+      <ol>
+        <li><strong>问题识别：</strong>记录审核过程中发现的不合格项</li>
+        <li><strong>原因分析：</strong>分析问题产生的根本原因</li>
+        <li><strong>纠正措施：</strong>制定整改方案</li>
+        <li><strong>措施实施：</strong>执行整改措施</li>
+        <li><strong>效果验证：</strong>验证整改效果</li>
+        <li><strong>预防措施：</strong>制定预防措施防止问题再次发生</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>四、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：CCC工厂检查准备</h4>
+        <p><strong>准备阶段：</strong>提前3个月开始准备，整理文件资料</p>
+        <p><strong>现场整改：</strong>完善生产记录、设备维护记录、检验记录</p>
+        <p><strong>审核过程：</strong>积极配合审核员，及时解答问题</p>
+        <p><strong>结果：</strong>顺利通过审核，获得CCC证书</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

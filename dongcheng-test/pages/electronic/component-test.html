@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元器件测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8f4f8; color: #3498db; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔧 元器件测试</h1>
+        <p>电子元器件测试知识</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+    <a href="../electronic/electronic.html" class="back-link">← 返回电子测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 元器件测试概述</h2>
+        <p><strong>元器件测试</strong>是评估电子元器件性能和可靠性的重要测试，确保元器件符合规格要求。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">GB/T 2828.1-2012</span> 计数抽样检验程序</li>
+            <li><span class="tag">IEC 60068</span> 环境测试标准</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📦</span> 无源元件测试</h2>
+        <ul>
+            <li><strong>电阻测试：</strong>测量电阻值和精度</li>
+            <li><strong>电容测试：</strong>测量电容值、耐压和损耗</li>
+            <li><strong>电感测试：</strong>测量电感值和Q值</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔌</span> 有源元件测试</h2>
+        <ul>
+            <li><strong>二极管测试：</strong>测试正向压降和反向漏电流</li>
+            <li><strong>三极管测试：</strong>测试放大倍数和特性曲线</li>
+            <li><strong>集成电路测试：</strong>测试功能和性能参数</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> 测试方法</h2>
+        <ul>
+            <li><strong>万用表测试法：</strong>测量电阻、电容、电感等基本参数</li>
+            <li><strong>LCR电桥测试法：</strong>精确测量元件阻抗、电容、电感等参数</li>
+            <li><strong>半导体测试仪：</strong>测试二极管、三极管、MOSFET等半导体器件</li>
+            <li><strong>集成电路测试仪：</strong>测试IC芯片的功能和性能</li>
+            <li><strong>示波器测试法：</strong>测量元件的动态特性</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试步骤</h2>
+        <ol>
+            <li><strong>样品准备：</strong>准备待测元器件样品</li>
+            <li><strong>仪器校准：</strong>校准测试仪器，确保精度</li>
+            <li><strong>参数测量：</strong>测量元器件的各项参数</li>
+            <li><strong>特性测试：</strong>测试元器件的电气特性</li>
+            <li><strong>结果判定：</strong>对比标准值，判断是否合格</li>
+            <li><strong>记录归档：</strong>记录测试结果并归档</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <table style="width:100%;border-collapse:collapse;margin-top:15px;">
+            <tr><th style="background:#3498db;color:white;padding:10px;text-align:left;">测试项目</th><th style="background:#3498db;color:white;padding:10px;text-align:left;">合格标准</th><th style="background:#3498db;color:white;padding:10px;text-align:left;">不合格标准</th></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">电阻值</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">在标称值±5%或±10%范围内</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">超出标称值公差范围</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">电容值</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">在标称值±10%或±20%范围内</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">超出标称值公差范围</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">二极管</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">正向导通、反向截止</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">正向不导通或反向漏电过大</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">三极管</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">放大倍数在规定范围内</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">放大倍数超出范围或击穿</td></tr>
+        </table>
+    </div>
+</body>
+</html>

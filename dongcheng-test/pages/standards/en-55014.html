@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EN 55014 / GB 4343 电动工具和家电EMC标准 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #667eea; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #667eea; color: white; }
+        .standard-header { border-bottom: 3px solid #667eea; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #667eea; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #667eea; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #764ba2; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #667eea; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #667eea; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #764ba2; transform: translateY(-2px); }
+        .pdf-link { display: inline-flex; align-items: center; gap: 8px; background: #dc3545; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; margin: 20px 0; transition: all 0.3s ease; }
+        .pdf-link:hover { background: #c82333; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #667eea; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; }
+        .toc-list a:hover { background: rgba(102, 126, 234, 0.1); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">EN 55014-1 / GB 4343.1</div>
+            <h1 class="standard-title">家用和类似用途电动工具 EMC骚扰限值</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2017年（EN）、2019年（GB）</span>
+                <span>🔄 实施日期：2018年（EN）、2020年（GB）</span>
+                <span>🌍 标准类型：欧盟协调标准/国家标准</span>
+            </div>
+        </div>
+
+        <a href="../../0000 标准库/EN 55014-1.pdf" target="_blank" class="pdf-link">📄 查看标准原文PDF</a>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#normative">2. 引用标准</a></li>
+                <li><a href="#terms">3. 术语定义</a></li>
+                <li><a href="#radiated">4. 辐射骚扰试验</a></li>
+                <li><a href="#conducted">5. 传导骚扰试验</a></li>
+                <li><a href="#harmonic">6. 谐波电流试验</a></li>
+                <li><a href="#flicker">7. 电压闪烁试验</a></li>
+                <li><a href="#equipment">8. 测试设备要求</a></li>
+                <li><a href="#arrangement">9. 测试布置要求</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准适用于家用和类似用途的电动工具（包括电动手持式工具、电动家用电器、电动园艺工具）的电磁骚扰限值。</p>
+                <p style="margin-top: 10px;"><strong>适用的工具类型：</strong></p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>手持式电动工具（电钻、磨光机、锯类等）</li>
+                    <li>家用电动工具（搅拌机、食品加工机等）</li>
+                    <li>电动园艺工具（割草机、绿篱机等）</li>
+                    <li>电动清洁工具（吸尘器、擦窗机等）</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">不适用的范围</span>
+                </div>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>额定电压低于AC 50V或DC 75V的工具</li>
+                    <li>用于工业目的的电动工具</li>
+                    <li>玩具类电动产品</li>
+                    <li>专业用途的高功率电动工具（特殊要求）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="radiated">
+            <h2><span class="section-num">02</span> 辐射骚扰试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第4章</span>
+                    <span class="clause-title">辐射骚扰限值</span>
+                </div>
+                <p><strong>标准条款：</strong>EN 55014-1:2017 第4条 / GB 4343.1-2024 第4条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验场地：</strong>半电波暗室（3m法或10m法），符合 CISPR 16-1-4 要求</li>
+                        <li><strong>环境条件：</strong>温度 15～35℃，相对湿度 30%～60%</li>
+                        <li><strong>EUT布置：</strong>按照标准规定的典型工作状态布置，转台旋转360°</li>
+                        <li><strong>天线高度：</strong>1m～4m扫描（垂直极化）或固定1m（水平极化）</li>
+                        <li><strong>测量频率：</strong>30MHz～1GHz</li>
+                        <li><strong>检波方式：</strong>准峰值（QP）和平均值（AV）</li>
+                        <li><strong>测量过程：</strong>转动EUT，天线上下扫描，记录最大骚扰值</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（30MHz～300MHz）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>频率范围</th>
+                        <th>Class B（家用）QP限值</th>
+                        <th>Class B（家用）AV限值</th>
+                        <th>Class A（工业）QP限值</th>
+                    </tr>
+                    <tr>
+                        <td>30～230MHz</td>
+                        <td>30 dBμV/m</td>
+                        <td>20 dBμV/m</td>
+                        <td>37 dBμV/m</td>
+                    </tr>
+                    <tr>
+                        <td>230～1000MHz</td>
+                        <td>37 dBμV/m</td>
+                        <td>30 dBμV/m</td>
+                        <td>45 dBμV/m</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 10px; font-size: 13px; color: #666;">注：测量距离3m法限值；10m法限值减10dB</p>
+
+                <div class="warning-box">
+                    <h4>⚠️ Class A 与 Class B 区别</h4>
+                    <p>Class A：适用于工业、商业环境，不直接面向家庭用户<br>
+                    Class B：适用于家用和直接面向消费者的环境，限值更严格</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>半电波暗室</h4>
+                        <p>符合 CISPR 16-1-4<br>屏蔽效能：≥80dB<br>归一化场地衰减：±4dB</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>频谱分析仪/接收机</h4>
+                        <p>频率范围：9kHz～18GHz<br>RBW：9kHz（<1GHz）/ 120kHz（>1GHz）<br>符合 CISPR 16-1-1</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>接收天线</h4>
+                        <p>频率范围：30MHz～1GHz<br>双脊宽带天线<br>或混合天线配置</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>转台和天线塔</h4>
+                        <p>转台：0～360°连续旋转<br>天线塔：1～4m电动升降<br>控制：自动控制</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="conducted">
+            <h2><span class="section-num">03</span> 传导骚扰试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第4章</span>
+                    <span class="clause-title">传导骚扰限值</span>
+                </div>
+                <p><strong>标准条款：</strong>EN 55014-1:2017 第4条 / GB 4343.1-2024 第4条</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验场地：</strong>屏蔽室，符合 CISPR 16-1-4 要求</li>
+                        <li><strong>LISN安装：</strong>在被测设备电源端口与供电网络之间安装人工电源网络</li>
+                        <li><strong>EUT布置：</strong>距参考接地平面0.4m，电缆布置按标准规定</li>
+                        <li><strong>测量频率：</strong>150kHz～30MHz</li>
+                        <li><strong>检波方式：</strong>准峰值（QP）和平均值（AV）</li>
+                        <li><strong>测量过程：</strong>分别测量L、N线（单相）或L1、L2、L3、N线（三相）</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（150kHz～30MHz）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>频率范围</th>
+                        <th>Class B QP限值</th>
+                        <th>Class B AV限值</th>
+                        <th>Class A QP限值</th>
+                    </tr>
+                    <tr>
+                        <td>150～500kHz</td>
+                        <td>56～66 dBμV</td>
+                        <td>46～56 dBμV</td>
+                        <td>79 dBμV</td>
+                    </tr>
+                    <tr>
+                        <td>500kHz～5MHz</td>
+                        <td>66 dBμV</td>
+                        <td>56 dBμV</td>
+                        <td>73 dBμV</td>
+                    </tr>
+                    <tr>
+                        <td>5～30MHz</td>
+                        <td>66 dBμV</td>
+                        <td>56 dBμV</td>
+                        <td>73 dBμV</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>人工电源网络（LISN）</h4>
+                        <p>频率范围：9kHz～30MHz<br>阻抗：50Ω/50μH<br>隔离度：≥40dB<br>符合 CISPR 16-1-2</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>频谱分析仪/接收机</h4>
+                        <p>频率范围：9kHz～30MHz<br>RBW：200Hz（低频）/ 9kHz（高频）<br>符合 CISPR 16-1-1</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>屏蔽室</h4>
+                        <p>屏蔽效能：≥60dB（1GHz）<br>地面：参考接地平面<br>尺寸：足够EUT和LISN布置</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="harmonic">
+            <h2><span class="section-num">04</span> 谐波电流试验</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第6章</span>
+                    <span class="clause-title">谐波电流限值</span>
+                </div>
+                <p><strong>标准条款：</strong>IEC 61000-3-2 / GB 17625.1</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试验条件：</strong>EUT在额定电压、额定频率下运行</li>
+                        <li><strong>工作状态：</strong>按照标准规定的典型工作模式，选择最大谐波工况</li>
+                        <li><strong>测量时间：</strong>最短测量时间：稳定运行后1分钟或一个完整工作周期</li>
+                        <li><strong>谐波分析：</strong>测量2～40次谐波电流（A相）</li>
+                        <li><strong>计算评估：</strong>比较实测值与限值</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">判定标准（Class A设备）：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>谐波次数n</th>
+                        <th>最大允许谐波电流</th>
+                        <th>谐波次数n</th>
+                        <th>最大允许谐波电流</th>
+                    </tr>
+                    <tr>
+                        <td>2</td><td>1.08A</td><td>16</td><td>0.18A</td>
+                    </tr>
+                    <tr>
+                        <td>3</td><td>2.30A</td><td>18</td><td>0.14A</td>
+                    </tr>
+                    <tr>
+                        <td>4</td><td>0.43A</td><td>20</td><td>0.13A</td>
+                    </tr>
+                    <tr>
+                        <td>5</td><td>1.14A</td><td>22</td><td>0.12A</td>
+                    </tr>
+                    <tr>
+                        <td>6</td><td>0.30A</td><td>24</td><td>0.10A</td>
+                    </tr>
+                    <tr>
+                        <td>7</td><td>0.77A</td><td>28</td><td>0.08A</td>
+                    </tr>
+                    <tr>
+                        <td>8</td><td>0.23A</td><td>30</td><td>0.08A</td>
+                    </tr>
+                    <tr>
+                        <td>9</td><td>0.40A</td><td>32</td><td>0.07A</td>
+                    </tr>
+                    <tr>
+                        <td>10</td><td>0.18A</td><td>34</td><td>0.06A</td>
+                    </tr>
+                    <tr>
+                        <td>11</td><td>0.33A</td><td>36</td><td>0.05A</td>
+                    </tr>
+                    <tr>
+                        <td>12</td><td>0.15A</td><td>38</td><td>0.05A</td>
+                    </tr>
+                    <tr>
+                        <td>13</td><td>0.21A</td><td>40</td><td>0.04A</td>
+                    </tr>
+                    <tr>
+                        <td>14</td><td>0.10A</td><td>-</td><td>-</td>
+                    </tr>
+                </table>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">测试设备：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>功率分析仪/谐波分析仪</h4>
+                        <p>谐波测量：2～50次<br>电流范围：0.01～100A<br>精度：±0.5%读数<br>符合 IEC 61000-4-7</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>隔离变压器</h4>
+                        <p>容量：≥被测设备功率的2倍<br>输出电压：额定电压±2%</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>可调负载（如需要）</h4>
+                        <p>用于调节工作状态</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">总体要求</span>
+                    <span class="clause-title">测试设备清单</span>
+                </div>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>EMI接收机/频谱分析仪</h4>
+                        <p>频率范围：9kHz～1GHz（传导）/ 30MHz～1GHz（辐射）<br>检波器：准峰值、平均值、峰值<br>RBW：200Hz/9kHz/120kHz<br>符合 CISPR 16-1-1</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>人工电源网络（LISN）</h4>
+                        <p>阻抗：50Ω/50μH+5Ω<br>频率范围：9kHz～30MHz<br>隔离度：≥40dB（150kHz～30MHz）<br>最大允许电流：16A/32A</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>接收天线</h4>
+                        <p>频率范围：30MHz～1GHz<br>类型：双脊喇叭天线或宽带天线<br>天线因子：已校准</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>半电波暗室/屏蔽室</h4>
+                        <p>半电波暗室：辐射骚扰测试<br>屏蔽室：传导骚扰测试<br>场地校准：符合 CISPR 16-1-4</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>谐波闪烁分析仪</h4>
+                        <p>谐波测量：2～50次<br>闪烁测量：Pst, Plt<br>符合 IEC 61000-4-7 和 IEC 61000-4-15</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>电压探头和电流探头</h4>
+                        <p>电压探头：1000:1分压<br>电流探头：0.1～100A<br>带宽：DC～100MHz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-61000-3-2.html">IEC 61000-3-2 谐波电流限值</a>
+                <a href="iec-61000-4-2.html">IEC 61000-4-2 ESD抗扰度</a>
+                <a href="iec-61000-4-4.html">IEC 61000-4-4 EFT抗扰度</a>
+                <a href="iec-60745.html">IEC 60745 电动工具安全</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电池安全测试 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #27ae60; }
+        .content-box h3 { color: #27ae60; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .test-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #27ae60; }
+        .test-item strong { color: #27ae60; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔋 电池安全测试</h1>
+        <p>锂电池安全 · 充电器安全 · BMS测试</p>
+    </header>
+    <a href="tests.html" class="back-link">← 返回测试库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 电池安全测试概述</h2>
+        <p><strong>电池安全测试</strong>是电动工具（特别是锂电电动工具）的核心安全测试项目。涵盖锂电池、镍氢电池、充电器、BMS电池管理系统等部件的安全性能验证，防止起火、爆炸、触电等安全事故。</p>
+        <h3>测试依据标准</h3>
+        <ul>
+            <li>IEC 62133-2《便携式密封二次电池及其制成的器具的安全要求 第2部分：锂离子系统》</li>
+            <li>UL 2595《便携式电动工具用锂电池》</li>
+            <li>GB 31241《便携式电子产品用锂离子电池和电池组 安全要求》</li>
+            <li>IEC 60335-1《家用和类似用途电器的安全 通用要求》（电池章节）</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> 锂电池安全测试</h2>
+        
+        <div class="test-item">
+            <strong>1. 外部短路测试</strong>
+            <p>将电池正负极外部短路，短路电阻≤100mΩ。测试温度：20℃±5℃和60℃±5℃。判定：电池不起火、不爆炸，最高表面温度≤130℃。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>2. 过充电测试</strong>
+            <p>以规定电流持续充电，充电时间或充电电压达到终止条件。判定：电池不起火、不爆炸。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>3. 强制放电测试</strong>
+            <p>以规定电流进行强制放电。判定：电池不起火、不爆炸。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>4. 挤压测试</strong>
+            <p>使用特定直径的钢棒对电池施加压力，直至电池电压降至0V或发生起火爆炸。判定：电池不起火、不爆炸。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>5. 针刺测试</strong>
+            <p>使用钢针穿透电池，贯穿电池内部。判定：电池不起火、不爆炸。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>6. 跌落测试</strong>
+            <p>电池从规定高度跌落到硬质地面。测试高度：1m（小型电池）或0.5m（大型电池）。判定：电池不起火、不爆炸，功能正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>7. 热滥用测试</strong>
+            <p>将电池置于高温箱中，以5℃/min的速率升温至130℃，保持30分钟。判定：电池不起火、不爆炸。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>8. 低气压测试</strong>
+            <p>模拟高空低气压环境，11.6kPa（相当于海拔15000米）保持6小时。判定：电池不起火、不爆炸、不泄漏。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔌</span> 充电器安全测试</h2>
+        
+        <div class="test-item">
+            <strong>9. 绝缘电阻测试</strong>
+            <p>测试带电部件与可触及部件之间的绝缘电阻。判定：基本绝缘≥2MΩ，加强绝缘≥7MΩ。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>10. 耐压测试</strong>
+            <p>测试充电器的电气强度。测试电压：3000Vac（输入对输出）或1500Vac（输入对外壳）。判定：无击穿或闪络。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>11. 接地电阻测试</strong>
+            <p>测试充电器接地端子与可触及金属部件之间的接地电阻。判定：≤0.1Ω。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>12. 泄漏电流测试</strong>
+            <p>测量可触及部件流向地的泄漏电流。判定：≤0.75mA（I类器具）或≤0.25mA（II类器具）。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>13. 异常测试</strong>
+            <p>模拟输出短路、电池反接、控制器失效等异常条件。判定：不引起火灾、触电等危险。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> BMS电池管理系统测试</h2>
+        
+        <div class="test-item">
+            <strong>14. 过充保护测试</strong>
+            <p>验证BMS在电池过充时切断充电回路的功能。判定：BMS应在规定时间内切断充电电流。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>15. 过放保护测试</strong>
+            <p>验证BMS在电池过放时切断负载回路的功能。判定：BMS应在规定时间内切断放电电流。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>16. 短路保护测试</strong>
+            <p>验证BMS在输出短路时快速切断回路的能力。判定：BMS应在规定时间内切断短路电流。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>17. 温度保护测试</strong>
+            <p>验证BMS在电芯温度超出范围时启动保护。判定：BMS应在规定温度点切断充放电回路。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>18. 均衡功能测试</strong>
+            <p>验证BMS电池均衡功能是否正常。判定：均衡电流在规定范围内，各电芯电压差异在允许范围内。</p>
+        </div>
+    </div>
+</body>
+</html>

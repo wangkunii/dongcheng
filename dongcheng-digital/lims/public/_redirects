@@ -1,0 +1,9 @@
+# 根目录重定向到系统架构页面
+/               /intro.html    302
+
+# 静态页面直接访问
+/home.html      /home.html     200
+/intro.html     /intro.html    200
+
+# Vue SPA 路由 - 所有其他路径指向 index.html
+/*              /index.html    200

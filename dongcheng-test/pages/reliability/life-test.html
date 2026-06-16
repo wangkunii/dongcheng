@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寿命测试 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #1abc9c; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #1abc9c; color: white; }
+        .knowledge-header { border-bottom: 3px solid #1abc9c; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #1abc9c; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #1abc9c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .test-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+        .test-table th { background: #1abc9c; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .test-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .test-table tr:last-child td { border-bottom: none; }
+        .test-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .test-item { background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 4px solid #1abc9c; }
+        .test-item h4 { color: #1abc9c; margin-bottom: 10px; font-size: 16px; }
+        .test-item p { color: #555; font-size: 14px; line-height: 1.6; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #1abc9c; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #16a085; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性试验</div>
+            <h1 class="knowledge-title">寿命测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745</span>
+                <span>🏷️ 分类：寿命可靠性</span>
+                <span>⏱️ 测试时间：数千至数万次循环</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                寿命测试用于验证电动工具的使用寿命，包括开关寿命、电机寿命、电池循环寿命等，确保产品在规定使用期限内保持可靠性能。
+            </p>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">02</span> 测试类型</h2>
+            <div class="test-list">
+                <div class="test-item">
+                    <h4>🔌 开关寿命测试</h4>
+                    <p>测试开关的机械和电气寿命，通常要求数万次循环操作。</p>
+                </div>
+                <div class="test-item">
+                    <h4>⚙️ 电机寿命测试</h4>
+                    <p>测试电机在额定负载下的连续运行寿命，评估轴承、换向器等部件的可靠性。</p>
+                </div>
+                <div class="test-item">
+                    <h4>🔋 电池循环寿命</h4>
+                    <p>测试充电电池的充放电循环次数，评估电池容量衰减情况。</p>
+                </div>
+                <div class="test-item">
+                    <h4>🔩 机械结构寿命</h4>
+                    <p>测试齿轮箱、传动机构的耐久性，评估机械磨损情况。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">03</span> 依据标准</h2>
+            <table class="test-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>标准要求</th>
+                    <th>测试条件</th>
+                </tr>
+                <tr>
+                    <td>开关寿命</td>
+                    <td>≥100,000次</td>
+                    <td>额定电压/电流</td>
+                </tr>
+                <tr>
+                    <td>电机寿命</td>
+                    <td>≥500小时</td>
+                    <td>额定负载</td>
+                </tr>
+                <tr>
+                    <td>电池循环</td>
+                    <td>≥500次</td>
+                    <td>标准充放电</td>
+                </tr>
+                <tr>
+                    <td>机械结构</td>
+                    <td>≥1,000,000次</td>
+                    <td>额定负载</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="environmental-test.html">环境试验</a>
+                <a href="reliability-test.html">可靠性验证</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

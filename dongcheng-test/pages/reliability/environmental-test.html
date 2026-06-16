@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境试验 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .test-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+        .test-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .test-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .test-table tr:last-child td { border-bottom: none; }
+        .test-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .test-item { background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 4px solid #3498db; }
+        .test-item h4 { color: #3498db; margin-bottom: 10px; font-size: 16px; }
+        .test-item p { color: #555; font-size: 14px; line-height: 1.6; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性试验</div>
+            <h1 class="knowledge-title">环境试验</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60068</span>
+                <span>🏷️ 分类：环境可靠性</span>
+                <span>🌡️ 温度范围：-40°C～+85°C</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                环境试验用于验证电动工具在各种环境条件下的可靠性，包括温度、湿度、振动、盐雾等环境因素的影响。
+            </p>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">02</span> 试验类型</h2>
+            <div class="test-list">
+                <div class="test-item">
+                    <h4>🌡️ 高低温试验</h4>
+                    <p>测试设备在极端温度条件下的工作能力，通常包括-40°C到+85°C的温度范围。</p>
+                </div>
+                <div class="test-item">
+                    <h4>💧 湿热试验</h4>
+                    <p>测试设备在高温高湿环境下的工作能力，通常条件为40°C/90%RH。</p>
+                </div>
+                <div class="test-item">
+                    <h4>🌊 盐雾试验</h4>
+                    <p>测试设备在盐雾环境下的耐腐蚀能力，评估金属部件的防锈性能。</p>
+                </div>
+                <div class="test-item">
+                    <h4>🌍 振动试验</h4>
+                    <p>测试设备在运输和使用过程中承受振动的能力，评估结构可靠性。</p>
+                </div>
+                <div class="test-item">
+                    <h4>☔ 淋雨试验</h4>
+                    <p>测试设备的防水性能，根据IP等级进行测试。</p>
+                </div>
+                <div class="test-item">
+                    <h4>🪨 沙尘试验</h4>
+                    <p>测试设备在沙尘环境下的工作能力，评估密封性能。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">03</span> 依据标准</h2>
+            <table class="test-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>试验类型</th>
+                </tr>
+                <tr>
+                    <td>IEC 60068-2-1</td>
+                    <td>低温试验</td>
+                    <td>温度</td>
+                </tr>
+                <tr>
+                    <td>IEC 60068-2-2</td>
+                    <td>高温试验</td>
+                    <td>温度</td>
+                </tr>
+                <tr>
+                    <td>IEC 60068-2-30</td>
+                    <td>湿热试验</td>
+                    <td>湿度</td>
+                </tr>
+                <tr>
+                    <td>IEC 60068-2-11</td>
+                    <td>盐雾试验</td>
+                    <td>腐蚀</td>
+                </tr>
+                <tr>
+                    <td>IEC 60068-2-6</td>
+                    <td>振动试验</td>
+                    <td>机械</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="life-test.html">寿命测试</a>
+                <a href="reliability-test.html">可靠性验证</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

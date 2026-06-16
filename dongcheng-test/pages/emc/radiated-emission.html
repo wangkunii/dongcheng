@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辐射骚扰测试 - EMC知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #9b59b6; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #8e44ad; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #9b59b6; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #9b59b6; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e7f3ff; border: 1px solid #2196F3; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #1976D2; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #8e44ad; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">EMC专题</div>
+            <h1 class="knowledge-title">辐射骚扰测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：EN 55014-1 / CISPR 14-1 / GB 4343.1</span>
+                <span>🏷️ 分类：骚扰测试</span>
+                <span>📡 频率范围：30MHz～1GHz</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                辐射骚扰测试用于评估电气电子设备通过空间（电磁波）向外发射的电磁骚扰能量。测试频率范围通常为30MHz～1GHz（准峰值测量），高端频段可达6GHz（平均值测量）。辐射骚扰超标会影响周围其他电子设备的正常工作，严重时可能导致医疗设备、航空导航等系统故障。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>适用范围</th>
+                </tr>
+                <tr>
+                    <td>CISPR 14-1:2020</td>
+                    <td>电磁兼容 家用电器、电动工具和类似器具的要求 第1部分：发射</td>
+                    <td>国际标准</td>
+                </tr>
+                <tr>
+                    <td>EN 55014-1:2017</td>
+                    <td>家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射</td>
+                    <td>欧盟标准</td>
+                </tr>
+                <tr>
+                    <td>GB 4343.1-2024</td>
+                    <td>家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射</td>
+                    <td>中国国家标准</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">测试准备</span>
+                    <span class="clause-title">试验布置</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">标准试验布置：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>转台设置：</strong>将被测设备（EUT）放置在非导电转台上，高度0.8m</li>
+                        <li><strong>距离确定：</strong>测量距离通常为10m（3m法用于小产品）</li>
+                        <li><strong>天线位置：</strong>接收天线放置在1～4m高度，水平极化和垂直极化</li>
+                        <li><strong>EUT运行：</strong>按标准规定的工作状态运行（典型：正常工作、额定负载）</li>
+                        <li><strong>转台旋转：</strong>转台360°旋转，搜索最大辐射点</li>
+                        <li><strong>天线扫频：</strong>天线在1～4m高度范围内上下扫描，寻找最大场强</li>
+                    </ol>
+                </div>
+
+                <div class="warning-box">
+                    <h4>💡 测试布置要点</h4>
+                    <p>
+                        1. EUT应按标准规定的典型工作状态运行<br>
+                        2. 电源线应下垂自然，避免形成额外天线效应<br>
+                        3. 周围不得有无关金属物体<br>
+                        4. 如果EUT有多个工作模式，应选择最不利模式
+                    </p>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">测试执行</span>
+                    <span class="clause-title">测量程序</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">测量步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>预扫描：</strong>进行全频段快速扫描，初步确定骚扰频点</li>
+                        <li><strong>峰值测量：</strong>使用峰值检波进行全频段测量</li>
+                        <li><strong>准峰值测量：</strong>对峰值较大的频点进行准峰值测量</li>
+                        <li><strong>平均值测量：</strong>必要时进行平均值测量（尤其高频段）</li>
+                        <li><strong>极化方向：</strong>水平和垂直两种极化方向分别测量</li>
+                        <li><strong>高度扫描：</strong>天线高度在1～4m范围内扫描</li>
+                        <li><strong>记录数据：</strong>记录超标的频率点和对应的场强值</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 限值要求</h2>
+            <h4 style="margin-bottom: 12px;">Class B 家用环境（更严格）：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>频率范围</th>
+                    <th>准峰值限值（dBμV/m）</th>
+                    <th>测量距离</th>
+                </tr>
+                <tr>
+                    <td>30MHz～230MHz</td>
+                    <td>30（10m距离）</td>
+                    <td>10m</td>
+                </tr>
+                <tr>
+                    <td>230MHz～1000MHz</td>
+                    <td>37（10m距离）</td>
+                    <td>10m</td>
+                </tr>
+            </table>
+
+            <h4 style="margin: 20px 0 12px;">Class A 工业环境（较宽松）：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>频率范围</th>
+                    <th>准峰值限值（dBμV/m）</th>
+                    <th>测量距离</th>
+                </tr>
+                <tr>
+                    <td>30MHz～230MHz</td>
+                    <td>39（10m距离）</td>
+                    <td>10m</td>
+                </tr>
+                <tr>
+                    <td>230MHz～1000MHz</td>
+                    <td>46（10m距离）</td>
+                    <td>10m</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>📐 距离换算</h4>
+                <p>
+                    如果测量距离为3m，限值需要加上修正值：<br>
+                    10m→3m：修正值 = 20×log(10/3) ≈ 10.5dB<br>
+                    即3m测量的限值比10m加严10.5dB
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>半电波暗室</h4>
+                    <p>
+                        尺寸：满足10m或3m测试距离<br>
+                        屏蔽效能：≥100dB<br>
+                        归一化场地衰减（NSA）：±4dB<br>
+                        场地电压驻波比（SVSWR）：≤6dB
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>测量接收机</h4>
+                    <p>
+                        频率范围：9kHz～18GHz（可扩展）<br>
+                        检波方式：峰值、准峰值、平均值<br>
+                        动态范围：≥60dB<br>
+                        符合CISPR 16-1-1要求
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>接收天线</h4>
+                    <p>
+                        频率范围：30MHz～1GHz（对数周期天线）<br>
+                        1GHz～18GHz（喇叭天线）<br>
+                        天线因子：已校准<br>
+                        极化方式：水平/垂直
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>转台及天线塔</h4>
+                    <p>
+                        转台：360°自动旋转，负载≥200kg<br>
+                        天线塔：1～4m自动升降<br>
+                        控制方式：程控或手动
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="environment">
+            <h2><span class="section-num">06</span> 环境布置要求</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>项目</th>
+                    <th>要求</th>
+                </tr>
+                <tr>
+                    <td>测试场地</td>
+                    <td>10m法半电波暗室或开阔场（OATS）</td>
+                </tr>
+                <tr>
+                    <td>地面</td>
+                    <td>参考接地平面（金属地面）</td>
+                </tr>
+                <tr>
+                    <td>温度</td>
+                    <td>15℃～35℃</td>
+                </tr>
+                <tr>
+                    <td>相对湿度</td>
+                    <td>≤60%</td>
+                </tr>
+                <tr>
+                    <td>背景噪声</td>
+                    <td>比限值低6dB以上</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="troubleshooting">
+            <h2><span class="section-num">07</span> 整改方向</h2>
+            <div class="clause">
+                <h4 style="margin-bottom: 12px; color: #333;">常见超标原因及整改措施：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>超标原因</th>
+                        <th>整改措施</th>
+                    </tr>
+                    <tr>
+                        <td>开关电源辐射</td>
+                        <td>增加屏蔽、优化PCB布局、加输出滤波器</td>
+                    </tr>
+                    <tr>
+                        <td>电机碳刷噪声</td>
+                        <td>加碳刷滤波器、使用屏蔽线、改进接地</td>
+                    </tr>
+                    <tr>
+                        <td>散热风扇干扰</td>
+                        <td>使用屏蔽风扇、加滤波器、改进安装位置</td>
+                    </tr>
+                    <tr>
+                        <td>线缆天线效应</td>
+                        <td>整理电源线、使用屏蔽线、加磁环</td>
+                    </tr>
+                    <tr>
+                        <td>接地不良</td>
+                        <td>改善接地连接、增加接地面积</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="pages/standards/en-55014.html">EN 55014-1 EMC骚扰标准</a>
+                <a href="pages/emc/conducted-emission.html">传导骚扰测试</a>
+                <a href="pages/emc/harmonic-current.html">谐波电流测试</a>
+                <a href="pages/emc/radiated-emission-fix.html">辐射骚扰整改</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

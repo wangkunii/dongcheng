@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电压波动和闪烁测试 - EMC专题</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; padding-bottom: 12px; border-bottom: 2px solid #f39c12; }
+        .content-box h3 { color: #f39c12; font-size: 17px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .content-box table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-box th { background: #f39c12; color: white; padding: 10px; text-align: left; }
+        .content-box td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+        .icon { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ 电压波动和闪烁测试</h1>
+        <p>Voltage Flicker Test</p>
+    </header>
+    <a href="emc.html" class="back-link">← 返回EMC专题首页</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试概述</h2>
+        <p><strong>电压波动和闪烁测试</strong>用于评估设备在工作时引起的电网电压波动对照明设备的影响，确保设备不会对供电系统造成不良影响。</p>
+        <h3>标准依据</h3>
+        <ul>
+            <li>IEC 61000-3-3:2013 《电磁兼容 限值 电压波动和闪烁限值》</li>
+            <li>GB 17625.2 《电磁兼容 限值 电压波动和闪烁限值》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔍</span> 测试方法</h2>
+        <h3>测试原理</h3>
+        <p>电压波动是指电压的幅值在短时间内发生的周期性或非周期性变化。闪烁是指由于电压波动引起的照明设备光输出的波动，会对人眼造成视觉疲劳和不适。</p>
+        
+        <h3>测试参数</h3>
+        <table>
+            <tr><th>参数</th><th>定义</th><th>限值要求</th></tr>
+            <tr><td>Pst</td><td>短时间闪烁值（10分钟评估）</td><td>≤ 1.0</td></tr>
+            <tr><td>Plt</td><td>长时间闪烁值（2小时评估）</td><td>≤ 0.8</td></tr>
+        </table>
+        
+        <h3>测试步骤</h3>
+        <ol>
+            <li>将被测设备连接到标准测试电源</li>
+            <li>启动闪烁测试仪，设置评估时间</li>
+            <li>设备在正常工作模式下运行</li>
+            <li>记录Pst和Plt值</li>
+            <li>判断是否符合限值要求</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <ul>
+            <li><strong>Pst ≤ 1.0：</strong>短时间闪烁符合要求</li>
+            <li><strong>Plt ≤ 0.8：</strong>长时间闪烁符合要求</li>
+        </ul>
+        <p>若测试结果超出上述限值，则判定为不合格，需要进行整改。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 整改措施</h2>
+        <h3>常见整改方法</h3>
+        <ul>
+            <li><strong>优化电源电路：</strong>增加大容量电容滤波，减小电流波动</li>
+            <li><strong>使用功率因数校正（PFC）：</strong>使电流波形更接近正弦波</li>
+            <li><strong>降低开关频率：</strong>减少开关电源引起的电压波动</li>
+            <li><strong>增加缓冲电路：</strong>吸收瞬态电流</li>
+        </ul>
+    </div>
+</body>
+</html>

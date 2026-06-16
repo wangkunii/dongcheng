@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 62841-1 电动工具安全标准 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #11998e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #11998e; color: white; }
+        .standard-header { border-bottom: 3px solid #11998e; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #11998e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #11998e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #11998e; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #38ef7d; color: #1a1a1a; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #11998e; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #11998e; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #11998e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #0e7d73; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #11998e; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .toc-list a:hover { background: rgba(17, 153, 142, 0.1); }
+        .highlight-box { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 24px; }
+        .highlight-box h4 { margin-bottom: 8px; }
+        .highlight-box p { opacity: 0.95; }
+        .lang-badge { display: inline-block; padding: 4px 12px; background: #11998e; color: white; border-radius: 20px; font-size: 12px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 62841-1:2014+A1:2025</div>
+            <h1 class="standard-title">电动工具安全 第1部分：通用要求</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2014年05月08日</span>
+                <span>🔄 修订版A1：2025年03月</span>
+                <span>🌍 标准类型：国际标准</span>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>🚀 重要更新</h4>
+            <p>IEC 62841-1:2014+A1:2025是电动工具安全的最新国际标准，全面取代旧版IEC 60745系列标准。本标准涵盖手持式工具、可移式工具和园林机械，额定电压单相交流/直流不超过250V，三相交流不超过480V。</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#normative">2. 规范性引用文件</a></li>
+                <li><a href="#terms">3. 术语和定义</a></li>
+                <li><a href="#general">4. 一般要求</a></li>
+                <li><a href="#classification">5. 分类</a></li>
+                <li><a href="#protection">6. 防止电击危险</a></li>
+                <li><a href="#insulation">7. 绝缘要求</a></li>
+                <li><a href="#temperature">8. 温升要求</a></li>
+                <li><a href="#battery">9. 电池工具</a></li>
+                <li><a href="#emc">10. EMC要求</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>IEC 62841-1适用于电动或磁力驱动的以下工具的安全要求：</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>手持式工具 (IEC 62841-2)</li>
+                    <li>可移式工具 (IEC 62841-3)</li>
+                    <li>园林机械 (IEC 62841-4)</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>电压限值：</strong></p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>单相交流或直流：不超过250V</li>
+                    <li>三相交流：不超过480V</li>
+                    <li>额定输入功率：不超过3700W</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">标准结构</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部分</th>
+                        <th>名称</th>
+                        <th>状态</th>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-1</td>
+                        <td>通用要求</td>
+                        <td>已发布 (2014+A1:2025)</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-2系列</td>
+                        <td>手持式工具特殊要求</td>
+                        <td>已发布</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-3系列</td>
+                        <td>可移式工具特殊要求</td>
+                        <td>已发布</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 62841-4系列</td>
+                        <td>园林机械特殊要求</td>
+                        <td>已发布</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="classification">
+            <h2><span class="section-num">02</span> 分类</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第5章</span>
+                    <span class="clause-title">防护等级分类</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>工具类别</th>
+                        <th>防护方式</th>
+                        <th>是否需要接地</th>
+                        <th>应用场景</th>
+                    </tr>
+                    <tr>
+                        <td>I类工具</td>
+                        <td>基本绝缘+保护接地</td>
+                        <td>需要</td>
+                        <td>干燥场所</td>
+                    </tr>
+                    <tr>
+                        <td>II类工具</td>
+                        <td>双重绝缘或加强绝缘</td>
+                        <td>不需要</td>
+                        <td>潮湿环境、家用</td>
+                    </tr>
+                    <tr>
+                        <td>III类工具</td>
+                        <td>安全特低电压(SELV)</td>
+                        <td>不需要</td>
+                        <td>特别危险场所</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">03</span> 防止电击危险</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第6章</span>
+                    <span class="clause-title">防止触及带电部件</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">试验步骤：</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>外观检查：</strong>确认带电部件不可触及</li>
+                        <li><strong>试验指测试：</strong>使用标准试验指(13mm圆头)探测开口</li>
+                        <li><strong>泄漏电流测量：</strong>在正常工作条件下测量泄漏电流</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">限值要求：</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>试验条件</th>
+                        <th>I类设备</th>
+                        <th>II类设备</th>
+                    </tr>
+                    <tr>
+                        <td>正常工作</td>
+                        <td>≤ 0.75 mA</td>
+                        <td>≤ 0.25 mA</td>
+                    </tr>
+                    <tr>
+                        <td>单一故障条件</td>
+                        <td>≤ 3.5 mA</td>
+                        <td>≤ 0.5 mA</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">04</span> 绝缘要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第13章</span>
+                    <span class="clause-title">绝缘等级</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘等级</th>
+                        <th>最高工作温度</th>
+                        <th>耐压试验电压</th>
+                    </tr>
+                    <tr>
+                        <td>A级</td>
+                        <td>105°C</td>
+                        <td>1250V AC</td>
+                    </tr>
+                    <tr>
+                        <td>E级</td>
+                        <td>120°C</td>
+                        <td>1500V AC</td>
+                    </tr>
+                    <tr>
+                        <td>B级</td>
+                        <td>130°C</td>
+                        <td>1700V AC</td>
+                    </tr>
+                    <tr>
+                        <td>F级</td>
+                        <td>155°C</td>
+                        <td>2000V AC</td>
+                    </tr>
+                    <tr>
+                        <td>H级</td>
+                        <td>180°C</td>
+                        <td>2500V AC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">05</span> 温升要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第10章</span>
+                    <span class="clause-title">温度限值</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部件</th>
+                        <th>限值(K)</th>
+                        <th>测量方法</th>
+                    </tr>
+                    <tr>
+                        <td>绕组(A级)</td>
+                        <td>75 K</td>
+                        <td>电阻法</td>
+                    </tr>
+                    <tr>
+                        <td>手柄(金属)</td>
+                        <td>30 K</td>
+                        <td>热电偶</td>
+                    </tr>
+                    <tr>
+                        <td>外壳(非金属)</td>
+                        <td>45 K</td>
+                        <td>热电偶</td>
+                    </tr>
+                    <tr>
+                        <td>电池包表面</td>
+                        <td>50 K</td>
+                        <td>热电偶</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="battery">
+            <h2><span class="section-num">06</span> 电池工具(附录K和L)</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">附录K</span>
+                    <span class="clause-title">充电电池驱动工具</span>
+                </div>
+                <p>充电电池驱动的电动或磁力驱动工具及电池包的安全要求：</p>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">新增测试项目：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>🔋 过充保护试验</h4>
+                        <p>电池包应具备过充保护功能，防止火灾和爆炸</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>🔥 热失控试验</h4>
+                        <p>模拟热失控场景，评估安全性</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>💧 防水试验</h4>
+                        <p>电池包应至少满足IPX4防水等级</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>⚡ 短路保护试验</h4>
+                        <p>短路保护应在规定时间内切断电路</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="emc">
+            <h2><span class="section-num">07</span> EMC要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第14章</span>
+                    <span class="clause-title">电磁兼容性</span>
+                </div>
+                <p>本标准集成了EMC要求：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>现象</th>
+                        <th>标准</th>
+                        <th>应用</th>
+                    </tr>
+                    <tr>
+                        <td>发射</td>
+                        <td>IEC 55014-1 / CISPR 14-1</td>
+                        <td>辐射和传导发射</td>
+                    </tr>
+                    <tr>
+                        <td>抗扰度</td>
+                        <td>IEC 61000-6系列</td>
+                        <td>ESD、RF、浪涌等</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-60335.html">IEC 60335-1 家用电器安全</a>
+                <a href="en-55014.html">EN 55014-1 EMC发射</a>
+                <a href="iec-60745.html">IEC 60745-1 (已取代)</a>
+                <a href="iec-62841-en.html" style="background: #28a745;">English Version →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>江苏东成集团 - 数字孪生智能驾驶舱</title>
+<style>
+:root {
+  --primary: #4A90D9;
+  --secondary: #5CB85C;
+  --accent: #FFB347;
+  --danger: #E74C3C;
+  --dark: #1A237E;
+  --card: rgba(30, 41, 59, 0.95);
+  --border: rgba(74, 144, 217, 0.2);
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --bg-gradient: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; font-family: "Microsoft YaHei", sans-serif; }
+body { background: var(--bg-gradient); color: var(--text-primary); }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 25px; background: rgba(30, 41, 59, 0.95);
+  border-bottom: 1px solid var(--border); height: 70px;
+}
+.logo {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: bold; color: #fff;
+  box-shadow: 0 0 15px rgba(74, 144, 217, 0.3);
+}
+.title { font-size: 22px; font-weight: bold; margin-left: 15px; }
+.title span { color: var(--primary); }
+.time { color: var(--text-secondary); font-size: 13px; }
+
+.main { display: flex; height: calc(100vh - 70px); }
+
+.sidebar {
+  width: 170px; background: rgba(30, 41, 59, 0.98);
+  border-right: 1px solid var(--border); padding: 15px 0;
+}
+.side-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px; color: var(--text-secondary); cursor: pointer;
+  font-size: 13px; border-left: 3px solid transparent;
+  transition: all 0.3s;
+}
+.side-item:hover, .side-item.active {
+  background: rgba(74, 144, 217, 0.08); color: var(--primary);
+  border-left-color: var(--primary);
+}
+.side-icon { font-size: 15px; }
+.side-divider { height: 1px; background: var(--border); margin: 10px 15px; }
+
+.content { flex: 1; display: flex; flex-direction: column; }
+
+.factory-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; background: rgba(30, 41, 59, 0.9);
+  border-bottom: 1px solid var(--border);
+}
+.factory-btn {
+  padding: 7px 18px; border-radius: 18px;
+  background: rgba(10, 30, 60, 0.6); border: 1px solid var(--border);
+  color: var(--text-secondary); cursor: pointer; font-size: 12px;
+  transition: all 0.3s;
+}
+.factory-btn:hover { border-color: var(--primary); color: var(--primary); }
+.factory-btn.active {
+  background: linear-gradient(135deg, rgba(74, 144, 217, 0.3), rgba(92, 184, 92, 0.1));
+  border-color: var(--primary); color: var(--text-primary);
+}
+
+.page { flex: 1; padding: 15px; overflow-y: auto; }
+.container { max-width: 1400px; margin: 0 auto; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 15px;
+}
+.card {
+  background: var(--card); border-radius: 10px; padding: 15px;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.3s; position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(74, 144, 217, 0.12); }
+.card-icon { font-size: 22px; margin-bottom: 8px; }
+.card-value { font-size: 26px; font-weight: bold; color: var(--primary); }
+.card-label { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+.card-trend { font-size: 10px; color: var(--secondary); }
+
+.chart-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 15px;
+}
+.chart-card {
+  background: var(--card); border-radius: 10px; padding: 15px;
+  border: 1px solid var(--border);
+}
+.chart-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.chart-title { color: var(--primary); font-size: 14px; font-weight: 600; }
+.chart-more { color: var(--text-secondary); font-size: 11px; cursor: pointer; }
+.chart-body { height: 180px; }
+
+.factory-row {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 12px;
+}
+.factory-canvas {
+  width: 100%; height: 300px; background: var(--card);
+  border-radius: 10px; border: 1px solid var(--border);
+}
+
+.modal-overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75); z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  width: 70%; max-width: 800px; max-height: 80vh;
+  background: rgba(30, 41, 59, 0.98); border-radius: 12px; border: 1px solid var(--border);
+  overflow: hidden; overflow-y: auto;
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 20px; background: rgba(74, 144, 217, 0.08);
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { color: var(--primary); font-size: 16px; font-weight: bold; }
+.modal-close {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255, 82, 82, 0.1); border: 1px solid rgba(255, 82, 82, 0.3);
+  color: #ff5252; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-body { padding: 20px; }
+.modal-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-bottom: 15px;
+}
+.modal-stat {
+  background: rgba(15, 23, 42, 0.5); border-radius: 8px;
+  padding: 12px; text-align: center;
+}
+.modal-stat-value { font-size: 20px; font-weight: bold; color: var(--primary); }
+.modal-stat-label { font-size: 10px; color: var(--text-secondary); margin-top: 3px; }
+.modal-table { width: 100%; border-collapse: collapse; }
+.modal-table th, .modal-table td {
+  padding: 8px 10px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.modal-table th { color: var(--primary); font-size: 11px; }
+.modal-table td { color: var(--text-secondary); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">东</div>
+    <div class="title"><span>江苏东成集团</span> - 数字孪生驾驶舱</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:15px;">
+    <a href="../index.html" style="padding:8px 16px;background:rgba(74,144,217,0.2);border-radius:20px;font-size:12px;color:#8ec5fc;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='rgba(74,144,217,0.3)';" onmouseout="this.style.background='rgba(74,144,217,0.2)';">📚 返回数字化学院</a>
+    <div class="time" id="currentTime"></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    <div class="side-item active" onclick="showOverview()">
+      <span class="side-icon">🏠</span><span>数据总览</span>
+    </div>
+    <div class="side-item" onclick="openPage('purchase')">
+      <span class="side-icon">🛒</span><span>采购管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('sales')">
+      <span class="side-icon">📦</span><span>销售管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('production')">
+      <span class="side-icon">🏭</span><span>生产管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('supply')">
+      <span class="side-icon">🔗</span><span>供应链</span>
+    </div>
+    <div class="side-divider"></div>
+    <div class="side-item" onclick="openPage('quality')">
+      <span class="side-icon">✅</span><span>质量管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('warehouse')">
+      <span class="side-icon">🏬</span><span>仓储管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('testcenter')">
+      <span class="side-icon">🧪</span><span>测试中心</span>
+    </div>
+    <div class="side-item" onclick="openPage('finance')">
+      <span class="side-icon">💰</span><span>财务管理</span>
+    </div>
+    <div class="side-item" onclick="openPage('hr')">
+      <span class="side-icon">👥</span><span>人力资源</span>
+    </div>
+    <div class="side-divider"></div>
+    <div class="side-item" onclick="openRDPage()">
+      <span class="side-icon">🔬</span><span>研发中心</span>
+    </div>
+    <div class="side-item" onclick="openModal('import')">
+      <span class="side-icon">📥</span><span>数据导入</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="factory-bar">
+      <span style="color:#8ec5fc;font-size:12px;">📍 厂区选择：</span>
+      <button class="factory-btn active" onclick="switchFactory('group')">集团汇总</button>
+      <button class="factory-btn" onclick="switchFactory('tianfen')">天汾总部</button>
+      <button class="factory-btn" onclick="switchFactory('nanxingqiao')">南星桥厂区</button>
+      <button class="factory-btn" onclick="switchFactory('tongzhouwan')">通州湾厂区</button>
+    </div>
+
+    <div class="page">
+      <div class="container">
+        <div class="grid">
+          <div class="card" onclick="openModal('revenue')">
+            <div class="card-icon">💰</div>
+            <div class="card-value" id="valRevenue">68.65<span style="font-size:14px;">亿</span></div>
+            <div class="card-label">总营收</div>
+            <div class="card-trend">↑4.4%</div>
+          </div>
+          <div class="card" onclick="openModal('sales')">
+            <div class="card-icon">📦</div>
+            <div class="card-value" id="valSales">2947<span style="font-size:14px;">万</span></div>
+            <div class="card-label">整机销量</div>
+            <div class="card-trend">↑2.6%</div>
+          </div>
+          <div class="card" onclick="openModal('production')">
+            <div class="card-icon">⚙️</div>
+            <div class="card-value" id="valCapacity">75<span style="font-size:14px;">%</span></div>
+            <div class="card-label">产能负荷</div>
+            <div class="card-trend">↑3.2%</div>
+          </div>
+          <div class="card" onclick="openModal('quality')">
+            <div class="card-icon">✅</div>
+            <div class="card-value" id="valQuality">97.2<span style="font-size:14px;">%</span></div>
+            <div class="card-label">合格率</div>
+            <div class="card-trend">↑0.5%</div>
+          </div>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">营收趋势</div><div class="chart-more" onclick="openModal('finance')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart1"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">产能指标</div><div class="chart-more" onclick="openModal('production')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart2"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">质量分析</div><div class="chart-more" onclick="openModal('quality')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart3"></canvas></div>
+          </div>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">渠道分布</div><div class="chart-more" onclick="openModal('sales')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart4"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">采购分析</div><div class="chart-more" onclick="openModal('purchase')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart5"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div class="chart-title">库存监控</div><div class="chart-more" onclick="openModal('warehouse')">查看详情 →</div></div>
+            <div class="chart-body"><canvas id="chart6"></canvas></div>
+          </div>
+        </div>
+
+        <div class="factory-row">
+          <canvas id="factoryCanvas" class="factory-canvas"></canvas>
+          <div class="chart-card" style="height:300px;">
+            <div class="chart-header"><div class="chart-title">实时监控</div></div>
+            <div style="display:flex;flex-direction:column;gap:15px;">
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:#8ec5fc;font-size:12px;">总营收</span>
+                <span style="color:var(--primary);font-weight:bold;">68.65亿</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:#8ec5fc;font-size:12px;">销量</span>
+                <span style="color:var(--secondary);font-weight:bold;">2947万台</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:#8ec5fc;font-size:12px;">OEE</span>
+                <span style="color:#ff9800;font-weight:bold;">85%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:#8ec5fc;font-size:12px;">合格率</span>
+                <span style="color:var(--secondary);font-weight:bold;">97.2%</span>
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:10px;">
+                <div style="color:#8ec5fc;font-size:11px;margin-bottom:8px;">生产进度</div>
+                <div style="height:8px;background:rgba(0,0,0,0.3);border-radius:4px;overflow:hidden;">
+                  <div style="height:100%;width:85%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:4px;"></div>
+                </div>
+                <div style="text-align:right;color:var(--primary);font-size:11px;margin-top:4px;">85%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">详情</div>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const factories = {
+  group: { name: '集团汇总', revenue: 68.65, sales: 2947, buildings: [
+    { name: '天汾总部', x: 30, y: 45, w: 85, h: 65, color: '#4A90D9' },
+    { name: '南星桥厂区', x: 140, y: 45, w: 80, h: 60, color: '#5CB85C' },
+    { name: '通州湾厂区', x: 245, y: 45, w: 75, h: 55, color: '#FFB347' },
+    { name: '集团总部', x: 145, y: 135, w: 75, h: 50, color: '#9B59B6' }
+  ]},
+  tianfen: { name: '天汾总部', revenue: 45.2, sales: 1890, buildings: [
+    { name: '东成科技', x: 40, y: 50, w: 90, h: 70, color: '#4A90D9' },
+    { name: '东成机电', x: 150, y: 50, w: 90, h: 70, color: '#5CB85C' },
+    { name: '研发中心', x: 90, y: 145, w: 70, h: 55, color: '#FFB347' },
+    { name: '仓储物流', x: 175, y: 145, w: 80, h: 50, color: '#9B59B6' }
+  ]},
+  nanxingqiao: { name: '南星桥厂区', revenue: 12.8, sales: 567, buildings: [
+    { name: '锂电车间', x: 50, y: 55, w: 100, h: 65, color: '#4A90D9' },
+    { name: '电机车间', x: 170, y: 55, w: 95, h: 65, color: '#5CB85C' },
+    { name: '质检中心', x: 100, y: 140, w: 75, h: 50, color: '#FFB347' }
+  ]},
+  tongzhouwan: { name: '通州湾厂区', revenue: 10.65, sales: 490, buildings: [
+    { name: '组装车间', x: 45, y: 50, w: 110, h: 70, color: '#4A90D9' },
+    { name: '包装车间', x: 175, y: 50, w: 90, h: 65, color: '#5CB85C' },
+    { name: '成品仓库', x: 90, y: 145, w: 100, h: 55, color: '#9B59B6' },
+    { name: '配送中心', x: 210, y: 145, w: 70, h: 50, color: '#FFB347' }
+  ]}
+};
+
+let currentFactory = 'tianfen';
+
+function initClock() {
+  const update = () => {
+    document.getElementById('currentTime').textContent = new Date().toLocaleString('zh-CN');
+  };
+  update();
+  setInterval(update, 1000);
+}
+
+function switchFactory(id) {
+  currentFactory = id;
+  document.querySelectorAll('.factory-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const f = factories[id];
+  document.getElementById('valRevenue').innerHTML = f.revenue + '<span style="font-size:14px;">亿</span>';
+  document.getElementById('valSales').innerHTML = f.sales + '<span style="font-size:14px;">万</span>';
+  drawFactory();
+}
+
+function drawFactory() {
+  const canvas = document.getElementById('factoryCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const f = factories[currentFactory];
+  
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.strokeStyle = 'rgba(74, 144, 217, 0.05)';
+  for (let i = 0; i < canvas.width; i += 30) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
+  for (let i = 0; i < canvas.height; i += 30) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+  
+  const scale = Math.min(canvas.width, canvas.height) / 420;
+  const offsetX = (canvas.width - 280 * scale) / 2;
+  const offsetY = (canvas.height - 220 * scale) / 2;
+  
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(offsetX, offsetY + 90 * scale);
+  ctx.lineTo(offsetX + 280 * scale, offsetY + 90 * scale);
+  ctx.stroke();
+  
+  f.buildings.forEach(b => {
+    const x = offsetX + b.x * scale;
+    const y = offsetY + b.y * scale;
+    const w = b.w * scale;
+    const h = b.h * scale * 0.35;
+    
+    ctx.fillStyle = b.color;
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w * 0.75, y + w * 0.12);
+    ctx.lineTo(x + w * 0.75, y + w * 0.12 - h);
+    ctx.lineTo(x, y - h);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.fillStyle = adjustColor(b.color, -35);
+    ctx.beginPath();
+    ctx.moveTo(x, y - h);
+    ctx.lineTo(x + w * 0.75, y + w * 0.12 - h);
+    ctx.lineTo(x + w * 0.85, y + w * 0.12 - h + h * 0.25);
+    ctx.lineTo(x + w * 0.1, y - h + h * 0.25);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${11 * scale}px Microsoft YaHei`;
+    ctx.textAlign = 'center';
+    ctx.fillText(b.name, x + w * 0.45, y + w * 0.12 - h / 2);
+    
+    const pulse = Math.sin(Date.now() / 350) * 0.3 + 0.7;
+    ctx.beginPath();
+    ctx.arc(x + w * 0.45, y - h - 8 * scale, 3.5 * scale, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(92, 184, 92, ${pulse})`;
+    ctx.shadowColor = '#5CB85C';
+    ctx.shadowBlur = 8 * scale * pulse;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+  
+  ctx.fillStyle = '#4A90D9';
+  ctx.font = `bold ${13 * scale}px Microsoft YaHei`;
+  ctx.fillText(f.name + ' - 数字孪生工厂', canvas.width / 2, 25 * scale);
+  
+  requestAnimationFrame(drawFactory);
+}
+
+function adjustColor(color, amount) {
+  const num = parseInt(color.slice(1), 16);
+  const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+  const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+  const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function drawChart(id, type, data) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.offsetWidth;
+  const h = canvas.offsetHeight;
+  
+  canvas.width = w; canvas.height = h;
+  ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+  ctx.fillRect(0, 0, w, h);
+  
+  if (type === 'bar') {
+    const max = Math.max(...data.values) * 1.2;
+    const gap = w / (data.values.length + 1);
+    
+    data.values.forEach((val, i) => {
+      const barW = gap * 0.55;
+      const barH = (val / max) * (h - 35);
+      const x = gap * (i + 1) - barW / 2;
+      const y = h - 35 - barH;
+      
+      const gradient = ctx.createLinearGradient(x, y, x, h - 35);
+      gradient.addColorStop(0, '#4A90D9');
+      gradient.addColorStop(1, 'rgba(74, 144, 217, 0.2)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, barH, 4);
+      ctx.fill();
+      
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.labels[i], gap * (i + 1), h - 8);
+    });
+  } else if (type === 'radar') {
+    const cx = w / 2, cy = h / 2;
+    const radius = Math.min(w, h) / 2 - 25;
+    
+    for (let level = 4; level > 0; level--) {
+      ctx.beginPath();
+      const r = (radius / 4) * level;
+      for (let i = 0; i < data.values.length; i++) {
+        const angle = (Math.PI * 2 / data.values.length) * i - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(74, 144, 217, 0.12)';
+      ctx.stroke();
+    }
+    
+    ctx.beginPath();
+    data.values.forEach((val, i) => {
+      const angle = (Math.PI * 2 / data.values.length) * i - Math.PI / 2;
+      const r = (val / 100) * radius;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(74, 144, 217, 0.25)';
+    ctx.fill();
+    ctx.strokeStyle = '#4A90D9';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    data.labels.forEach((label, i) => {
+      const angle = (Math.PI * 2 / data.values.length) * i - Math.PI / 2;
+      const x = cx + (radius + 18) * Math.cos(angle);
+      const y = cy + (radius + 18) * Math.sin(angle);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x, y + 3);
+    });
+  } else if (type === 'pie') {
+    const cx = w / 2, cy = h / 2;
+    const radius = Math.min(w, h) / 2 - 20;
+    let total = data.values.reduce((a, b) => a + b, 0);
+    let start = -Math.PI / 2;
+    
+    data.values.forEach((val, i) => {
+      const angle = (val / total) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, start, start + angle);
+      ctx.closePath();
+      ctx.fillStyle = data.colors[i];
+      ctx.fill();
+      start += angle;
+    });
+    
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 0.45, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.95)';
+    ctx.fill();
+    
+    ctx.fillStyle = '#4A90D9';
+    ctx.font = 'bold 14px Microsoft YaHei';
+    ctx.textAlign = 'center';
+    ctx.fillText('97.2%', cx, cy + 4);
+  } else if (type === 'hbar') {
+    const max = Math.max(...data.values) * 1.2;
+    const gap = h / (data.values.length + 1);
+    
+    data.values.forEach((val, i) => {
+      const barW = (val / max) * (w - 70);
+      const y = gap * (i + 1) - 10;
+      
+      const gradient = ctx.createLinearGradient(55, y, 55 + barW, y);
+      gradient.addColorStop(0, '#5CB85C');
+      gradient.addColorStop(1, 'rgba(92, 184, 92, 0.2)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.roundRect(55, y, barW, 18, 4);
+      ctx.fill();
+      
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px Microsoft YaHei';
+      ctx.textAlign = 'right';
+      ctx.fillText(data.labels[i], 48, y + 13);
+    });
+  } else if (type === 'line') {
+    const max = Math.max(...data.values) * 1.2;
+    const gap = w / (data.values.length + 1);
+    
+    ctx.beginPath();
+    data.values.forEach((val, i) => {
+      const x = gap * (i + 1);
+      const y = h - 30 - (val / max) * (h - 40);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#4A90D9';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    data.values.forEach((val, i) => {
+      const x = gap * (i + 1);
+      const y = h - 30 - (val / max) * (h - 40);
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#4A90D9';
+      ctx.fill();
+    });
+    
+    data.labels.forEach((label, i) => {
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '9px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, gap * (i + 1), h - 8);
+    });
+  } else if (type === 'bar2') {
+    const max = Math.max(...data.values) * 1.2;
+    const gap = w / (data.values.length + 1);
+    
+    data.values.forEach((val, i) => {
+      const barW = gap * 0.6;
+      const barH = (val / max) * (h - 35);
+      const x = gap * (i + 1) - barW / 2;
+      const y = h - 35 - barH;
+      
+      const gradient = ctx.createLinearGradient(x, y, x, h - 35);
+      gradient.addColorStop(0, '#FFB347');
+      gradient.addColorStop(1, 'rgba(255, 179, 71, 0.2)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, barH, 4);
+      ctx.fill();
+      
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px Microsoft YaHei';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.labels[i], gap * (i + 1), h - 8);
+    });
+  }
+}
+
+function initCharts() {
+  drawChart('chart1', 'bar', { labels: ['Q1', 'Q2', 'Q3', 'Q4'], values: [15.2, 17.8, 18.5, 17.15] });
+  drawChart('chart2', 'radar', { labels: ['产能', '稼动率', 'OEE', '良品率'], values: [75, 88, 85, 98.5] });
+  drawChart('chart3', 'pie', { labels: ['合格', 'EMC', '温升', '耐压', '其他'], values: [97.2, 1.1, 0.8, 0.5, 0.4], colors: ['#5CB85C', '#E74C3C', '#FFB347', '#FFC107', '#64748B'] });
+  drawChart('chart4', 'hbar', { labels: ['AA级', '普通', '海外'], values: [7000, 23000, 10000] });
+  drawChart('chart5', 'line', { labels: ['1月', '2月', '3月', '4月', '5月', '6月'], values: [2.8, 3.2, 2.9, 3.5, 3.1, 3.3] });
+  drawChart('chart6', 'bar2', { labels: ['原材料', '半成品', '成品', '备件'], values: [8500, 3200, 5800, 1200] });
+}
+
+function openModal(module) {
+  const modal = document.getElementById('modal');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  
+  const contents = {
+    overview: getOverview(), purchase: getPurchase(), sales: getSales(),
+    production: getProduction(), supply: getSupply(), quality: getQuality(),
+    warehouse: getWarehouse(), finance: getFinance(), hr: getHR(),
+    import: getImport(), revenue: getRevenue()
+  };
+  
+  title.textContent = contents[module]?.title || '详情';
+  body.innerHTML = contents[module]?.content || '<p style="text-align:center;color:#8ec5fc;">暂无数据</p>';
+  modal.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+function getOverview() { return { title: '📊 数据总览', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">68.65亿</div><div class="modal-stat-label">总营收</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">2947万</div><div class="modal-stat-label">销量</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">75%</div><div class="modal-stat-label">产能负荷</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">97.2%</div><div class="modal-stat-label">合格率</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>指标</th><th>数值</th><th>同比</th><th>环比</th></tr>
+    <tr><td>营收</td><td>68.65亿</td><td>↑4.4%</td><td>↑2.1%</td></tr>
+    <tr><td>利润</td><td>8.23亿</td><td>↑3.8%</td><td>↑1.5%</td></tr>
+    <tr><td>销量</td><td>2947万台</td><td>↑2.6%</td><td>↑0.8%</td></tr>
+    <tr><td>库存周转</td><td>8.5次</td><td>↑5.2%</td><td>↑1.2%</td></tr>
+  </table>` }; }
+
+function getPurchase() { return { title: '🛒 采购管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">18.5亿</div><div class="modal-stat-label">采购总额</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">234家</div><div class="modal-stat-label">供应商</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">98.5%</div><div class="modal-stat-label">准时交付</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">3.2%</div><div class="modal-stat-label">成本下降</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>供应商</th><th>采购额</th><th>占比</th><th>评级</th></tr>
+    <tr><td>博世（中国）</td><td>2.8亿</td><td>15.1%</td><td>A</td></tr>
+    <tr><td>日本电产</td><td>2.1亿</td><td>11.4%</td><td>A</td></tr>
+    <tr><td>三星SDI</td><td>1.8亿</td><td>9.7%</td><td>A</td></tr>
+    <tr><td>国内供应商</td><td>11.8亿</td><td>63.8%</td><td>B+</td></tr>
+  </table>` }; }
+
+function getSales() { return { title: '📦 销售管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">68.65亿</div><div class="modal-stat-label">销售总额</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">3万家</div><div class="modal-stat-label">国内门店</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">1万家</div><div class="modal-stat-label">海外专卖角</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">13.79亿</div><div class="modal-stat-label">海外营收</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>产品</th><th>销售额</th><th>占比</th><th>同比</th></tr>
+    <tr><td>电动工具</td><td>45.2亿</td><td>65.8%</td><td>↑5.2%</td></tr>
+    <tr><td>园林工具</td><td>12.8亿</td><td>18.6%</td><td>↑3.1%</td></tr>
+    <tr><td>测量工具</td><td>6.5亿</td><td>9.5%</td><td>↑2.8%</td></tr>
+    <tr><td>配件耗材</td><td>4.15亿</td><td>6.1%</td><td>↑4.5%</td></tr>
+  </table>` }; }
+
+function getProduction() { return { title: '🏭 生产管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">75%</div><div class="modal-stat-label">产能负荷</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">88%</div><div class="modal-stat-label">稼动率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">85%</div><div class="modal-stat-label">OEE</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">98.5%</div><div class="modal-stat-label">良品率</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>车间</th><th>产量</th><th>效率</th><th>状态</th></tr>
+    <tr><td>天汾科技</td><td>1250万</td><td>89%</td><td>运行中</td></tr>
+    <tr><td>天汾机电</td><td>980万</td><td>85%</td><td>运行中</td></tr>
+    <tr><td>南星桥锂电</td><td>420万</td><td>78%</td><td>运行中</td></tr>
+    <tr><td>通州湾组装</td><td>297万</td><td>82%</td><td>运行中</td></tr>
+  </table>` }; }
+
+function getSupply() { return { title: '🔗 供应链', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">92%</div><div class="modal-stat-label">健康度</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">45天</div><div class="modal-stat-label">平均交期</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">12次</div><div class="modal-stat-label">库存周转</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">0.8%</div><div class="modal-stat-label">缺货率</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>供应商</th><th>交付率</th><th>交期</th><th>状态</th></tr>
+    <tr><td>博世（中国）</td><td>99.5%</td><td>30天</td><td>稳定</td></tr>
+    <tr><td>日本电产</td><td>98.8%</td><td>35天</td><td>稳定</td></tr>
+    <tr><td>三星SDI</td><td>99.2%</td><td>40天</td><td>稳定</td></tr>
+    <tr><td>国内供应商</td><td>97.5%</td><td>15天</td><td>稳定</td></tr>
+  </table>` }; }
+
+function getQuality() { return { title: '✅ 质量管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">97.2%</div><div class="modal-stat-label">安规通过率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">98.5%</div><div class="modal-stat-label">良品率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">0.8%</div><div class="modal-stat-label">EMC不合格</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">0.5%</div><div class="modal-stat-label">耐压不合格</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>检测项目</th><th>合格率</th><th>不合格原因</th><th>改进措施</th></tr>
+    <tr><td>EMC测试</td><td>99.2%</td><td>电磁干扰</td><td>优化屏蔽设计</td></tr>
+    <tr><td>温升测试</td><td>99.1%</td><td>散热不足</td><td>增加散热片</td></tr>
+    <tr><td>耐压测试</td><td>99.5%</td><td>绝缘不良</td><td>改进工艺</td></tr>
+    <tr><td>功能测试</td><td>99.8%</td><td>软件bug</td><td>固件升级</td></tr>
+  </table>` }; }
+
+function getWarehouse() { return { title: '🏬 仓储管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">1.87亿</div><div class="modal-stat-label">库存总量</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">8.5次</div><div class="modal-stat-label">周转率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">15天</div><div class="modal-stat-label">平均库存</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">2.1%</div><div class="modal-stat-label">呆滞库存</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>类别</th><th>金额</th><th>占比</th><th>周转天数</th></tr>
+    <tr><td>原材料</td><td>8500万</td><td>45.5%</td><td>25天</td></tr>
+    <tr><td>半成品</td><td>3200万</td><td>17.1%</td><td>12天</td></tr>
+    <tr><td>成品</td><td>5800万</td><td>31.0%</td><td>8天</td></tr>
+    <tr><td>备件</td><td>1200万</td><td>6.4%</td><td>90天</td></tr>
+  </table>` }; }
+
+function getFinance() { return { title: '💰 财务管理', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">68.65亿</div><div class="modal-stat-label">营收总额</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">8.23亿</div><div class="modal-stat-label">净利润</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">12%</div><div class="modal-stat-label">利润率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">13.79亿</div><div class="modal-stat-label">海外营收</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>指标</th><th>数值</th><th>同比</th><th>预算达成</th></tr>
+    <tr><td>营收</td><td>68.65亿</td><td>↑4.4%</td><td>102.1%</td></tr>
+    <tr><td>利润</td><td>8.23亿</td><td>↑3.8%</td><td>101.5%</td></tr>
+    <tr><td>现金流</td><td>15.8亿</td><td>↑8.2%</td><td>105.0%</td></tr>
+    <tr><td>应收账款</td><td>9.2亿</td><td>↓2.1%</td><td>98.5%</td></tr>
+  </table>` }; }
+
+function getHR() { return { title: '👥 人力资源', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">5800</div><div class="modal-stat-label">员工总数</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">96.2%</div><div class="modal-stat-label">出勤率</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">28岁</div><div class="modal-stat-label">平均年龄</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">12%</div><div class="modal-stat-label">大专以上</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>部门</th><th>人数</th><th>出勤率</th><th>绩效优秀率</th></tr>
+    <tr><td>生产部</td><td>3200</td><td>97.5%</td><td>15.2%</td></tr>
+    <tr><td>研发部</td><td>850</td><td>94.8%</td><td>18.5%</td></tr>
+    <tr><td>销售部</td><td>680</td><td>95.2%</td><td>16.8%</td></tr>
+    <tr><td>管理部</td><td>320</td><td>98.1%</td><td>14.2%</td></tr>
+  </table>` }; }
+
+function getImport() { return { title: '📥 数据导入', content: `
+  <div style="text-align:center;padding:20px;">
+    <div style="font-size:40px;margin-bottom:12px;">📁</div>
+    <h3 style="color:#4A90D9;margin-bottom:8px;">Excel数据导入</h3>
+    <div style="border:2px dashed rgba(74,144,217,0.3);border-radius:10px;padding:25px;margin:12px 0;">
+      <p style="color:#94A3B8;font-size:13px;">支持 .xlsx .xls .csv 格式</p>
+      <p style="color:#64748B;font-size:11px;margin-top:6px;">拖拽文件到此处或点击选择</p>
+    </div>
+    <div style="color:#94A3B8;font-size:11px;">
+      <p>1. 准备Excel文件，第一行为表头</p>
+      <p>2. 选择目标模块进行导入</p>
+      <p>3. 数据自动更新到仪表盘</p>
+    </div>
+  </div>` }; }
+
+function getRevenue() { return { title: '💰 营收详情', content: `
+  <div class="modal-grid">
+    <div class="modal-stat"><div class="modal-stat-value">68.65亿</div><div class="modal-stat-label">总营收</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">54.86亿</div><div class="modal-stat-label">国内营收</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">13.79亿</div><div class="modal-stat-label">海外营收</div></div>
+    <div class="modal-stat"><div class="modal-stat-value">20.4%</div><div class="modal-stat-label">海外占比</div></div>
+  </div>
+  <table class="modal-table">
+    <tr><th>季度</th><th>营收(亿)</th><th>同比增长</th><th>环比增长</th></tr>
+    <tr><td>Q1</td><td>15.2</td><td>↑3.8%</td><td>-</td></tr>
+    <tr><td>Q2</td><td>17.8</td><td>↑5.2%</td><td>↑17.1%</td></tr>
+    <tr><td>Q3</td><td>18.5</td><td>↑4.8%</td><td>↑3.9%</td></tr>
+    <tr><td>Q4</td><td>17.15</td><td>↑3.9%</td><td>↓7.3%</td></tr>
+  </table>` }; }
+
+function openRDPage() {
+  window.location.href = 'pages/rdcenter.html';
+}
+
+function openPage(pageName) {
+  window.location.href = 'pages/' + pageName + '.html';
+}
+
+function showOverview() {
+  document.querySelector('.content').style.display = 'block';
+}
+
+window.addEventListener('load', () => {
+  initClock();
+  drawFactory();
+  initCharts();
+});
+
+window.addEventListener('resize', () => {
+  drawFactory();
+  initCharts();
+});
+</script>
+</body>
+</html>

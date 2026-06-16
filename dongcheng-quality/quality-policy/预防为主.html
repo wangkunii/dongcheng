@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预防为主</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        nav a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .hero {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin: 1.5rem 0 1rem;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        .section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .section li {
+            line-height: 2;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        .mechanism-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .mechanism-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .mechanism-card p {
+            margin-bottom: 0.5rem;
+        }
+        .warning-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .warning-level {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .warning-level h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .warning-level.green {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+        }
+        .warning-level.yellow {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        .warning-level.red {
+            background: linear-gradient(135deg, #f44336, #c62828);
+        }
+        footer {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">质量方针</div>
+            <ul>
+                <li><a href="index.html">总览</a></li>
+                <li><a href="一次做对.html">一次做对</a></li>
+                <li><a href="预防为主.html" class="active">预防为主</a></li>
+                <li><a href="零缺陷交付.html">零缺陷交付</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>预防为主</h1>
+            <p>"预防为主"是质量管理的核心原则，强调将质量管理的重心从结果检验转向过程预防。真正的质量管理不是在问题发生后去发现和解决，而是要在问题发生之前就预见并防止其发生。通过系统性的预防机制，我们可以最大程度降低质量风险，减少损失，提升整体质量水平。</p>
+        </div>
+
+        <div class="section">
+            <h2>含义解释</h2>
+            <h3>核心理念</h3>
+            <p>预防为主体现了"治未病"的思想——就像医学上预防疾病比治疗疾病更重要一样，质量管理中预防问题比发现问题更有价值。这要求我们具备前瞻性思维，能够识别潜在风险并采取预防措施。</p>
+            <h3>与传统检验的区别</h3>
+            <ul>
+                <li><strong>传统检验：</strong>发现问题 → 分析原因 → 解决问题 → 总结经验</li>
+                <li><strong>预防为主：</strong>识别风险 → 制定对策 → 实施预防 → 持续监控</li>
+            </ul>
+            <h3>核心价值</h3>
+            <p>预防为主不仅能够降低不良品率，还能减少返工和报废造成的资源浪费，提高生产效率，提升客户满意度，最终实现质量成本的优化和竞争优势的增强。</p>
+        </div>
+
+        <div class="section">
+            <h2>预防机制</h2>
+            <div class="mechanism-card">
+                <h4>FMEA分析（失效模式与影响分析）</h4>
+                <p>在产品设计和工艺开发阶段，系统性地分析可能的失效模式及其影响，评估风险系数，制定针对性的预防措施。这是实现预防为主的核心工具之一。</p>
+            </div>
+            <div class="mechanism-card">
+                <h4>QC工程图</h4>
+                <p>绘制详细的工序质量控制图，明确每个工序的质量控制点、检验项目和标准，确保每个环节都在受控状态下进行。</p>
+            </div>
+            <div class="mechanism-card">
+                <h4>统计过程控制（SPC）</h4>
+                <p>运用统计方法对生产过程进行监控，通过控制图识别过程中的异常波动，及时采取措施防止不合格品的产生。</p>
+            </div>
+            <div class="mechanism-card">
+                <h4>质量风险评估</h4>
+                <p>在项目各阶段开展质量风险评估，识别潜在的质量风险点，制定风险应对计划，确保质量问题得到提前预防和控制。</p>
+            </div>
+            <div class="mechanism-card">
+                <h4>变更管理</h4>
+                <p>建立严格的变更管理流程，任何设计变更、工艺变更都必须经过充分的风险评估和验证，确保变更不会引入新的质量问题。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>预警系统</h2>
+            <p>预警系统是预防为主理念的技术支撑，通过对关键质量数据的实时监控和分析，及时发现异常趋势，发出预警信号，实现对质量问题的早发现、早处置。</p>
+            <h3>预警等级</h3>
+            <div class="warning-levels">
+                <div class="warning-level green">
+                    <h4>绿色 - 正常</h4>
+                    <p>各项指标正常，无需采取措施</p>
+                </div>
+                <div class="warning-level yellow">
+                    <h4>黄色 - 注意</h4>
+                    <p>指标出现波动，需密切关注</p>
+                </div>
+                <div class="warning-level red">
+                    <h4>红色 - 警告</h4>
+                    <p>指标超出范围，需立即处理</p>
+                </div>
+            </div>
+            <h3>预警指标体系</h3>
+            <ul>
+                <li>进料检验合格率</li>
+                <li>过程不良率</li>
+                <li>成品检验合格率</li>
+                <li>客户投诉率</li>
+                <li>返工率与报废率</li>
+                <li>准时交付率</li>
+            </ul>
+            <h3>预警响应流程</h3>
+            <ul>
+                <li>系统自动采集质量数据</li>
+                <li>与预设阈值进行比对分析</li>
+                <li>超出阈值时自动触发预警</li>
+                <li>通知相关责任人和管理人员</li>
+                <li>启动原因分析和改善措施</li>
+                <li>跟踪验证改善效果</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>模块导航</h2>
+            <div class="nav-links" style="justify-content: center; margin-top: 1rem;">
+                <a href="一次做对.html">« 一次做对</a>
+                <a href="index.html">返回总览</a>
+                <a href="零缺陷交付.html">零缺陷交付 »</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 质量方针 | 持续改进，追求卓越</p>
+    </footer>
+</body>
+</html>

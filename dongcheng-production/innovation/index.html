@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创新迭代 - Innovation & Iteration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .intro-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .intro-section p { color: #666; line-height: 1.8; }
+        
+        .topic-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .topic-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #43a047; }
+        
+        .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .topic-card { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 25px; border-radius: 12px; border-left: 5px solid #2e7d32; cursor: pointer; transition: all 0.3s; }
+        .topic-card:hover { transform: translateY(-5px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+        .topic-card h3 { color: #1b5e20; margin-bottom: 12px; font-size: 1.2em; }
+        .topic-card p { color: #666; font-size: 0.95em; line-height: 1.6; }
+        
+        .back-links { text-align: center; margin-bottom: 20px; }
+        .back-links a { color: white; text-decoration: none; margin: 0 15px; }
+        .back-links a:hover { text-decoration: underline; }
+        
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-links">
+            <a href="../index.html">← 返回总览</a>
+        </div>
+
+        <header class="header">
+            <h1>🚀 创新迭代</h1>
+            <p>Innovation & Iteration | 前沿理念 | 敏捷方法 | 持续创新</p>
+        </header>
+
+        <div class="intro-section">
+            <h2 style="color: #1b5e20; margin-bottom: 15px;">📖 创新生产理念</h2>
+            <p>创新迭代是生产管理体系的前沿领域，涵盖了敏捷制造、大规模定制、模块化制造、闭环供应链和云制造等新兴生产模式。这些理念帮助企业在快速变化的市场环境中保持竞争力，实现持续创新和迭代发展。</p>
+        </div>
+
+        <div class="topic-section">
+            <h2 class="topic-title">💡 创新生产模式</h2>
+            
+            <div class="topic-grid">
+                <div class="topic-card" onclick="location.href='agile/index.html'">
+                    <h3>⚡ 敏捷制造</h3>
+                    <p>敏捷思维、快速响应、迭代开发，实现精益敏捷的协同效应，快速适应市场变化。</p>
+                </div>
+                
+                <div class="topic-card" onclick="location.href='mass-customization.html'">
+                    <h3>🔧 大规模定制</h3>
+                    <p>在保持大规模生产效率的同时，满足客户个性化需求，实现定制产品批量生产。</p>
+                </div>
+                
+                <div class="topic-card" onclick="location.href='modular.html'">
+                    <h3>🧩 模块化制造</h3>
+                    <p>将产品分解为标准化模块，通过不同组合实现多样化产品，支持即插即用。</p>
+                </div>
+                
+                <div class="topic-card" onclick="location.href='closed-loop.html'">
+                    <h3>🔄 闭环供应链</h3>
+                    <p>实现资源循环利用，包含产品回收、再制造、材料再利用等环节的循环经济模式。</p>
+                </div>
+                
+                <div class="topic-card" onclick="location.href='cloud.html'">
+                    <h3>☁️ 云制造</h3>
+                    <p>基于云计算的分布式制造模式，实现制造资源共享和按需生产服务。</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>创新迭代 | 前沿理念，持续创新</p>
+        </footer>
+    </div>
+</body>
+</html>

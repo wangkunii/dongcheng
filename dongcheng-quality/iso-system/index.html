@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO体系总览 - 质量管理体系</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+        h1 {
+            color: var(--color-primary);
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 15px;
+            display: inline-block;
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            text-align: center;
+        }
+        nav {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--border-color);
+        }
+        nav h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+            padding-left: 20px;
+        }
+        .content-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--border-color);
+        }
+        h2 {
+            color: var(--color-primary);
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-accent);
+        }
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .standard-box {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #FFEAEA 100%);
+            padding: 20px;
+            border-left: 5px solid var(--color-primary);
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .guide-box {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #E8F8F5 100%);
+            padding: 20px;
+            border-left: 5px solid var(--color-secondary);
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .checklist {
+            background: linear-gradient(135deg, #FFF9E7 0%, #FEF3C7 100%);
+            padding: 20px;
+            border-left: 5px solid var(--color-accent);
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .checklist ul {
+            margin-left: 20px;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+        }
+        .case-box {
+            background: linear-gradient(135deg, #F5EEF8 0%, #EDE5F8 100%);
+            padding: 20px;
+            border-left: 5px solid var(--color-accent4);
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .case-title {
+            font-weight: bold;
+            color: var(--color-accent4);
+            margin-bottom: 10px;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent3) 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        .comparison-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .comparison-table tr:nth-child(even) {
+            background: var(--bg-primary);
+        }
+        .structure-diagram {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .level-box {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+        }
+        .level-1 { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent3) 100%); }
+        .level-2 { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent2) 100%); }
+        .level-3 { background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%); }
+        .level-4 { background: var(--color-accent); color: var(--text-primary); }
+        .arrow {
+            font-size: 1.5em;
+            color: var(--text-secondary);
+        }
+        footer {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .header-banner {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(170, 150, 218, 0.3);
+        }
+        .header-banner a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .header-banner a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-banner">
+            <a href="../index.html">← 返回首页</a>
+        </div>
+        <header>
+            <h1>🏛️ ISO体系总览</h1>
+            <p class="subtitle">国际标准化质量管理体系介绍与文件架构</p>
+        </header>
+
+        <nav>
+            <h3>📚 ISO体系子页面导航</h3>
+            <ul>
+                <li><a href="ISO9001.html">📘 ISO9001详解 - 七项原则与质量管理核心要素</a></li>
+                <li><a href="IATF16949.html">🚗 IATF16949汽车行业标准详解</a></li>
+                <li><a href="文件体系结构.html">📁 文件体系结构 - 四阶文件架构</a></li>
+                <li><a href="体系认证流程.html">✅ 体系认证流程 - 从建立到持续改进</a></li>
+                <li><a href="内审管理.html">🔍 内审管理 - 审核实施与不符合项管理</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-section">
+            <h2>ISO体系概述</h2>
+            <div class="standard-box">
+                <strong>📖 标准定义：</strong>
+                <p>ISO（国际标准化组织，International Organization for Standardization）是全球最大的国际标准化机构，成立于1947年。ISO9001是ISO族标准中最著名的质量管理体系标准，已被全球超过100万个组织采用。</p>
+            </div>
+
+            <h2>主要ISO标准介绍</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>标准编号</th>
+                    <th>标准名称</th>
+                    <th>适用范围</th>
+                    <th>核心关注点</th>
+                </tr>
+                <tr>
+                    <td><strong>ISO 9001</strong></td>
+                    <td>质量管理体系</td>
+                    <td>各类组织通用</td>
+                    <td>顾客满意、持续改进、过程管理</td>
+                </tr>
+                <tr>
+                    <td><strong>IATF 16949</strong></td>
+                    <td>汽车行业质量管理体系</td>
+                    <td>汽车供应链</td>
+                    <td>安全、供应链缺陷预防、核心工具应用</td>
+                </tr>
+                <tr>
+                    <td><strong>ISO 14001</strong></td>
+                    <td>环境管理体系</td>
+                    <td>各类组织通用</td>
+                    <td>环境合规、污染预防、绿色经营</td>
+                </tr>
+                <tr>
+                    <td><strong>ISO 45001</strong></td>
+                    <td>职业健康安全管理体系</td>
+                    <td>各类组织通用</td>
+                    <td>员工安全、健康保障、风险控制</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>📋 ISO9001质量管理体系</h2>
+            <div class="guide-box">
+                <h3>什么是ISO9001？</h3>
+                <p>ISO9001是ISO9000族标准中的核心标准，规定了质量管理体系的要求。它基于七项质量管理原则，帮助组织通过体系化的方法确保产品和服务的一致性质量。</p>
+            </div>
+
+            <h3>七项质量管理原则</h3>
+            <ul>
+                <li><strong>原则一：以顾客为关注焦点</strong> - 组织应当理解顾客当前和未来的需求，满足顾客需求并争取超越顾客期望</li>
+                <li><strong>原则二：领导作用</strong> - 领导者应当建立统一的目标和方向，创造全员参与的环境</li>
+                <li><strong>原则三：全员参与</strong> - 各级人员都是组织之本，只有全员充分参与才能发挥其才干</li>
+                <li><strong>原则四：过程方法</strong> - 将相关联的活动作为过程进行管理，更高效地达到预期结果</li>
+                <li><strong>原则五：改进</strong> - 成功的组织应专注于持续改进，以适应变化的环境</li>
+                <li><strong>原则六：循证决策</strong> - 有效决策建立在数据和信息分析的基础上</li>
+                <li><strong>原则七：关系管理</strong> - 组织应管理与相关方的关系，如供应商、合作伙伴</li>
+            </ul>
+
+            <h3>ISO9001核心条款结构（十大章节）</h3>
+            <div class="standard-box">
+                <p>
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">1. 范围</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">2. 规范性引用文件</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">3. 术语和定义</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">4. 组织环境</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">5. 领导作用</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">6. 策划</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">7. 支持</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">8. 运行</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">9. 绩效评价</a> | 
+                    <a href="ISO9001.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">10. 持续改进</a>
+                </p>
+                <p style="margin-top: 10px; font-size: 0.9em; color: var(--text-secondary);">点击章节标题查看详细解释、定义和常用工具方法</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🚗 IATF16949汽车行业标准</h2>
+            <div class="standard-box">
+                <h3>标准背景</h3>
+                <p>IATF16949是汽车行业专用的质量管理体系标准，由国际汽车工作组（IATF）发布。它替代了之前的ISO/TS16949标准，更强调缺陷预防、汽车安全要求、和供应链管理。</p>
+            </div>
+
+            <h3>IATF16949核心条款结构（十大章节）</h3>
+            <div class="standard-box">
+                <p>
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">1. 范围</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">2. 规范性引用文件</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">3. 术语和定义</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">4. 组织环境</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">5. 领导作用</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">6. 策划</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">7. 支持</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">8. 运行</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">9. 绩效评价</a> | 
+                    <a href="IATF16949.html" style="color: var(--color-primary); text-decoration: none; font-weight: bold;">10. 持续改进</a>
+                </p>
+                <p style="margin-top: 10px; font-size: 0.9em; color: var(--text-secondary);">点击章节标题查看详细解释、定义和常用工具方法（含汽车行业特殊要求）</p>
+            </div>
+
+            <h3>与ISO9001的核心区别</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>对比维度</th>
+                    <th>ISO9001</th>
+                    <th>IATF16949</th>
+                </tr>
+                <tr>
+                    <td>适用范围</td>
+                    <td>所有行业通用</td>
+                    <td>汽车供应链专用</td>
+                </tr>
+                <tr>
+                    <td>核心工具</td>
+                    <td>基本过程控制</td>
+                    <td>APQP/PPAP/FMEA/SPC/MSA五大工具</td>
+                </tr>
+                <tr>
+                    <td>顾客特殊要求</td>
+                    <td>无</td>
+                    <td>必须满足顾客特殊要求(Customer Specific Requirements)</td>
+                </tr>
+                <tr>
+                    <td>缺陷预防</td>
+                    <td>关注纠正</td>
+                    <td>强调缺陷预防和过程监控</td>
+                </tr>
+                <tr>
+                    <td>体系认证</td>
+                    <td>第三方认证机构</td>
+                    <td>IATF认可的认证机构</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>📁 ISO文件体系结构</h2>
+            <p>ISO质量管理体系采用四阶文件架构，从宏观到微观，形成层次分明、结构清晰的文件体系：</p>
+
+            <div class="structure-diagram">
+                <div class="level-box level-1">一阶文件<br>质量手册</div>
+                <div class="arrow">↓</div>
+                <div class="level-box level-2">二阶文件<br>程序文件</div>
+                <div class="arrow">↓</div>
+                <div class="level-box level-3">三阶文件<br>作业指导书</div>
+                <div class="arrow">↓</div>
+                <div class="level-box level-4">四阶文件<br>记录表单</div>
+            </div>
+
+            <h3>各阶文件说明</h3>
+            <div class="standard-box">
+                <p><strong>一阶 - 质量手册：</strong>阐明组织的质量方针、质量目标，描述质量管理体系整体架构，是体系文件的纲领性文件。</p>
+            </div>
+            <div class="standard-box">
+                <p><strong>二阶 - 程序文件：</strong>描述各个过程如何运作，规定职责分工、工作流程、监控方法，是管理过程的规范性文件。</p>
+            </div>
+            <div class="standard-box">
+                <p><strong>三阶 - 作业指导书：</strong>详细描述具体作业步骤、操作要点、安全注意事项，是员工操作的直接依据。</p>
+            </div>
+            <div class="standard-box">
+                <p><strong>四阶 - 记录表单：</strong>填写实际运作数据，证明过程按要求执行，是质量管理体系有效运行的证据。</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>🔄 PDCA循环与持续改进</h2>
+            <div class="guide-box">
+                <h3>PDCA循环（戴明环）</h3>
+                <p>PDCA循环是ISO质量管理体系的核心方法论：</p>
+                <ul>
+                    <li><strong>P (Plan) 策划：</strong>建立目标，识别风险，策划达成目标的措施</li>
+                    <li><strong>D (Do) 执行：</strong>实施策划的活动和措施</li>
+                    <li><strong>C (Check) 检查：</strong>监控和测量过程与结果，分析绩效数据</li>
+                    <li><strong>A (Act) 处置：</strong>基于审核结果采取纠正预防措施，持续改进</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📝 检查清单</h2>
+            <div class="checklist">
+                <h3>ISO体系建立前检查项</h3>
+                <ul>
+                    <li>☐ 组织是否明确质量方针和质量目标</li>
+                    <li>☐ 是否识别了质量管理体系适用范围</li>
+                    <li>☐ 是否识别了内外部环境因素（SWOT分析）</li>
+                    <li>☐ 是否识别了相关方及其需求和期望</li>
+                    <li>☐ 是否进行了过程识别和乌龟图分析</li>
+                    <li>☐ 是否明确了体系管理人员职责分工</li>
+                    <li>☐ 是否具备必要的资源条件（人员、设备、环境）</li>
+                    <li>☐ 最高管理者是否理解并支持质量管理体系的建立</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📖 案例分析</h2>
+            <div class="case-box">
+                <div class="case-title">案例：某制造企业ISO9001体系导入</div>
+                <p><strong>企业背景：</strong>某中等规模机械加工厂，产品主要供应汽车行业，年产值约8000万元，员工约200人。</p>
+                <p><strong>面临问题：</strong></p>
+                <ul>
+                    <li>客户投诉率较高（年投诉约50起）</li>
+                    <li>产品一次合格率仅为92%</li>
+                    <li>员工质量意识薄弱，作业标准执行不到位</li>
+                    <li>文件管理混乱，找不到最新版本作业指导书</li>
+                </ul>
+                <p><strong>改进措施：</strong></p>
+                <ul>
+                    <li>建立完整的四阶文件体系，明确各阶层文件管理责任</li>
+                    <li>实施全员质量意识培训，建立质量责任追溯机制</li>
+                    <li>引入SPC过程监控，及时发现异常并处理</li>
+                    <li>建立文件控制系统，确保使用有效版本</li>
+                </ul>
+                <p><strong>改进成效：</strong></p>
+                <ul>
+                    <li>客户投诉率下降70%（从50起降至15起）</li>
+                    <li>产品一次合格率提升至98.5%</li>
+                    <li>文件查找时间减少80%</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>ISO体系总览 | 质量管理体系知识库</p>
+        </footer>
+    </div>
+</body>
+</html>

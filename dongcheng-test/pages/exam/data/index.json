@@ -1,0 +1,33 @@
+{
+  "total": 10000,
+  "types": {
+    "single": 4000,
+    "judge": 3000,
+    "multiple": 2000,
+    "essay": 1000
+  },
+  "categories": {
+    "standards": 940,
+    "safety": 2254,
+    "emc": 2419,
+    "reliability": 1124,
+    "battery": 1277,
+    "laboratory": 1986
+  },
+  "files": {
+    "by_type": {
+      "single": "questions_single.json",
+      "judge": "questions_judge.json",
+      "multiple": "questions_multiple.json",
+      "essay": "questions_essay.json"
+    },
+    "by_category": {
+      "standards": "questions_standards.json",
+      "safety": "questions_safety.json",
+      "emc": "questions_emc.json",
+      "reliability": "questions_reliability.json",
+      "battery": "questions_battery.json",
+      "laboratory": "questions_laboratory.json"
+    }
+  }
+}

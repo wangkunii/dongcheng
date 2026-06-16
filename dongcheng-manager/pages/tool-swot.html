@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWOT 分析 · 战略态势诊断工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* 工具详情页 —— 基于 tool-detail 的深度扩展样式 */
+        .swot-tool-section .tool-detail h2 { font-size: 30px; }
+        .swot-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+
+        .swot-tool-section .sub-block {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 24px 26px;
+            margin: 18px 0 26px;
+        }
+        .swot-tool-section .sub-block h3 {
+            font-size: 20px;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid #b8a5b2;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .swot-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .swot-tool-section .sub-block ul { padding-left: 20px; margin-bottom: 10px; }
+        .swot-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .swot-tool-section .sub-block li::before { display: none; }
+
+        /* SWOT 矩阵表格 */
+        .swot-matrix {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 10px;
+            margin: 14px 0 8px;
+        }
+        .swot-matrix th, .swot-matrix td {
+            padding: 16px 18px;
+            border-radius: 8px;
+            vertical-align: top;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .swot-matrix th {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+            padding: 10px 14px;
+        }
+        .swot-matrix .th-int { background: linear-gradient(135deg,#a8b5c4,#7a8fa6); }
+        .swot-matrix .th-ext { background: linear-gradient(135deg,#c9b8a8,#b8935c); }
+        .swot-matrix .td-s  { background-color: #e8eef5; color: #3a4a5e; }
+        .swot-matrix .td-w  { background-color: #f2e9e4; color: #5a5a5a; }
+        .swot-matrix .td-o  { background-color: #e9f0e6; color: #3a4a5e; }
+        .swot-matrix .td-t  { background-color: #f5e4e4; color: #5a5a5a; }
+        .swot-matrix .td-s strong, .swot-matrix .td-w strong,
+        .swot-matrix .td-o strong, .swot-matrix .td-t strong {
+            display: block;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        /* SO/WO/ST/WT 战略组合卡片 */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .strategy-card {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+        .strategy-card.str-so { border-left: 5px solid #7a8fa6; background: linear-gradient(135deg,#ffffff 0%,#f0f4f8 100%); }
+        .strategy-card.str-wo { border-left: 5px solid #b8a5b2; background: linear-gradient(135deg,#ffffff 0%,#f7f1ed 100%); }
+        .strategy-card.str-st { border-left: 5px solid #c9a574; background: linear-gradient(135deg,#ffffff 0%,#faf3ec 100%); }
+        .strategy-card.str-wt { border-left: 5px solid #a8a8a8; background: linear-gradient(135deg,#ffffff 0%,#f2f2f2 100%); }
+        .strategy-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .strategy-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.75; margin-bottom: 8px; }
+        .strategy-card ul { padding-left: 16px; }
+        .strategy-card li { font-size: 13.5px; list-style-type: disc; line-height: 1.85; margin-bottom: 4px; color: #4a4a4a; }
+        .strategy-card li::before { display: none; }
+
+        /* 步骤数字列表 */
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+
+        /* 案例区表格（公司实战） */
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13.5px;
+        }
+        .example-table th, .example-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 14px;
+            text-align: left;
+            line-height: 1.75;
+            vertical-align: top;
+        }
+        .example-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .example-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .example-table .tag-s { color:#4a6680; font-weight:700; }
+        .example-table .tag-w { color:#8a7a6a; font-weight:700; }
+        .example-table .tag-o { color:#6a8a6a; font-weight:700; }
+        .example-table .tag-t { color:#a85858; font-weight:700; }
+
+        /* 实践练习区 */
+        .practice-box {
+            background: linear-gradient(135deg,#f5f2ed 0%,#ebe6de 100%);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 16px 0 10px;
+        }
+        .practice-box h5 {
+            font-size: 16px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+
+        /* 四大要素详解 —— 卡片网格 */
+        .element-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .element-card {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+        .element-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #d4cbc0;
+            letter-spacing: 1px;
+        }
+        .element-card ul { padding-left: 18px; }
+        .element-card li { font-size: 13.5px; color: #4a4a4a; line-height: 1.85; margin-bottom: 5px; list-style-type: disc; }
+        .element-card li::before { display: none; }
+
+        @media (max-width: 960px) {
+            .strategy-grid { grid-template-columns: 1fr; }
+            .element-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html" class="active">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section swot-tool-section">
+        <div class="container tool-detail">
+
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>SWOT 分析</h2>
+            <p class="tool-intro">
+                SWOT 是最经典的<strong>战略态势诊断工具</strong>，由 Strengths（优势）、Weaknesses（劣势）、Opportunities（机会）、Threats（威胁）四个英文单词首字母组成。它通过一张 2×2 矩阵，把「企业内部的优劣势」与「外部环境的机会与威胁」放在一起审视，帮助管理者从零散的信息中提炼出结构化的战略判断。<br>
+                SWOT 的威力不在于罗列，而在于<strong>交叉匹配</strong>——把内部优势与外部机会组合成 SO 战略、把劣势与机会组合成 WO 战略、依此类推，从而生成一组差异化的战略选项。它既适用于一家公司的整体战略，也适用于产品线、区域市场、一次新业务立项甚至个人职业规划。
+            </p>
+
+            <!-- 1. 什么是 SWOT -->
+            <div class="sub-block">
+                <h3>一、什么是 SWOT？它解决什么问题</h3>
+                <p>
+                    商业世界的决策本质上是<strong>「知己知彼」</strong>四个字。<strong>「知己」</strong>回答「我有什么、缺什么」（即内部的 S 与 W）；<strong>「知彼」</strong>回答「环境给我什么、逼我面对什么」（即外部的 O 与 T）。SWOT 正是把这两件事放在一张图里完成的结构化工具。
+                </p>
+                <p>
+                    一个典型的 SWOT 使用场景，发生在企业做年度战略规划、新市场进入、重大并购、或者业务线面临重新定位时。它能让高管团队在 1–2 天内把散落在不同人脑子里的信息，聚合为一张可讨论、可决策的地图。
+                </p>
+                <ul>
+                    <li><strong>优势（S）：</strong>企业内部可控的、有助于达成目标的正向因素（技术、品牌、渠道、组织能力等）。</li>
+                    <li><strong>劣势（W）：</strong>企业内部可控的、阻碍达成目标的负向因素（资金、人才、文化、供应链等）。</li>
+                    <li><strong>机会（O）：</strong>企业外部不可控但可利用的正向趋势（政策、人口、技术、消费趋势等）。</li>
+                    <li><strong>威胁（T）：</strong>企业外部不可控且可能带来风险的负向趋势（竞争、法规、成本、替代品等）。</li>
+                </ul>
+            </div>
+
+            <!-- 2. 四大要素详解 -->
+            <div class="sub-block">
+                <h3>二、四大要素详解：每一项到底写什么</h3>
+                <p>常见误区是把 SWOT 四象限写成模糊的形容词。真正有价值的 SWOT，每一项都应<strong>可验证、可量化、有事实支撑</strong>。下面给出每个象限的典型清单与问题引导。</p>
+                <div class="element-grid">
+                    <div class="element-card">
+                        <h5>优势（S）· 典型条目</h5>
+                        <ul>
+                            <li>独有的专利 / 核心技术 / 算法</li>
+                            <li>强大的品牌资产与用户心智占有率</li>
+                            <li>低成本且稳定的供应链</li>
+                            <li>覆盖广泛的线下渠道或线上流量</li>
+                            <li>高质量的人才密度与组织文化</li>
+                            <li>领先的客户成功体系与 NPS</li>
+                            <li>规模效应带来的单位成本优势</li>
+                            <li>充足的现金流与融资能力</li>
+                        </ul>
+                    </div>
+                    <div class="element-card">
+                        <h5>劣势（W）· 典型条目</h5>
+                        <ul>
+                            <li>核心技术落后于行业领先者</li>
+                            <li>品牌知名度低、缺少标志性案例</li>
+                            <li>利润率低于行业平均</li>
+                            <li>关键岗位长期空缺、人才梯队断层</li>
+                            <li>组织层级复杂、决策链条过长</li>
+                            <li>渠道依赖单一客户 / 单一区域</li>
+                            <li>研发投入不足、产品迭代慢</li>
+                            <li>数据与数字化能力薄弱</li>
+                        </ul>
+                    </div>
+                    <div class="element-card">
+                        <h5>机会（O）· 典型条目</h5>
+                        <ul>
+                            <li>新兴市场或下沉市场快速增长</li>
+                            <li>国家政策支持本行业发展（补贴/开放）</li>
+                            <li>消费者偏好向我方产品迁移</li>
+                            <li>上下游出现整合/并购机会</li>
+                            <li>新技术（AI/新能源）带来成本下降</li>
+                            <li>竞争对手出现战略失误或财务困境</li>
+                            <li>跨境电商、出海机会</li>
+                            <li>To B 客户数字化转型预算增加</li>
+                        </ul>
+                    </div>
+                    <div class="element-card">
+                        <h5>威胁（T）· 典型条目</h5>
+                        <ul>
+                            <li>新的强势竞争对手进入</li>
+                            <li>核心原材料/人力成本快速上涨</li>
+                            <li>政府监管收紧、税收或合规成本增加</li>
+                            <li>经济下行、客户预算收缩</li>
+                            <li>颠覆性技术/替代品出现</li>
+                            <li>关键供应商/渠道商议价能力上升</li>
+                            <li>汇率波动、地缘政治风险</li>
+                            <li>核心人才被竞争对手挖角</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SWOT 矩阵 -->
+            <div class="sub-block">
+                <h3>三、SWOT 矩阵图（四象限一览）</h3>
+                <p>把上述四象限放在一张表格中，便于在会议上让团队边讨论边填写。建议每象限填写 4–6 条，过多会稀释焦点。</p>
+                <table class="swot-matrix">
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;" class="th-int">内部因素 · 可控</th>
+                            <th style="width: 50%;" class="th-ext">外部因素 · 不可控</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-s">
+                                <strong>优势 S · Strengths（正向）</strong>
+                                1. 核心技术行业领先 &nbsp; 2. 品牌知名度高 &nbsp; 3. 渠道覆盖广 &nbsp; 4. 人才密度高 &nbsp; 5. 现金流充裕 &nbsp; 6. 组织执行力强
+                            </td>
+                            <td class="td-o">
+                                <strong>机会 O · Opportunities（正向）</strong>
+                                1. 新兴市场快速增长 &nbsp; 2. 政策鼓励与补贴 &nbsp; 3. 客户需求迁移 &nbsp; 4. AI/数字化降低成本 &nbsp; 5. 并购整合机会 &nbsp; 6. 出海/跨境
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="td-w">
+                                <strong>劣势 W · Weaknesses（负向）</strong>
+                                1. 利润率低于同行 &nbsp; 2. 研发投入不足 &nbsp; 3. 依赖单一渠道 &nbsp; 4. 人才梯队薄弱 &nbsp; 5. 组织层级复杂 &nbsp; 6. 数字化能力弱
+                            </td>
+                            <td class="td-t">
+                                <strong>威胁 T · Threats（负向）</strong>
+                                1. 新竞争者涌入 &nbsp; 2. 原材料/人力成本上升 &nbsp; 3. 监管收紧 &nbsp; 4. 替代品威胁 &nbsp; 5. 经济下行 &nbsp; 6. 关键人才流失
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 4. SO/WO/ST/WT 战略组合 -->
+            <div class="sub-block">
+                <h3>四、SO / WO / ST / WT 四种战略组合</h3>
+                <p>SWOT 的灵魂在于「交叉匹配」——把内外部因素两两组合，生成四种战略方向。这一步是从「罗列事实」到「生成战略」的关键跃迁。</p>
+                <div class="strategy-grid">
+                    <div class="strategy-card str-so">
+                        <h5>SO 战略 · 优势 × 机会（进取型）</h5>
+                        <p><strong>核心逻辑：</strong>用自己最强的地方，去抓最大的机会。这是最理想的进攻型战略。</p>
+                        <ul>
+                            <li>把核心技术投入到新兴高增长市场</li>
+                            <li>借助品牌优势拓展高毛利产品线</li>
+                            <li>利用人才/资金优势，加速并购整合</li>
+                            <li>把组织执行力转化为规模扩张的速度优势</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card str-wo">
+                        <h5>WO 战略 · 劣势 × 机会（扭转型）</h5>
+                        <p><strong>核心逻辑：</strong>机会很大，但自己有短板。重点是先补短板，再抓机会。</p>
+                        <ul>
+                            <li>加大研发投入、补齐技术短板</li>
+                            <li>通过并购或外部合作弥补渠道/品牌劣势</li>
+                            <li>招聘关键人才、完善梯队</li>
+                            <li>简化组织流程、提升决策速度</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card str-st">
+                        <h5>ST 战略 · 优势 × 威胁（防御型）</h5>
+                        <p><strong>核心逻辑：</strong>用自己的优势去对冲外部威胁，减少威胁对业务的冲击。</p>
+                        <ul>
+                            <li>用品牌/规模优势抵御价格战</li>
+                            <li>用技术壁垒防止新进入者</li>
+                            <li>通过多元化采购抵消原材料涨价</li>
+                            <li>加快出海、对冲单一市场的政策风险</li>
+                        </ul>
+                    </div>
+                    <div class="strategy-card str-wt">
+                        <h5>WT 战略 · 劣势 × 威胁（收缩/退出型）</h5>
+                        <p><strong>核心逻辑：</strong>内部劣势叠加外部威胁，是风险最高的区域。应谨慎扩张，甚至考虑收缩、退出或转型。</p>
+                        <ul>
+                            <li>剥离非核心、不盈利业务线</li>
+                            <li>缩减资本开支、聚焦现金流</li>
+                            <li>与互补型企业战略合作 / 合并</li>
+                            <li>探索新的增长曲线（第二曲线）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 使用步骤 -->
+            <div class="sub-block">
+                <h3>五、实操步骤（7 步法）</h3>
+                <ol class="step-list">
+                    <li><strong>确定分析对象与目标：</strong>明确是分析整个公司、某条产品线还是某个市场。目标越具体，SWOT 越有价值。</li>
+                    <li><strong>外部环境扫描：</strong>用 PEST（本平台另一工具）收集政治、经济、社会、技术四大维度的宏观数据与趋势。</li>
+                    <li><strong>内部资源盘点：</strong>访谈核心管理层、一线业务负责人，盘点资金、人才、技术、品牌、渠道五大资产。</li>
+                    <li><strong>填入四象限：</strong>以小组讨论形式把信息分别填入 S/W/O/T。要求每条<strong>具体、可验证</strong>，避免「创新能力强」这种空话。</li>
+                    <li><strong>生成战略组合：</strong>进行 SO/WO/ST/WT 四象限交叉匹配，形成初步战略选项。</li>
+                    <li><strong>优先级排序：</strong>用影响度 × 可行性二维矩阵对战略选项进行打分，选出 Top 3–5。</li>
+                    <li><strong>落地为行动计划：</strong>把战略选项拆解为「目标/关键行动/负责人/时间/资源」五要素，真正让 SWOT 不只是一张纸。</li>
+                </ol>
+            </div>
+
+            <!-- 6. 实战案例 -->
+            <div class="sub-block">
+                <h3>六、完整案例：某本土电商公司「新鲜到家」SWOT 分析</h3>
+                <p>
+                    「新鲜到家」是一家主打「30 分钟送达」的生鲜电商，总部位于华东，2025 年 GMV 约 12 亿元。管理层希望用 SWOT 制定 2026 年战略。以下是他们在战略研讨会上产出的完整 SWOT：
+                </p>
+                <table class="example-table">
+                    <thead>
+                        <tr>
+                            <th style="width:15%;">维度</th>
+                            <th style="width:85%;">关键信息</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="tag-s">优势 S</td>
+                            <td>① 30 分钟送达的履约体系在核心城市行业第一 &nbsp; ② 华东地区品牌知名度 Top 3 &nbsp; ③ 算法驱动的库存周转效率优于同行 20% &nbsp; ④ 骑手团队稳定、流失率低于同行 50%</td>
+                        </tr>
+                        <tr>
+                            <td class="tag-w">劣势 W</td>
+                            <td>① 仅覆盖 4 个城市、地域集中度高 &nbsp; ② 客单价偏低、毛利率 18%（低于同行 22%） &nbsp; ③ 供应链依赖大型批发商、直采比例仅 25% &nbsp; ④ APP 日活增速放缓、新客获取成本上涨 40%</td>
+                        </tr>
+                        <tr>
+                            <td class="tag-o">机会 O</td>
+                            <td>① 华南/西南空白市场仍在快速增长 &nbsp; ② 预制菜/半成品成为消费新赛道 &nbsp; ③ 本地商家愿意付费接入平台 &nbsp; ④ 国家鼓励农产品直采、降低流通成本</td>
+                        </tr>
+                        <tr>
+                            <td class="tag-t">威胁 T</td>
+                            <td>① 某头部综合平台进入闪购赛道 &nbsp; ② 冷链仓储与骑手人力成本持续上涨 &nbsp; ③ 社区团购在下沉市场分流用户 &nbsp; ④ 食品安全监管收紧、合规成本上升</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:14px;"><strong>战略组合推演：</strong></p>
+                <ul>
+                    <li><strong>SO（进取）：</strong>把「30 分钟履约」作为核心能力，扩张到华南/西南新城市；以品牌 + 算法优势切入预制菜新类目。</li>
+                    <li><strong>WO（扭转）：</strong>与上游农业合作社签订长期直采协议（降低采购成本 + 提升毛利），与本地商家合作共建平台（减少新客成本）。</li>
+                    <li><strong>ST（防御）：</strong>以高履约效率打价格战，推出「会员制」锁定核心用户，对冲头部平台的补贴竞争；加速自动化分拣以抵消人力成本。</li>
+                    <li><strong>WT（收缩）：</strong>暂停在低毛利品类的补贴；把非核心城市站点转为加盟制以释放现金流。</li>
+                </ul>
+                <p><strong>最终战略决策：</strong>2026 年公司聚焦三条战略主线——<em>① 华南三城扩张 &nbsp; ② 预制菜产品线 &nbsp; ③ 会员制</em>。SWTO 帮助管理层从 12 条可能方向中收敛到这 3 条共识最高的主线，并使战略会议从「每人各说各的」变成「围绕一张图讨论」。</p>
+            </div>
+
+            <!-- 7. 常见错误 -->
+            <div class="sub-block">
+                <h3>七、常见错误（7 条避坑指南）</h3>
+                <ul class="scenario-list">
+                    <li><strong>① 写成形容词清单：</strong>「创新能力强」「团队优秀」无法指导行动。必须写成<strong>可验证的事实</strong>（如「研发投入占营收 18%，高于行业均值 11%」）。</li>
+                    <li><strong>② 四象限条目失衡：</strong>优势写 20 条、劣势写 2 条——这是自我安慰，不是分析。建议每象限 4–6 条最关键的。</li>
+                    <li><strong>③ 只有罗列、没有交叉：</strong>不做 SO/WO/ST/WT 的 SWOT 只是信息整理，不是战略。</li>
+                    <li><strong>④ 只由 CEO 一个人写：</strong>SWOT 的价值在于<strong>把不同职能的视角带到一张桌子上</strong>，没有一线参与的 SWOT 容易脱离实际。</li>
+                    <li><strong>⑤ 混淆「优势」与「机会」：</strong>「AI 热潮」是机会，不是优势；优势是「我们有一支 20 人的 AI 团队」。</li>
+                    <li><strong>⑥ 没有时间戳：</strong>SWOT 是对「此刻态势」的判断，6–12 个月后应重新做一次，而不是当作永恒真理。</li>
+                    <li><strong>⑦ 不落地为行动计划：</strong>SWOT 必须产出「谁在什么时间做什么」，否则只是一张 PPT。</li>
+                </ul>
+            </div>
+
+            <!-- 8. 实操练习 -->
+            <div class="sub-block">
+                <h3>八、给你的练习：用 SWOT 分析你自己的业务/部门</h3>
+                <div class="practice-box">
+                    <h5>📋 练习任务（建议与团队一起完成，耗时约 2–3 小时）</h5>
+                    <p>请以「你所在部门当前的业务态势」为分析对象，按以下步骤完成：</p>
+                    <ol>
+                        <li>先独立写一份你个人视角的 SWOT，每象限 4–6 条。</li>
+                        <li>邀请 3–5 位跨职能同事（销售/产品/运营/技术/HR）参与讨论，把大家的条目合并为一张表。</li>
+                        <li>逐条讨论：「这一条是否真的成立？有什么数据支撑？」</li>
+                        <li>进行 SO/WO/ST/WT 交叉匹配，每个象限至少产出 2 条战略选项。</li>
+                        <li>用「影响度 × 可行性」打 1–5 分，选出 Top 3 战略主线。</li>
+                        <li>把 Top 3 拆解为具体的「负责人 / 时间 / 资源」三要素。</li>
+                    </ol>
+                    <p style="margin-top:10px;">
+                        <strong>💡 小技巧：</strong>如果你手上没有团队，也可以用这个方法做一次<strong>个人职业 SWOT</strong>——分析自己的优势/劣势、职业市场的机会/威胁，这将帮助你更清晰地制定 1–3 年的职业规划。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 9. 相关工具 -->
+            <div class="next-tool-links">
+                <h4>相关工具 · 继续学习</h4>
+                <p><a href="tool-pest.html">PEST 分析</a> · <a href="tool-porter.html">波特五力模型</a> · <a href="tool-bsc.html">平衡计分卡</a> · <a href="tool-okr.html">OKR 目标管理</a></p>
+                <p style="margin-top:6px; font-size:13px; color:#8a8278;">建议学习顺序：PEST → 波特五力 → SWOT → 平衡计分卡 / OKR</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h4>管理者学习平台</h4>
+                <p>系统化学习 · 场景化实践 · 持续化成长</p>
+            </div>
+            <div class="footer-meta">
+                <span>&copy; 2026 管理者学习平台</span>
+                <span>·</span>
+                <span>仅供学习交流使用</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

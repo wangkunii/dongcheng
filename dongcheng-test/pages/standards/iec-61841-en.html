@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 61841 Safety Requirements for Electric Tools - Knowledge Base</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #11998e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #11998e; color: white; }
+        .standard-header { border-bottom: 3px solid #11998e; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #11998e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #11998e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #11998e; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #38ef7d; color: #1a1a1a; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #11998e; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #11998e; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #11998e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #0e7d73; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #11998e; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .toc-list a:hover { background: rgba(17, 153, 142, 0.1); }
+        .highlight-box { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 24px; }
+        .highlight-box h4 { margin-bottom: 8px; }
+        .highlight-box p { opacity: 0.95; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← Back to Knowledge Base</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 61841</div>
+            <h1 class="standard-title">Safety Requirements for Electric Tools and Similar Appliances</h1>
+            <div class="standard-meta">
+                <span>📅 Published: 2023 (Latest Version)</span>
+                <span>🔄 Effective Date: 2024</span>
+                <span>🌍 Standard Type: International Standard (Supersedes IEC 60745)</span>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>🚀 Important Upgrade Notice</h4>
+            <p>IEC 61841 is the latest international standard in the field of electric tool safety, fully replacing the previous IEC 60745 series. This standard integrates the latest safety technical requirements and improves the safety performance and reliability requirements for electric tools.</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. Scope and Application</a></li>
+                <li><a href="#general">2. General Requirements</a></li>
+                <li><a href="#protection">3. Electric Shock Protection</a></li>
+                <li><a href="#insulation">4. Insulation Requirements</a></li>
+                <li><a href="#temperature">5. Temperature Rise Requirements</a></li>
+                <li><a href="#mechanical">6. Mechanical Safety</a></li>
+                <li><a href="#emc">7. EMC Requirements</a></li>
+                <li><a href="#battery">8. Battery Safety</a></li>
+                <li><a href="#new-reqs">9. New Requirements</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> Scope and Application</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">Scope</span>
+                </div>
+                <p>IEC 61841 applies to safety requirements for electric tools, garden tools, and similar appliances, including:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Rated voltage: Single-phase AC or DC not exceeding 250V, three-phase AC not exceeding 440V</li>
+                    <li>Handheld, bench, and floor-standing electric tools</li>
+                    <li>Battery-powered tools (new chapter)</li>
+                    <li>Garden tools (lawn mowers, pruning shears, etc.)</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">Standard Structure</span>
+                </div>
+                <p>IEC 61841 is divided into multiple parts:</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Part</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-1</td>
+                        <td>General Requirements</td>
+                        <td>Published</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-2 series</td>
+                        <td>Particular Requirements (Various Tools)</td>
+                        <td>Under Development</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-3</td>
+                        <td>Battery Safety Requirements</td>
+                        <td>Published</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">02</span> Electric Shock Protection</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 6</span>
+                    <span class="clause-title">Protection Class Classification</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Tool Class</th>
+                        <th>Protection Method</th>
+                        <th>Grounding Requirement</th>
+                        <th>Application</th>
+                    </tr>
+                    <tr>
+                        <td>Class I</td>
+                        <td>Basic insulation + protective grounding</td>
+                        <td>Grounding required</td>
+                        <td>Dry locations</td>
+                    </tr>
+                    <tr>
+                        <td>Class II</td>
+                        <td>Double insulation / reinforced insulation</td>
+                        <td>No grounding required</td>
+                        <td>Moist locations, household use</td>
+                    </tr>
+                    <tr>
+                        <td>Class III</td>
+                        <td>Safety Extra-Low Voltage (SELV)</td>
+                        <td>No grounding required</td>
+                        <td>Especially dangerous locations</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">03</span> Insulation Requirements</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 8</span>
+                    <span class="clause-title">Insulation Classes</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Insulation Class</th>
+                        <th>Maximum Operating Temperature</th>
+                        <th>Dielectric Test Voltage</th>
+                    </tr>
+                    <tr>
+                        <td>Class A</td>
+                        <td>105°C</td>
+                        <td>1250V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class E</td>
+                        <td>120°C</td>
+                        <td>1500V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class B</td>
+                        <td>130°C</td>
+                        <td>1700V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class F</td>
+                        <td>155°C</td>
+                        <td>2000V AC</td>
+                    </tr>
+                    <tr>
+                        <td>Class H</td>
+                        <td>180°C</td>
+                        <td>2500V AC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">04</span> Temperature Rise Requirements</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 10</span>
+                    <span class="clause-title">Temperature Rise Limits (New Requirements)</span>
+                </div>
+                <p>IEC 61841 has added stricter temperature rise monitoring requirements compared to IEC 60745:</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Component</th>
+                        <th>IEC 60745 Limit</th>
+                        <th>IEC 61841 Limit</th>
+                        <th>Change</th>
+                    </tr>
+                    <tr>
+                        <td>Windings (Class A)</td>
+                        <td>75K</td>
+                        <td>70K</td>
+                        <td>Stricter by 5K</td>
+                    </tr>
+                    <tr>
+                        <td>Handles (metal)</td>
+                        <td>30K</td>
+                        <td>28K</td>
+                        <td>Stricter by 2K</td>
+                    </tr>
+                    <tr>
+                        <td>Enclosures (non-metallic)</td>
+                        <td>45K</td>
+                        <td>40K</td>
+                        <td>Stricter by 5K</td>
+                    </tr>
+                    <tr>
+                        <td>Battery pack surface</td>
+                        <td>-</td>
+                        <td>50K</td>
+                        <td>New requirement</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="battery">
+            <h2><span class="section-num">05</span> Battery Safety Requirements (New)</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 14</span>
+                    <span class="clause-title">Lithium Battery Safety</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">New Test Items:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>🔋 Overcharge Protection Test</h4>
+                        <p>Battery packs must have overcharge protection to prevent fire and explosion from overcharging</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>🔥 Thermal Runaway Test</h4>
+                        <p>Simulate battery thermal runaway scenarios to evaluate safety</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>💧 Water Resistance Test</h4>
+                        <p>Battery packs must meet at least IPX4 water resistance rating</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>⚡ Short Circuit Protection Test</h4>
+                        <p>Short circuit protection device shall cut off the circuit within specified time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="new-reqs">
+            <h2><span class="section-num">06</span> New Requirements in IEC 61841</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Comparison</span>
+                    <span class="clause-title">Key Differences from IEC 60745</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Item</th>
+                        <th>IEC 60745</th>
+                        <th>IEC 61841</th>
+                    </tr>
+                    <tr>
+                        <td>Battery Safety</td>
+                        <td>No dedicated chapter</td>
+                        <td>New Chapter 14 added</td>
+                    </tr>
+                    <tr>
+                        <td>EMC Requirements</td>
+                        <td>Reference to external standards</td>
+                        <td>Integrated into main standard</td>
+                    </tr>
+                    <tr>
+                        <td>Temperature Rise Limits</td>
+                        <td>More relaxed</td>
+                        <td>More stringent</td>
+                    </tr>
+                    <tr>
+                        <td>Smart Control</td>
+                        <td>No requirements</td>
+                        <td>New software safety requirements</td>
+                    </tr>
+                    <tr>
+                        <td>Maintainability</td>
+                        <td>Basic requirements</td>
+                        <td>Detailed disassembly requirements</td>
+                    </tr>
+                    <tr>
+                        <td>Lifecycle</td>
+                        <td>No requirements</td>
+                        <td>New environmental requirements</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> Related Standards</h2>
+            <div class="related-standards">
+                <a href="iec-60745-en.html">IEC 60745 Electric Tool Standard</a>
+                <a href="../emc/radiated-emission.html">EMC Radiated Emission Testing</a>
+                <a href="../knowledge/battery-safety.html">Lithium Battery Safety Knowledge</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

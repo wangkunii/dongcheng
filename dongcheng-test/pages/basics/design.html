@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工具设计 - 基础知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e65100 0%, #bf360c 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e65100; }
+        .content-box h3 { color: #e65100; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #fff3e0; color: #e65100; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .design-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #e65100; }
+        .design-card h4 { color: #333; margin-bottom: 10px; }
+        .design-card p { font-size: 14px; color: #666; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✏️ 工具设计</h1>
+        <p>电动工具设计原则与方法</p>
+    </header>
+
+    <a href="basics.html" class="back-link">← 返回基础知识库</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 工具设计概述</h2>
+        <p><strong>电动工具设计</strong>是一个综合性的工程过程，涉及机械设计、电子设计、人机工程学、材料科学等多个领域，目标是设计出性能优异、安全可靠、使用舒适的产品。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🎯</span> 设计原则</h2>
+        <div class="design-grid">
+            <div class="design-card">
+                <h4>⚙️ 功能优先</h4>
+                <p>确保工具能够高效完成预期功能，性能指标满足使用需求</p>
+            </div>
+            <div class="design-card">
+                <h4>🛡️ 安全第一</h4>
+                <p>遵循相关安全标准，确保用户使用安全</p>
+            </div>
+            <div class="design-card">
+                <h4>👤 人机工程</h4>
+                <p>设计符合人体工学，提高使用舒适度和操作效率</p>
+            </div>
+            <div class="design-card">
+                <h4>⚡ 可靠性</h4>
+                <p>确保产品在使用寿命内稳定可靠运行</p>
+            </div>
+            <div class="design-card">
+                <h4>🌱 经济性</h4>
+                <p>优化成本结构，提高性价比</p>
+            </div>
+            <div class="design-card">
+                <h4>♻️ 环保性</h4>
+                <p>考虑环保要求，采用环保材料和工艺</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🏗️</span> 机械设计</h2>
+        <div class="design-grid">
+            <div class="design-card">
+                <h4>🔧 结构设计</h4>
+                <p>外壳、手柄、齿轮箱等部件的结构设计和强度计算</p>
+            </div>
+            <div class="design-card">
+                <h4>⚙️ 传动系统</h4>
+                <p>齿轮传动、轴承选型、润滑系统设计</p>
+            </div>
+            <div class="design-card">
+                <h4>🔩 材料选择</h4>
+                <p>工程塑料、金属材料的选用和性能要求</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 电子设计</h2>
+        <div class="design-grid">
+            <div class="design-card">
+                <h4>🔌 电路设计</h4>
+                <p>电机驱动电路、控制电路、保护电路设计</p>
+            </div>
+            <div class="design-card">
+                <h4>⚡ 电源管理</h4>
+                <p>电池管理系统、充电电路设计</p>
+            </div>
+            <div class="design-card">
+                <h4>📡 EMC设计</h4>
+                <p>电磁兼容设计，减少电磁干扰</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">👤</span> 人机工程设计</h2>
+        <div class="design-grid">
+            <div class="design-card">
+                <h4>🖐️ 手柄设计</h4>
+                <p>手柄形状、尺寸、材质的人体工学设计</p>
+            </div>
+            <div class="design-card">
+                <h4>⚖️ 重量平衡</h4>
+                <p>工具重心设计，减少操作疲劳</p>
+            </div>
+            <div class="design-card">
+                <h4>🎨 外观设计</h4>
+                <p>产品造型、色彩搭配、品牌识别</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TPM设备管理 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📈 TPM设备管理</h1>
+    <p>全员生产维护、设备保养、故障预防</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="kaizen.html">持续改善Kaizen</a>
+    <a href="5s-method.html">5S管理法</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、TPM概述</h2>
+      <p>TPM(Total Productive Maintenance)即全员生产维护，是一种以设备综合效率为目标，全员参与为基础的设备维护管理方法。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、TPM的八大支柱</h2>
+      <ol>
+        <li><strong>自主保全：</strong>操作人员自主进行设备保养</li>
+        <li><strong>计划保全：</strong>制定预防性维护计划</li>
+        <li><strong>个别改善：</strong>针对设备问题进行专项改善</li>
+        <li><strong>品质保全：</strong>通过设备维护保证产品质量</li>
+        <li><strong>初期管理：</strong>新设备导入阶段的维护管理</li>
+        <li><strong>教育训练：</strong>培养设备维护能力</li>
+        <li><strong>事务改善：</strong>优化管理流程</li>
+        <li><strong>安全环境：</strong>确保安全和环保</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>三、设备保养等级</h2>
+      <div class="tool-card">
+        <h4>🔹 日常保养(一级保养)</h4>
+        <ul>
+          <li>班前检查</li>
+          <li>清洁润滑</li>
+          <li>简单紧固</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 定期保养(二级保养)</h4>
+        <ul>
+          <li>定期检查</li>
+          <li>部件更换</li>
+          <li>精度调整</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、故障预防</h2>
+      <ul>
+        <li><strong>故障分析：</strong>分析故障原因和规律</li>
+        <li><strong>预防措施：</strong>制定预防维护计划</li>
+        <li><strong>备件管理：</strong>合理储备备件</li>
+        <li><strong>MTBF/MTTR：</strong>监控设备可靠性指标</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：TPM实施效果</h4>
+        <p><strong>目标：</strong>提高设备综合效率</p>
+        <p><strong>措施：</strong>实施TPM全员生产维护</p>
+        <p><strong>效果：</strong>设备故障率降低40%，OEE提升15%</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

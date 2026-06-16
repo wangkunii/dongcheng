@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市场经理 - 职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.9; margin-top: 5px; }
+    
+    nav { background: var(--bg-card); padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    
+    .level-tabs { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .level-tab { 
+      padding: 12px 24px; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      border: 2px solid transparent;
+      font-weight: bold; 
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .level-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .level-tab.active { 
+      background: var(--color-primary); 
+      color: white; 
+      border-color: #B52121;
+      box-shadow: 0 4px 15px rgba(215, 40, 40, 0.4);
+      transform: translateY(-2px);
+    }
+    .level-tab.beginner { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .level-tab.intermediate { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .level-tab.advanced { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .level-tab.manager { background: #e9d5ff; color: #6d28d9; border-color: #d8b4fe; }
+    
+    .level-content { display: none; }
+    .level-content.active { display: block; }
+    
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill-item { background: #f8f9fa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .resource-card { background: #f8f9fa; border-radius: 8px; padding: 15px; text-decoration: none; color: var(--text-primary); border-left: 4px solid var(--color-primary); transition: transform 0.3s; }
+    .resource-card:hover { transform: translateY(-2px); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1rem; }
+    .resource-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; }
+    .section p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>市场经理</h1>
+    <p>国内市场管理专家 - 职业学习指南</p>
+  </header>
+  
+  <nav style="text-align: center;">
+    <a href="index.html">← 返回首页</a>
+    <a href="product-manager.html">产品经理</a>
+    <a href="project-manager.html">项目经理</a>
+    <a href="account-manager.html">客户经理</a>
+    <a href="lean-engineer.html">精益工程师</a>
+    <a href="certification-engineer.html">认证工程师</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p><strong>市场经理</strong>是企业市场营销战略的规划者、执行者和推动者，是连接公司产品与国内市场的核心桥梁。该岗位负责深入研究国内区域市场动态，分析消费者需求和竞争态势，制定针对性的市场推广策略和销售计划。</p>
+      <p>作为市场经理，您需要：</p>
+      <ul>
+        <li><strong>市场洞察：</strong>通过市场调研和数据分析，深入了解目标市场的需求特点、消费习惯和竞争格局</li>
+        <li><strong>策略制定：</strong>基于市场洞察，制定区域市场发展战略、产品推广计划和品牌建设方案</li>
+        <li><strong>执行推动：</strong>协调销售、产品、研发等部门，确保市场策略有效落地执行</li>
+        <li><strong>业绩追踪：</strong>跟踪市场活动效果，分析销售数据，及时调整策略以达成业务目标</li>
+        <li><strong>团队协作：</strong>领导或配合跨部门团队，共同推动市场业务发展</li>
+      </ul>
+      <p>该岗位需要具备敏锐的市场洞察力、出色的沟通协调能力和较强的数据分析能力，能够在复杂多变的市场环境中把握机会，推动公司产品在国内市场的持续增长。</p>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      <div class="level-tabs">
+        <button class="level-tab beginner active" onclick="showLevel('beginner')">🎓 初级入门</button>
+        <button class="level-tab intermediate" onclick="showLevel('intermediate')">📈 中级进阶</button>
+        <button class="level-tab advanced" onclick="showLevel('advanced')">🚀 高级精通</button>
+        <button class="level-tab manager" onclick="showLevel('manager')">👔 管理者</button>
+      </div>
+
+      <div id="beginner" class="level-content active">
+        <h3>🎓 初级入门学习内容</h3>
+        <ul>
+          <li><strong>市场基础认知</strong>：了解市场调研基本概念、市场分析方法入门</li>
+          <li><strong>产品知识</strong>：深入学习公司产品线，熟悉各产品系列特点</li>
+          <li><strong>Excel基础</strong>：掌握数据录入、基本公式、图表制作</li>
+          <li><strong>沟通技巧</strong>：学习商务沟通基础，客户拜访礼仪</li>
+          <li><strong>竞品初步分析</strong>：识别主要竞争对手，了解竞品基本信息</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">市场调研基础</span>
+          <span class="skill-item">产品知识</span>
+          <span class="skill-item">Excel基础</span>
+          <span class="skill-item">商务沟通</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>从了解公司产品开始，多跟随资深同事参与市场活动，积累实战经验。
+        </div>
+      </div>
+
+      <div id="intermediate" class="level-content">
+        <h3>📈 中级进阶学习内容</h3>
+        <ul>
+          <li><strong>市场分析方法</strong>：掌握PEST分析、SWOT分析、波特五力模型</li>
+          <li><strong>数据深度分析</strong>：使用Excel高级功能、SQL基础进行销售数据分析</li>
+          <li><strong>竞品深度分析</strong>：从功能、性能、价格等维度对比分析竞品</li>
+          <li><strong>营销策划</strong>：制定整合营销传播计划，策划市场活动</li>
+          <li><strong>渠道管理基础</strong>：了解分销渠道结构，制定渠道策略</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">PEST/SWOT分析</span>
+          <span class="skill-item">SQL数据分析</span>
+          <span class="skill-item">营销策划</span>
+          <span class="skill-item">渠道管理</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>主动承担市场分析项目，尝试独立完成竞品分析报告，积累项目经验。
+        </div>
+      </div>
+
+      <div id="advanced" class="level-content">
+        <h3>🚀 高级精通学习内容</h3>
+        <ul>
+          <li><strong>战略规划</strong>：制定区域市场战略，规划产品路线图</li>
+          <li><strong>团队协作领导</strong>：带领小团队完成市场项目，指导初级员工</li>
+          <li><strong>数字化营销</strong>：掌握社交媒体营销、电商运营、SEO优化</li>
+          <li><strong>预算管理</strong>：制定市场预算，进行成本效益分析</li>
+          <li><strong>跨部门协同</strong>：协调研发、生产、销售等部门推进市场策略</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">战略规划</span>
+          <span class="skill-item">团队领导</span>
+          <span class="skill-item">数字化营销</span>
+          <span class="skill-item">预算管理</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>关注行业趋势，参加行业峰会，建立行业人脉，提升影响力。
+        </div>
+      </div>
+
+      <div id="manager" class="level-content">
+        <h3>👔 管理者学习内容</h3>
+        <ul>
+          <li><strong>团队管理</strong>：招聘、培训、绩效考核、团队文化建设</li>
+          <li><strong>战略决策</strong>：制定公司级市场战略，重大投资决策</li>
+          <li><strong>资源整合</strong>：整合内外部资源，建立战略合作伙伴关系</li>
+          <li><strong>风险管理</strong>：识别市场风险，制定应对策略</li>
+          <li><strong>业绩管理</strong>：制定KPI体系，监控市场业绩，推动持续改进</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">团队管理</span>
+          <span class="skill-item">战略决策</span>
+          <span class="skill-item">资源整合</span>
+          <span class="skill-item">风险管理</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>注重领导力培养，学习管理方法论，提升全局视野。
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心技能清单</h2>
+      <div class="skill-list">
+        <span class="skill-item">市场调研方法</span>
+        <span class="skill-item">竞品分析工具</span>
+        <span class="skill-item">销售数据分析</span>
+        <span class="skill-item">Excel高级应用</span>
+        <span class="skill-item">CRM系统</span>
+        <span class="skill-item">跨部门协作</span>
+        <span class="skill-item">沟通谈判</span>
+        <span class="skill-item">项目管理</span>
+        <span class="skill-item">团队管理</span>
+        <span class="skill-item">抗压能力</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>学习资源推荐</h2>
+      <ul>
+        <li><strong>书籍：</strong>《市场营销原理》、《定位》、《竞争优势》</li>
+        <li><strong>课程：</strong>Coursera市场营销课程、网易云课堂数据分析课程</li>
+        <li><strong>工具：</strong>Excel高级教程、SQL入门课程、Tableau数据可视化</li>
+        <li><strong>行业报告：</strong>艾瑞咨询、易观分析、行业白皮书</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>核心工具方法</h2>
+      <p>以下工具方法是市场经理必备的分析工具，按职级分类推荐学习：</p>
+      
+      <h3>🎓 初级入门工具</h3>
+      <div class="resource-grid">
+        <a href="tools/market-research.html" class="resource-card">
+          <h4>📊 市场调研方法</h4>
+          <p>问卷调查设计、访谈技巧、数据收集与整理方法</p>
+        </a>
+        <a href="tools/excel-analysis.html" class="resource-card">
+          <h4>📈 Excel基础分析</h4>
+          <p>数据录入、基本公式、图表制作、数据透视表基础</p>
+        </a>
+        <a href="tools/competitive-analysis.html" class="resource-card">
+          <h4>👥 竞品初步分析</h4>
+          <p>竞争对手识别、基本信息收集、简单对比分析</p>
+        </a>
+      </div>
+
+      <h3>📈 中级进阶工具</h3>
+      <div class="resource-grid">
+        <a href="tools/pest.html" class="resource-card">
+          <h4>🌐 PEST分析</h4>
+          <p>宏观环境分析工具，分析政治、经济、社会、技术因素</p>
+        </a>
+        <a href="tools/swot.html" class="resource-card">
+          <h4>🎯 SWOT分析</h4>
+          <p>内外部环境综合分析，评估优势、劣势、机会、威胁</p>
+        </a>
+        <a href="tools/five-forces.html" class="resource-card">
+          <h4>⚔️ 波特五力</h4>
+          <p>行业竞争格局分析，评估五种竞争力量</p>
+        </a>
+        <a href="tools/sql-analysis.html" class="resource-card">
+          <h4>📊 SQL数据分析</h4>
+          <p>数据库查询、销售数据分析、数据报表生成</p>
+        </a>
+        <a href="tools/marketing-plan.html" class="resource-card">
+          <h4>📝 营销策划方法</h4>
+          <p>整合营销传播、市场活动策划、营销方案撰写</p>
+        </a>
+      </div>
+
+      <h3>🚀 高级精通工具</h3>
+      <div class="resource-grid">
+        <a href="tools/roadmap-planning.html" class="resource-card">
+          <h4>🎯 战略规划工具</h4>
+          <p>市场细分、目标市场选择、市场定位、竞争战略</p>
+        </a>
+        <a href="tools/digital-marketing.html" class="resource-card">
+          <h4>📈 数字化营销工具</h4>
+          <p>社交媒体营销、电商运营、SEO优化、内容营销</p>
+        </a>
+        <a href="tools/budget-management.html" class="resource-card">
+          <h4>💰 预算管理工具</h4>
+          <p>市场预算编制、成本效益分析、ROI评估</p>
+        </a>
+      </div>
+
+      <h3>👔 管理者工具</h3>
+      <div class="resource-grid">
+        <a href="tools/team-management.html" class="resource-card">
+          <h4>👥 团队管理工具</h4>
+          <p>招聘选拔、培训发展、绩效考核、团队建设</p>
+        </a>
+        <a href="tools/swot.html" class="resource-card">
+          <h4>🎯 战略决策工具</h4>
+          <p>SWOT分析、情景规划、投资决策分析</p>
+        </a>
+        <div class="resource-card">
+          <h4>📊 业绩管理工具</h4>
+          <p>KPI体系设计、业绩监控、持续改进方法</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>推荐学习课程</h2>
+      <p>以下课程帮助您系统提升市场分析和营销能力</p>
+      <div class="resource-grid">
+        <a href="courses/excel-advanced.html" class="resource-card">
+          <h4>📊 数据分析进阶</h4>
+          <p>高级函数、数据透视表、市场数据建模</p>
+        </a>
+        <a href="courses/sql-basics.html" class="resource-card">
+          <h4>📈 SQL数据查询</h4>
+          <p>数据库查询语言，销售数据分析</p>
+        </a>
+        <a href="courses/ppt-design.html" class="resource-card">
+          <h4>🎤 演示汇报技巧</h4>
+          <p>打造专业演示文稿，提升路演能力</p>
+        </a>
+        <a href="courses/excel-basics.html" class="resource-card">
+          <h4>📗 Excel基础</h4>
+          <p>数据录入、图表制作、报表基础</p>
+        </a>
+        <a href="courses/marketing-fundamentals.html" class="resource-card">
+          <h4>🎯 市场营销基础</h4>
+          <p>市场调研、产品策略、定价与渠道</p>
+        </a>
+        <a href="courses/project-management.html" class="resource-card">
+          <h4>📋 项目管理基础</h4>
+          <p>项目规划、进度控制、风险管理</p>
+        </a>
+        <a href="courses/communication.html" class="resource-card">
+          <h4>💬 商务沟通技巧</h4>
+          <p>高效沟通、谈判技巧、汇报能力</p>
+        </a>
+        <a href="courses/python-basics.html" class="resource-card">
+          <h4>🐍 Python数据分析</h4>
+          <p>数据处理、可视化、自动化分析</p>
+        </a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← 返回首页</a>
+  </div>
+
+  <script>
+    function showLevel(level) {
+      document.querySelectorAll('.level-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.level-content').forEach(content => content.classList.remove('active'));
+      document.querySelector('.level-tab.' + level).classList.add('active');
+      document.getElementById(level).classList.add('active');
+    }
+  </script>
+</body>
+</html>

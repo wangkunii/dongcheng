@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全品类测试库 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e67e22; }
+        .content-box h3 { color: #e67e22; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .section-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .section-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #e67e22; transition: all 0.3s; }
+        .section-card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .section-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .section-card p { font-size: 14px; color: #666; }
+        .section-card a { color: #e67e22; text-decoration: none; display: inline-block; margin-top: 10px; }
+        .section-card a:hover { text-decoration: underline; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧪 全品类测试库</h1>
+        <p>整合所有测试类型 · 安规 · EMC · 可靠性 · 电池 · 机械 · 环保</p>
+    </header>
+
+    <a href="../test-center.html" class="back-link">← 返回过程要求</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试库概述</h2>
+        <p><strong>全品类测试库</strong>整合了电动工具各类测试内容，涵盖安规测试库、EMC测试库、可靠性测试库、电池安全测试库、功能测试库、环保测试库六大模块。每个模块包含详细的测试项目、测试方法、判定标准等内容。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 测试类型总览</h2>
+        <div class="section-grid">
+            <div class="section-card">
+                <h4>🔒 安规测试库</h4>
+                <p>温升测试、耐压测试、绝缘电阻、接地电阻、爬电距离、堵转测试、异常测试等</p>
+                <a href="safety.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>⚡ EMC测试库</h4>
+                <p>辐射骚扰、传导骚扰、ESD静电、EFT脉冲、浪涌抗扰、传导抗扰、工频磁场等</p>
+                <a href="emc.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🛠️ 可靠性测试库</h4>
+                <p>高低温测试、振动测试、盐雾测试、寿命测试、冷热冲击、跌落测试、IP防护等</p>
+                <a href="reliability.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🔋 电池安全测试库</h4>
+                <p>锂电池安全、充电器安全、电池循环、BMS管理、跌落测试、外部短路等</p>
+                <a href="battery.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>⚙️ 功能测试库</h4>
+                <p>机械强度、堵转测试、IP防护、开关寿命、线材弯折、轴承测试等</p>
+                <a href="mechanical.html">查看详情 →</a>
+            </div>
+            <div class="section-card">
+                <h4>🌍 环保测试库</h4>
+                <p>RoHS检测、REACH、WEEE、加州65、中国RoHS、包装指令等</p>
+                <a href="environmental.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📖</span> 快速导航</h2>
+        <h3>常用测试标准</h3>
+        <p>
+            <strong>国际标准：</strong>IEC 60745（手持电动工具安全）、IEC 61841（电动工具温升）、IEC 61000（EMC系列）<br>
+            <strong>国家标准：</strong>GB 3883（手持电动工具安全）、GB 4343（电动工具EMC）、GB/T 18271（过程管理）<br>
+            <strong>行业标准：</strong>JB/T 9609（电动工具试验方法）等
+        </p>
+    </div>
+</body>
+</html>

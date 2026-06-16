@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队能力培养 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👥 团队能力培养</h1>
+    <p>培养精益骨干，建立内部培训体系</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="kaizen.html">持续改善Kaizen</a>
+    <a href="lean-system.html">精益体系建设</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、团队能力培养概述</h2>
+      <p>团队能力培养是精益管理的重要组成部分，通过系统化的培训和实践，培养具备精益思维和技能的人才队伍，为企业持续改进提供人力资源保障。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、培训体系构成</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 分层培训体系</h4>
+        <ul>
+          <li><strong>管理层培训：</strong>精益战略、领导力、变革管理</li>
+          <li><strong>骨干培训：</strong>精益工具、项目管理、团队领导</li>
+          <li><strong>全员培训：</strong>精益理念、基础工具、改善意识</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 培训内容模块</h4>
+        <ul>
+          <li><strong>理念层：</strong>精益思想、持续改进文化</li>
+          <li><strong>工具层：</strong>5S、价值流分析、PDCA、快速换模等</li>
+          <li><strong>方法层：</strong>问题解决、数据分析、沟通协调</li>
+          <li><strong>实践层：</strong>现场改善、项目实践、案例分析</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 培训形式</h4>
+        <ul>
+          <li><strong>课堂培训：</strong>理论讲解、案例分析、小组讨论</li>
+          <li><strong>现场实践：</strong>实地改善、导师带教、项目实践</li>
+          <li><strong>线上学习：</strong>E-learning平台、视频课程</li>
+          <li><strong>标杆学习：</strong>参观优秀企业、经验交流</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、精益骨干培养计划</h2>
+      <ol>
+        <li><strong>选拔阶段：</strong>识别有潜力的员工</li>
+        <li><strong>培训阶段：</strong>系统学习精益知识和工具</li>
+        <li><strong>实践阶段：</strong>参与改善项目，积累经验</li>
+        <li><strong>认证阶段：</strong>通过考核获得资格认证</li>
+        <li><strong>进阶阶段：</strong>担任项目负责人，培养新人</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>四、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：精益骨干培养项目</h4>
+        <p><strong>选拔：</strong>从各部门选拔20名骨干员工</p>
+        <p><strong>培训：</strong>为期3个月的系统培训，涵盖所有精益工具</p>
+        <p><strong>实践：</strong>每人负责一个改善项目，导师全程指导</p>
+        <p><strong>成果：</strong>培养了20名精益骨干，完成改善项目30个，节约成本500万元</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

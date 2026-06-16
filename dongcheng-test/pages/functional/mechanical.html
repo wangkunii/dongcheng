@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #2c3e50; }
+        .content-box h3 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .mechanical-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .mechanical-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #2c3e50; }
+        .mechanical-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .mechanical-card p { font-size: 14px; color: #666; }
+        .mechanical-card a { color: #2c3e50; text-decoration: none; }
+        .mechanical-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5f6fa; color: #2c3e50; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚙️ 功能测试</h1>
+        <p>机械强度与结构功能测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 功能测试概述</h2>
+        <p><strong>功能测试</strong>是确保电动工具结构强度和使用功能正常的重要测试，包括机械强度、堵转测试、IP防护等。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">GB 3883.1-2014</span> 手持式电动工具的安全 第1部分：通用要求</li>
+            <li><span class="tag">IEC 62841-1:2014</span> Electric motor-operated hand-held tools - Safety - Part 1: General requirements</li>
+            <li><span class="tag">IEC 60529:1989+AMD1:1999+AMD2:2013</span> Degrees of protection provided by enclosures (IP Code)</li>
+            <li><span class="tag">GB/T 4208-2017</span> 外壳防护等级（IP代码）</li>
+        </ul>
+        <h3>核心要点</h3>
+        <ul>
+            <li><span class="tag">机械强度</span> 外壳、手柄等结构强度</li>
+            <li><span class="tag">堵转测试</span> 电机堵转情况下的安全</li>
+            <li><span class="tag">IP防护</span> 防水防尘能力</li>
+            <li><span class="tag">开关寿命</span> 开关耐久性</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💪</span> 机械强度测试</h2>
+        <div class="mechanical-grid">
+            <div class="mechanical-card">
+                <h4>💪 机械强度</h4>
+                <p>评估产品外壳和结构的机械强度。</p>
+                <a href="mechanical-strength.html">查看详情 →</a>
+            </div>
+            <div class="mechanical-card">
+                <h4>🔒 堵转测试</h4>
+                <p>评估电机堵转时的安全性能。</p>
+                <a href="locked-rotor.html">查看详情 →</a>
+            </div>
+            <div class="mechanical-card">
+                <h4>⬇️ 跌落测试</h4>
+                <p>评估产品跌落时的结构完整性。</p>
+                <a href="drop-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔘</span> 部件测试</h2>
+        <div class="mechanical-grid">
+            <div class="mechanical-card">
+                <h4>🔘 开关寿命</h4>
+                <p>评估开关的使用耐久性。</p>
+                <a href="switch-life.html">查看详情 →</a>
+            </div>
+            <div class="mechanical-card">
+                <h4>🔗 线材弯折</h4>
+                <p>评估电源线的弯折耐久性。</p>
+                <a href="wire-break.html">查看详情 →</a>
+            </div>
+            <div class="mechanical-card">
+                <h4>💧 IP防护</h4>
+                <p>评估产品的防水防尘能力。</p>
+                <a href="ip-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

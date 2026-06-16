@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泄漏电流测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3498db; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2980b9; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #3498db; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e7f3ff; border: 1px solid #3498db; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #2980b9; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">泄漏电流测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745-1 / GB 3883.1 第12章</span>
+                <span>🏷️ 分类：电气安全测试</span>
+                <span>⚡ 限值：Class I ≤0.75mA / Class II ≤0.25mA</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                泄漏电流测试用于测量从带电部件流向可触及部件的电流。在正常工作条件下，即使绝缘完好，也会有一小部分电流通过绝缘材料流向大地，这部分电流称为泄漏电流。泄漏电流过大可能对人体造成伤害，因此标准规定了严格的限值要求。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 12</td>
+                    <td>泄漏电流要求</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第12章</td>
+                    <td>泄漏电流</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 13</td>
+                    <td>泄漏电流和电气强度</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-methods">
+            <h2><span class="section-num">03</span> 测试方法</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测量方法</th>
+                    <th>说明</th>
+                    <th>适用场景</th>
+                </tr>
+                <tr>
+                    <td>直接法</td>
+                    <td>使用泄漏电流表直接测量</td>
+                    <td>常规测试</td>
+                </tr>
+                <tr>
+                    <td>替代法</td>
+                    <td>测量电压和阻抗，计算泄漏电流</td>
+                    <td>特定条件</td>
+                </tr>
+                <tr>
+                    <td>三表法</td>
+                    <td>测量电压、电流和相位角</td>
+                    <td>精密测量</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">04</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>设备状态：</strong>样品处于室温，冷态</li>
+                        <li><strong>测试环境：</strong>环境温度20±5℃，相对湿度45%～75%</li>
+                        <li><strong>电源连接：</strong>使用隔离变压器供电或将样品与地隔离</li>
+                        <li><strong>测量电路：</strong>连接泄漏电流测量装置</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">正常条件测试</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>施加电压：</strong>在额定电压或额定电压范围的上限进行</li>
+                        <li><strong>开关操作：</strong>依次操作所有开关，包括调速开关</li>
+                        <li><strong>测量泄漏电流：</strong>测量从带电部件流向可触及部件的电流</li>
+                        <li><strong>记录数据：</strong>记录最大泄漏电流值</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤3</span>
+                    <span class="clause-title">单一故障条件测试</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>模拟故障：</strong>依次模拟以下故障条件：
+                            <ul style="margin-top: 8px;">
+                                <li>断开接地线</li>
+                                <li>轮流短路Y电容</li>
+                                <li>断开保护阻抗</li>
+                            </ul>
+                        </li>
+                        <li><strong>测量泄漏电流：</strong>在每种故障条件下测量泄漏电流</li>
+                        <li><strong>判定：</strong>确保故障条件下泄漏电流不超过限值</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">05</span> 限值要求</h2>
+            <h4 style="margin-bottom: 12px;">电动工具泄漏电流限值（参考IEC 60745-1）：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>工具类别</th>
+                    <th>工作电压</th>
+                    <th>正常条件限值</th>
+                    <th>单一故障条件限值</th>
+                </tr>
+                <tr>
+                    <td>Class I（I类）</td>
+                    <td>≤250V AC</td>
+                    <td>≤ 0.75mA</td>
+                    <td>≤ 3.5mA</td>
+                </tr>
+                <tr>
+                    <td>Class II（II类）</td>
+                    <td>≤250V AC</td>
+                    <td>≤ 0.25mA</td>
+                    <td>≤ 0.5mA</td>
+                </tr>
+                <tr>
+                    <td>Class III（III类）</td>
+                    <td>SELV</td>
+                    <td>≤ 0.5mA</td>
+                    <td>≤ 0.7mA</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>⚠️ 注意事项</h4>
+                <p>
+                    1. 测试电压应为额定电压或额定电压范围的上限<br>
+                    2. 对于带有电子调速的产品，需要在最高转速位置测试<br>
+                    3. 测量网络（人体模拟网络）的参数应符合标准规定<br>
+                    4. 泄漏电流表应能测量有效值和峰值
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">06</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>泄漏电流测试仪</h4>
+                    <p>
+                        测量范围：0.001mA～20mA<br>
+                        频率范围：15Hz～100kHz<br>
+                        测量网络：符合IEC 60990要求<br>
+                        精度：±5%
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>隔离变压器</h4>
+                    <p>
+                        容量：根据样品功率选择<br>
+                        输入/输出：1:1<br>
+                        绝缘强度：足够<br>
+                        用于隔离电网接地
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>可调电源</h4>
+                    <p>
+                        电压范围：0～300V<br>
+                        容量：≥样品功率的3倍<br>
+                        频率范围：45Hz～65Hz<br>
+                        电压精度：±1%
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="judgment">
+            <h2><span class="section-num">07</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试条件</th>
+                    <th>Class I 工具</th>
+                    <th>Class II 工具</th>
+                </tr>
+                <tr>
+                    <td>正常工作</td>
+                    <td>≤ 0.75mA</td>
+                    <td>≤ 0.25mA</td>
+                </tr>
+                <tr>
+                    <td>断开接地（故障）</td>
+                    <td>≤ 3.5mA</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>短路Y电容（故障）</td>
+                    <td>≤ 3.5mA</td>
+                    <td>≤ 0.5mA</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="insulation.html">绝缘等级详解</a>
+                <a href="single-fault.html">单一故障测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

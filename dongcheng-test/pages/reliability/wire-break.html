@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线材断裂分析 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .cause-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .cause-item { background: #f8f9fa; padding: 20px; border-radius: 12px; border-left: 4px solid #3498db; }
+        .cause-item h4 { color: #3498db; margin-bottom: 10px; font-size: 16px; }
+        .cause-item p { color: #555; font-size: 14px; line-height: 1.6; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">失效分析</div>
+            <h1 class="knowledge-title">线材断裂分析</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源：现场经验</span>
+                <span>🏷️ 分类：失效分析</span>
+                <span>🔌 电线电缆故障</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                线材断裂是电动工具常见故障，尤其是在频繁弯折的部位，需要分析原因并采取预防措施。
+            </p>
+        </div>
+
+        <div class="section" id="causes">
+            <h2><span class="section-num">02</span> 断裂原因</h2>
+            <div class="cause-list">
+                <div class="cause-item">
+                    <h4>🔄 弯折疲劳</h4>
+                    <p>反复弯折导致金属疲劳断裂</p>
+                </div>
+                <div class="cause-item">
+                    <h4>⚡ 拉伸应力</h4>
+                    <p>安装时过度拉伸导致线材受损</p>
+                </div>
+                <div class="cause-item">
+                    <h4>🔍 磨损</h4>
+                    <p>与外壳摩擦导致绝缘层破损</p>
+                </div>
+                <div class="cause-item">
+                    <h4>🔥 焊接不良</h4>
+                    <p>焊点虚焊或应力集中</p>
+                </div>
+                <div class="cause-item">
+                    <h4>📦 选材不当</h4>
+                    <p>线材规格或材质不符合要求</p>
+                </div>
+                <div class="cause-item">
+                    <h4>🌡️ 热老化</h4>
+                    <p>高温导致材料变脆</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="motor-burnout.html">电机烧机分析</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

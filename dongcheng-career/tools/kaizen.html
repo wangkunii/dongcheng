@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>持续改善Kaizen - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .principle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .principle-item { padding: 15px; background: #fff3e0; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ 持续改善Kaizen</h1>
+    <p>全员参与的持续改进理念</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="5s-method.html">5S管理法</a>
+    <a href="pdca.html">PDCA循环</a>
+    <a href="value-stream.html">价值流分析</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、Kaizen概述</h2>
+      <p>Kaizen（改善）是源自日本的管理哲学，强调通过持续的小改进来实现显著的长期效果。它不是一次性的变革，而是一种企业文化和思维方式，鼓励全员参与，从点滴改进开始，逐步实现卓越运营。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、Kaizen的核心原则</h2>
+      <div class="principle-grid">
+        <div class="principle-item">
+          <h4>🌱 持续改进</h4>
+          <p>没有最好，只有更好，追求无止境的进步</p>
+        </div>
+        <div class="principle-item">
+          <h4>👥 全员参与</h4>
+          <p>从高管到一线员工，每个人都是改善者</p>
+        </div>
+        <div class="principle-item">
+          <h4>💡 消除浪费</h4>
+          <p>识别并消除生产和运营中的七大浪费</p>
+        </div>
+        <div class="principle-item">
+          <h4>🔄 PDCA循环</h4>
+          <p>计划-执行-检查-改进的科学方法</p>
+        </div>
+        <div class="principle-item">
+          <h4>📊 数据驱动</h4>
+          <p>用数据说话，基于事实做决策</p>
+        </div>
+        <div class="principle-item">
+          <h4>🎯 客户导向</h4>
+          <p>所有改进都以满足客户需求为目标</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、七大浪费（Muda）</h2>
+      <div class="tool-card">
+        <h4>🔹 生产过剩</h4>
+        <p>生产超出需求的产品，导致库存积压和资金占用</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 等待</h4>
+        <p>人员或设备空闲等待，浪费时间资源</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 搬运</h4>
+        <p>不必要的物料搬运，增加成本和风险</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 加工</h4>
+        <p>超出客户需求的加工或检查</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 库存</h4>
+        <p>过多的原材料、在制品或成品库存</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 动作</h4>
+        <p>不必要的动作或不合理的工作姿势</p>
+      </div>
+      <div class="tool-card">
+        <h4>🔹 缺陷</h4>
+        <p>生产不合格产品，需要返工或报废</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、Kaizen实施步骤</h2>
+      <ol>
+        <li><strong>识别问题：</strong>通过现场观察和数据分析发现改进机会</li>
+        <li><strong>分析原因：</strong>使用5W1H、鱼骨图等工具分析根本原因</li>
+        <li><strong>制定方案：</strong>提出改进方案，评估可行性</li>
+        <li><strong>实施改进：</strong>小范围试点，收集反馈</li>
+        <li><strong>检查效果：</strong>对比改进前后的数据</li>
+        <li><strong>标准化：</strong>将有效措施固化为标准作业</li>
+        <li><strong>持续推广：</strong>在更大范围推广成功经验</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：生产线效率提升</h4>
+        <p><strong>问题：</strong>某生产线效率低下，存在大量等待时间</p>
+        <p><strong>分析：</strong>通过时间观测发现，工人平均等待时间占比15%</p>
+        <p><strong>改进：</strong>优化物料摆放位置，减少取料时间；调整作业节拍</p>
+        <p><strong>效果：</strong>等待时间降低80%，生产线效率提升12%</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

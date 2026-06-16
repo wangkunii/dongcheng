@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>财务管理 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 300px; }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">💰 财务管理</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">68.65亿</div><div class="stat-label">营收总额</div></div>
+    <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-value">8.23亿</div><div class="stat-label">净利润</div></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">12%</div><div class="stat-label">利润率</div></div>
+    <div class="stat-card"><div class="stat-icon">🌍</div><div class="stat-value">13.79亿</div><div class="stat-label">海外营收</div></div>
+  </div>
+  <div class="table-container">
+    <div class="table-title">📊 财务指标</div>
+    <table class="data-table">
+      <tr><th>指标</th><th>数值(亿)</th><th>同比增长</th><th>环比增长</th><th>预算达成</th><th>备注</th></tr>
+      <tr><td>营业收入</td><td>68.65</td><td>↑4.4%</td><td>↑2.1%</td><td>102.1%</td><td>超出预算</td></tr>
+      <tr><td>净利润</td><td>8.23</td><td>↑3.8%</td><td>↑1.5%</td><td>101.5%</td><td>超出预算</td></tr>
+      <tr><td>经营现金流</td><td>15.8</td><td>↑8.2%</td><td>↑3.2%</td><td>105.0%</td><td>良好</td></tr>
+      <tr><td>应收账款</td><td>9.2</td><td>↓2.1%</td><td>↓1.8%</td><td>98.5%</td><td>控制良好</td></tr>
+      <tr><td>应付账款</td><td>6.5</td><td>↑3.5%</td><td>↑1.2%</td><td>100.0%</td><td>正常</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

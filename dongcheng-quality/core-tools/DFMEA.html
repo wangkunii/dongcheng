@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFMEA - 设计失效模式分析</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2.2em; color: #fbbf24; margin-bottom: 10px; }
+        .subtitle { color: #a0a0a0; font-size: 1.1em; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7c3aed;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { background: rgba(124, 58, 237, 0.2); }
+        .content-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #00d4ff;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        h3 { color: #a78bfa; font-size: 1.2em; margin: 20px 0 12px; }
+        p { margin-bottom: 12px; color: #c0c0c0; }
+        ul, ol { margin: 15px 0 15px 25px; color: #b0b0b0; }
+        li { margin-bottom: 8px; }
+        .formula-box {
+            background: rgba(124, 58, 237, 0.15);
+            border-left: 4px solid #7c3aed;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: "Consolas", monospace;
+            color: #e0e0e0;
+        }
+        .case-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .case-box h4 { color: #34d399; margin-bottom: 10px; }
+        .note-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        th { background: rgba(124, 58, 237, 0.2); color: #a78bfa; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .rpn-high { color: #ef4444; font-weight: bold; }
+        .rpn-medium { color: #f59e0b; font-weight: bold; }
+        .rpn-low { color: #10b981; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&#x2190; 返回总览</a>
+        
+        <header>
+            <h1>DFMEA - 设计失效模式与影响分析</h1>
+            <p class="subtitle">Design Failure Mode and Effects Analysis | 识别设计阶段潜在失效，评估风险优先级</p>
+        </header>
+
+        <div class="content-section">
+            <h2>&#x1F4C5; 工具原理</h2>
+            <p>DFMEA是一种系统性、前瞻性的设计分析方法，旨在产品设计阶段识别和评估可能发生的失效模式及其对产品功能和用户安全的影响。通过量化风险优先级数（RPN），确定需要优先采取纠正措施的领域。</p>
+            <h3>核心目标</h3>
+            <ul>
+                <li>系统识别产品设计中所有可能的失效模式</li>
+                <li>评估每种失效模式对产品性能和安全的潜在影响</li>
+                <li>量化风险水平，确定改进优先级</li>
+                <li>推动设计改进，消除或降低失效风险</li>
+                <li>积累设计知识，为后续项目提供参考</li>
+            </ul>
+            <h3>DFMEA与其他FMEA的区别</h3>
+            <p>DFMEA专注于产品设计阶段，主要关注设计缺陷导致的失效；而PFMEA则针对制造和服务过程，关注过程控制不足导致的失效。DFMEA通常在产品开发早期进行，作为设计验证的一部分。</p>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CB; 实施步骤</h2>
+            <ol>
+                <li><strong>规划与准备</strong>：确定分析范围、组建跨职能团队、收集设计资料和历史数据</li>
+                <li><strong>结构分析</strong>：绘制产品结构树，识别所有组件、子系统和系统接口</li>
+                <li><strong>功能分析</strong>：明确每个组件的功能和性能要求，建立功能框图</li>
+                <li><strong>失效分析</strong>：识别每个功能对应的潜在失效模式、失效原因和失效影响</li>
+                <li><strong>风险评估</strong>：对每个失效模式进行严重度(S)、发生度(O)、探测度(D)评分</li>
+                <li><strong>风险排序</strong>：计算RPN = S × O × D，按风险高低排序</li>
+                <li><strong>优化改进</strong>：针对高风险项制定预防和探测措施</li>
+                <li><strong>文档化与评审</strong>：完成DFMEA报告，组织专家评审，更新设计规范</li>
+            </ol>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CA; 计算公式与评分标准</h2>
+            
+            <h3>风险优先级数（RPN）</h3>
+            <div class="formula-box">
+                <strong>RPN = S × O × D</strong><br><br>
+                其中：<br>
+                S = 严重度 (Severity)  评分范围：1-10<br>
+                O = 发生度 (Occurrence)  评分范围：1-10<br>
+                D = 探测度 (Detection)  评分范围：1-10<br><br>
+                RPN范围：1-1000
+            </div>
+
+            <h3>严重度(S)评分标准</h3>
+            <table>
+                <tr><th>评分</th><th>描述</th><th>影响</th></tr>
+                <tr><td>10</td><td>无预警的严重危害</td><td>产品失效导致安全法规违反，可能造成人员伤亡</td></tr>
+                <tr><td>9</td><td>有预警的严重危害</td><td>严重伤害或死亡风险，但有预警机制</td></tr>
+                <tr><td>7-8</td><td>很高</td><td>产品功能丧失，用户满意度严重下降</td></tr>
+                <tr><td>4-6</td><td>高至中</td><td>产品性能严重下降，部分功能丧失</td></tr>
+                <tr><td>2-3</td><td>中至低</td><td>产品存在缺陷但不影响主要功能</td></tr>
+                <tr><td>1</td><td>无影响</td><td>无功能影响，用户无法察觉</td></tr>
+            </table>
+
+            <h3>发生度(O)评分标准</h3>
+            <table>
+                <tr><th>评分</th><th>失效可能性</th><th>PPM估计</th></tr>
+                <tr><td>10</td><td>极高（几乎肯定）</td><td>>100 per thousand</td></tr>
+                <tr><td>8-9</td><td>高</td><td>20-100 per thousand</td></tr>
+                <tr><td>6-7</td><td>中等偏高</td><td>2-20 per thousand</td></tr>
+                <tr><td>4-5</td><td>中等</td><td>0.5-2 per thousand</td></tr>
+                <tr><td>2-3</td><td>低</td><td>0.1-0.5 per thousand</td></tr>
+                <tr><td>1</td><td>极低（几乎不可能）</td><td><0.01 per thousand</td></tr>
+            </table>
+
+            <h3>探测度(D)评分标准</h3>
+            <table>
+                <tr><th>评分</th><th>探测难度</th><th>探测方法</th></tr>
+                <tr><td>10</td><td>绝对不可能探测</td><td>设计审核无法发现，测试也无法发现</td></tr>
+                <tr><td>8-9</td><td>很不可能</td><td>通过特殊分析或有限测试可能发现</td></tr>
+                <tr><td>6-7</td><td>困难</td><td>通过计算分析或模拟可能发现</td></tr>
+                <tr><td>4-5</td><td>中等</td><td>通过设计评审可能发现</td></tr>
+                <tr><td>2-3</td><td>容易</td><td>通过标准测试或检查容易发现</td></tr>
+                <tr><td>1</td><td>肯定能探测</td><td>通过目视检查即可发现</td></tr>
+            </table>
+
+            <h3>RPN风险等级判定</h3>
+            <div class="formula-box">
+                <span class="rpn-high">RPN ≥ 100：</span>高风险，需要立即采取纠正措施<br>
+                <span class="rpn-medium">RPN 50-99：</span>中等风险，需要关注并制定改进计划<br>
+                <span class="rpn-low">RPN < 50：</span>低风险，可接受但需持续监控
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4C1; 应用案例</h2>
+            <div class="case-box">
+                <h4>案例：电动汽车电池包DFMEA分析</h4>
+                <p><strong>分析对象：</strong>新能源汽车动力电池包总成</p>
+                <p><strong>失效模式示例：</strong></p>
+                <table>
+                    <tr><th>组件</th><th>失效模式</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>措施</th></tr>
+                    <tr><td>电芯</td><td>热失控</td><td>10</td><td>3</td><td>4</td><td class="rpn-high">120</td><td>增加热隔离、冷却系统</td></tr>
+                    <tr><td>BMS</td><td>SOC估算偏差大</td><td>6</td><td>4</td><td>5</td><td class="rpn-medium">120</td><td>优化算法、增加校准</td></tr>
+                    <tr><td>连接器</td><td>接触不良</td><td>5</td><td>3</td><td>6</td><td class="rpn-low">90</td><td>增加锁扣设计</td></tr>
+                    <tr><td>外壳</td><td>密封失效</td><td>4</td><td>2</td><td>4</td><td class="rpn-low">32</td><td>改进密封圈设计</td></tr>
+                </table>
+                <p><strong>改进效果：</strong>通过优化电芯热管理和BMS算法，将高风险项RPN降至80以下，显著提升了电池包安全性能。</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x26A0; 注意事项</h2>
+            <div class="note-box">
+                <h3>&#x1F6D1; 实施要点</h3>
+                <ul>
+                    <li><strong>早期介入：</strong>DFMEA应在设计概念阶段就开始，越早发现设计问题，修改成本越低</li>
+                    <li><strong>跨职能团队：</strong>必须包含设计、工程、制造、质量、售后等多领域人员</li>
+                    <li><strong>持续更新：</strong>DFMEA是动态文档，每次设计变更后必须重新评估风险</li>
+                    <li><strong>避免形式化：</strong>评分必须基于真实数据和工程判断，不能流于形式</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4DD; 常见误区</h3>
+                <ul>
+                    <li>仅关注严重度高的失效，忽视低严重度但高频发生的失效</li>
+                    <li>发生度评分过于乐观，未基于实际数据</li>
+                    <li>探测措施描述模糊，无法验证有效性</li>
+                    <li>RPN阈值设定不合理，导致资源错配</li>
+                    <li>只做一次DFMEA，设计过程中未持续更新</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4BB; 最佳实践</h3>
+                <ul>
+                    <li>建立企业级DFMEA知识库，积累历史失效数据</li>
+                    <li>制定统一的评分标准，减少主观差异</li>
+                    <li>使用专业软件（如IQ-FMEA）提高分析效率</li>
+                    <li>与DFMEA同步开展设计评审（Design Review）和故障树分析（FTA）</li>
+                    <li>定期组织FMEA培训，提升团队能力</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

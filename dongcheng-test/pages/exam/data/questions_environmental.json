@@ -1,0 +1,245 @@
+[
+  {
+    "id": 20001,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "RoHS",
+    "question": "RoHS 2.0指令限制了______种有害物质",
+    "options": ["5", "6", "10", "12"],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": 20002,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "RoHS",
+    "question": "RoHS指令中，铅的限值是______",
+    "options": ["0.01%", "0.05%", "0.1%", "0.2%"],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": 20003,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "REACH",
+    "question": "REACH是______的化学品法规",
+    "options": ["美国", "欧盟", "中国", "日本"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 20004,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "REACH",
+    "question": "SVHC是指______",
+    "options": ["有害物质清单", "高关注物质", "危险化学品", "受限物质"],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": 20005,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "Prop65",
+    "question": "加州65提案主要关注______",
+    "options": ["产品质量", "有害物质披露", "能效标准", "安全认证"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 20006,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "能效",
+    "question": "欧盟ERP指令是关于______的法规",
+    "options": ["环保要求", "能源效率", "安全标准", "电磁兼容"],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": 20007,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "能效",
+    "question": "中国的能效标识分为______个等级",
+    "options": ["3", "4", "5", "6"],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": 20008,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "包装",
+    "question": "94/62/EC是关于______的指令",
+    "options": ["电池回收", "包装废弃物", "电子废弃物", "化学品安全"],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "id": 20009,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "WEEE",
+    "question": "WEEE指令是关于______的法规",
+    "options": ["废弃电器电子设备", "危险废物", "电池回收", "包装材料"],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": 20010,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "电池",
+    "question": "电池指令2006/66/EC限制了电池中的______",
+    "options": ["铅", "汞", "镉", "以上都是"],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": 20011,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "RoHS",
+    "question": "RoHS指令仅适用于电子产品",
+    "answer": false,
+    "difficulty": 2
+  },
+  {
+    "id": 20012,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "REACH",
+    "question": "SVHC清单是动态更新的",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 20013,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "Prop65",
+    "question": "加州65提案仅适用于加州销售的产品",
+    "answer": true,
+    "difficulty": 2
+  },
+  {
+    "id": 20014,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "能效",
+    "question": "所有电动工具都需要贴能效标识",
+    "answer": false,
+    "difficulty": 2
+  },
+  {
+    "id": 20015,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "WEEE",
+    "question": "WEEE指令要求生产商负责产品回收",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 20016,
+    "type": "multiple",
+    "category": "environmental",
+    "subcategory": "RoHS",
+    "question": "RoHS 2.0限制的有害物质包括______",
+    "options": ["铅", "汞", "镉", "六价铬", "多溴联苯"],
+    "answer": [0, 1, 2, 3, 4],
+    "difficulty": 2
+  },
+  {
+    "id": 20017,
+    "type": "multiple",
+    "category": "environmental",
+    "subcategory": "REACH",
+    "question": "REACH法规的主要内容包括______",
+    "options": ["注册", "评估", "授权", "限制", "检测"],
+    "answer": [0, 1, 2, 3],
+    "difficulty": 2
+  },
+  {
+    "id": 20018,
+    "type": "multiple",
+    "category": "environmental",
+    "subcategory": "WEEE",
+    "question": "WEEE指令涵盖的产品类别包括______",
+    "options": ["大型家用电器", "小型家用电器", "电动工具", "照明设备", "IT设备"],
+    "answer": [0, 1, 2, 3, 4],
+    "difficulty": 2
+  },
+  {
+    "id": 20019,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "RoHS",
+    "question": "RoHS指令的最新修订版发布于______",
+    "options": ["2011年", "2015年", "2019年", "2021年"],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "id": 20020,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "Prop65",
+    "question": "加州65提案要求企业在______时提供警告",
+    "options": ["产品销售", "存在已知致癌物质", "产品出口", "产品召回"],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": 20021,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "电池",
+    "question": "纽扣电池中的汞含量限制为0.0005%",
+    "answer": true,
+    "difficulty": 3
+  },
+  {
+    "id": 20022,
+    "type": "judge",
+    "category": "environmental",
+    "subcategory": "包装",
+    "question": "包装指令要求包装材料可回收利用",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 20023,
+    "type": "multiple",
+    "category": "environmental",
+    "subcategory": "能效",
+    "question": "能效标识应包含______信息",
+    "options": ["能效等级", "产品型号", "能效指标", "生产商信息", "生产日期"],
+    "answer": [0, 1, 2, 3],
+    "difficulty": 2
+  },
+  {
+    "id": 20024,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "REACH",
+    "question": "REACH法规中，SVHC的通报阈值是______",
+    "options": ["0.1%", "0.5%", "1%", "5%"],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": 20025,
+    "type": "single",
+    "category": "environmental",
+    "subcategory": "WEEE",
+    "question": "WEEE指令的回收目标是______以上",
+    "options": ["50%", "60%", "70%", "80%"],
+    "answer": 2,
+    "difficulty": 3
+  }
+]

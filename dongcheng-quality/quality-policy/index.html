@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>质量方针总览 - 东成质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(170, 150, 218, 0.3);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            text-align: center;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-accent);
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding-left: 0;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        nav a.active {
+            background: var(--color-primary);
+            color: white;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .hero {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        .section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--color-accent);
+        }
+        .section h3 {
+            font-size: 1.3rem;
+            color: var(--color-secondary);
+            margin: 1.5rem 0 1rem;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        .section ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        .section li {
+            line-height: 2;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 1.2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        .timeline-item h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        .flowchart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+        }
+        .flow-step {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent3));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
+        }
+        .flow-arrow {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        footer {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        footer p {
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .flowchart {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">质量方针</div>
+            <ul>
+                <li><a href="../index.html">← 返回首页</a></li>
+                <li><a href="index.html" class="active">总览</a></li>
+                <li><a href="一次做对.html">一次做对</a></li>
+                <li><a href="预防为主.html">预防为主</a></li>
+                <li><a href="零缺陷交付.html">零缺陷交付</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>质量方针总览</h1>
+            <p>质量是企业的生命线，是产品竞争力的核心要素。本质量方针旨在建立一套系统化、可执行的质量管理体系，确保我们在产品开发、生产制造和服务的全过程中，始终坚持高质量标准，为客户提供卓越的价值体验。</p>
+        </div>
+
+        <div class="section">
+            <h2>核心理念</h2>
+            <p>本质量方针围绕三大核心原则展开：一次做对、预防为主、零缺陷交付。这三大原则相互关联、相互支撑，共同构成了我们质量管理的理论基础和实践指引。</p>
+            <ul>
+                <li><strong>一次做对</strong> - 强调在工作过程中第一次就将事情做对，避免返工和浪费</li>
+                <li><strong>预防为主</strong> - 将质量管理重心从结果检验转向过程预防</li>
+                <li><strong>零缺陷交付</strong> - 追求完美品质，确保交付的产品和服务达到最高标准</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>发展历史</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>第一阶段：质量检验</h4>
+                    <p>建立基本的质量检验体系，对成品进行严格把关，确保出厂产品符合基本质量要求。这一阶段以事后检验为主要手段。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第二阶段：质量控制</h4>
+                    <p>引入统计质量控制方法，通过数据分析识别生产过程中的变异因素，实现过程监控和持续改进。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第三阶段：质量保证</h4>
+                    <p>建立完整的质量管理体系，从产品设计到售后服务全流程覆盖，形成系统化的质量管理框架。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第四阶段：质量管理</h4>
+                    <p>将质量管理提升至战略层面，与企业经营理念深度融合，追求卓越绩效和持续改进的文化建设。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>实施步骤</h2>
+            <h3>第一阶段：基础建设</h3>
+            <p>完善质量管理组织架构，明确各级质量责任，建立质量管理制度和操作规程。</p>
+            <h3>第二阶段：培训推广</h3>
+            <p>开展全员质量意识培训，普及质量管理工具和方法，树立质量标杆和先进典型。</p>
+            <h3>第三阶段：流程优化</h3>
+            <p>梳理核心业务流程，识别质量控制点，实施过程监控和风险预警机制。</p>
+            <h3>第四阶段：持续改进</h3>
+            <p>建立质量指标体系，定期评估和审核，推动持续改进和文化沉淀。</p>
+        </div>
+
+        <div class="section">
+            <h2>质量流程图</h2>
+            <div class="flowchart">
+                <div class="flow-step">需求分析</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">设计开发</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">生产制造</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">质量检验</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">交付服务</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">客户反馈</div>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-secondary);">* 每个环节均设有质量控制点和预防措施</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 东成质量管理战略 | 持续改进，追求卓越</p>
+    </footer>
+</body>
+</html>

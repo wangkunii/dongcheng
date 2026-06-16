@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者核心职责（POLC）- 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* 本页专用样式 —— 基于 .level-page 视觉风格 */
+        .responsibility-module {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 12px;
+            padding: 30px 32px;
+            margin-bottom: 28px;
+        }
+        .responsibility-module:hover {
+            border-color: #d4cbc0;
+            box-shadow: 0 6px 20px rgba(58, 74, 94, 0.06);
+        }
+        .module-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px dashed #d4cbc0;
+        }
+        .module-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+        .icon-plan   { background: linear-gradient(135deg, #7a8fa6, #6b7a8f); }
+        .icon-org    { background: linear-gradient(135deg, #8fa68f, #7a9a7a); }
+        .icon-lead   { background: linear-gradient(135deg, #b8a5b2, #9e8b96); }
+        .icon-ctrl   { background: linear-gradient(135deg, #d4a574, #b8935c); }
+
+        .module-title {
+            font-size: 22px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .module-sub {
+            font-size: 13px;
+            color: #8a8278;
+            letter-spacing: 1px;
+        }
+
+        .module-desc {
+            font-size: 15px;
+            color: #5a6374;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        /* 步骤列表（编号） */
+        .step-block {
+            background-color: #fafaf7;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 8px 0 22px;
+        }
+        .step-block h5 {
+            font-size: 14px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            padding-left: 10px;
+            border-left: 3px solid #b8a5b2;
+        }
+        .step-ol {
+            padding-left: 22px;
+            margin: 0;
+        }
+        .step-ol li {
+            font-size: 14px;
+            color: #4a4a4a;
+            line-height: 2;
+            margin-bottom: 4px;
+            list-style-type: decimal;
+        }
+        .step-ol li::before { display: none; }
+
+        /* 要点卡片网格 */
+        .key-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 8px 0 22px;
+        }
+        .key-card {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+        .key-card .k-label {
+            display: inline-block;
+            font-size: 11px;
+            color: #ffffff;
+            background-color: #a8b5c4;
+            padding: 2px 8px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .key-card.plan-color .k-label { background-color: #7a8fa6; }
+        .key-card.org-color  .k-label { background-color: #7a9a7a; }
+        .key-card.lead-color .k-label { background-color: #9e8b96; }
+        .key-card.ctrl-color .k-label { background-color: #b8935c; }
+
+        .key-card h6 {
+            font-size: 14px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .key-card p {
+            font-size: 13px;
+            color: #6a6a6a;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+
+        /* 案例 / 误区区块 */
+        .case-block,
+        .pitfall-block {
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 8px 0 20px;
+        }
+        .case-block {
+            background-color: #f5f2ed;
+            border-left: 4px solid #b8a5b2;
+        }
+        .pitfall-block {
+            background-color: #faf3ec;
+            border-left: 4px solid #c99b7a;
+        }
+        .case-block h5,
+        .pitfall-block h5 {
+            font-size: 14px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .case-block p,
+        .pitfall-block li {
+            font-size: 14px;
+            color: #5a5a5a;
+            line-height: 1.85;
+        }
+        .pitfall-block ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+        .pitfall-block li {
+            margin-bottom: 6px;
+            list-style-type: disc;
+            padding-left: 2px;
+        }
+        .pitfall-block li::before { display: none; }
+        .pitfall-block strong { color: #3a4a5e; }
+
+        /* 工具胶囊 */
+        .tool-links {
+            margin-top: 4px;
+        }
+
+        /* 顶部锚点导航 */
+        .anchor-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 26px;
+        }
+        .anchor-nav a {
+            padding: 8px 16px;
+            background-color: #fafaf7;
+            border: 1px solid #d4cbc0;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5a6374;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+        .anchor-nav a:hover {
+            background-color: #6b7a8f;
+            color: #ffffff;
+            border-color: #6b7a8f;
+        }
+
+        /* POLC 四象限关系说明 */
+        .polc-quad {
+            background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-top: 20px;
+        }
+        .polc-quad h4 {
+            font-size: 18px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .polc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .polc-cell {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 16px 18px;
+            border-left: 4px solid #a8b5c4;
+        }
+        .polc-cell:nth-child(1) { border-left-color: #7a8fa6; }
+        .polc-cell:nth-child(2) { border-left-color: #7a9a7a; }
+        .polc-cell:nth-child(3) { border-left-color: #9e8b96; }
+        .polc-cell:nth-child(4) { border-left-color: #b8935c; }
+
+        .polc-cell strong {
+            font-size: 15px;
+            color: #3a4a5e;
+            display: block;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .polc-cell p {
+            font-size: 13px;
+            color: #6a6a6a;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 960px) {
+            .key-grid { grid-template-columns: repeat(2, 1fr); }
+            .polc-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .responsibility-module { padding: 22px 18px; }
+            .key-grid { grid-template-columns: 1fr; }
+            .module-title { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#" class="active">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html" class="active">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <div class="container level-page">
+            <!-- 顶部标题区 -->
+            <h1 class="page-title">管理者核心职责</h1>
+            <p class="page-subtitle">计划（Plan）· 组织（Organize）· 领导（Lead）· 控制（Control）—— 经典 POLC 管理四大职能详解</p>
+
+            <div class="intro-block">
+                <p>「管理」的本质是通过他人完成工作。亨利·法约尔（Henri Fayol）在 1916 年提出的五大管理职能（计划、组织、指挥、协调、控制），经过百年演进，已被简化为更具代表性的 <strong>POLC 模型</strong>：<strong>计划（Planning）→ 组织（Organizing）→ 领导（Leading）→ 控制（Controlling）</strong>。四项职能层层递进、首尾相接，共同构成了管理者工作的完整闭环。无论你是一线主管还是高层领导，理解这四项职能都是建立管理认知体系的第一步。</p>
+            </div>
+
+            <!-- 锚点导航 -->
+            <div class="anchor-nav">
+                <a href="#plan">① 计划 Planning</a>
+                <a href="#organize">② 组织 Organizing</a>
+                <a href="#lead">③ 领导 Leading</a>
+                <a href="#control">④ 控制 Controlling</a>
+                <a href="#polc">四象限关系</a>
+            </div>
+
+            <!-- ========== 模块 1：计划 ========== -->
+            <article class="responsibility-module" id="plan">
+                <div class="module-head">
+                    <div class="module-icon icon-plan">P</div>
+                    <div>
+                        <div class="module-title">① 计划（Planning）</div>
+                        <div class="module-subtitle">设定目标 · 规划路径 · 配置资源 —— 管理职能的起点</div>
+                    </div>
+                </div>
+
+                <p class="module-desc">
+                    <strong>计划是管理的起点</strong>，是指管理者在行动前对未来进行分析、设定目标、选择最佳路径的系统性过程。一个优秀的计划回答三个核心问题：<em>我们在哪里？（现状分析）</em>、<em>我们要去哪里？（目标设定）</em>、<em>我们如何到达那里？（路径与资源）</em>。没有计划，组织就是一群随机行动的个体；计划为后续的组织、领导、控制三大职能提供了方向和准绳。
+                </p>
+                <p class="module-desc">
+                    计划可按时间跨度分为长期战略计划（3–5 年）、中期战术计划（1 年）与短期作业计划（月度/周度）；也可按层级分为战略层计划（由高层制定）、业务层计划（由中层拆解）、运营层计划（由一线执行）。
+                </p>
+
+                <!-- 核心步骤 -->
+                <div class="step-block">
+                    <h5>核心步骤（6 步法）</h5>
+                    <ol class="step-ol">
+                        <li><strong>分析现状：</strong>对内盘点资源、能力、文化；对外扫描行业、竞争、政策趋势。常用工具：SWOT、PEST。</li>
+                        <li><strong>设定目标：</strong>在现状分析基础上提出具体、可衡量、可达成、相关、有时限的目标（SMART 原则）。</li>
+                        <li><strong>设计方案：</strong>围绕目标提出至少 2–3 条备选路径，并识别每条路径的关键成功要素与风险点。</li>
+                        <li><strong>评估选择：</strong>用成本/收益、风险/机会、可行性三维对比，选择最佳或组合方案。</li>
+                        <li><strong>编制计划：</strong>形成书面计划文件，包含目标、里程碑、任务清单、责任人、预算与风险预案。</li>
+                        <li><strong>执行跟踪：</strong>通过例会、周报、看板等方式持续跟踪进度，必要时滚动修正。</li>
+                    </ol>
+                </div>
+
+                <!-- 核心要点卡片 -->
+                <div class="key-grid">
+                    <div class="key-card plan-color">
+                        <span class="k-label">要点 1</span>
+                        <h6>SMART 目标原则</h6>
+                        <p>Specific（具体）、Measurable（可衡量）、Achievable（可达成）、Relevant（相关）、Time-bound（有时限），让目标从口号变为可执行任务。</p>
+                    </div>
+                    <div class="key-card plan-color">
+                        <span class="k-label">要点 2</span>
+                        <h6>5W1H 分析法</h6>
+                        <p>Why 为什么做 / What 做什么 / Who 谁来做 / When 何时 / Where 何地 / How 如何做，确保计划被完整拆解。</p>
+                    </div>
+                    <div class="key-card plan-color">
+                        <span class="k-label">要点 3</span>
+                        <h6>PDCA 戴明循环</h6>
+                        <p>Plan 计划 → Do 执行 → Check 检查 → Act 处理，循环往复让计划持续优化，是质量与持续改进的经典框架。</p>
+                    </div>
+                </div>
+
+                <!-- 案例 -->
+                <div class="case-block">
+                    <h5>真实案例：某中型 SaaS 公司年度计划制定</h5>
+                    <p>一家面向中小企业的 SaaS 公司在 Q4 启动下一年度计划。<strong>第 1 步</strong>，管理层通过 SWOT 分析发现：内部优势是产品体验与客单价高、劣势是销售团队规模小；外部机会是行业数字化浪潮、威胁是大厂进入。<strong>第 2 步</strong>，董事会设定年度目标为「营收同比增长 50%，续约率达到 85%」。<strong>第 3 步</strong>，围绕目标设计三套方案：A 扩充直销团队、B 发展渠道合作伙伴、C 推出低价位产品线。<strong>第 4 步</strong>，评估后选择 B+C 组合方案，兼顾速度与现金流健康。<strong>第 5 步</strong>，CEO 牵头编写《2026 年度经营计划》，明确营收按季度拆分、销售与产品部门的关键里程碑与预算。<strong>第 6 步</strong>，通过每周业务周会、每月经营分析会跟踪进度，当 Q1 续约率低于预期时迅速调整客户成功团队编制，形成滚动计划闭环。</p>
+                </div>
+
+                <!-- 常见误区 -->
+                <div class="pitfall-block">
+                    <h5>常见误区</h5>
+                    <ul>
+                        <li><strong>误区一 · 计划赶不上变化，干脆不做计划：</strong>计划的价值不在于精准预测，而在于让团队对目标、路径、风险形成共识。</li>
+                        <li><strong>误区二 · 目标设置模糊：</strong>「今年要做好客户服务」不是目标，「95% 客服工单在 2 小时内首次响应」才是目标。</li>
+                        <li><strong>误区三 · 只做自上而下的指令式计划：</strong>一线最懂执行，没有他们参与的计划往往一厢情愿。</li>
+                        <li><strong>误区四 · 计划写完就束之高阁：</strong>计划必须与后续检查、复盘、激励挂钩，否则只是一份文件。</li>
+                    </ul>
+                </div>
+
+                <!-- 相关工具 -->
+                <h5 style="font-size:14px;color:#3a4a5e;font-weight:700;margin-bottom:10px;letter-spacing:1px;">相关工具链接</h5>
+                <div class="tool-links">
+                    <a href="tool-smart.html">SMART 目标</a>
+                    <a href="tool-pdca.html">PDCA 循环</a>
+                    <a href="tool-5w1h.html">5W1H 分析</a>
+                    <a href="tool-swot.html">SWOT 分析</a>
+                    <a href="tool-okr.html">OKR 目标管理</a>
+                </div>
+            </article>
+
+            <!-- ========== 模块 2：组织 ========== -->
+            <article class="responsibility-module" id="organize">
+                <div class="module-head">
+                    <div class="module-icon icon-org">O</div>
+                    <div>
+                        <div class="module-title">② 组织（Organizing）</div>
+                        <div class="module-subtitle">建立结构 · 分配权责 · 配置资源 —— 让计划落地的骨架</div>
+                    </div>
+                </div>
+
+                <p class="module-desc">
+                    <strong>组织是把计划转化为可行结构的过程</strong>。它回答：「谁在什么位置、对什么结果负责、拥有什么资源、向谁汇报」。一个好的组织结构像一台精密的机器：信息能够顺畅传递，权责清晰到个人，每个人都知道自己为谁、为何而工作。组织设计从宏观的组织架构、部门划分，到微观的岗位说明书、权责矩阵，再到制度与流程建设，层层递进。
+                </p>
+                <p class="module-desc">
+                    常见的组织形态包括：<em>直线职能制</em>（稳定、但横向协作弱）、<em>事业部制</em>（按产品/客户划分、响应快但资源重复）、<em>矩阵制</em>（双线汇报、适合项目型组织）、<em>平台化组织</em>（中台+前台、灵活性高）。没有最好的结构，只有最适合当前战略的结构。
+                </p>
+
+                <!-- 核心步骤 -->
+                <div class="step-block">
+                    <h5>核心步骤（6 步法）</h5>
+                    <ol class="step-ol">
+                        <li><strong>确定目标任务：</strong>从战略与计划出发，明确组织必须完成的关键任务（关键结果领域 KRA）。</li>
+                        <li><strong>工作分解：</strong>将关键任务逐层拆解为岗位级任务，形成 WBS（工作分解结构）。</li>
+                        <li><strong>部门划分：</strong>根据相似性、产品、客户或地理维度将岗位组合为部门/团队。</li>
+                        <li><strong>权责分配：</strong>明确每个岗位的责任、权限、汇报线；用 RACI 矩阵澄清角色。</li>
+                        <li><strong>人员配置：</strong>把合适的人放到合适的岗位，并制定招聘、培养、梯队计划。</li>
+                        <li><strong>制度建设：</strong>建立协作流程、绩效制度、决策机制与信息披露规则。</li>
+                    </ol>
+                </div>
+
+                <!-- 核心要点卡片 -->
+                <div class="key-grid">
+                    <div class="key-card org-color">
+                        <span class="k-label">要点 1</span>
+                        <h6>RACI 责任矩阵</h6>
+                        <p>Responsible（执行）、Accountable（最终负责）、Consulted（被咨询）、Informed（被通知），避免责任不清和推诿。</p>
+                    </div>
+                    <div class="key-card org-color">
+                        <span class="k-label">要点 2</span>
+                        <h6>管理幅度原则</h6>
+                        <p>一位管理者直接下属以 5–8 人为宜，过低导致层级臃肿，过高则难以有效指导；知识型团队可适度放宽。</p>
+                    </div>
+                    <div class="key-card org-color">
+                        <span class="k-label">要点 3</span>
+                        <h6>权责对等</h6>
+                        <p>责任多大，权限就应多大；有责无权或有权无责都是组织灾难。资源分配也须与责任匹配。</p>
+                    </div>
+                </div>
+
+                <!-- 案例 -->
+                <div class="case-block">
+                    <h5>真实案例：跨境电商搭建海外事业部</h5>
+                    <p>某跨境电商在国内站稳脚跟后，决定进军东南亚市场。<strong>第 1 步</strong>，董事会明确新业务的关键任务：本地选品、海外仓建设、本地支付与物流对接、本地营销。<strong>第 2 步</strong>，管理层绘制 WBS，把「海外仓建设」拆为选址、报关、库存系统对接、本地团队招聘等子任务。<strong>第 3 步</strong>，将东南亚拆分为新加坡、马来西亚、泰国三个国家单元，并在总部设立海外事业部统管。<strong>第 4 步</strong>，为每个国家单元定义 RACI：本地 Country Manager 对 P&L Accountable，总部供应链团队对库存 Responsible，法务团队被 Consulted。<strong>第 5 步</strong>，通过内部转岗 + 外部猎头快速配齐三位国家经理与关键岗位，并制定 12 个月人才梯队计划。<strong>第 6 步</strong>，建立月度经营会议、季度述职与预算审批机制，确保新业务与总部信息对称。18 个月后，海外业务贡献公司营收 22%。</p>
+                </div>
+
+                <!-- 常见误区 -->
+                <div class="pitfall-block">
+                    <h5>常见误区</h5>
+                    <ul>
+                        <li><strong>误区一 · 照搬大厂组织架构：</strong>大厂的中台/前台架构可能掩盖了你当前的沟通效率问题，组织要服务战略而非模仿。</li>
+                        <li><strong>误区二 · 权责不清：</strong>「这件事你俩一起负责」= 没人负责；必须有一个唯一的 Accountable。</li>
+                        <li><strong>误区三 · 因人设岗：</strong>为留住某位资深员工而设置不必要的岗位，长期会拖累整个组织。</li>
+                        <li><strong>误区四 · 组织僵化不变：</strong>战略每 2–3 年会有显著调整，组织架构也应同步审视，否则结构成为阻力。</li>
+                    </ul>
+                </div>
+
+                <h5 style="font-size:14px;color:#3a4a5e;font-weight:700;margin-bottom:10px;letter-spacing:1px;">相关工具链接</h5>
+                <div class="tool-links">
+                    <a href="tool-raci.html">RACI 责任矩阵</a>
+                    <a href="tool-wbs.html">WBS 工作分解</a>
+                    <a href="templates.html">组织/岗位模板</a>
+                </div>
+            </article>
+
+            <!-- ========== 模块 3：领导 ========== -->
+            <article class="responsibility-module" id="lead">
+                <div class="module-head">
+                    <div class="module-icon icon-lead">L</div>
+                    <div>
+                        <div class="module-title">③ 领导（Leading）</div>
+                        <div class="module-subtitle">影响他人 · 激发动机 · 凝聚团队 —— 让组织活起来的艺术</div>
+                    </div>
+                </div>
+
+                <p class="module-desc">
+                    <strong>领导是让组织产生温度与动力的过程</strong>。组织只解决了「谁做什么」，而领导解决「他们愿不愿意做、能不能做得更好」。领导包含愿景沟通、激励辅导、沟通反馈、冲突管理、团队建设五大支柱。一个优秀的管理者未必是业务最强的人，但一定能让一群普通人做出非凡的事。
+                </p>
+                <p class="module-desc">
+                    领导力并非天生。情境领导理论告诉我们：<em>对新手下属要多指导（指令型）</em>、<em>对有经验但动力不足的下属要多支持（教练型）</em>、<em>对成熟的下属要多授权（授权型）</em>。识别员工发展阶段并匹配相应领导风格，是管理者从「凭感觉」到「有方法」的转折点。
+                </p>
+
+                <!-- 核心步骤 -->
+                <div class="step-block">
+                    <h5>核心步骤（5 步法）</h5>
+                    <ol class="step-ol">
+                        <li><strong>明确愿景并沟通：</strong>把公司/部门目标转化为一幅让团队感到意义的画面，用故事、数据、实例反复传达。</li>
+                        <li><strong>激励与辅导：</strong>识别每个人的动机来源（成长/收入/认可/自主），并配合一对一辅导补全能力缺口。</li>
+                        <li><strong>沟通与反馈：</strong>建立正式与非正式的双向沟通渠道；定期提供具体、可操作、及时的反馈（SBI 模型）。</li>
+                        <li><strong>冲突管理：</strong>尽早发现分歧，区分事实与情绪，聚焦问题而非个人，必要时升级决策。</li>
+                        <li><strong>团队建设：</strong>通过目标共担、仪式感、透明信息、庆祝小胜等方式逐步形成团队文化。</li>
+                    </ol>
+                </div>
+
+                <!-- 核心要点卡片 -->
+                <div class="key-grid">
+                    <div class="key-card lead-color">
+                        <span class="k-label">要点 1</span>
+                        <h6>MBTI 性格分析</h6>
+                        <p>理解自己和团队成员的性格偏好（内向/外向、直觉/实感、思考/情感、判断/感知），用对方能听懂的语言沟通。</p>
+                    </div>
+                    <div class="key-card lead-color">
+                        <span class="k-label">要点 2</span>
+                        <h6>贝尔宾团队角色</h6>
+                        <p>一支均衡的团队需要九种角色的组合（如执行者、协调者、创新者、完成者等），了解角色分布有助于互补与分工。</p>
+                    </div>
+                    <div class="key-card lead-color">
+                        <span class="k-label">要点 3</span>
+                        <h6>情境领导 · SBI 反馈</h6>
+                        <p>情境领导让你因人而异；SBI（Situation-Behavior-Impact）反馈模型让你把话说到点上，既不伤人也不模糊。</p>
+                    </div>
+                </div>
+
+                <!-- 案例 -->
+                <div class="case-block">
+                    <h5>真实案例：新任经理如何激励低迷的团队</h5>
+                    <p>张磊被提拔为客服部经理后发现：前任经理凡事亲力亲为，团队士气低落、流失率高。张磊采取了五步法。<strong>第 1 步（愿景沟通）</strong>：他在第一次全员会上，用真实客户故事 + 数据展示「我们的一次回复能让一位焦虑的家长放下心」，把「处理工单」重新定义为「守护用户体验」。<strong>第 2 步（激励与辅导）</strong>：他对每位下属进行一次 1 对 1 深度谈话，识别出两类核心动机——A 类想要晋升为专家、B 类希望工作生活平衡，并分别制定辅导方案与弹性排班。<strong>第 3 步（沟通与反馈）</strong>：建立每周 1 对 1、每月团队复盘，用 SBI 模型取代原来的情绪式批评。<strong>第 4 步（冲突管理）</strong>：当产品与客服因工单归属争执时，他把双方请到一起，用 RACI 澄清了边界，避免冲突蔓延。<strong>第 5 步（团队建设）</strong>：每双周一次「最佳回复评选」，公开表扬并分享优秀案例。8 个月后，该团队流失率从 28% 降至 11%，首响时长缩短 40%。</p>
+                </div>
+
+                <!-- 常见误区 -->
+                <div class="pitfall-block">
+                    <h5>常见误区</h5>
+                    <ul>
+                        <li><strong>误区一 · 把自己当最大的执行者：</strong>你越忙，团队越弱；管理者的产出是团队的产出。</li>
+                        <li><strong>误区二 · 只用钱激励：</strong>薪酬是保健因素（没有会不满，有了也未必满意），真正的激励来自成长、意义与自主。</li>
+                        <li><strong>误区三 · 反馈只有批评或只有表扬：</strong>好的反馈是「具体行为 + 影响 + 下一步」，既不伤人也不打哈哈。</li>
+                        <li><strong>误区四 · 回避冲突：</strong>表面和谐的团队往往暗流涌动；管理者的责任是把问题拿到台面上来解决。</li>
+                    </ul>
+                </div>
+
+                <h5 style="font-size:14px;color:#3a4a5e;font-weight:700;margin-bottom:10px;letter-spacing:1px;">相关工具链接</h5>
+                <div class="tool-links">
+                    <a href="tool-mbti.html">MBTI 性格分析</a>
+                    <a href="tool-belbin.html">贝尔宾团队角色</a>
+                    <a href="tool-feedback.html">SBI 反馈模型</a>
+                    <a href="tool-pdca.html">持续改进</a>
+                </div>
+            </article>
+
+            <!-- ========== 模块 4：控制 ========== -->
+            <article class="responsibility-module" id="control">
+                <div class="module-head">
+                    <div class="module-icon icon-ctrl">C</div>
+                    <div>
+                        <div class="module-title">④ 控制（Controlling）</div>
+                        <div class="module-subtitle">衡量绩效 · 纠正偏差 · 迭代优化 —— 让结果不偏离目标</div>
+                    </div>
+                </div>
+
+                <p class="module-desc">
+                    <strong>控制是确保计划不脱轨的过程</strong>。计划设定了目标，组织配置了资源，领导激发了动力，但现实永远与计划不同。控制的核心不是「管住人」，而是建立一套「设定标准 → 衡量实际 → 对比差异 → 分析原因 → 采取纠正」的闭环系统。没有控制，前面三项职能就像没有仪表盘的飞机——飞得很快，但不知道自己在哪里。
+                </p>
+                <p class="module-desc">
+                    控制按介入时间可分为三类：<em>事前控制</em>（预算、制度、资质审核）、<em>事中控制</em>（巡检、看板、里程碑）、<em>事后控制</em>（复盘、审计、财务分析）。一个成熟的管理体系会同时使用这三种控制，而不是等问题爆发后才救火。
+                </p>
+
+                <!-- 核心步骤 -->
+                <div class="step-block">
+                    <h5>核心步骤（6 步法）</h5>
+                    <ol class="step-ol">
+                        <li><strong>设定标准：</strong>从计划中抽取可衡量的指标（KPI）或目标与关键结果（OKR），并明确目标值。</li>
+                        <li><strong>实际绩效衡量：</strong>建立数据采集、报告、例会机制，让进度与结果可视化。</li>
+                        <li><strong>对比差异：</strong>用实际值 vs 目标值、本期 vs 上期、本部门 vs 同行，计算正/负偏差。</li>
+                        <li><strong>原因分析：</strong>对超阈值的偏差进行根因分析（鱼骨图、5Why），区分外部因素与内部可控因素。</li>
+                        <li><strong>纠正行动：</strong>针对根因制定可执行、有时间节点的纠正方案，并指定责任人。</li>
+                        <li><strong>复盘迭代：</strong>把纠偏结果固化为新的标准/流程，形成学习与改进的闭环（8D、AAR）。</li>
+                    </ol>
+                </div>
+
+                <!-- 核心要点卡片 -->
+                <div class="key-grid">
+                    <div class="key-card ctrl-color">
+                        <span class="k-label">要点 1</span>
+                        <h6>KPI 关键绩效指标</h6>
+                        <p>选 3–5 个最能代表战略达成度的指标作为 KPI，过多会让团队失去焦点；指标必须可衡量且由被考核者可影响。</p>
+                    </div>
+                    <div class="key-card ctrl-color">
+                        <span class="k-label">要点 2</span>
+                        <h6>OKR 目标与关键结果</h6>
+                        <p>Objective（目标）+ Key Results（关键结果）。强调对齐、透明与雄心勃勃，适合创新/成长型团队。</p>
+                    </div>
+                    <div class="key-card ctrl-color">
+                        <span class="k-label">要点 3</span>
+                        <h6>鱼骨图 · 8D 解决法</h6>
+                        <p>鱼骨图从人、机、料、法、环、测六个维度找根因；8D 是 8 步结构化问题解决流程，适合质量/交付类重大问题。</p>
+                    </div>
+                </div>
+
+                <!-- 案例 -->
+                <div class="case-block">
+                    <h5>真实案例：产品研发项目进度偏差纠正</h5>
+                    <p>某公司一款重点新产品原定 6 月上线，到 4 月时项目只完成 45%（原计划应完成 70%），偏差达 -25%。项目经理启动控制流程。<strong>第 1 步（设定标准）</strong>：项目管理办公室以「按周燃尽图 + 关键里程碑」为标准。<strong>第 2 步（实际衡量）</strong>：Jira 数据显示研发任务完成率 45%，测试用例通过率 20%。<strong>第 3 步（对比差异）</strong>：关键路径上的后端接口开发比计划落后 3 周。<strong>第 4 步（根因分析）</strong>：用鱼骨图发现「人员不足、需求变更频繁、与第三方联调慢」三大根因。<strong>第 5 步（纠正行动）</strong>：从其他项目临时抽调 2 名后端、冻结非关键需求、把第三方联调改为「先提供 Mock 接口再实连」。<strong>第 6 步（复盘迭代）</strong>：事后通过 AAR 复盘，把「需求冻结规则」与「第三方联调 Mock 方案」写入公司项目管理手册。最终产品以 7 月中旬上线，仅比原计划延迟 6 周，避免了更大的市场损失。</p>
+                </div>
+
+                <!-- 常见误区 -->
+                <div class="pitfall-block">
+                    <h5>常见误区</h5>
+                    <ul>
+                        <li><strong>误区一 · 指标为王、不问过程：</strong>过度考核 KPI 会让员工「为数字而工作」，损害客户与长期价值。</li>
+                        <li><strong>误区二 · 只救火不防火：</strong>管理者把大量时间花在事后救火，却没有时间建立事前/事中控制体系。</li>
+                        <li><strong>误区三 · 控制过度导致僵化：</strong>过度审批与监控会扼杀一线员工的创造力与响应速度。</li>
+                        <li><strong>误区四 · 没有根因分析：</strong>只针对症状罚款、换人，而不解决根源问题，同样问题会反复出现。</li>
+                    </ul>
+                </div>
+
+                <h5 style="font-size:14px;color:#3a4a5e;font-weight:700;margin-bottom:10px;letter-spacing:1px;">相关工具链接</h5>
+                <div class="tool-links">
+                    <a href="tool-kpi.html">KPI 指标体系</a>
+                    <a href="tool-okr.html">OKR 目标管理</a>
+                    <a href="tool-fishbone.html">鱼骨图根因分析</a>
+                    <a href="tool-8d.html">8D 问题解决</a>
+                    <a href="tool-pdca.html">PDCA 循环</a>
+                </div>
+            </article>
+
+            <!-- ========== POLC 四象限关系说明 ========== -->
+            <article class="responsibility-module" id="polc" style="background: linear-gradient(135deg,#f5f2ed 0%,#ebe6de 100%); border:none;">
+                <div class="module-head" style="border-bottom-color:#c9b8a8;">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#a8b5c4 0%,#b8a5b2 50%,#c9b8a8 100%);">P-O-L-C</div>
+                    <div>
+                        <div class="module-title">四大职能的关系与下一步</div>
+                        <div class="module-subtitle">首尾相接 · 层层递进 · 形成管理闭环</div>
+                    </div>
+                </div>
+
+                <p class="module-desc">
+                    POLC 四项职能并非按时间顺序线性执行，而是<strong>同时存在、相互影响的循环</strong>。计划为组织与控制提供目标，组织为计划配置落地骨架，领导让骨架活起来，控制再把结果反馈给计划进行修正。一位管理者越是高层，花在「计划与组织」上的时间越多；越是基层，花在「领导与控制」上的时间越多。理解这一点，可以帮助你在晋升后调整自己的时间分配。
+                </p>
+
+                <div class="polc-grid">
+                    <div class="polc-cell">
+                        <strong>计划 → 组织</strong>
+                        <p>计划定义「做什么」，组织定义「谁来做、怎么做」。没有计划的组织是盲目的，没有组织的计划是空洞的。</p>
+                    </div>
+                    <div class="polc-cell">
+                        <strong>组织 → 领导</strong>
+                        <p>组织解决结构，领导解决人心。结构再完美，没有合适的领导也只是一张没有通电的电路图。</p>
+                    </div>
+                    <div class="polc-cell">
+                        <strong>领导 → 控制</strong>
+                        <p>领导激发动力，控制保障结果。没有控制，就不知道团队是否走在正确的道路上；没有领导，控制只会变成压制。</p>
+                    </div>
+                    <div class="polc-cell">
+                        <strong>控制 → 计划（循环）</strong>
+                        <p>控制产出的实际结果与偏差分析，为下一轮计划提供输入。管理因此从单次决策演变为持续学习的循环。</p>
+                    </div>
+                </div>
+
+                <h4 style="font-size:16px;color:#3a4a5e;font-weight:700;margin:18px 0 12px;letter-spacing:1px;">📌 推荐下一步学习</h4>
+                <div class="next-step-col" style="background:#ffffff;padding:18px 22px;border-radius:8px;margin-bottom:10px;">
+                    <p style="margin-bottom:8px;font-size:14px;color:#5a5a5a;line-height:1.85;"><strong>如果你是一线管理者：</strong>建议先从「领导」与「控制」入手——学习如何进行 1 对 1 辅导、如何给出有效反馈、如何用简单的 KPI 跟踪团队结果。</p>
+                    <div class="tool-links">
+                        <a href="tool-feedback.html">SBI 反馈模型</a>
+                        <a href="tool-belbin.html">贝尔宾团队角色</a>
+                        <a href="tool-kpi.html">KPI 指标体系</a>
+                    </div>
+                </div>
+                <div class="next-step-col" style="background:#ffffff;padding:18px 22px;border-radius:8px;margin-bottom:10px;">
+                    <p style="margin-bottom:8px;font-size:14px;color:#5a5a5a;line-height:1.85;"><strong>如果你是中层管理者：</strong>重点关注「组织」与「计划」——学习如何把战略拆解为部门目标、如何搭建部门结构、如何使用 RACI 矩阵澄清权责。</p>
+                    <div class="tool-links">
+                        <a href="tool-raci.html">RACI 责任矩阵</a>
+                        <a href="tool-wbs.html">WBS 工作分解</a>
+                        <a href="tool-okr.html">OKR 目标管理</a>
+                    </div>
+                </div>
+                <div class="next-step-col" style="background:#ffffff;padding:18px 22px;border-radius:8px;margin-bottom:10px;">
+                    <p style="margin-bottom:8px;font-size:14px;color:#5a5a5a;line-height:1.85;"><strong>如果你是高层管理者：</strong>核心是「计划」的战略级应用——学习如何进行 SWOT、PEST、波特五力等宏观分析，如何用平衡计分卡把战略转化为执行语言。</p>
+                    <div class="tool-links">
+                        <a href="tool-swot.html">SWOT 分析</a>
+                        <a href="tool-pest.html">PEST 宏观分析</a>
+                        <a href="tool-porter.html">波特五力模型</a>
+                        <a href="tool-bsc.html">平衡计分卡</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h4>管理者学习平台</h4>
+                <p>系统化学习 · 场景化实践 · 持续化成长</p>
+            </div>
+            <div class="footer-meta">
+                <span>&copy; 2026 管理者学习平台</span>
+                <span>·</span>
+                <span>仅供学习交流使用</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

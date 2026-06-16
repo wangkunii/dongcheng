@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试方法 - 基础知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #c2185b; }
+        .content-box h3 { color: #c2185b; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #fce4ec; color: #c2185b; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .test-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #c2185b; }
+        .test-card h4 { color: #333; margin-bottom: 10px; }
+        .test-card p { font-size: 14px; color: #666; }
+        .test-card ul { padding-left: 15px; }
+        .test-card li { margin-bottom: 5px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧪 测试方法</h1>
+        <p>电动工具性能测试与质量检验</p>
+    </header>
+
+    <a href="basics.html" class="back-link">← 返回基础知识库</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试方法概述</h2>
+        <p><strong>电动工具测试</strong>是确保产品质量和安全的重要环节，包括性能测试、安全测试、可靠性测试等多个方面，测试方法需遵循相关国家标准和国际标准。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 电气性能测试</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>🔌 输入功率测试</h4>
+                <p>测量工具在额定负载下的输入功率</p>
+            </div>
+            <div class="test-card">
+                <h4>⚙️ 转速测试</h4>
+                <p>测量工具空载和负载转速</p>
+            </div>
+            <div class="test-card">
+                <h4>🔋 电池性能测试</h4>
+                <p>电池容量、充电时间、循环寿命测试</p>
+            </div>
+            <div class="test-card">
+                <h4>⚡ 效率测试</h4>
+                <p>电能转换效率测试</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 机械性能测试</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>🔩 扭矩测试</h4>
+                <p>测量工具输出扭矩</p>
+            </div>
+            <div class="test-card">
+                <h4>🔄 耐久性测试</h4>
+                <p>模拟长期使用的寿命测试</p>
+            </div>
+            <div class="test-card">
+                <h4>💪 机械强度测试</h4>
+                <p>外壳、手柄等部件的强度测试</p>
+            </div>
+            <div class="test-card">
+                <h4>🎯 精度测试</h4>
+                <p>工具工作精度测试</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 安全测试</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>⚡ 电气安全测试</h4>
+                <ul>
+                    <li>绝缘电阻测试</li>
+                    <li>耐压测试</li>
+                    <li>接地电阻测试</li>
+                </ul>
+            </div>
+            <div class="test-card">
+                <h4>🌡️ 温升测试</h4>
+                <p>测量工作时各部件温度</p>
+            </div>
+            <div class="test-card">
+                <h4>💦 防水防尘测试</h4>
+                <p>IP等级测试</p>
+            </div>
+            <div class="test-card">
+                <h4>🔥 耐热耐燃测试</h4>
+                <p>材料耐热和阻燃性能测试</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📡</span> EMC测试</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>📶 辐射骚扰测试</h4>
+                <p>测量工具对外辐射的电磁波</p>
+            </div>
+            <div class="test-card">
+                <h4>🔌 传导骚扰测试</h4>
+                <p>测量通过电源线传导的干扰</p>
+            </div>
+            <div class="test-card">
+                <h4>⚡ 静电放电测试</h4>
+                <p>ESD抗扰度测试</p>
+            </div>
+            <div class="test-card">
+                <h4>🛡️ 电磁抗扰测试</h4>
+                <p>工具抵抗外界电磁干扰的能力</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 可靠性测试</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>🔄 寿命测试</h4>
+                <p>模拟实际使用的加速寿命测试</p>
+            </div>
+            <div class="test-card">
+                <h4>🌡️ 环境测试</h4>
+                <ul>
+                    <li>高低温测试</li>
+                    <li>湿热测试</li>
+                    <li>盐雾测试</li>
+                </ul>
+            </div>
+            <div class="test-card">
+                <h4>💥 冲击测试</h4>
+                <p>跌落和冲击可靠性测试</p>
+            </div>
+            <div class="test-card">
+                <h4>🔊 噪音测试</h4>
+                <p>工作噪音测量</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

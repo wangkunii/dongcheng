@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户经理 - 职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    header p { opacity: 0.9; margin-top: 5px; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .level-tabs { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+    .level-tab { 
+      padding: 12px 24px; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      border: 2px solid transparent;
+      font-weight: bold; 
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .level-tab:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .level-tab.active { 
+      background: var(--color-primary); 
+      color: white; 
+      border-color: #B52121;
+      box-shadow: 0 4px 15px rgba(215, 40, 40, 0.4);
+      transform: translateY(-2px);
+    }
+    .level-tab.beginner { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .level-tab.intermediate { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .level-tab.advanced { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .level-tab.manager { background: #e9d5ff; color: #6d28d9; border-color: #d8b4fe; }
+    .level-content { display: none; }
+    .level-content.active { display: block; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+    .skill-item { background: #f8f9fa; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; }
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    .resource-card { background: #f8f9fa; border-radius: 8px; padding: 15px; text-decoration: none; color: var(--text-primary); border-left: 4px solid var(--color-primary); transition: transform 0.3s; }
+    .resource-card:hover { transform: translateY(-2px); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1rem; }
+    .resource-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; }
+    .section p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>客户经理</h1>
+    <p>客户关系管理专家 - 职业学习指南</p>
+  </header>
+  
+  <nav>
+    <a href="index.html">← 返回首页</a>
+    <a href="product-manager.html">产品经理</a>
+    <a href="project-manager.html">项目经理</a>
+    <a href="market-manager.html">市场经理</a>
+    <a href="lean-engineer.html">精益工程师</a>
+    <a href="certification-engineer.html">认证工程师</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p><strong>客户经理</strong>是公司与客户之间的纽带，负责国内区域客户的开发、维护和拓展，是公司产品在目标市场的直接推广者和销售执行者。</p>
+      <p>作为客户经理，您需要：</p>
+      <ul>
+        <li><strong>客户开发：</strong>通过多种渠道寻找潜在客户，建立客户关系</li>
+        <li><strong>需求挖掘：</strong>深入了解客户需求，提供针对性的产品解决方案</li>
+        <li><strong>商务谈判：</strong>与客户进行商务谈判，达成合作协议</li>
+        <li><strong>客户维护：</strong>定期回访客户，维护客户关系，提升客户满意度和忠诚度</li>
+        <li><strong>销售执行：</strong>完成销售目标，跟踪订单进度，确保货款回收</li>
+      </ul>
+      <p>该岗位需要具备优秀的商务沟通能力、较强的抗压能力和良好的服务意识，能够在竞争激烈的市场环境中开拓客户，建立长期稳定的合作关系。</p>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      <div class="level-tabs">
+        <button class="level-tab beginner active" onclick="showLevel('beginner')">🎓 初级入门</button>
+        <button class="level-tab intermediate" onclick="showLevel('intermediate')">📈 中级进阶</button>
+        <button class="level-tab advanced" onclick="showLevel('advanced')">🚀 高级精通</button>
+        <button class="level-tab manager" onclick="showLevel('manager')">👔 管理者</button>
+      </div>
+
+      <div id="beginner" class="level-content active">
+        <h3>🎓 初级入门学习内容</h3>
+        <ul>
+          <li><strong>市场基础认知</strong>：了解销售基本概念、市场调研基础</li>
+          <li><strong>产品知识</strong>：学习公司产品知识，了解产品特点</li>
+          <li><strong>沟通技巧</strong>：学习商务沟通基础，客户拜访礼仪</li>
+          <li><strong>办公软件</strong>：Excel基础、Word文档编写、PPT制作</li>
+          <li><strong>CRM基础</strong>：了解CRM系统基本操作</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">市场基础</span>
+          <span class="skill-item">产品知识</span>
+          <span class="skill-item">沟通基础</span>
+          <span class="skill-item">办公软件</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>从熟悉产品开始，多跟随老员工拜访客户，积累实战经验。
+        </div>
+      </div>
+
+      <div id="intermediate" class="level-content">
+        <h3>📈 中级进阶学习内容</h3>
+        <ul>
+          <li><strong>国内市场认知</strong>：了解国内区域市场特点和客户需求</li>
+          <li><strong>客户开发技巧</strong>：学习寻找和开发国内客户</li>
+          <li><strong>商务沟通</strong>：提升商务沟通和谈判能力</li>
+          <li><strong>产品知识</strong>：深入了解公司产品线</li>
+          <li><strong>客户关系维护</strong>：学习客户维护和忠诚度管理</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">市场认知</span>
+          <span class="skill-item">客户开发</span>
+          <span class="skill-item">商务沟通</span>
+          <span class="skill-item">客户维护</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>多参加行业展会，积累客户资源，提升商务谈判能力。
+        </div>
+      </div>
+
+      <div id="advanced" class="level-content">
+        <h3>🚀 高级精通学习内容</h3>
+        <ul>
+          <li><strong>市场拓展战略</strong>：制定区域市场拓展计划</li>
+          <li><strong>渠道管理</strong>：建立和管理国内经销商网络</li>
+          <li><strong>品牌建设</strong>：在国内市场树立品牌形象</li>
+          <li><strong>商务谈判</strong>：掌握商务谈判技巧</li>
+          <li><strong>团队协作</strong>：带领团队完成销售目标</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">市场战略</span>
+          <span class="skill-item">渠道管理</span>
+          <span class="skill-item">品牌建设</span>
+          <span class="skill-item">商务谈判</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>关注国内市场动态，建立行业人脉，提升行业视野。
+        </div>
+      </div>
+
+      <div id="manager" class="level-content">
+        <h3>👔 管理者学习内容</h3>
+        <ul>
+          <li><strong>销售战略规划</strong>：制定公司销售战略和目标</li>
+          <li><strong>团队管理</strong>：管理销售团队，分配工作任务</li>
+          <li><strong>客户管理</strong>：重点客户关系维护和大客户管理</li>
+          <li><strong>业绩管理</strong>：销售业绩跟踪、分析和考核</li>
+          <li><strong>资源协调</strong>：协调内部资源，支持销售工作</li>
+        </ul>
+        <div class="skill-list">
+          <span class="skill-item">战略规划</span>
+          <span class="skill-item">团队管理</span>
+          <span class="skill-item">客户管理</span>
+          <span class="skill-item">业绩管理</span>
+        </div>
+        <div class="tips-box">
+          <strong>学习建议：</strong>提升管理能力，关注市场趋势，建立行业人脉。
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心技能清单</h2>
+      <div class="skill-list">
+        <span class="skill-item">客户管理</span>
+        <span class="skill-item">销售技巧</span>
+        <span class="skill-item">市场分析</span>
+        <span class="skill-item">产品知识</span>
+        <span class="skill-item">CRM系统</span>
+        <span class="skill-item">商务谈判</span>
+        <span class="skill-item">客户服务</span>
+        <span class="skill-item">抗压能力</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心工具方法</h2>
+      <p>以下工具方法是客户经理必备的分析工具，按职级分类推荐学习：</p>
+      
+      <h3>🎓 初级入门工具</h3>
+      <div class="resource-grid">
+        <a href="tools/crm-management.html" class="resource-card">
+          <h4>👥 客户档案管理</h4>
+          <p>客户信息记录、客户分类、基础档案维护</p>
+        </a>
+        <a href="tools/negotiation.html" class="resource-card">
+          <h4>📞 客户拜访技巧</h4>
+          <p>拜访前准备、沟通礼仪、需求初步了解</p>
+        </a>
+        <a href="tools/sales-analysis.html" class="resource-card">
+          <h4>📝 销售记录管理</h4>
+          <p>销售机会记录、跟进日志、简单报表制作</p>
+        </a>
+      </div>
+
+      <h3>📈 中级进阶工具</h3>
+      <div class="resource-grid">
+        <a href="tools/crm-management.html" class="resource-card">
+          <h4>👥 CRM客户管理</h4>
+          <p>客户信息管理、销售机会跟踪、销售漏斗管理</p>
+        </a>
+        <a href="tools/negotiation.html" class="resource-card">
+          <h4>🤝 商务谈判技巧</h4>
+          <p>谈判准备、沟通策略、让步技巧</p>
+        </a>
+        <a href="tools/sales-analysis.html" class="resource-card">
+          <h4>📊 销售数据分析</h4>
+          <p>销售数据统计、业绩报表制作、客户分类分析</p>
+        </a>
+        <a href="tools/client-communication.html" class="resource-card">
+          <h4>💬 客户沟通技巧</h4>
+          <p>有效倾听、需求挖掘、方案呈现</p>
+        </a>
+      </div>
+
+      <h3>🚀 高级精通工具</h3>
+      <div class="resource-grid">
+        <a href="tools/sales-analysis.html" class="resource-card">
+          <h4>📈 销售策略制定</h4>
+          <p>区域市场分析、销售目标制定、渠道开发策略</p>
+        </a>
+        <a href="tools/client-service.html" class="resource-card">
+          <h4>💬 大客户管理</h4>
+          <p>重点客户维护、客户满意度提升、客户忠诚度管理</p>
+        </a>
+        <a href="tools/sales-forecast.html" class="resource-card">
+          <h4>🎯 销售预测方法</h4>
+          <p>基于历史数据的销售预测、趋势分析</p>
+        </a>
+      </div>
+
+      <h3>👔 管理者工具</h3>
+      <div class="resource-grid">
+        <a href="tools/sales-team.html" class="resource-card">
+          <h4>📋 销售团队管理</h4>
+          <p>团队组建、任务分配、绩效考核</p>
+        </a>
+        <a href="tools/roadmap-planning.html" class="resource-card">
+          <h4>🎯 销售战略规划</h4>
+          <p>市场拓展策略、客户发展规划、资源配置</p>
+        </a>
+        <a href="tools/performance-metrics.html" class="resource-card">
+          <h4>📊 业绩监控分析</h4>
+          <p>KPI体系设计、业绩跟踪、持续改进</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>推荐学习课程</h2>
+      <p>以下课程帮助您系统提升客户开发和客户管理能力</p>
+      <div class="resource-grid">
+        <a href="courses/excel-advanced.html" class="resource-card">
+          <h4>📊 销售数据分析</h4>
+          <p>销售数据汇总、区域业绩分析、客户分类管理</p>
+        </a>
+        <a href="courses/sql-basics.html" class="resource-card">
+          <h4>📈 客户数据查询</h4>
+          <p>CRM数据提取、客户信息管理、订单跟踪</p>
+        </a>
+        <a href="courses/ppt-design.html" class="resource-card">
+          <h4>🎯 商务演示技巧</h4>
+          <p>客户提案制作、产品演示、商务洽谈材料</p>
+        </a>
+        <a href="courses/excel-basics.html" class="resource-card">
+          <h4>📗 业务报表制作</h4>
+          <p>报价单制作、订单跟踪表、客户档案管理</p>
+        </a>
+        <a href="courses/communication.html" class="resource-card">
+          <h4>💬 商务沟通技巧</h4>
+          <p>高效沟通、谈判技巧、客户关系维护</p>
+        </a>
+        <a href="courses/project-management.html" class="resource-card">
+          <h4>📋 项目管理基础</h4>
+          <p>销售项目管理、进度控制、团队协作</p>
+        </a>
+        <a href="courses/marketing-fundamentals.html" class="resource-card">
+          <h4>🎯 市场营销基础</h4>
+          <p>市场分析、客户需求、竞争策略</p>
+        </a>
+        <a href="courses/data-analysis.html" class="resource-card">
+          <h4>📈 数据分析基础</h4>
+          <p>数据收集、分析方法、决策支持</p>
+        </a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← 返回首页</a>
+  </div>
+
+  <script>
+    function showLevel(level) {
+      document.querySelectorAll('.level-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.level-content').forEach(content => content.classList.remove('active'));
+      document.querySelector('.level-tab.' + level).classList.add('active');
+      document.getElementById(level).classList.add('active');
+    }
+  </script>
+</body>
+</html>

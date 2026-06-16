@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM客户管理 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .funnel-stages { display: flex; justify-content: space-between; gap: 10px; }
+    .funnel-stage { flex: 1; background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }
+    .funnel-stage h5 { color: var(--color-primary); margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👥 CRM客户管理</h1>
+    <p>客户关系管理系统与方法</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="negotiation.html">商务谈判技巧</a>
+    <a href="client-service.html">客户服务方法</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、CRM概述</h2>
+      <p>CRM（Customer Relationship Management）即客户关系管理，是企业用来管理与客户之间关系的系统和方法。它帮助企业更好地了解客户、服务客户，提高客户满意度和忠诚度，从而提升销售业绩。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、CRM系统核心功能</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 客户信息管理</h4>
+        <ul>
+          <li><strong>客户档案：</strong>基本信息、联系方式、公司信息</li>
+          <li><strong>客户分类：</strong>按行业、规模、价值等级分类</li>
+          <li><strong>客户历史：</strong>交易记录、沟通历史、服务记录</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 销售机会管理</h4>
+        <ul>
+          <li><strong>销售漏斗：</strong>从线索到成交的全流程追踪</li>
+          <li><strong>机会评估：</strong>成功率、预计金额、预计成交时间</li>
+          <li><strong>跟进记录：</strong>每次沟通的内容和结果</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 销售自动化</h4>
+        <ul>
+          <li><strong>任务提醒：</strong>跟进任务、会议提醒</li>
+          <li><strong>邮件模板：</strong>标准化邮件模板</li>
+          <li><strong>报表自动生成：</strong>销售业绩报表、漏斗分析</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 客户服务管理</h4>
+        <ul>
+          <li><strong>服务工单：</strong>客户问题记录和处理</li>
+          <li><strong>服务级别协议：</strong>SLA管理</li>
+          <li><strong>客户反馈：</strong>满意度调查和反馈收集</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、销售漏斗管理</h2>
+      <div class="funnel-stages">
+        <div class="funnel-stage">
+          <h5>1️⃣ 线索</h5>
+          <p>潜在客户信息</p>
+        </div>
+        <div class="funnel-stage">
+          <h5>2️⃣ 意向</h5>
+          <p>确认需求兴趣</p>
+        </div>
+        <div class="funnel-stage">
+          <h5>3️⃣ 方案</h5>
+          <p>提交解决方案</p>
+        </div>
+        <div class="funnel-stage">
+          <h5>4️⃣ 谈判</h5>
+          <p>商务条款协商</p>
+        </div>
+        <div class="funnel-stage">
+          <h5>5️⃣ 成交</h5>
+          <p>签订合同</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、CRM实施要点</h2>
+      <ul>
+        <li><strong>数据质量：</strong>确保客户信息准确、完整、及时更新</li>
+        <li><strong>全员使用：</strong>销售、客服、管理层都要使用</li>
+        <li><strong>流程规范：</strong>建立标准化的使用流程</li>
+        <li><strong>持续优化：</strong>根据业务需求不断调整配置</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：CRM系统提升客户转化率</h4>
+        <p><strong>问题：</strong>客户线索转化率低，大量潜在客户流失</p>
+        <p><strong>解决方案：</strong>实施CRM系统，建立标准化销售流程</p>
+        <p><strong>效果：</strong>线索转化率提升30%，客户满意度提升25%</p>
+        <p><strong>关键措施：</strong>销售漏斗可视化、跟进提醒机制、数据分析报表</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

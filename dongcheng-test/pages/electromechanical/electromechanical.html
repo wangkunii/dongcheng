@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机电产品测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .electromechanical-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .electromechanical-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #9b59b6; }
+        .electromechanical-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .electromechanical-card p { font-size: 14px; color: #666; }
+        .electromechanical-card a:not(.read-more) { color: #9b59b6; text-decoration: none; }
+        .electromechanical-card a:not(.read-more):hover { text-decoration: underline; }
+        .read-more { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #9b59b6; color: #fff !important; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .read-more:hover { background: #8e44ad; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚙️ 机电产品测试</h1>
+        <p>机电一体化产品测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 机电产品测试概述</h2>
+        <p><strong>机电产品测试</strong>涵盖空压机、电焊机、水泵、发电机等机电一体化产品的测试，确保产品性能和安全。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">GB 3883.1-2014</span> 手持式电动工具的安全 第1部分：通用要求</li>
+            <li><span class="tag">JB/T 8686-2013</span> 往复活塞空气压缩机</li>
+            <li><span class="tag">GB 15578-2008</span> 电阻焊机的安全要求</li>
+            <li><span class="tag">GB 10395.8-2006</span> 农林拖拉机和机械 安全技术要求 第8部分：排灌泵和泵站</li>
+        </ul>
+        <h3>测试分类</h3>
+        <ul>
+            <li><span class="tag">空压机测试</span> 空气压缩机测试</li>
+            <li><span class="tag">电焊机测试</span> 电焊机性能测试</li>
+            <li><span class="tag">水泵测试</span> 水泵性能测试</li>
+            <li><span class="tag">发电机测试</span> 发电机性能测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💨</span> 空压机测试</h2>
+        <div class="electromechanical-grid">
+            <div class="electromechanical-card">
+                <h4>🔧 性能测试</h4>
+                <p>空压机排气量、压力等性能测试。</p>
+                <a href="compressor-performance.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🛡️ 安全测试</h4>
+                <p>空压机安全性能测试。</p>
+                <a href="compressor-safety.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🔊 噪声测试</h4>
+                <p>空压机噪声水平测试。</p>
+                <a href="compressor-noise.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 电焊机测试</h2>
+        <div class="electromechanical-grid">
+            <div class="electromechanical-card">
+                <h4>🔧 焊接性能测试</h4>
+                <p>电焊机焊接电流、电压测试。</p>
+                <a href="welder-performance.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🛡️ 安全测试</h4>
+                <p>电焊机安全性能测试。</p>
+                <a href="welder-safety.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🌡️ 温升测试</h4>
+                <p>电焊机温升测试。</p>
+                <a href="welder-temperature.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💧</span> 水泵测试</h2>
+        <div class="electromechanical-grid">
+            <div class="electromechanical-card">
+                <h4>🔧 流量扬程测试</h4>
+                <p>水泵流量和扬程性能测试。</p>
+                <a href="pump-performance.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🛡️ 安全测试</h4>
+                <p>水泵安全性能测试。</p>
+                <a href="pump-safety.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>⏱️ 寿命测试</h4>
+                <p>水泵使用寿命测试。</p>
+                <a href="pump-life.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔋</span> 发电机测试</h2>
+        <div class="electromechanical-grid">
+            <div class="electromechanical-card">
+                <h4>🔧 发电性能测试</h4>
+                <p>发电机输出功率测试。</p>
+                <a href="generator-performance.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🛡️ 安全测试</h4>
+                <p>发电机安全性能测试。</p>
+                <a href="generator-safety.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electromechanical-card">
+                <h4>🌡️ 温升测试</h4>
+                <p>发电机温升测试。</p>
+                <a href="generator-temperature.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

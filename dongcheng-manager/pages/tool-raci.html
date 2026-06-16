@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RACI 矩阵 · 责任分配工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .raci-tool-section .tool-detail h2 { font-size: 30px; }
+        .raci-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+
+        .raci-tool-section .sub-block {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 24px 26px;
+            margin: 18px 0 26px;
+        }
+        .raci-tool-section .sub-block h3 {
+            font-size: 20px;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid #a895a2;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .raci-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .raci-tool-section .sub-block ul { padding-left: 20px; margin-bottom: 10px; }
+        .raci-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .raci-tool-section .sub-block li::before { display: none; }
+
+        .raci-roles {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .role-card {
+            border-radius: 10px;
+            padding: 18px 18px;
+            text-align: center;
+        }
+        .role-card.r { background: linear-gradient(135deg, #e8eef5 0%, #c8d4e0 100%); }
+        .role-card.a { background: linear-gradient(135deg, #f5e8e0 0%, #e8c8b0 100%); }
+        .role-card.c { background: linear-gradient(135deg, #e9f0e6 0%, #c9d8c0 100%); }
+        .role-card.i { background: linear-gradient(135deg, #f0f0f0 0%, #d8d8d8 100%); }
+        .role-card .letter {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .role-card.r .letter { background: #5a7a9a; }
+        .role-card.a .letter { background: #b88060; }
+        .role-card.c .letter { background: #6a8a6a; }
+        .role-card.i .letter { background: #7a7a7a; }
+        .role-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .role-card p { font-size: 13px; color: #5a5a5a; line-height: 1.7; }
+
+        .raci-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13px;
+        }
+        .raci-table th, .raci-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 12px;
+            text-align: center;
+            line-height: 1.6;
+            vertical-align: middle;
+        }
+        .raci-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .raci-table th:first-child { text-align: left; }
+        .raci-table td:first-child { text-align: left; font-weight: 500; color: #3a4a5e; }
+        .raci-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .raci-table .cell-r { background-color: #e8eef5; color: #3a4a5e; font-weight: 700; }
+        .raci-table .cell-a { background-color: #f5e8e0; color: #8a5a3a; font-weight: 700; }
+        .raci-table .cell-c { background-color: #e9f0e6; color: #4a6a4a; }
+        .raci-table .cell-i { background-color: #f0f0f0; color: #5a5a5a; }
+
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+
+        .practice-box {
+            background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 16px 0 10px;
+        }
+        .practice-box h5 {
+            font-size: 16px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+
+        .related-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .related-tools a {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #f5f2ed, #ebe6de);
+            color: #3a4a5e;
+            border-radius: 20px;
+            font-size: 13.5px;
+            text-decoration: none;
+            border: 1px solid #d4cbc0;
+            transition: all 0.3s;
+        }
+        .related-tools a:hover {
+            background: linear-gradient(135deg, #a895a2, #8a7a8a);
+            color: #fff;
+        }
+
+        .mistake-card {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-left: 4px solid #a895a2;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .mistake-card h6 {
+            font-size: 14px;
+            color: #7a6a7a;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+
+        @media (max-width: 960px) {
+            .raci-roles { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html" class="active">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section raci-tool-section">
+        <div class="container tool-detail">
+
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>RACI 矩阵 · 责任分配工具</h2>
+            <p class="tool-intro">
+                RACI 矩阵（也称为<strong>责任分配矩阵 / RACI 图</strong>）是一个用于明确"谁对什么负责"的经典管理工具。它通过一个二维矩阵，将任务/决策项与角色/人员交叉，并在每个交叉点标注 R/A/C/I 四种角色之一，从而将模糊的"大家一起做"转化为清晰的"谁做什么"。<br>
+                RACI 解决的核心问题是管理中最常见的三大痛苦——<strong>责任真空</strong>（没有人负责）、<strong>责任重叠</strong>（多人同时负责同一事）、<strong>沟通错位</strong>（做的人不知道、知道的人不做）。一份高质量的 RACI 矩阵，就是团队协作的"交通规则"。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、四个角色详解：R / A / C / I 各是什么</h3>
+                <div class="raci-roles">
+                    <div class="role-card r">
+                        <div class="letter">R</div>
+                        <h5>Responsible · 执行者</h5>
+                        <p><strong>负责完成任务的人</strong>。执行实际工作，产出交付物。一个任务可以有多个 R（多人协作完成）。</p>
+                        <p style="margin-top: 8px; color: #5a7a9a; font-weight: 600;">关键词：做 / 执行 / 产出</p>
+                    </div>
+                    <div class="role-card a">
+                        <div class="letter">A</div>
+                        <h5>Accountable · 负责人</h5>
+                        <p><strong>对任务最终结果负责的人</strong>。拥有否决权，对成败承担最终责任。<strong>一条任务有且只有一个 A</strong>（这是 RACI 最重要的原则）。</p>
+                        <p style="margin-top: 8px; color: #a87050; font-weight: 600;">关键词：拍板 / 负责 / 成败</p>
+                    </div>
+                    <div class="role-card c">
+                        <div class="letter">C</div>
+                        <h5>Consulted · 咨询者</h5>
+                        <p><strong>在决策或执行前需要被征求意见的人</strong>。通常是具备专业知识或掌握信息的人。沟通是<strong>双向</strong>的——C 给出意见后，执行者需要反馈。</p>
+                        <p style="margin-top: 8px; color: #5a7a5a; font-weight: 600;">关键词：咨询 / 专业意见 / 双向沟通</p>
+                    </div>
+                    <div class="role-card i">
+                        <div class="letter">I</div>
+                        <h5>Informed · 知情者</h5>
+                        <p><strong>需要被告知进展和结果的人</strong>。不需要征求他们的意见，他们也不参与决策，只需被通知。沟通是<strong>单向</strong>的。</p>
+                        <p style="margin-top: 8px; color: #5a5a5a; font-weight: 600;">关键词：通知 / 信息同步 / 单向沟通</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、RACI 的核心原则</h3>
+                <ol class="step-list">
+                    <li><strong>每个任务有且只有一个 A（Accountable）：</strong>这是 RACI 最不可妥协的原则。没有 A 就意味着没有人最终负责，多个 A 就意味着相互推诿。</li>
+                    <li><strong>R 可以有多个，但建议控制在 2-3 个以内：</strong>一个任务可以多人协作执行，但过多 R 会导致协调成本飙升。如果超过 3 人，建议拆分成多个子任务。</li>
+                    <li><strong>C 和 I 不是"越多越好"：</strong>每个 C 都意味着沟通成本——需要召开会议、征求意见、等待反馈。每个 I 意味着信息通道。只放真的需要的人。</li>
+                    <li><strong>高层不要做 R，要做 A 或 C：</strong>如果你发现一个部门经理在矩阵中被标为很多 R，说明他没有有效授权。管理者应当是 A（对结果负责）或 C（提供咨询），而不是 R。</li>
+                    <li><strong>不是每个任务都需要全部四种角色：</strong>有的任务可能只有 R 和 A（简单任务），有的任务可能需要 R + A + C + I（涉及跨部门决策的复杂任务）。按需选择。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、七步法：从零构建 RACI 矩阵</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 明确范围：</strong>这张矩阵是用来做什么的？是"新产品发布全流程"还是"日常运营决策"？范围不同，矩阵内容完全不同。</li>
+                    <li><strong>第二步 · 梳理所有关键任务：</strong>将范围内的所有关键任务（或决策点）列出来，建议 10-25 个（太多则难以使用，太少则过于粗）。可以与 WBS 工作包对齐。</li>
+                    <li><strong>第三步 · 梳理所有关键角色：</strong>将参与这些任务的角色/人员列出来，放在矩阵的顶部。建议用角色（如"产品经理"）而不是具体人名（如"张三"），以提升通用性。</li>
+                    <li><strong>第四步 · 为每个任务分配 R/A/C/I：</strong>从第一个任务开始，逐个讨论：谁是最终负责人（A）？谁来做具体工作（R）？需要咨询谁（C）？谁需要被告知（I）？建议组织团队共创会议完成。</li>
+                    <li><strong>第五步 · 检查"只有一个 A"原则：</strong>横向扫描每个任务，确保只有一个 A。如果发现有多个 A 或没有 A，立即讨论解决。</li>
+                    <li><strong>第六步 · 检查"角色分布合理性"：</strong>纵向扫描每个角色。某个角色是不是被标了太多 R？某个角色是不是没有任何 A？这些往往反映了组织或授权上的问题。</li>
+                    <li><strong>第七步 · 全员对齐并公开发布：</strong>将完成后的 RACI 矩阵在团队会议上逐条对齐确认，然后公开发布。它应当是"活文档"，定期（如季度）回顾更新。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、完整案例：新产品发布的 RACI 矩阵</h3>
+                <p>以下是一个典型场景：某公司"新产品 X 发布项目"的 RACI 矩阵。横向是 5 个关键角色，纵向是 10 个关键任务。注意观察每个任务的 A 是谁、R 是谁。</p>
+                <table class="raci-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 28%;">关键任务 / 决策项</th>
+                            <th style="width: 14%;">产品总监</th>
+                            <th style="width: 14%;">技术负责人</th>
+                            <th style="width: 14%;">市场经理</th>
+                            <th style="width: 14%;">销售总监</th>
+                            <th style="width: 14%;">客户成功</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. 产品愿景与路线图制定</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>2. 产品需求定义与 PRD 撰写</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-c">C</td>
+                        </tr>
+                        <tr>
+                            <td>3. 技术架构方案设计</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>4. 开发与测试执行</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>5. 市场推广策略与预算制定</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>6. 品牌与内容素材制作</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-a">A / R</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>7. 销售培训与话术准备</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-c">C</td>
+                        </tr>
+                        <tr>
+                            <td>8. 正式发布日期决策</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-i">I</td>
+                        </tr>
+                        <tr>
+                            <td>9. 首批客户上线与支持</td>
+                            <td class="cell-c">C</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-i">I</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-a">A</td>
+                        </tr>
+                        <tr>
+                            <td>10. 发布后数据复盘</td>
+                            <td class="cell-a">A</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-r">R</td>
+                            <td class="cell-r">R</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 14px; background-color: #f5f2ed; padding: 14px 18px; border-radius: 8px; color: #5a5a5a;">
+                    <strong>案例解读：</strong>观察这个矩阵，可以得到以下管理洞察：① 产品总监是项目总负责人（最多 A），这符合"产品驱动"的组织；② 技术负责人承担了大量 R 和 C，说明他是执行的核心力量；③ 销售总监主要参与销售相关环节，这是合理的——他对产品开发没有决策权，但对销售培训是 A；④ 客户成功是"首批客户上线与支持"的 A，这确保了客户体验的最终责任有人担；⑤ "发布日期决策"这个任务特别重要——产品总监是唯一的 A，但所有人都是 C，这体现了"听大家的意见，由一个人做最终决策"的健康模式。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、适用场景：什么时候用 RACI</h3>
+                <table class="raci-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">场景</th>
+                            <th style="width: 35%;">描述</th>
+                            <th style="width: 40%;">典型痛点 / 使用时机</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>跨部门项目</strong></td>
+                            <td>多个部门协作完成一个项目，如"新产品发布""年度品牌活动"</td>
+                            <td>典型痛点："这个事应该谁管？""我以为他们会做"——RACI 一次性解决所有模糊地带</td>
+                        </tr>
+                        <tr>
+                            <td><strong>流程优化/再造</strong></td>
+                            <td>梳理某条关键业务流程（如"客户投诉处理""合同审批流程"）</td>
+                            <td>典型痛点：流程反复卡住、不知道谁该做什么——RACI 让每个节点有明确负责人</td>
+                        </tr>
+                        <tr>
+                            <td><strong>角色澄清</strong></td>
+                            <td>新团队组建或组织架构调整后，明确每个人的职责边界</td>
+                            <td>典型痛点：新团队成员"什么都做、什么都不担责"——RACI 作为团队的"职责契约"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>关键决策事项</strong></td>
+                            <td>对公司重要决策事项，明确谁提供信息、谁提出方案、谁拍板</td>
+                            <td>典型痛点：决策缓慢、人人都有意见但没人拍板——RACI 明确 A 是谁</td>
+                        </tr>
+                        <tr>
+                            <td><strong>新管理者上任</strong></td>
+                            <td>管理者新接手一个团队，需要快速理清职责边界</td>
+                            <td>典型痛点：对现有团队职责不了解，要么过度干预要么放任——RACI 作为上任第一工具</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sub-block">
+                <h3>六、常见错误与误区</h3>
+                <div class="mistake-card">
+                    <h6>❌ 错误 1：每个任务都把所有人标上 C 或 I</h6>
+                    <p>"先把所有人都放进去，至少信息同步到了"——这是最常见的偷懒式做法。结果是：没有人读、没有人信、沟通成本反而增加。<strong>C 和 I 的数量应当显著少于 R 和 A</strong>。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 2：一个任务有多个 A（或者没有 A）</h6>
+                    <p>没有 A = 没有人最终负责；多个 A = 人人有责等于人人无责。这是必须严格遵守的原则——如果讨论中发现多个 A，就要继续讨论，直到选出一个。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 3：管理者一个人"填"出矩阵，不与团队讨论</h6>
+                    <p>RACI 的价值不在"写出来"而在"讨论出来"——讨论过程中大家对职责的理解会自然对齐。跳过讨论环节直接发布，结果就是没人遵守。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 4：经理被标了太多 R</h6>
+                    <p>纵向扫一眼矩阵，如果一个部门经理被标了 10 个 R，说明他没有授权，团队在"等他来做"。管理者应当是 A（对结果负责），R 要交给团队成员。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 5：做完一次就束之高阁</h6>
+                    <p>RACI 是"活文档"。组织架构调整、项目阶段变化、人员变动都需要更新矩阵。建议季度回顾一次。</p>
+                </div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：为你最痛的那个跨部门协作场景做 RACI</h5>
+                <p>请回想最近 1 个月内，你团队经历过的一次最"痛"的跨部门协作事件（可能是项目延期、责任推诿、沟通混乱）。按以下步骤完成：</p>
+                <ol>
+                    <li><strong>写清范围：</strong>用一句话描述"这次 RACI 是解决什么场景的职责问题"。</li>
+                    <li><strong>列出任务：</strong>在这个范围内，有哪些关键任务/决策项？建议 8-15 个。</li>
+                    <li><strong>列出角色：</strong>有哪些部门/角色参与其中？建议 4-6 个。</li>
+                    <li><strong>画矩阵并填充：</strong>画一个二维表格，逐条为每个任务分配 R/A/C/I。严格遵守"每个任务一个 A"原则。</li>
+                    <li><strong>横向 + 纵向检查：</strong>横向检查每个任务的 A 是不是唯一？纵向检查每个角色的分布是不是合理？</li>
+                    <li><strong>与关键人对齐：</strong>找到 2-3 个核心相关角色，和他们过一遍矩阵。讨论中一定会有"原来你也以为我在做这件事"的发现——这正是 RACI 的价值。</li>
+                </ol>
+                <p><strong>建议时间：</strong>60-90 分钟。完成后你会发现——仅仅通过"明确谁管什么"，就能消除 50% 的协作摩擦。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>七、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-wbs.html">WBS 工作分解结构</a>
+                    <a href="tool-mbti.html">MBTI 性格类型</a>
+                    <a href="tool-belbin.html">贝尔宾团队角色</a>
+                    <a href="tool-okr.html">OKR 目标与关键成果</a>
+                    <a href="tool-5w1h.html">5W1H 分析法</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="footer-brand-text">
+                    <h3 class="brand-title">管理者学习平台</h3>
+                    <p>系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p>
+        </div>
+    </footer>
+</body>
+</html>

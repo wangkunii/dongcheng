@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>质量一票否决 - 质量战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .back-link {
+            display: inline-block;
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .back-link:hover { opacity: 1; text-decoration: underline; }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .content {
+            background: rgba(255,255,255,0.98);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f0e6ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--color-primary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content h2 {
+            color: var(--color-primary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        .tab-content p, .tab-content li {
+            color: #555;
+            line-height: 1.8;
+        }
+        .tab-content ul {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        .tab-content li { margin: 8px 0; }
+        .highlight-box {
+            background: linear-gradient(135deg, #f3e8ff, #e8d5ff);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #ffe6e6, #ffd0d0);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #e74c3c;
+        }
+        .scope-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .scope-item {
+            background: #f9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0d0ff;
+        }
+        .scope-item strong { color: var(--color-primary); }
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .process-step {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 130px;
+        }
+        .process-step .step-title { font-weight: bold; margin-top: 5px; }
+        .penalty-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .penalty-table th, .penalty-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .penalty-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .penalty-table tr:hover { background: #f9f5ff; }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .content { padding: 20px; }
+            .nav-tabs { flex-direction: column; }
+            .process-flow { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回总览</a>
+        <header>
+            <h1>🛡️ 质量一票否决制度</h1>
+            <p>强化质量红线意识与责任追究</p>
+        </header>
+        
+        <div class="content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('scope')">适用范围</button>
+                <button class="nav-tab" onclick="showTab('conditions')">否决条件</button>
+                <button class="nav-tab" onclick="showTab('procedure')">实施流程</button>
+                <button class="nav-tab" onclick="showTab('accountability')">责任追究</button>
+            </div>
+            
+            <div id="scope" class="tab-content active">
+                <h2>📋 适用范围</h2>
+                <div class="highlight-box">
+                    <p>质量一票否决制度适用于公司各级管理者在质量管理领域的重大违规行为。</p>
+                </div>
+                <div class="scope-list">
+                    <div class="scope-item">
+                        <strong>人员范围</strong>
+                        <p>适用于总监及以上级别管理者</p>
+                    </div>
+                    <div class="scope-item">
+                        <strong>事项范围</strong>
+                        <p>质量管理重大决策与执行</p>
+                    </div>
+                    <div class="scope-item">
+                        <strong>时间范围</strong>
+                        <p>任职期间内发生的违规行为</p>
+                    </div>
+                    <div class="scope-item">
+                        <strong>追责范围</strong>
+                        <p>离职后仍可追溯处理</p>
+                    </div>
+                </div>
+                <h2>适用场景</h2>
+                <ul>
+                    <li>重大质量事故的直接责任人</li>
+                    <li>质量管理体系严重失效的直接责任人</li>
+                    <li>质量数据造假或隐瞒质量问题的责任人</li>
+                    <li>违反质量红线制度的责任人</li>
+                    <li>质量审计中发现重大不符合项的责任人</li>
+                </ul>
+            </div>
+            
+            <div id="conditions" class="tab-content">
+                <h2>⚠️ 否决条件</h2>
+                <div class="warning-box">
+                    <p><strong>以下情况将触发质量一票否决：</strong></p>
+                </div>
+                <h2>重大质量事故</h2>
+                <ul>
+                    <li>因质量管理失职导致重大产品安全事故</li>
+                    <li>造成重大人员伤亡或重大财产损失的质量事件</li>
+                    <li>重大批量质量事故（批次不合格率超过50%）</li>
+                </ul>
+                <h2>质量弄虚作假</h2>
+                <ul>
+                    <li>伪造或篡改质量检验记录</li>
+                    <li>隐瞒、谎报重大质量信息</li>
+                    <li>对质量问题视而不见、不作为</li>
+                </ul>
+                <h2>严重违规</h2>
+                <ul>
+                    <li>违反质量红线制度相关规定</li>
+                    <li>拒绝执行质量整改要求</li>
+                    <li>打击报复质量举报人员</li>
+                </ul>
+            </div>
+            
+            <div id="procedure" class="tab-content">
+                <h2>🔄 实施流程</h2>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div>Step 1</div>
+                        <div class="step-title">事件报告</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 2</div>
+                        <div class="step-title">调查核实</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 3</div>
+                        <div class="step-title">定性审议</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 4</div>
+                        <div class="step-title">结果执行</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 5</div>
+                        <div class="step-title">申诉复审</div>
+                    </div>
+                </div>
+                <h2>详细说明</h2>
+                <ul>
+                    <li><strong>事件报告</strong>：发生重大质量事件后，48小时内向质量管理部报告</li>
+                    <li><strong>调查核实</strong>：质量管理部组织专项调查组，10个工作日内完成调查</li>
+                    <li><strong>定性审议</strong>：由质量管理委员会召开会议审议，确定是否启动一票否决</li>
+                    <li><strong>结果执行</strong>：根据审议结果，执行相应处罚措施</li>
+                    <li><strong>申诉复审</strong>：被否决人可在15个工作日内提出申诉，由总裁办公会复审</li>
+                </ul>
+            </div>
+            
+            <div id="accountability" class="tab-content">
+                <h2>⚖️ 责任追究</h2>
+                <table class="penalty-table">
+                    <tr>
+                        <th>违规等级</th>
+                        <th>情形</th>
+                        <th>处罚措施</th>
+                    </tr>
+                    <tr>
+                        <td>特别严重</td>
+                        <td>重大安全事故、重大数据造假</td>
+                        <td>免职、解除劳动合同、追究法律责任</td>
+                    </tr>
+                    <tr>
+                        <td>严重</td>
+                        <td>重大批量事故、严重违规</td>
+                        <td>降级、扣发年度奖金、限制晋升</td>
+                    </tr>
+                    <tr>
+                        <td>较重</td>
+                        <td>一般质量事故、整改不力</td>
+                        <td>警告、扣发季度奖金</td>
+                    </tr>
+                </table>
+                <h2>加重情节</h2>
+                <ul>
+                    <li>隐瞒、毁灭证据的</li>
+                    <li>打击报复举报人的</li>
+                    <li>屡次违反质量制度的</li>
+                    <li>造成重大社会负面影响的</li>
+                </ul>
+                <h2>从轻情节</h2>
+                <ul>
+                    <li>主动报告并积极整改的</li>
+                    <li>主动消除或减轻危害后果的</li>
+                    <li>配合调查并如实陈述的</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

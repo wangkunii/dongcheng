@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿真工具 - 研发技术学院 - 东成大学</title>
+    <link rel="stylesheet" href="../../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #00acc1 0%, #00838f 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .content-section {
+            padding: 40px 0;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .sim-card {
+            padding: 20px;
+            background: #f0fdfd;
+            border-radius: 8px;
+            border-left: 4px solid #00acc1;
+        }
+        .sim-card h4 {
+            color: #00838f;
+            margin-bottom: 8px;
+        }
+        .highlight-box {
+            background: #e0f7fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #00acc1;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">研发技术学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../../index.html#academies">学院体系</a>
+                <a href="index.html">研发技术学院</a>
+                <a href="simulation-tools.html" class="active">仿真工具</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="padding: 16px 0 0 0;">
+        <div class="container">
+            <a href="../../index.html" style="color: #00acc1; text-decoration: none;">首页</a> &gt; 
+            <a href="index.html" style="color: #00acc1; text-decoration: none;">研发技术学院</a> &gt; 
+            <span>仿真工具</span>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">🔧 仿真工具</h2>
+            <p>运用CAE仿真技术，减少物理样机，缩短开发周期</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 仿真技术在电动工具研发中的应用</h3>
+                <p>仿真技术可以在设计阶段预测产品性能，发现设计缺陷，减少物理样机和测试次数，从而缩短开发周期、降低开发成本。</p>
+                
+                <div class="highlight-box">
+                    <strong>价值：</strong> 仿真1次可能只需要几小时，而制作1个物理样机可能需要几天甚至几周。通过仿真优化设计，可以大幅降低开发成本。
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>⚙️ 结构仿真</h3>
+                <div class="sim-grid">
+                    <div class="sim-card">
+                        <h4>静力学分析</h4>
+                        <p>分析工具在工作状态下的应力和变形，确保结构强度满足要求。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>模态分析</h4>
+                        <p>分析工具的固有频率和振型，避免共振导致的失效。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>疲劳分析</h4>
+                        <p>预测工具在循环载荷下的疲劳寿命，确保产品耐用性。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>跌落分析</h4>
+                        <p>模拟工具跌落过程，评估抗跌落性能。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🌡️ 热仿真</h3>
+                <div class="sim-grid">
+                    <div class="sim-card">
+                        <h4>电机温升分析</h4>
+                        <p>预测电机在工作状态下的温度分布，优化散热设计。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>控制器热分析</h4>
+                        <p>分析PCB板和多功率器件的温度，确保可靠性。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>电池热分析</h4>
+                        <p>预测电池包的温度分布，防止过热导致安全事故。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>💨 流体仿真</h3>
+                <div class="sim-grid">
+                    <div class="sim-card">
+                        <h4>风道优化</h4>
+                        <p>优化工具内部风道设计，提高散热效率。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>吸尘器流场分析</h4>
+                        <p>分析吸尘器的气流组织，提高吸尘效率。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🔌 电磁仿真</h3>
+                <div class="sim-grid">
+                    <div class="sim-card">
+                        <h4>电机电磁分析</h4>
+                        <p>分析电机的磁场分布、转矩特性，优化电机设计。</p>
+                    </div>
+                    <div class="sim-card">
+                        <h4>EMC/EMI分析</h4>
+                        <p>分析电磁兼容性，确保产品符合法规要求。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>✅ 仿真流程规范</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <h4>仿真前准备：</h4>
+                    <ul>
+                        <li>✅ 明确仿真目标和评价指标</li>
+                        <li>✅ 简化模型，保留关键特征</li>
+                        <li>✅ 选择合适的材料参数</li>
+                        <li>✅ 设置合理的边界条件</li>
+                    </ul>
+                    <h4 style="margin-top: 20px;">仿真后处理：</h4>
+                    <ul>
+                        <li>✅ 检查结果合理性（与理论或经验对比）</li>
+                        <li>✅ 进行网格无关性验证</li>
+                        <li>✅ 与物理试验对比，校准模型</li>
+                        <li>✅ 形成仿真报告，记录关键结论</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 研发技术学院</h4>
+                    <p>技术创新驱动未来</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

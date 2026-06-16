@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心工具总览 - 质量战略</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.2em;
+        }
+        .section-title {
+            font-size: 2em;
+            color: #00d4ff;
+            margin: 40px 0 25px;
+            padding-left: 20px;
+            border-left: 4px solid #7c3aed;
+        }
+        .category {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .tool-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .tool-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: #7c3aed;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.2);
+        }
+        .tool-card h3 {
+            font-size: 1.4em;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tool-card .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7c3aed, #00d4ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        .tool-card p {
+            color: #b0b0b0;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        .design-phase { border-top: 3px solid #f59e0b; }
+        .manufacture-phase { border-top: 3px solid #10b981; }
+        .phase-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-bottom: 10px;
+        }
+        .design-phase .phase-badge { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .manufacture-phase .phase-badge { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../index.html" style="color: #00d4ff; text-decoration: none; font-size: 1rem; display: inline-block; margin-bottom: 15px;">← 返回首页</a>
+            <h1>核心质量工具总览</h1>
+            <p class="subtitle">设计阶段与制造阶段关键质量工具完整指南</p>
+        </header>
+
+        <h2 class="section-title">设计阶段工具</h2>
+        <div class="category">
+            <a href="DFMEA.html" class="tool-card design-phase">
+                <span class="phase-badge">设计阶段</span>
+                <h3><span class="icon">&#x2699;</span> DFMEA</h3>
+                <p>设计失效模式与影响分析，系统性识别产品设计中的潜在失效模式，评估风险优先级，优化设计可靠性。</p>
+                <div class="tags">
+                    <span class="tag">失效模式识别</span>
+                    <span class="tag">RPN风险评估</span>
+                    <span class="tag">严重度分析</span>
+                </div>
+            </a>
+            <a href="DMADV设计优化.html" class="tool-card design-phase">
+                <span class="phase-badge">设计阶段</span>
+                <h3><span class="icon">&#x269B;</span> DMADV</h3>
+                <p>六西格玛设计方法论，通过定义、测量、分析、设计、验证五阶段，创建稳健的产品设计流程。</p>
+                <div class="tags">
+                    <span class="tag">Define定义</span>
+                    <span class="tag">Analyze分析</span>
+                    <span class="tag">Design设计</span>
+                </div>
+            </a>
+            <a href="DOE实验设计.html" class="tool-card design-phase">
+                <span class="phase-badge">设计阶段</span>
+                <h3><span class="icon">&#x1F4CA;</span> DOE实验设计</h3>
+                <p>通过科学化实验设计，高效分析多因素影响，优化参数配置，大幅减少实验次数和成本。</p>
+                <div class="tags">
+                    <span class="tag">正交试验</span>
+                    <span class="tag">因子设计</span>
+                    <span class="tag">响应曲面</span>
+                </div>
+            </a>
+        </div>
+
+        <h2 class="section-title">制造阶段工具</h2>
+        <div class="category">
+            <a href="PFMEA.html" class="tool-card manufacture-phase">
+                <span class="phase-badge">制造阶段</span>
+                <h3><span class="icon">&#x1F527;</span> PFMEA</h3>
+                <p>过程失效模式与影响分析，识别生产过程中的潜在失效，制定预防措施，降低不良率。</p>
+                <div class="tags">
+                    <span class="tag">过程步骤</span>
+                    <span class="tag">失效分析</span>
+                    <span class="tag">控制计划</span>
+                </div>
+            </a>
+            <a href="SPC统计过程控制.html" class="tool-card manufacture-phase">
+                <span class="phase-badge">制造阶段</span>
+                <h3><span class="icon">&#x1F4C8;</span> SPC统计过程控制</h3>
+                <p>实时监控生产过程，通过控制图识别异常波动，预防不合格品产生，确保过程稳定。</p>
+                <div class="tags">
+                    <span class="tag">X-bar R图</span>
+                    <span class="tag">控制限</span>
+                    <span class="tag">异常判定</span>
+                </div>
+            </a>
+            <a href="MSA测量系统分析.html" class="tool-card manufacture-phase">
+                <span class="phase-badge">制造阶段</span>
+                <h3><span class="icon">&#x1F4CF;</span> MSA测量系统分析</h3>
+                <p>评估测量系统的变差来源，确保测量数据真实可靠，为质量决策提供准确依据。</p>
+                <div class="tags">
+                    <span class="tag">GR&R研究</span>
+                    <span class="tag">偏倚分析</span>
+                    <span class="tag">稳定性分析</span>
+                </div>
+            </a>
+            <a href="CPK过程能力.html" class="tool-card manufacture-phase">
+                <span class="phase-badge">制造阶段</span>
+                <h3><span class="icon">&#x1F3AF;</span> CPK过程能力</h3>
+                <p>量化评估过程满足规格的能力，识别改进方向，持续提升产品质量水平。</p>
+                <div class="tags">
+                    <span class="tag">CP/CPK指数</span>
+                    <span class="tag">能力等级</span>
+                    <span class="tag">改进措施</span>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <p>质量战略核心工具 | 持续改进，追求卓越</p>
+        </footer>
+    </div>
+</body>
+</html>

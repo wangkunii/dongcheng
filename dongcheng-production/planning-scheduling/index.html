@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计划与排程 - 生产计划管理系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        .topic-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .topic-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #2e7d32; }
+        .topic-card h3 { color: #1b5e20; margin-bottom: 10px; }
+        .topic-card p { color: #666; font-size: 0.95em; }
+        .topic-card a { color: #2e7d32; text-decoration: none; display: inline-block; margin-top: 10px; }
+        .topic-card a:hover { color: #1b5e20; }
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="../index.html" style="color: white; text-decoration: none; font-size: 1rem;">← 返回首页</a>
+        </div>
+        
+        <header class="header">
+            <h1>📅 计划与排程</h1>
+            <p>主生产计划MPS | 物料需求计划MRP | 产能规划 | APS高级排程</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">核心主题</h2>
+            <div class="topic-list">
+                <div class="topic-card">
+                    <h3>📋 主生产计划MPS</h3>
+                    <p>确定最终产品的生产数量和时间，是生产计划的起点和核心。</p>
+                    <a href="mps.html">查看详情 →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>🔢 物料需求计划MRP</h3>
+                    <p>根据MPS和产品BOM，计算物料的采购和生产需求计划。</p>
+                    <a href="mrp.html">查看详情 →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>⚡ 产能规划</h3>
+                    <p>分析生产能力与需求的匹配，优化资源配置和人员安排。</p>
+                    <a href="capacity.html">查看详情 →</a>
+                </div>
+                <div class="topic-card">
+                    <h3>🎯 排程优化</h3>
+                    <p>APS高级计划排程，优化生产顺序和资源利用。</p>
+                    <a href="scheduling.html">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>计划与排程模块 | 精准计划，高效排程</p>
+        </footer>
+    </div>
+</body>
+</html>

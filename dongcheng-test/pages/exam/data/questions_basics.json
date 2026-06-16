@@ -1,0 +1,245 @@
+[
+  {
+    "id": 40001,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "工具分类",
+    "question": "电动工具按电源类型可分为______",
+    "options": ["交流和直流", "有线和无线", "充电和插电", "以上都是"],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": 40002,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "工具分类",
+    "question": "角磨机属于______类工具",
+    "options": ["切削工具", "打磨工具", "钻孔工具", "紧固工具"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 40003,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "工具分类",
+    "question": "电钻的主要用途是______",
+    "options": ["打磨", "钻孔", "切割", "紧固"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 40004,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "电机类型",
+    "question": "电动工具常用的电机类型是______",
+    "options": ["直流电机", "交流电机", "无刷电机", "以上都是"],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": 40005,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "电池技术",
+    "question": "锂电池的标称电压通常为______",
+    "options": ["1.2V", "3.7V", "4.8V", "12V"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 40006,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "电池技术",
+    "question": "镍镉电池的缺点是______",
+    "options": ["重量重", "记忆效应", "价格高", "容量低"],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": 40007,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "开关类型",
+    "question": "电动工具常用的开关类型是______",
+    "options": ["按钮开关", "滑动开关", "扳机开关", "旋转开关"],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": 40008,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "齿轮箱",
+    "question": "齿轮箱的作用是______",
+    "options": ["减速增扭", "加速减扭", "改变方向", "以上都是"],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": 40009,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "夹头",
+    "question": "电钻夹头的规格通常用______表示",
+    "options": ["直径", "长度", "夹持范围", "材质"],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": 40010,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "外壳材料",
+    "question": "电动工具外壳常用的材料是______",
+    "options": ["金属", "塑料", "橡胶", "木材"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": 40011,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "工具分类",
+    "question": "电动扳手属于紧固工具",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 40012,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "电机类型",
+    "question": "无刷电机比有刷电机更耐用",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 40013,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "电池技术",
+    "question": "锂电池没有记忆效应",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 40014,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "安全",
+    "question": "电动工具必须有双重绝缘",
+    "answer": false,
+    "difficulty": 2
+  },
+  {
+    "id": 40015,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "充电器",
+    "question": "锂电池充电器可以通用",
+    "answer": false,
+    "difficulty": 1
+  },
+  {
+    "id": 40016,
+    "type": "multiple",
+    "category": "basics",
+    "subcategory": "工具分类",
+    "question": "电动工具按用途可分为______",
+    "options": ["切削工具", "打磨工具", "钻孔工具", "紧固工具", "测量工具"],
+    "answer": [0, 1, 2, 3],
+    "difficulty": 2
+  },
+  {
+    "id": 40017,
+    "type": "multiple",
+    "category": "basics",
+    "subcategory": "电池类型",
+    "question": "常用的充电电池类型包括______",
+    "options": ["锂电池", "镍镉电池", "镍氢电池", "铅酸电池", "碱性电池"],
+    "answer": [0, 1, 2],
+    "difficulty": 2
+  },
+  {
+    "id": 40018,
+    "type": "multiple",
+    "category": "basics",
+    "subcategory": "安全特性",
+    "question": "电动工具的安全特性包括______",
+    "options": ["双重绝缘", "漏电保护", "过载保护", "过热保护", "刹车功能"],
+    "answer": [0, 1, 2, 3, 4],
+    "difficulty": 2
+  },
+  {
+    "id": 40019,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "电源线",
+    "question": "电动工具电源线的颜色中，黄绿双色线是______",
+    "options": ["火线", "零线", "地线", "信号线"],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": 40020,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "转速",
+    "question": "电动工具的转速单位是______",
+    "options": ["rpm", "km/h", "m/s", "Hz"],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": 40021,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "振动",
+    "question": "电动工具的振动会影响操作人员健康",
+    "answer": true,
+    "difficulty": 1
+  },
+  {
+    "id": 40022,
+    "type": "judge",
+    "category": "basics",
+    "subcategory": "噪音",
+    "question": "电动工具的噪音水平没有限制",
+    "answer": false,
+    "difficulty": 2
+  },
+  {
+    "id": 40023,
+    "type": "multiple",
+    "category": "basics",
+    "subcategory": "维护",
+    "question": "电动工具日常维护包括______",
+    "options": ["清洁", "润滑", "紧固", "检查", "存储"],
+    "answer": [0, 1, 2, 3, 4],
+    "difficulty": 2
+  },
+  {
+    "id": 40024,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "功率",
+    "question": "电动工具的功率单位是______",
+    "options": ["瓦", "安培", "伏特", "欧姆"],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": 40025,
+    "type": "single",
+    "category": "basics",
+    "subcategory": "扭矩",
+    "question": "扭矩的单位是______",
+    "options": ["牛顿·米", "瓦特", "安培", "伏特"],
+    "answer": 0,
+    "difficulty": 2
+  }
+]

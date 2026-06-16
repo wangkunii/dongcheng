@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>绩效指标管理 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .metric-card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .metric-card strong { color: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 绩效指标管理</h1>
+    <p>OEE、产能效率、质量指标监控与改善</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="lean-system.html">精益体系建设</a>
+    <a href="kaizen.html">持续改善Kaizen</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、绩效指标管理概述</h2>
+      <p>绩效指标管理是通过建立关键绩效指标体系，对生产运营进行量化监控和分析，识别改进机会，持续提升运营效率和质量水平。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、核心绩效指标</h2>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <strong>⚙️ OEE（设备综合效率）</strong>
+          <p>可用率 × 性能效率 × 质量合格率</p>
+        </div>
+        <div class="metric-card">
+          <strong>📈 产能效率</strong>
+          <p>实际产量 / 理论产能 × 100%</p>
+        </div>
+        <div class="metric-card">
+          <strong>🛡️ 质量合格率</strong>
+          <p>合格产品数 / 总产品数 × 100%</p>
+        </div>
+        <div class="metric-card">
+          <strong>⏱️ 生产周期</strong>
+          <p>从原材料投入到成品产出的总时间</p>
+        </div>
+        <div class="metric-card">
+          <strong>📦 库存周转率</strong>
+          <p>销售成本 / 平均库存 × 100%</p>
+        </div>
+        <div class="metric-card">
+          <strong>💰 成本效率</strong>
+          <p>单位产品成本、成本降低率</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、OEE详解</h2>
+      <div class="tool-card">
+        <h4>🔹 OEE计算公式</h4>
+        <p><strong>OEE = 可用率 × 性能效率 × 质量合格率</strong></p>
+        <ul>
+          <li><strong>可用率 =</strong> 实际运行时间 / 计划运行时间</li>
+          <li><strong>性能效率 =</strong> 实际产量×标准节拍 / 实际运行时间</li>
+          <li><strong>质量合格率 =</strong> 合格品数量 / 总产量</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 OEE损失分类</h4>
+        <ul>
+          <li><strong>可用性损失：</strong>设备故障、换模换线、计划停机</li>
+          <li><strong>性能损失：</strong>设备空转、速度损失、短暂停机</li>
+          <li><strong>质量损失：</strong>废品、返工、测试损耗</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四、指标监控与改善流程</h2>
+      <ol>
+        <li><strong>指标定义：</strong>明确指标计算方法和统计口径</li>
+        <li><strong>数据收集：</strong>建立数据采集机制</li>
+        <li><strong>实时监控：</strong>仪表盘展示、异常预警</li>
+        <li><strong>根因分析：</strong>识别问题根本原因</li>
+        <li><strong>改善行动：</strong>制定并实施改进措施</li>
+        <li><strong>效果验证：</strong>跟踪指标变化</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：OEE提升项目</h4>
+        <p><strong>现状：</strong>某生产线OEE为65%，低于行业平均水平</p>
+        <p><strong>分析：</strong>可用性损失占比最大，主要是设备故障和换模时间长</p>
+        <p><strong>改善措施：</strong>实施TPM设备维护、优化换模流程</p>
+        <p><strong>效果：</strong>OEE提升至85%，产能增加30%</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

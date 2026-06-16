@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安规测试 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e74c3c; }
+        .content-box h3 { color: #e74c3c; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .test-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #e74c3c; }
+        .test-item strong { color: #e74c3c; }
+        .icon { font-size: 20px; }
+        .standard-tag { display: inline-block; padding: 5px 12px; background: #fff3cd; color: #856404; border-radius: 20px; font-size: 12px; margin-left: 8px; }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .category-box { background: #fff; padding: 20px; border-radius: 12px; border: 2px solid #e0e0e0; }
+        .category-box h3 { color: #333; margin-top: 0; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 10px; }
+        .clause-link { display: inline-block; padding: 8px 16px; background: #fef3e6; color: #e67e22; text-decoration: none; border-radius: 6px; margin: 4px; font-size: 14px; transition: all 0.3s ease; }
+        .clause-link:hover { background: #e67e22; color: white; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
+        .test-card { background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #e74c3c; }
+        .test-card h4 { color: #e74c3c; margin: 0 0 8px 0; font-size: 16px; }
+        .test-card p { color: #666; font-size: 14px; margin: 0; line-height: 1.5; }
+        .clause-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .clause-table th { background: #e74c3c; color: white; padding: 12px; text-align: left; }
+        .clause-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+        .clause-table tr:hover { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔒 安规测试</h1>
+        <p>电气安全 · 人身保护 · 产品安全认证 <span class="standard-tag">依据 IEC 60745-1:2022 / IEC 60335-1:2020</span></p>
+    </header>
+    <a href="tests.html" class="back-link">← 返回测试库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 安规测试概述</h2>
+        <p><strong>安规测试</strong>是确保电动工具和家用电器使用安全的关键测试，验证产品在正常工作条件和异常条件下不会对用户造成伤害。测试涵盖电气安全、机械安全、防火安全等多个维度。</p>
+        <h3>测试依据标准</h3>
+        <ul>
+            <li><strong>IEC 60745-1:2022</strong>《手持式电动工具安全 第1部分：通用要求》<span class="standard-tag">最新版本</span></li>
+            <li><strong>GB 3883.1-2014</strong>《手持式电动工具的安全 通用要求》<span class="standard-tag">最新版本</span></li>
+            <li><strong>IEC 60335-1:2020</strong>《家用和类似用途电器安全 第1部分：通用要求》<span class="standard-tag">最新版本</span></li>
+            <li><strong>GB 4706.1-2005</strong>《家用和类似用途电器的安全 第1部分：通用要求》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📑</span> IEC 60745-1 标准条款索引</h2>
+        <table class="clause-table">
+            <tr>
+                <th>条款</th>
+                <th>内容</th>
+                <th>对应测试</th>
+            </tr>
+            <tr>
+                <td>第1章</td>
+                <td>范围</td>
+                <td>产品适用范围确认</td>
+            </tr>
+            <tr>
+                <td>第2章</td>
+                <td>规范性引用文件</td>
+                <td>标准查新</td>
+            </tr>
+            <tr>
+                <td>第3章</td>
+                <td>术语和定义</td>
+                <td>术语理解</td>
+            </tr>
+            <tr>
+                <td>第4章</td>
+                <td>一般要求</td>
+                <td>基础安全检查</td>
+            </tr>
+            <tr>
+                <td>第5章</td>
+                <td>试验一般条件</td>
+                <td>测试环境准备</td>
+            </tr>
+            <tr>
+                <td>第6章</td>
+                <td>分类</td>
+                <td>防触电分类检验</td>
+            </tr>
+            <tr>
+                <td>第7章</td>
+                <td>标志和其他标识</td>
+                <td>铭牌标识检验</td>
+            </tr>
+            <tr>
+                <td>第8章</td>
+                <td>防止电击危险</td>
+                <td>防触电试验</td>
+            </tr>
+            <tr>
+                <td>第9章</td>
+                <td>起动</td>
+                <td>起动性能测试</td>
+            </tr>
+            <tr>
+                <td>第10章</td>
+                <td>输入功率和电流</td>
+                <td>功率测量测试</td>
+            </tr>
+            <tr>
+                <td>第11章</td>
+                <td>发热</td>
+                <td>温升测试</td>
+            </tr>
+            <tr>
+                <td>第12章</td>
+                <td>泄漏电流</td>
+                <td>泄漏电流测试</td>
+            </tr>
+            <tr>
+                <td>第13章</td>
+                <td>防潮</td>
+                <td>潮态试验、IP等级测试</td>
+            </tr>
+            <tr>
+                <td>第14章</td>
+                <td>绝缘电阻和电气强度</td>
+                <td>绝缘电阻、耐压测试</td>
+            </tr>
+            <tr>
+                <td>第15章</td>
+                <td>变压器和相关电路的过载保护</td>
+                <td>变压器过载试验</td>
+            </tr>
+            <tr>
+                <td>第16章</td>
+                <td>耐久性</td>
+                <td>耐久性试验</td>
+            </tr>
+            <tr>
+                <td>第17章</td>
+                <td>不正常操作</td>
+                <td>异常测试、堵转测试</td>
+            </tr>
+            <tr>
+                <td>第18章</td>
+                <td>机械强度</td>
+                <td>冲击、压力、跌落测试</td>
+            </tr>
+            <tr>
+                <td>第19章</td>
+                <td>结构</td>
+                <td>结构检查</td>
+            </tr>
+            <tr>
+                <td>第20章</td>
+                <td>内部布线</td>
+                <td>布线检查</td>
+            </tr>
+            <tr>
+                <td>第21章</td>
+                <td>元器件</td>
+                <td>元件认证检查</td>
+            </tr>
+            <tr>
+                <td>第22章</td>
+                <td>电源连接和外部软线</td>
+                <td>电源线、拉力、扭力测试</td>
+            </tr>
+            <tr>
+                <td>第23章</td>
+                <td>外部导线的接线端子</td>
+                <td>端子测试</td>
+            </tr>
+            <tr>
+                <td>第24章</td>
+                <td>接地措施</td>
+                <td>接地电阻测试</td>
+            </tr>
+            <tr>
+                <td>第25章</td>
+                <td>螺钉和连接</td>
+                <td>螺钉紧固测试</td>
+            </tr>
+            <tr>
+                <td>第26章</td>
+                <td>爬电距离、电气间隙和绝缘穿透距离</td>
+                <td>爬电距离、电气间隙测量</td>
+            </tr>
+            <tr>
+                <td>第27章</td>
+                <td>耐热和耐燃</td>
+                <td>灼热丝、针焰测试</td>
+            </tr>
+            <tr>
+                <td>第28章</td>
+                <td>防锈</td>
+                <td>防锈试验</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔥</span> 核心测试项目（详细分类）</h2>
+        
+        <div class="category-grid">
+            <div class="category-box">
+                <h3>📌 电气安全测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>1. 温升测试</h4>
+                        <p>测量电动工具在正常工作条件下各部件（电机绕组、轴承、开关、外壳等）的温度升高。<br><strong>判定：</strong>绕组温升不超过90K（A级绝缘）或115K（B级绝缘）</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>2. 耐压测试（电气强度）</h4>
+                        <p>验证绝缘系统承受额定电压应力的能力。测试电压施加于带电部件与可触及部件之间，持续1分钟。<br><strong>判定：</strong>不得发生击穿或闪络</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>3. 绝缘电阻测试</h4>
+                        <p>测量带电部件与可触及部件之间的绝缘电阻值。测试电压DC500V或DC1000V。<br><strong>判定：</strong>基本绝缘≥2MΩ，加强绝缘≥7MΩ</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>4. 接地电阻测试</h4>
+                        <p>测量接地回路的电阻值，确保接地路径的低阻抗性。测试电流25A或10A。<br><strong>判定：</strong>接地电阻≤0.1Ω（I类工具）或≤0.5Ω（II类工具）</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>5. 泄漏电流测试</h4>
+                        <p>测量从带电部件流向可触及部件的泄漏电流。<br><strong>判定：</strong>I类工具≤0.75mA（额定电压≥250V），II类工具≤0.25mA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <h3>⚠️ 异常工况测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>6. 堵转测试</h4>
+                        <p>将电机转子堵住，测量此时的输入功率、绕组温度、泄漏电流。<br><strong>判定：</strong>产品在额定电压下堵转1小时后，各部件温度不超过限值</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>7. 异常测试（单一故障）</h4>
+                        <p>模拟开关失灵、轴承卡死、碳刷磨损等异常条件，验证产品的安全保护机制。<br><strong>判定：</strong>异常条件下不得引起火灾、触电等危险</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>8. 起动性能测试</h4>
+                        <p>验证工具在额定电压下能够正常启动，测量启动电流和起动时间。<br><strong>判定：</strong>启动电流不超过额定电流的若干倍（按标准）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <h3>🛡️ 机械安全测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>9. 机械强度测试</h4>
+                        <p>验证外壳、手柄、开关等部件承受规定机械冲击和压力的能力。<br><strong>判定：</strong>无裂纹、无碎片脱落、无影响安全的变形</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>10. 跌落测试</h4>
+                        <p>模拟工具从规定高度跌落到硬质地面，检验结构完整性和安全性能。<br><strong>判定：</strong>电气安全不受影响，无危险的锐边</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>11. 防护等级测试（IP等级）</h4>
+                        <p>验证外壳对固体异物和水的防护能力。<br><strong>判定：</strong>符合标识的IP等级要求</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <h3>🔥 耐热耐燃测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>12. 灼热丝测试</h4>
+                        <p>验证绝缘材料部件承受热应力着火风险的能力。<br><strong>判定：</strong>灼热丝点燃温度应高于规定值，燃烧时间不超过限定值</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>13. 针焰测试</h4>
+                        <p>评估产品在故障条件下起燃的火焰是否会蔓延。<br><strong>判定：</strong>火焰应在规定时间内自行熄灭</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>14. 耐热变形测试</h4>
+                        <p>检验塑料部件在高温下的尺寸稳定性和形状保持能力。<br><strong>判定：</strong>不应产生影响安全的变形或损坏</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <h3>🔌 电气连接测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>15. 电源线拉力测试</h4>
+                        <p>验证电源软线与工具本体的连接可靠性。<br><strong>判定：</strong>位移不超过规定值，电气连接不应松脱</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>16. 电源线扭矩测试</h4>
+                        <p>检验电源线在正常使用中承受扭矩的能力。<br><strong>判定：</strong>导体在端子处不应有明显的位移</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>17. 导线固定装置测试</h4>
+                        <p>验证导线固定装置的有效性，防止导线被拉出。<br><strong>判定：</strong>软线不应滑脱，夹紧装置不应损坏</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-box">
+                <h3>📏 绝缘结构测试</h3>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <h4>18. 爬电距离和电气间隙测量</h4>
+                        <p>测量带电部件与可触及部件之间的最短距离。<br><strong>判定：</strong>符合标准规定的最小距离要求</p>
+                    </div>
+                    <div class="test-card">
+                        <h4>19. 绝缘穿透距离测试</h4>
+                        <p>测量固体绝缘的厚度和穿透距离。<br><strong>判定：</strong>加强绝缘的穿透距离应满足规定要求</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 测试条件要求</h2>
+        <ul>
+            <li><strong>环境温度：</strong>20±5℃（特殊测试按标准规定）</li>
+            <li><strong>电源要求：</strong>额定电压±1%，频率±1Hz</li>
+            <li><strong>相对湿度：</strong>30%～90%（按测试项目要求）</li>
+            <li><strong>样品状态：</strong>新机、正常安装、冷却状态</li>
+            <li><strong>测试设备：</strong>耐压测试仪、绝缘电阻表、接地电阻测试仪、温升记录仪、热电偶、灼热丝试验仪、IP测试装置等</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 相关知识页面链接</h2>
+        <p>
+            <a href="../../knowledge/temperature.html" class="clause-link">温升限值详解</a>
+            <a href="../../knowledge/voltage-test.html" class="clause-link">耐压测试详解</a>
+            <a href="../../knowledge/insulation.html" class="clause-link">绝缘等级详解</a>
+            <a href="../../knowledge/grounding.html" class="clause-link">接地连续性测试</a>
+            <a href="../../knowledge/creepage.html" class="clause-link">爬电距离与电气间隙</a>
+            <a href="../../knowledge/locked-rotor.html" class="clause-link">堵转测试</a>
+            <a href="../../knowledge/single-fault.html" class="clause-link">单一故障测试</a>
+            <a href="../../knowledge/mechanical-strength.html" class="clause-link">机械强度测试</a>
+            <a href="../../knowledge/drop-test.html" class="clause-link">跌落测试</a>
+            <a href="../../knowledge/ip-rating.html" class="clause-link">IP防护等级</a>
+            <a href="../../knowledge/glow-wire-test.html" class="clause-link">灼热丝测试 🆕</a>
+            <a href="../../knowledge/needle-flame-test.html" class="clause-link">针焰测试 🆕</a>
+            <a href="../../knowledge/power-cord-test.html" class="clause-link">电源线拉力与扭矩 🆕</a>
+            <a href="../../knowledge/starting-test.html" class="clause-link">起动性能测试 🆕</a>
+            <a href="../../knowledge/moisture-test.html" class="clause-link">防潮测试 🆕</a>
+            <a href="../../knowledge/leakage-current.html" class="clause-link">泄漏电流测试 🆕</a>
+            <a href="../../standards/iec-60745.html" class="clause-link">IEC 60745标准</a>
+            <a href="../../standards/iec-60335.html" class="clause-link">IEC 60335标准</a>
+        </p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 常见不合格原因</h2>
+        <ul>
+            <li><strong>温升超标：</strong>电机设计余量不足、散热不良、碳刷接触不良</li>
+            <li><strong>耐压击穿：</strong>绝缘老化、潮湿环境、结构设计不合理</li>
+            <li><strong>接地不良：</strong>接地线连接不可靠、接地电阻过大</li>
+            <li><strong>泄漏电流过大：</strong>绝缘老化、分布电容过大</li>
+            <li><strong>爬电距离不足：</strong>PCB设计不合理、绝缘材料CTI等级不够</li>
+            <li><strong>机械强度不足：</strong>外壳材料强度不够、结构设计薄弱</li>
+            <li><strong>耐燃不合格：</strong>塑料材料阻燃等级不足</li>
+            <li><strong>电源线固定不牢：</strong>导线夹设计不合理、夹紧力不足</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>并行测试 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #f39c12; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #f39c12; color: white; }
+        .knowledge-header { border-bottom: 3px solid #f39c12; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #f39c12; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #f39c12; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .concept-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #f39c12; }
+        .concept-box h4 { color: #f39c12; margin-bottom: 10px; }
+        .concept-box p { color: #555; line-height: 1.7; }
+        .formula-box { background: #fff8e1; border-radius: 8px; padding: 16px; margin: 16px 0; font-family: 'Consolas', monospace; font-size: 14px; }
+        .stats-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .stats-table th { background: #f39c12; color: white; padding: 12px; text-align: left; }
+        .stats-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #f39c12; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #e67e22; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性原理</div>
+            <h1 class="knowledge-title">并行测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 核心概念：多样本并行、统计分析、置信区间</span>
+                <span>🏷️ 分类：可靠性测试方法</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 并行测试概述</h2>
+            <div class="concept-box">
+                <h4>什么是并行测试？</h4>
+                <p><strong>并行测试</strong>是指同时对多个样本进行测试，通过收集大量失效数据来评估产品的可靠性指标。并行测试可以提高测试效率，获得更可靠的统计结果。</p>
+            </div>
+            <div class="concept-box">
+                <h4>并行测试优势</h4>
+                <ul>
+                    <li><strong>提高效率：</strong>同时测试多个样本，缩短总测试时间</li>
+                    <li><strong>统计可靠：</strong>大量数据提高估计精度</li>
+                    <li><strong>成本效益：</strong>批量测试降低单位成本</li>
+                    <li><strong>失效模式：</strong>更容易发现偶发失效模式</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="sample-size">
+            <h2><span class="section-num">02</span> 样本量确定</h2>
+            <div class="concept-box">
+                <h4>样本量计算公式</h4>
+                <p>根据置信水平和精度要求确定样本量：</p>
+            </div>
+            <div class="formula-box">
+                n = (Z_α/2 · σ / E)^2
+                <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：Z_α/2为标准正态分布分位数，σ为标准差，E为允许误差</p>
+            </div>
+            <div class="concept-box">
+                <h4>常用样本量参考</h4>
+                <table class="stats-table">
+                    <tr>
+                        <th>测试类型</th>
+                        <th>推荐样本量</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td>可靠性验证</td>
+                        <td>20-50</td>
+                        <td>评估MTBF等指标</td>
+                    </tr>
+                    <tr>
+                        <td>加速寿命测试</td>
+                        <td>10-30</td>
+                        <td>每个应力水平</td>
+                    </tr>
+                    <tr>
+                        <td>高可靠性产品</td>
+                        <td>50-100+</td>
+                        <td>需要更多数据</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">03</span> 并行测试类型</h2>
+            <div class="concept-box">
+                <h4>完全寿命测试</h4>
+                <p>测试所有样本直到全部失效，获得完整的寿命数据。适用于寿命较短的产品或需要精确寿命分布的情况。</p>
+            </div>
+            <div class="concept-box">
+                <h4>截尾测试（定时截尾）</h4>
+                <p>测试到规定时间停止，记录失效样本数。适用于寿命较长的产品。</p>
+            </div>
+            <div class="concept-box">
+                <h4>截尾测试（定数截尾）</h4>
+                <p>测试到规定失效数停止。适用于需要一定失效数据量但不希望测试时间过长的情况。</p>
+            </div>
+        </div>
+
+        <div class="section" id="data-analysis">
+            <h2><span class="section-num">04</span> 数据统计分析</h2>
+            <div class="concept-box">
+                <h4>常用统计方法</h4>
+                <ul>
+                    <li><strong>参数估计：</strong>估计MTBF、失效率等参数</li>
+                    <li><strong>分布拟合：</strong>确定寿命分布类型（指数、威布尔、正态等）</li>
+                    <li><strong>假设检验：</strong>验证可靠性指标是否满足要求</li>
+                    <li><strong>置信区间：</strong>给出参数估计的不确定性范围</li>
+                </ul>
+            </div>
+            <div class="concept-box">
+                <h4>MTBF置信区间计算</h4>
+                <div class="formula-box">
+                    [2T/χ²(2r+2, α/2), 2T/χ²(2r, 1-α/2)]
+                    <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：T为总测试时间，r为失效数，χ²为卡方分布</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="reliability-intro.html">可靠性概论</a>
+                <a href="accelerated-test.html">加速测试</a>
+                <a href="life-test.html">寿命测试</a>
+                <a href="durability-test.html">耐久测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

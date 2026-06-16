@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMADV设计优化 - 华为质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2rem; margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        .nav-bar { background: rgba(255,255,255,0.1); padding: 12px 30px; }
+        .nav-bar a { color: white; text-decoration: none; margin-right: 25px; font-weight: 500; }
+        .nav-bar a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section-title { font-size: 1.5rem; color: #333; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 3px solid #667eea; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 50px; height: 3px; background: #764ba2; }
+        .            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .footer p { opacity: 0.8; }
+        .back-btn { display: inline-block; padding: 10px 25px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        .module-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .module-nav a { padding: 8px 16px; background: #f8f9fa; color: var(--color-primary); text-decoration: none; border-radius: 20px; font-size: 0.9rem; }
+        .module-nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+        .content-box h4 { color: #4a0080; margin-bottom: 15px; }
+        .content-box p { color: #555; line-height: 1.8; }
+        .content-box ul { list-style: none; padding-left: 0; }
+        .content-box li { padding: 8px 0; color: #555; border-bottom: 1px dotted #ddd; position: relative; padding-left: 20px; }
+        .content-box li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+        .content-box li:last-child { border-bottom: none; }
+        .dmadv-step { display: flex; align-items: center; margin-bottom: 20px; }
+        .dmadv-num { width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>DMADV设计优化</h1>
+        <p>Define-Measure-Analyze-Design-Verify</p>
+    </div>
+    <div class="nav-bar">
+        <a href="../index.html">首页</a>
+        <a href="index.html">设计阶段总览</a>
+        <a href="../quality-policy/index.html">质量方针</a>
+        <a href="../top-mechanism/index.html">高层机制</a>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="section">
+            <h2 class="section-title">概念定义</h2>
+            <div class="content-box">
+                <h4>什么是DMADV？</h4>
+                <p>DMADV是六西格玛设计（DFSS）中用于新产品或新流程设计的方法论，通过五个阶段：定义（Define）、测量（Measure）、分析（Analyze）、设计（Design）、验证（Verify），确保产品或流程满足客户需求并达到六西格玛质量水平。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">DMADV五阶段详解</h2>
+            <div class="content-box">
+                <div class="dmadv-step">
+                    <div class="dmadv-num">D</div>
+                    <div>
+                        <h4>Define（定义）</h4>
+                        <p>明确客户需求和项目目标，确定关键质量特性（CTQ）</p>
+                    </div>
+                </div>
+                <div class="dmadv-step">
+                    <div class="dmadv-num">M</div>
+                    <div>
+                        <h4>Measure（测量）</h4>
+                        <p>测量客户需求的重要程度，建立测量系统</p>
+                    </div>
+                </div>
+                <div class="dmadv-step">
+                    <div class="dmadv-num">A</div>
+                    <div>
+                        <h4>Analyze（分析）</h4>
+                        <p>分析客户需求与设计参数之间的关系</p>
+                    </div>
+                </div>
+                <div class="dmadv-step">
+                    <div class="dmadv-num">D</div>
+                    <div>
+                        <h4>Design（设计）</h4>
+                        <p>设计产品或流程，优化关键参数</p>
+                    </div>
+                </div>
+                <div class="dmadv-step">
+                    <div class="dmadv-num">V</div>
+                    <div>
+                        <h4>Verify（验证）</h4>
+                        <p>验证设计方案是否满足客户需求</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">DMADV与DMAIC的区别</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>DMAIC：</strong>用于改进现有流程，针对已存在的问题</li>
+                    <li><strong>DMADV：</strong>用于设计新流程或新产品，从无到有</li>
+                    <li><strong>适用场景：</strong>DMAIC适用于质量改进，DMADV适用于创新设计</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">模块内导航</h2>
+            <div class="module-nav">
+                <a href="index.html">返回设计阶段总览</a>
+                <a href="DFMEA失效模式分析.html">DFMEA失效模式分析</a>
+                <a href="DOE实验设计.html">DOE实验设计</a>
+                <a href="MSA测量系统分析.html">MSA测量系统分析</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>华为质量管理战略 | 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

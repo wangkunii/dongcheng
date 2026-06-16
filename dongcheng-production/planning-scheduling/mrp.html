@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物料需求计划MRP - Material Requirements Planning</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="index.html" style="color: white; text-decoration: none;">← 返回模块首页</a>
+            <span style="color: white; margin: 0 10px;">|</span>
+            <a href="../index.html" style="color: white; text-decoration: none;">← 返回总览</a>
+        </div>
+        
+        <header class="header">
+            <h1>🔢 物料需求计划MRP</h1>
+            <p>Material Requirements Planning | 物料计算核心</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 概念解释</h2>
+            <div class="highlight-box">
+                <p><strong>MRP (Material Requirements Planning)</strong>即物料需求计划，是根据主生产计划(MPS)和产品物料清单(BOM)，计算所需原材料、零部件的采购和生产计划的系统。</p>
+            </div>
+
+            <h2 class="section-title">💡 MRP计算逻辑</h2>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>毛需求</strong> - 根据MPS和BOM展开</li>
+                    <li><strong>净需求</strong> = 毛需求 - 现有库存 - 在途量</li>
+                    <li><strong>计划订单</strong> - 根据净需求生成</li>
+                    <li><strong>下达订单</strong> - 确认并下达采购/生产订单</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📝 实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ BOM数据是否准确完整</li>
+                    <li>☐ 库存数据是否实时更新</li>
+                    <li>☐ 提前期是否准确设定</li>
+                    <li>☐ 是否考虑批量规则</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>物料需求计划MRP | 精准计算，按需采购</p>
+        </footer>
+    </div>
+</body>
+</html>

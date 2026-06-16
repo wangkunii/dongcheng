@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电源线拉力与扭矩测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3498db; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #3498db; color: white; }
+        .knowledge-header { border-bottom: 3px solid #3498db; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #3498db; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #3498db; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3498db; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2980b9; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #3498db; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #3498db; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e7f3ff; border: 1px solid #3498db; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #2980b9; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #3498db; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2980b9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">电源线拉力与扭矩测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745-1 / GB 3883.1 第22章</span>
+                <span>🏷️ 分类：电气连接测试</span>
+                <span>🔌 导线固定可靠性</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                电源线拉力与扭矩测试用于验证电动工具电源软线与本体连接处的可靠性和安全性。确保电源线在正常使用中承受拉力、扭矩等机械应力时，不会导致电气连接松脱或损坏，保障用户使用安全。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 22</td>
+                    <td>电源连接和外部软线</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第22章</td>
+                    <td>电源连接和外部软线</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 25</td>
+                    <td>电源连接和外部软线</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">03</span> 测试类型</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试类型</th>
+                    <th>测试方法</th>
+                    <th>限值要求</th>
+                    <th>判定标准</th>
+                </tr>
+                <tr>
+                    <td>拉力测试</td>
+                    <td>沿电源线轴向施加规定拉力</td>
+                    <td>40次～100次（根据重量）</td>
+                    <td>位移≤2mm</td>
+                </tr>
+                <tr>
+                    <td>扭矩测试</td>
+                    <td>施加规定扭矩持续1分钟</td>
+                    <td>0.15Nm～0.35Nm</td>
+                    <td>导体无位移</td>
+                </tr>
+                <tr>
+                    <td>弯曲测试</td>
+                    <td>电源线弯曲一定角度循环</td>
+                    <td>5000次～25000次</td>
+                    <td>无断丝超过10%</td>
+                </tr>
+                <tr>
+                    <td>扭转测试</td>
+                    <td>电源线扭转一定角度</td>
+                    <td>100次～1000次</td>
+                    <td>导体无损伤</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">04</span> 拉力测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>样品状态：</strong>样品为完整产品，电源线处于正常安装状态</li>
+                        <li><strong>导线标记：</strong>在距离入口约20mm处做标记线</li>
+                        <li><strong>设备设置：</strong>连接拉力试验机，设定拉力值和次数</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>施加拉力：</strong>沿电源线轴向缓慢施加规定拉力（通常40N或100N）</li>
+                        <li><strong>保持时间：</strong>每次拉力保持1秒，间隔1秒</li>
+                        <li><strong>循环次数：</strong>重复规定的次数（通常25次）</li>
+                        <li><strong>测量位移：</strong>测量标记线与入口处的位移距离</li>
+                        <li><strong>检查连接：</strong>检查导线是否从端子松脱</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="torque-steps">
+            <h2><span class="section-num">05</span> 扭矩测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>样品固定：</strong>将产品固定在夹具上</li>
+                        <li><strong>力矩扳手：</strong>选择合适量程的扭矩扳手</li>
+                        <li><strong>施加位置：</strong>在距离入口约20-30mm处施加扭矩</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>施加扭矩：</strong>施加规定的扭矩（通常0.15Nm～0.35Nm）</li>
+                        <li><strong>保持时间：</strong>保持60秒</li>
+                        <li><strong>检查端子：</strong>检查端子连接是否松脱</li>
+                        <li><strong>导体检查：</strong>检查导体是否有明显位移</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">06</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>要求</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>导线位移</td>
+                    <td>≤ 2mm</td>
+                    <td>拉力测试后标记线位移距离</td>
+                </tr>
+                <tr>
+                    <td>电气连接</td>
+                    <td>无松脱</td>
+                    <td>端子连接不应松脱</td>
+                </tr>
+                <tr>
+                    <td>导体状态</td>
+                    <td>无断丝</td>
+                    <td>导体不应有超过10%的断丝</td>
+                </tr>
+                <tr>
+                    <td>绝缘层</td>
+                    <td>无损伤</td>
+                    <td>绝缘层不应有明显损坏</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>⚠️ 注意事项</h4>
+                <p>
+                    1. 拉力应沿轴向施加，避免侧向力<br>
+                    2. 扭矩测试时避免损坏导线绝缘<br>
+                    3. 测试后应进行耐压测试验证绝缘完整性<br>
+                    4. 试验过程中注意观察导线是否有滑移迹象
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">07</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>拉力试验机</h4>
+                    <p>
+                        拉力范围：0～500N<br>
+                        精度：±1%<br>
+                        速度可调<br>
+                        计数功能
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>扭矩扳手</h4>
+                    <p>
+                        扭矩范围：0.01～1Nm<br>
+                        精度：±5%<br>
+                        可设定保持时间
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>夹具</h4>
+                    <p>
+                        产品固定夹具<br>
+                        导线夹具<br>
+                        导向装置
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="voltage-test.html">耐压测试</a>
+                <a href="mechanical-strength.html">机械强度测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

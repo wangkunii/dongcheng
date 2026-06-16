@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMC测试 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .test-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #9b59b6; }
+        .test-item strong { color: #9b59b6; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚡ EMC测试</h1>
+        <p>电磁兼容 · 发射与抗扰 · 合规认证</p>
+    </header>
+    <a href="tests.html" class="back-link">← 返回测试库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> EMC测试概述</h2>
+        <p><strong>EMC测试（电磁兼容性测试）</strong>评估电动工具在电磁环境中的性能，包括电磁发射（骚扰）和电磁抗扰度两个方面。确保产品不对其他设备产生干扰，同时自身具备一定的抗干扰能力。</p>
+        <h3>测试依据标准</h3>
+        <ul>
+            <li>IEC 60745-1《手持式电动工具安全 通用要求》（EMC章节）</li>
+            <li>IEC 61000-6-3《电磁兼容 通用标准 居住区、商业区轻工业环境发射》</li>
+            <li>IEC 61000-6-1《电磁兼容 通用标准 居住区、商业区轻工业环境抗扰度》</li>
+            <li>GB 4343.1《家用电器、电动工具和类似器具的电磁兼容要求》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📡</span> EMI电磁发射测试</h2>
+        
+        <div class="test-item">
+            <strong>1. 传导骚扰（Conducted Emission）</strong>
+            <p>测量产品通过电源线传导的干扰信号。频率范围：150kHz-30MHz。限值要求：需满足GB 4343.1或CISPR 14-1规定的限值曲线。使用设备：接收机、LISN（人工电源网络）、屏蔽室。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>2. 辐射骚扰（Radiated Emission）</strong>
+            <p>测量产品向空间辐射的电磁干扰。频率范围：30MHz-1GHz（根据产品类别可能扩展至6GHz）。限值要求：需满足GB 4343.1或CISPR 14-1规定的限值。使用设备：接收机、半波天线、开阔场或暗室。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>3. 谐波电流（Harmonic Current）</strong>
+            <p>测量设备产生的谐波电流对电网的影响。标准依据：IEC 61000-3-2:2019。频率范围：2-40次谐波。限值要求：根据设备类别（A类、B类、C类、D类）满足相应限值。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>4. 电压波动和闪烁（Voltage Flicker）</strong>
+            <p>评估设备引起的电压波动对照明设备的影响。标准依据：IEC 61000-3-3:2013。测量参数：短时间闪烁Pst、长时间闪烁Plt。限值要求：Pst≤1.0，Plt≤0.8。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>5. 断续骚扰（Click Test）</strong>
+            <p>评估设备产生的断续干扰信号。标准依据：CISPR 14-1:2020。测量条件：设备正常工作状态下的开关动作、继电器吸合等瞬态过程。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> EMS电磁抗扰度测试</h2>
+        
+        <div class="test-item">
+            <strong>6. 静电放电抗扰度（ESD）</strong>
+            <p>模拟人体静电对产品的放电干扰。测试等级：接触放电±4kV，空气放电±8kV。性能判据：产品应能正常工作，无功能丧失或性能降级。使用设备：ESD模拟器。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>7. 电快速瞬变脉冲群抗扰度（EFT）</strong>
+            <p>模拟电路中继电器、接触器等产生的快速瞬变干扰。测试等级：电源端口±1kV，信号端口±0.5kV。性能判据：产品应能正常工作。使用设备：EFT脉冲群发生器。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>8. 浪涌抗扰度（Surge）</strong>
+            <p>模拟雷击或电网切换产生的浪涌冲击。测试等级：线-线±1kV，线-地±2kV。性能判据：产品应能正常工作。使用设备：浪涌发生器。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>9. 射频电磁场辐射抗扰度（Radiated Immunity）</strong>
+            <p>模拟射频电磁场对产品的干扰。频率范围：80MHz-2.7GHz。测试等级：3V/m。性能判据：产品应能正常工作。使用设备：电波暗室、信号发生器、功率放大器。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>10. 传导抗扰度（Conducted Immunity）</strong>
+            <p>模拟射频电磁场在电缆上的感应干扰。频率范围：150kHz-80MHz。测试等级：3V（rms）。使用设备：传导抗扰度测试系统、电流注入钳。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>11. 工频磁场抗扰度（PFMF）</strong>
+            <p>模拟工频电流产生的磁场干扰。测试等级：3A/m（50Hz/60Hz）。性能判据：产品应能正常工作。使用设备：亥姆霍兹线圈、工频磁场发生器。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>12. 电压暂降和短时中断抗扰度（Voltage Dips）</strong>
+            <p>模拟电网故障导致的电压暂降和中断。标准依据：IEC 61000-4-11。测试等级：电压暂降至40%（持续5个周期）、短时中断100%（持续0.5-5秒）。性能判据：根据产品实际使用场景确定。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>13. 音频感应抗扰度（Audio Immunity）</strong>
+            <p>模拟音频频率范围内传导干扰对产品的影响。频率范围：20Hz-10kHz。测试等级：1V（rms）。性能判据：产品应能正常工作，无异常噪音或功能异常。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> 测试环境要求</h2>
+        <ul>
+            <li><strong>EMI测试：</strong>屏蔽室或开阔场，背景噪声应低于限值6dB以上</li>
+            <li><strong>EMS测试：</strong>电波暗室或屏蔽室，满足场均匀性要求</li>
+            <li><strong>温湿度：</strong>15-35℃，相对湿度30-60%</li>
+            <li><strong>电源：</strong>AC 220V/50Hz（或根据产品额定电压）</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> EMC整改指南</h2>
+        <p>当产品EMC测试不合格时，需要进行针对性整改。以下是常见问题的整改方向：</p>
+        
+        <div class="test-item">
+            <strong>辐射骚扰整改</strong>
+            <p>优化PCB布局、增加屏蔽措施、调整滤波电路、改善接地系统</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>传导骚扰整改</strong>
+            <p>增加电源滤波器、优化接地、减小环路面积、使用屏蔽线缆</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>ESD整改</strong>
+            <p>增加TVS管、优化接地、增加泄放路径、使用防静电材料</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>滤波器设计</strong>
+            <p>合理选择滤波器类型、优化滤波器布局、注意滤波器接地</p>
+        </div>
+        
+        <p>详细整改方案请参考：<a href="../../../emc/emc.html" style="color: #9b59b6; text-decoration: none;">EMC专题知识库 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 相关知识页面链接</h2>
+        <p style="margin-bottom: 10px;">
+            <a href="../../../emc/emc.html" style="color: #9b59b6; text-decoration: none; font-weight: 500;">🔗 EMC专题知识库首页</a>
+        </p>
+        <p>
+            <a href="../../../emc/radiated-emission.html" style="color: #27ae60; margin-right: 12px;">辐射骚扰</a>
+            <a href="../../../emc/conducted-emission.html" style="color: #27ae60; margin-right: 12px;">传导骚扰</a>
+            <a href="../../../emc/harmonic-current.html" style="color: #27ae60; margin-right: 12px;">谐波电流</a>
+            <a href="../../../emc/voltage-flicker.html" style="color: #27ae60; margin-right: 12px;">电压闪烁</a>
+            <a href="../../../emc/esd.html" style="color: #27ae60; margin-right: 12px;">ESD静电</a>
+            <a href="../../../emc/eft.html" style="color: #27ae60; margin-right: 12px;">EFT脉冲</a>
+            <a href="../../../emc/surge.html" style="color: #27ae60; margin-right: 12px;">浪涌抗扰</a>
+            <a href="../../../emc/radiated-immunity.html" style="color: #27ae60;">辐射抗扰度</a>
+        </p>
+    </div>
+</body>
+</html>

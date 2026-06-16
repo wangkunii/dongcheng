@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKR · 目标与关键成果 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .okr-tool-section .tool-detail h2 { font-size: 30px; }
+        .okr-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+
+        .okr-tool-section .sub-block {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 24px 26px;
+            margin: 18px 0 26px;
+        }
+        .okr-tool-section .sub-block h3 {
+            font-size: 20px;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid #b8a5b2;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .okr-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .okr-tool-section .sub-block ul { padding-left: 20px; margin-bottom: 10px; }
+        .okr-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .okr-tool-section .sub-block li::before { display: none; }
+
+        .okr-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .okr-card {
+            background-color: #fafafa;
+            border: 1px solid #ebe6de;
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+        .okr-card.okr-o { background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%); }
+        .okr-card.okr-kr { background: linear-gradient(135deg, #e8eef5 0%, #d9dfe8 100%); }
+        .okr-card.okr-ci { background: linear-gradient(135deg, #e9f0e6 0%, #d9e2d4 100%); }
+        .okr-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .okr-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.85; margin-bottom: 6px; }
+        .okr-card ul { padding-left: 18px; margin-top: 8px; }
+        .okr-card li { font-size: 13.5px; color: #4a4a4a; line-height: 1.85; margin-bottom: 4px; list-style-type: disc; }
+        .okr-card li::before { display: none; }
+
+        .okr-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13.5px;
+        }
+        .okr-table th, .okr-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 14px;
+            text-align: left;
+            line-height: 1.75;
+            vertical-align: top;
+        }
+        .okr-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .okr-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .okr-table .col-o { background-color: #f5f2ed; font-weight: 700; color: #7a6a5a; }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13.5px;
+        }
+        .compare-table th, .compare-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 14px;
+            text-align: left;
+            line-height: 1.75;
+            vertical-align: top;
+        }
+        .compare-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .compare-table th.okr-col { background: linear-gradient(135deg, #b8a5b2, #a895a2); color: #fff; }
+        .compare-table th.kpi-col { background: linear-gradient(135deg, #a8b5c4, #8a9db0); color: #fff; }
+        .compare-table tr:nth-child(even) td { background-color: #fafaf7; }
+
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+
+        .practice-box {
+            background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 16px 0 10px;
+        }
+        .practice-box h5 {
+            font-size: 16px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+
+        .related-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .related-tools a {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #f5f2ed, #ebe6de);
+            color: #3a4a5e;
+            border-radius: 20px;
+            font-size: 13.5px;
+            text-decoration: none;
+            border: 1px solid #d4cbc0;
+            transition: all 0.3s;
+        }
+        .related-tools a:hover {
+            background: linear-gradient(135deg, #b8a5b2, #a895a2);
+            color: #fff;
+        }
+
+        .mistake-card {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-left: 4px solid #b8a5b2;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .mistake-card h6 {
+            font-size: 14px;
+            color: #7a6a8a;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+
+        .ci-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #e9f0e6 0%, #d9e2d4 100%);
+            border-radius: 8px;
+        }
+        .ci-scale div {
+            text-align: center;
+            font-size: 13px;
+            color: #4a5a4a;
+        }
+        .ci-scale strong {
+            display: block;
+            font-size: 18px;
+            color: #3a4a5e;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 960px) {
+            .okr-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html" class="active">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section okr-tool-section">
+        <div class="container tool-detail">
+
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>OKR · 目标与关键成果</h2>
+            <p class="tool-intro">
+                OKR（Objectives and Key Results，目标与关键成果）是一套<strong>定义和跟踪目标及其完成情况的管理方法</strong>，由 Intel 公司的安迪·格鲁夫在 1970 年代发明，后被 Google、Meta、LinkedIn 等硅谷公司广泛采用并推向全球。它的核心思想是：<strong>先定义"我们想做到什么"（Objective），再定义"怎么衡量是否做到"（Key Results）</strong>，以此激发团队追求有挑战性的目标。<br>
+                OKR 区别于传统 KPI 的最大特征是：<strong>它追求"有野心的、激励性的"目标</strong>（通常 70% 完成率即算优秀），而非"保底完成"的指标；它强调<strong>全透明</strong>（每个人可以看到 CEO 的 OKR）；它<strong>不与绩效直接挂钩</strong>（避免目标保守化）。
+            </p>
+
+            <!-- 1. OKR vs KPI -->
+            <div class="sub-block">
+                <h3>一、OKR 与 KPI 的本质区别</h3>
+                <p>很多管理者混淆 OKR 和 KPI，把 OKR 写成"另一种格式的 KPI"——这是 OKR 落地失败的第一大原因。下面这张对比表清晰地呈现二者的差异。</p>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">对比维度</th>
+                            <th style="width: 40%;" class="okr-col">OKR · 目标与关键成果</th>
+                            <th style="width: 40%;" class="kpi-col">KPI · 关键绩效指标</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>核心目的</strong></td>
+                            <td>激发突破、对齐方向、推动创新</td>
+                            <td>衡量产出、管控绩效、保障达成</td>
+                        </tr>
+                        <tr>
+                            <td><strong>目标属性</strong></td>
+                            <td>有挑战性、有野心（70% 完成率即优秀）</td>
+                            <td>必须完成、保底型（100% 才算合格）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>透明度</strong></td>
+                            <td>全公司公开、人人可见（从 CEO 到员工）</td>
+                            <td>通常在部门/上级范围内可见</td>
+                        </tr>
+                        <tr>
+                            <td><strong>与绩效挂钩</strong></td>
+                            <td>不直接挂钩（避免目标保守化）</td>
+                            <td>直接挂钩绩效/奖金/晋升</td>
+                        </tr>
+                        <tr>
+                            <td><strong>设置方式</strong></td>
+                            <td>自上而下与自下而上结合（员工参与制定）</td>
+                            <td>自上而下分解（上级制定）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>更新频率</strong></td>
+                            <td>季度/双月设定，周会跟踪</td>
+                            <td>月度/季度/年度设定</td>
+                        </tr>
+                        <tr>
+                            <td><strong>衡量方式</strong></td>
+                            <td>信心指数（Confidence Index）+ 完成度</td>
+                            <td>目标值 vs 实际值（完成率）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>适合场景</strong></td>
+                            <td>创新/增长/新业务/不确定环境</td>
+                            <td>成熟业务/运营/稳定流程</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. OKR 三要素 -->
+            <div class="sub-block">
+                <h3>二、OKR 三要素：目标 · 关键结果 · 信心指数</h3>
+                <div class="okr-grid">
+                    <div class="okr-card okr-o">
+                        <h5>🎯 Objective · 目标</h5>
+                        <p><strong>定义：</strong>团队在这个周期内"想要达成什么"的定性描述。</p>
+                        <p>一个好的 Objective 应当：<strong>鼓舞人心、具体可记忆、有时间边界</strong>。它回答"我们想做成什么事"，而不是"我们要做什么任务"。</p>
+                        <ul>
+                            <li>❌ "完成 10 个功能开发"（这是任务清单，不是目标）</li>
+                            <li>✅ "打造行业领先的移动端用户体验"（有方向、有野心）</li>
+                        </ul>
+                    </div>
+                    <div class="okr-card okr-kr">
+                        <h5>📊 Key Results · 关键结果</h5>
+                        <p><strong>定义：</strong>用来衡量 Objective 是否达成的<strong>可量化结果</strong>。</p>
+                        <p>每个 O 通常配 3-4 个 KR，所有 KR 必须满足<strong>SMART 原则</strong>（具体、可衡量、可实现、相关、有时限）。KR 回答"怎么知道我们做到了"。</p>
+                        <ul>
+                            <li>❌ "提升用户满意度"（不可量化）</li>
+                            <li>✅ "NPS 从 35 分提升至 50 分"（有基线、有目标、可衡量）</li>
+                        </ul>
+                    </div>
+                    <div class="okr-card okr-ci">
+                        <h5>💪 Confidence Index · 信心指数</h5>
+                        <p><strong>定义：</strong>团队对达成 KR 的主观信心评分（0-10 分）。</p>
+                        <p>OKR 强调"有挑战性的目标"，因此不追求 100% 达成。设定时信心指数通常为 5/10（50% 把握），定期跟踪时更新——这让管理者能及时识别风险、调整资源。</p>
+                    </div>
+                </div>
+                <div class="ci-scale">
+                    <div><strong>0-3/10</strong>风险极大，需紧急调整</div>
+                    <div><strong>4-6/10</strong>有挑战，需关注推进</div>
+                    <div><strong>7-8/10</strong>较有把握，稳步推进</div>
+                    <div><strong>9-10/10</strong>过于保守，目标应更高</div>
+                </div>
+            </div>
+
+            <!-- 3. 好的 OKR 标准 -->
+            <div class="sub-block">
+                <h3>三、好的 OKR 的四大标准</h3>
+                <ol class="step-list">
+                    <li><strong>鼓舞人心（Inspirational）：</strong>读 O 的第一句话，团队是否感到"这件事值得做"？好的 O 能激发使命感，而不是让人心生畏惧。</li>
+                    <li><strong>可衡量（Measurable）：</strong>所有 KR 必须可量化，包含基线值、目标值，让"是否达成"有客观答案。</li>
+                    <li><strong>对齐一致（Aligned）：</strong>部门/个人 OKR 应支撑上级 OKR，交叉团队的 OKR 需在季度前进行对齐讨论。</li>
+                    <li><strong>有挑战性（Ambitious）：</strong>设定时团队信心 5/10 左右——如果 10/10，说明目标定低了。</li>
+                </ol>
+            </div>
+
+            <!-- 4. 七步法 -->
+            <div class="sub-block">
+                <h3>四、七步法：制定一套高质量的 OKR</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 明确使命与战略：</strong>从公司/部门的年度战略出发，回答"这个季度，我们最想突破的一件事是什么？"（建议：每个周期聚焦 1-2 个 O，不超过 3 个）。</li>
+                    <li><strong>第二步 · 起草 Objective：</strong>用一句话表达"我们想做到什么"。格式：<code>动词 + 关键领域 + 期望状态</code>，如"打造令开发者爱不释手的 API 平台"。</li>
+                    <li><strong>第三步 · 定义 Key Results：</strong>为每个 O 设定 3-4 个可衡量的 KR，每个 KR 必须包含：基线值 → 目标值。问自己："如果 KR 全部达成，O 是否算达成？"</li>
+                    <li><strong>第四步 · 设定信心指数：</strong>团队讨论并为每个 KR 打分（0-10）。整体平均 5/10 为最佳——如果都在 8 以上，应提高目标。</li>
+                    <li><strong>第五步 · 跨团队对齐：</strong>与依赖的协作团队（产品/研发/市场/运营）召开对齐会，确认相互支持的 OKR，识别风险与依赖。</li>
+                    <li><strong>第六步 · 公示与沟通：</strong>在公司内部平台公开发布所有 OKR，组织全员会议解释 O 的意义与 KR 的含义。</li>
+                    <li><strong>第七步 · 周会跟踪与季度复盘：</strong>每周团队会议第一件事——更新每个 KR 的信心指数与进展；季度末进行复盘，讨论"学到了什么"而非"谁没完成"。</li>
+                </ol>
+            </div>
+
+            <!-- 5. 完整案例 -->
+            <div class="sub-block">
+                <h3>五、完整案例：某 B2B SaaS 产品团队的季度 OKR</h3>
+                <p>以下是一个真实场景中的 OKR 示例：某 B2B SaaS 公司产品团队（15 人，服务 3000+ 企业客户）设定的 Q3 OKR。注意阅读时体会"O 是方向，KR 是衡量"的关系。</p>
+                <table class="okr-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">Objective / Key Result</th>
+                            <th style="width: 25%;">基线 → 目标</th>
+                            <th style="width: 10%;">信心指数</th>
+                            <th style="width: 30%;">关键行动</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" class="col-o">O1：打造行业标杆级的产品体验，让客户主动推荐</td>
+                        </tr>
+                        <tr>
+                            <td>KR1：NPS（净推荐值）提升</td>
+                            <td>35 分 → 50 分</td>
+                            <td>5/10</td>
+                            <td>新版导航 + 性能优化 + 客户成功体系升级</td>
+                        </tr>
+                        <tr>
+                            <td>KR2：客户月活跃率提升</td>
+                            <td>45% → 65%</td>
+                            <td>4/10</td>
+                            <td>自动化工作流引擎 + 引导式 onboarding</td>
+                        </tr>
+                        <tr>
+                            <td>KR3：核心功能使用深度提升</td>
+                            <td>人均 8 个功能 → 15 个功能</td>
+                            <td>6/10</td>
+                            <td>功能模板库 + 培训体系 + 案例内容</td>
+                        </tr>
+                        <tr>
+                            <td>KR4：客户支持首次解决率</td>
+                            <td>62% → 80%</td>
+                            <td>5/10</td>
+                            <td>自助知识库 + AI 客服 + 工单流程优化</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="col-o">O2：打通付费转化的关键瓶颈，实现规模化增长</td>
+                        </tr>
+                        <tr>
+                            <td>KR1：免费试用 → 付费转化率</td>
+                            <td>8% → 15%</td>
+                            <td>5/10</td>
+                            <td>试用引导流程重构 + 价格策略优化</td>
+                        </tr>
+                        <tr>
+                            <td>KR2：销售周期缩短</td>
+                            <td>平均 45 天 → 30 天</td>
+                            <td>4/10</td>
+                            <td>销售工具链升级 + 标准化 Demo 流程</td>
+                        </tr>
+                        <tr>
+                            <td>KR3：新增付费客户数</td>
+                            <td>季度 120 家 → 250 家</td>
+                            <td>5/10</td>
+                            <td>渠道伙伴计划 + 内容营销 + 行业解决方案</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="col-o">O3：构建工程卓越文化，提升团队交付效率</td>
+                        </tr>
+                        <tr>
+                            <td>KR1：核心系统发布频率</td>
+                            <td>月均 2 次 → 周均 1 次</td>
+                            <td>5/10</td>
+                            <td>CI/CD 流水线 + 自动化测试覆盖</td>
+                        </tr>
+                        <tr>
+                            <td>KR2：线上 P0 故障数下降</td>
+                            <td>季度 5 起 → 1 起以内</td>
+                            <td>6/10</td>
+                            <td>监控告警体系 + 发布灰度 + 故障复盘机制</td>
+                        </tr>
+                        <tr>
+                            <td>KR3：技术债务清理比例</td>
+                            <td>季度 10% 代码 → 30% 代码</td>
+                            <td>5/10</td>
+                            <td>20% 工程时分配给重构 + 代码质量门禁</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 14px; background-color: #e8eef5; padding: 14px 18px; border-radius: 8px; color: #3a4a5e;">
+                    <strong>解读：</strong>这 3 个 O + 10 个 KR 共同构成了产品团队一个季度的"作战地图"——O1 关注客户留存、O2 关注增长、O3 关注团队能力。每个 KR 都有基线与目标值，团队在设定时的平均信心指数约 5/10，意味着"有挑战但值得追求"。季度末即使只达成 70%，也代表了显著突破。
+                </p>
+            </div>
+
+            <!-- 6. 落地节奏 -->
+            <div class="sub-block">
+                <h3>六、OKR 与日常管理的落地节奏</h3>
+                <p>OKR 不是"写好了就放在一边"的文档，它必须嵌入团队的日常管理节奏。推荐以下四种会议组合：</p>
+                <table class="okr-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">会议类型</th>
+                            <th style="width: 15%;">频率</th>
+                            <th style="width: 15%;">时长</th>
+                            <th style="width: 55%;">核心议程</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>周会 · 每周检查</strong></td>
+                            <td>每周一次</td>
+                            <td>30-45 分钟</td>
+                            <td>团队逐个 KR 汇报进展、更新信心指数；识别风险、讨论本周优先级行动</td>
+                        </tr>
+                        <tr>
+                            <td><strong>月会 · 月度检查</strong></td>
+                            <td>每月一次</td>
+                            <td>60 分钟</td>
+                            <td>总结本月 KR 进展趋势、讨论结构性问题、确认是否需要调整 OKR 或资源</td>
+                        </tr>
+                        <tr>
+                            <td><strong>季度复盘会</strong></td>
+                            <td>每季度末</td>
+                            <td>2 小时</td>
+                            <td>总结本季度 OKR 完成率、讨论"学到了什么""下次如何更好"、收集改进意见</td>
+                        </tr>
+                        <tr>
+                            <td><strong>下季度 OKR 制定会</strong></td>
+                            <td>每季度末/初</td>
+                            <td>半天</td>
+                            <td>团队共创下季度 O → 个人/小组认领 KR → 跨团队对齐 → 公示</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 7. 常见错误 -->
+            <div class="sub-block">
+                <h3>七、常见错误与误区</h3>
+                <div class="mistake-card">
+                    <h6>❌ 错误 1：把 OKR 写成任务清单</h6>
+                    <p>常见写法："完成 10 个功能开发、发布 5 篇文章、举办 3 场活动"——这是"做什么"，不是"做到什么"。OKR 关注<strong>结果</strong>而非<strong>任务</strong>。正确写法："通过发布新功能和内容营销，将月活用户从 5 万提升至 10 万"。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 2：KR 没有基线或目标太轻松</h6>
+                    <p>"提升用户满意度"没有意义——你必须知道"现在是多少、要到多少"。如果设定的 KR 团队信心指数全部 9/10，说明目标太保守，应调高挑战性。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 3：设定太多 OKR（O 超过 3 个）</h6>
+                    <p>一个季度同时追 5 个 O = 一个 O 都追不到。OKR 的核心是<strong>聚焦</strong>——个人 1-2 个 O、团队 2-3 个 O 是最佳实践。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 4：不透明、只在管理层流转</h6>
+                    <p>OKR 的力量在于全公司对齐——员工看不到 CEO 的 OKR，就无法判断自己的工作是否在"正确的方向"上。必须公开发布。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 5：把 OKR 完成率直接与绩效/奖金挂钩</h6>
+                    <p>这是最致命的错误：一旦与奖金挂钩，员工就会把 KR 定低（确保能拿到奖金），OKR 的"挑战性"立刻消失。正确做法：OKR 只作为绩效评估的参考之一，不直接关联激励。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 6：写好就归档，没有周会跟踪</h6>
+                    <p>OKR 是"活的"工具——每周都要拿出来看进度、更新信心指数、讨论风险。没有定期跟踪会议的 OKR，等于没有 OKR。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 7：全员 OKR 同时上线，一步到位</h6>
+                    <p>正确做法：先从一个试点团队开始（推荐产品或增长团队），做一个季度熟悉方法，再逐步推广到全公司。一步到位几乎必然失败。</p>
+                </div>
+            </div>
+
+            <!-- 8. 实操练习 -->
+            <div class="practice-box">
+                <h5>📝 实操练习：为你的团队起草一份 OKR</h5>
+                <p>假设你是团队负责人，即将开始下一个季度。请按以下步骤练习：</p>
+                <ol>
+                    <li><strong>确定 O：</strong>用一句话回答"下个季度，我们团队最想突破的一件事是什么？"（参考格式：动词 + 关键领域 + 期望状态）。</li>
+                    <li><strong>设计 3-4 个 KR：</strong>为你的 O 设计 3 到 4 个 KR，每个 KR 必须包含基线值 → 目标值。问自己："如果这几个 KR 全部达成，O 是否算达成？"</li>
+                    <li><strong>评估信心指数：</strong>为每个 KR 打分（0-10），并写下"为什么是这个分数"——识别风险。</li>
+                    <li><strong>自检四项标准：</strong>对照"鼓舞人心 / 可衡量 / 对齐一致 / 有挑战性"四项标准，检查你的 OKR 是否合格。</li>
+                </ol>
+                <p><strong>建议时间：</strong>30 分钟。完成后与 1-2 位同事讨论，让他们读你的 OKR，看是否能理解"你这个季度想做什么、做到什么程度"。</p>
+            </div>
+
+            <!-- 9. 相关工具 -->
+            <div class="sub-block">
+                <h3>八、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-smart.html">SMART 原则</a>
+                    <a href="tool-kpi.html">KPI 关键绩效指标</a>
+                    <a href="tool-wbs.html">WBS 工作分解结构</a>
+                    <a href="tool-swot.html">SWOT 分析</a>
+                    <a href="tool-pdca.html">PDCA 循环</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="footer-brand-text">
+                    <h3 class="brand-title">管理者学习平台</h3>
+                    <p>系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p>
+        </div>
+    </footer>
+</body>
+</html>

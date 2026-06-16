@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测量不确定度 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #27ae60; }
+        .content-box h3 { color: #27ae60; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .requirement-box { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #27ae60; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 测量不确定度</h1>
+        <p>ISO17025过程要求 · 核心概念</p>
+    </header>
+    <a href="test-center.html" class="back-link">← 返回4.3过程要求</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测量不确定度概述</h2>
+        <p><strong>测量不确定度</strong>是表征合理地赋予被测量之值的分散性，与测量结果相联系的参数。不确定度越小，测量结果越精确。测量不确定度是评价测量结果质量的重要指标。</p>
+        <h3>为什么需要不确定度</h3>
+        <ul>
+            <li>定量表示测量结果的质量和可信度</li>
+            <li>为测量结果的比较提供共同基础</li>
+            <li>支持测量结果的符合性判定</li>
+            <li>满足ISO17025认可要求</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> 不确定度来源</h2>
+        <div class="requirement-box"><strong>测量设备：</strong>设备校准不确定度、设备分辨力、稳定性</div>
+        <div class="requirement-box"><strong>环境条件：</strong>温度、湿度、气压、电磁干扰等影响</div>
+        <div class="requirement-box"><strong>测量方法：</strong>方法重复性、方法再现性、原理近似</div>
+        <div class="requirement-box"><strong>人员因素：</strong>人员操作差异、读数偏差</div>
+        <div class="requirement-box"><strong>样品影响：</strong>样品不均匀性、样品制备差异</div>
+        <div class="requirement-box"><strong>数据处理：</strong>修约引入的不确定度、计算错误</div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 不确定度评定方法</h2>
+        <p>不确定度评定两种方法：</p>
+        <ul>
+            <li><strong>A类评定：</strong>采用统计方法，通过重复测量计算标准不确定度
+                <br>公式：u(A) = s/√n（s为标准偏差，n为测量次数）
+            </li>
+            <li><strong>B类评定：</strong>基于经验或其他信息的非统计方法
+                <br>依据：校准证书、手册提供的数据、设备分辨力等
+            </li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔍</span> 扩展不确定度</h2>
+        <p>合成不确定度和扩展不确定度：</p>
+        <ul>
+            <li><strong>合成不确定度：</strong>各不确定度分量通过方和根法合成
+                <br>uc = √(u1² + u2² + u3² + ...)
+            </li>
+            <li><strong>扩展不确定度：</strong>合成不确定度乘以包含因子
+                <br>U = k × uc（通常k=2，对应约95%置信水平）
+            </li>
+            <li><strong>结果表示：</strong>Y = y ± U（单位），k = 2</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 不确定度报告与应用</h2>
+        <p>不确定度的实际应用：</p>
+        <ul>
+            <li><strong>校准证书：</strong>校准结果应给出不确定度</li>
+            <li><strong>测试报告：</strong>当不确定度影响结果判定时，应给出不确定度</li>
+            <li><strong>符合性判定：</strong>考虑测量不确定度后进行符合性判定</li>
+            <li><strong>能力验证：</strong>En值计算需要不确定度数据</li>
+        </ul>
+    </div>
+</body>
+</html>

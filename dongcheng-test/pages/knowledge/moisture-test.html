@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防潮测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #16a085 0%, #138d75 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #16a085; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #16a085; color: white; }
+        .knowledge-header { border-bottom: 3px solid #16a085; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #16a085; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #16a085; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #16a085; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #138d75; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #16a085; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #16a085; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #e8f8f5; border: 1px solid #16a085; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #138d75; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #16a085; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #138d75; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">防潮测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745-1 / GB 3883.1 第13章</span>
+                <span>🏷️ 分类：环境适应性测试</span>
+                <span>💧 潮湿环境测试</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                防潮测试用于验证电动工具在潮湿环境下使用时的安全性。测试模拟产品在正常使用中可能遇到的潮湿条件（如高湿度、凝露等），检验产品的绝缘性能是否会下降，确保产品在潮湿环境下使用时的电气安全。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 13</td>
+                    <td>防潮要求</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第13章</td>
+                    <td>防潮</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 15</td>
+                    <td>防潮</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">03</span> 测试类型</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试类型</th>
+                    <th>测试条件</th>
+                    <th>判定要求</th>
+                </tr>
+                <tr>
+                    <td>潮态试验</td>
+                    <td>温度93±2%，持续4小时</td>
+                    <td>绝缘电阻≥规定值</td>
+                </tr>
+                <tr>
+                    <td>浸水试验</td>
+                    <td>产品浸入水中一定时间</td>
+                    <td>无渗水，电气强度合格</td>
+                </tr>
+                <tr>
+                    <td>水滴试验</td>
+                    <td>模拟雨滴落在产品上</td>
+                    <td>外壳内无积水</td>
+                </tr>
+                <tr>
+                    <td>凝露试验</td>
+                    <td>温度循环导致凝露</td>
+                    <td>绝缘性能合格</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">04</span> 测试步骤（潮态试验）</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">预处理</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>样品状态：</strong>产品处于室温状态，完整装配</li>
+                        <li><strong>不含电池：</strong>可充电电池（如有）应取出</li>
+                        <li><strong>外壳完整：</strong>所有外壳部件安装到位</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">潮湿处理</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>放入试验箱：</strong>将产品放入恒温恒湿试验箱</li>
+                        <li><strong>设定条件：</strong>温度20～30℃，相对湿度93±2%</li>
+                        <li><strong>保持时间：</strong>持续48小时（或按标准规定）</li>
+                        <li><strong>温度控制：</strong>避免温度骤变导致凝露</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤3</span>
+                    <span class="clause-title">试验后测试</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>快速测试：</strong>在潮湿箱内尽快进行绝缘电阻测试</li>
+                        <li><strong>耐压测试：</strong>在潮湿条件下进行电气强度测试</li>
+                        <li><strong>外观检查：</strong>检查外壳内部是否有凝露或积水</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">05</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>要求</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>绝缘电阻</td>
+                    <td>≥ 2MΩ（基本绝缘）</td>
+                    <td>潮湿处理后测试</td>
+                </tr>
+                <tr>
+                    <td>耐压试验</td>
+                    <td>无击穿</td>
+                    <td>按标准规定的电压测试</td>
+                </tr>
+                <tr>
+                    <td>泄漏电流</td>
+                    <td>≤ 规定值</td>
+                    <td>潮态工作时的泄漏电流</td>
+                </tr>
+                <tr>
+                    <td>外观检查</td>
+                    <td>无积水、无凝露</td>
+                    <td>外壳内部不应有积水</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>⚠️ 注意事项</h4>
+                <p>
+                    1. 试验后应尽快进行电气测试，避免样品干燥<br>
+                    2. 试验箱内温度应均匀，避免局部凝露<br>
+                    3. 某些产品可能需要进行特殊的防潮测试<br>
+                    4. 测试后检查外壳密封性能
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">06</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>恒温恒湿试验箱</h4>
+                    <p>
+                        温度范围：15℃～60℃<br>
+                        湿度范围：30%～98%RH<br>
+                        温度波动：±0.5℃<br>
+                        湿度波动：±2%RH
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>绝缘电阻表</h4>
+                    <p>
+                        测试电压：DC 500V/1000V<br>
+                        量程：0.01MΩ～1000MΩ<br>
+                        精度：±5%
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>耐压测试仪</h4>
+                    <p>
+                        输出电压：0～5kV AC<br>
+                        击穿电流：0～20mA<br>
+                        定时功能
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="voltage-test.html">耐压测试</a>
+                <a href="ip-rating.html">IP防护等级</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

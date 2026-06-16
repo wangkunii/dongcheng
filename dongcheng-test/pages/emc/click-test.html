@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>断续骚扰测试 - EMC专题</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; padding-bottom: 12px; border-bottom: 2px solid #f39c12; }
+        .content-box h3 { color: #f39c12; font-size: 17px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .icon { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔊 断续骚扰测试</h1>
+        <p>Click Test</p>
+    </header>
+    <a href="emc.html" class="back-link">← 返回EMC专题首页</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试概述</h2>
+        <p><strong>断续骚扰测试</strong>用于评估设备在开关动作、继电器吸合/释放、电机启停等瞬态过程中产生的断续干扰信号，确保这些干扰不会影响无线电接收。</p>
+        <h3>标准依据</h3>
+        <ul>
+            <li>CISPR 14-1:2020 《家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射》</li>
+            <li>GB 4343.1 《家用电器、电动工具和类似器具的电磁兼容要求》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔍</span> 测试方法</h2>
+        <h3>测试原理</h3>
+        <p>断续骚扰是指设备在特定工作状态下产生的非连续电磁干扰，通常表现为周期性或非周期性的脉冲串。这种干扰会影响调幅（AM）广播接收，产生"咔嗒"声。</p>
+        
+        <h3>测试条件</h3>
+        <ul>
+            <li><strong>测试频段：</strong>AM广播频段（535-1605 kHz）</li>
+            <li><strong>测量设备：</strong>EMI接收机、人工电源网络（LISN）</li>
+            <li><strong>测试模式：</strong>设备正常工作，模拟实际使用中的开关动作</li>
+        </ul>
+        
+        <h3>测试步骤</h3>
+        <ol>
+            <li>将被测设备连接到LISN</li>
+            <li>设置接收机测量AM频段</li>
+            <li>模拟设备的各种开关动作</li>
+            <li>观察并记录断续干扰信号</li>
+            <li>评估干扰是否超过限值</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <p>根据CISPR 14-1标准，断续骚扰的限值取决于干扰的重复频率和幅度。通常要求：</p>
+        <ul>
+            <li>在AM频段内，断续干扰不应引起明显的"咔嗒"声</li>
+            <li>干扰信号的幅度应低于规定的准峰值限值</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 整改措施</h2>
+        <h3>常见整改方法</h3>
+        <ul>
+            <li><strong>增加缓冲电路：</strong>在继电器、开关两端并联RC吸收电路</li>
+            <li><strong>使用屏蔽：</strong>对干扰源进行屏蔽处理</li>
+            <li><strong>优化接地：</strong>改善设备接地系统</li>
+            <li><strong>选择低干扰元件：</strong>使用低噪声继电器和开关</li>
+        </ul>
+    </div>
+</body>
+</html>

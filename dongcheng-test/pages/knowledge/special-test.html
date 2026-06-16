@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专项安全测试 - 安规知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e74c3c; }
+        .content-box h3 { color: #e74c3c; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .icon { font-size: 20px; }
+        .special-box { background: #fdecea; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #e74c3c; }
+        .special-box h4 { margin-top: 0; color: #c0392b; }
+        .special-box .test-item { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .special-box .test-item strong { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛡️ 专项安全测试</h1>
+        <p>特种工具安全测试规范</p>
+    </header>
+    <a href="knowledge.html" class="back-link">← 返回安规知识库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 专项安全测试概述</h2>
+        <p>针对不同类型电动工具的特殊安全要求进行的专项测试，确保各类工具在特定使用场景下的安全性。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🌀</span> 角磨机专项测试</h2>
+        <div class="special-box">
+            <h4>⚡ 砂轮片防护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证砂轮片防护罩的有效性</p>
+                <p><strong>测试方法：</strong>模拟砂轮片破裂场景，检查防护罩是否能有效阻挡碎片</p>
+                <p><strong>合格判据：</strong>防护罩能阻挡90%以上碎片，无碎片飞出危险区域</p>
+            </div>
+            <h4>🛑 制动性能测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>评估断电后砂轮片的制动时间</p>
+                <p><strong>测试方法：</strong>测量断电后砂轮片完全停止转动的时间</p>
+                <p><strong>合格判据：</strong>制动时间≤5秒（根据砂轮直径调整）</p>
+            </div>
+            <h4>🔒 防松脱测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证砂轮片安装的可靠性</p>
+                <p><strong>测试方法：</strong>在额定负载下运行规定时间，检查砂轮片是否松动</p>
+                <p><strong>合格判据：</strong>无松动、无位移</p>
+            </div>
+            <h4>🚀 超速保护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证超速保护功能</p>
+                <p><strong>测试方法：</strong>模拟超速运行，检查保护装置是否触发</p>
+                <p><strong>合格判据：</strong>超速120%时自动停机</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 电钻/电锤专项测试</h2>
+        <div class="special-box">
+            <h4>🤝 离合器打滑测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证扭矩离合器的可靠性</p>
+                <p><strong>测试方法：</strong>逐渐增加负载，测量离合器打滑扭矩</p>
+                <p><strong>合格判据：</strong>打滑扭矩在标称值的±15%范围内</p>
+            </div>
+            <h4>🎯 扭矩控制精度</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>评估多档扭矩设置的准确性</p>
+                <p><strong>测试方法：</strong>在各档位下测量实际输出扭矩</p>
+                <p><strong>合格判据：</strong>各档扭矩误差≤±20%</p>
+            </div>
+            <h4>💥 冲击性能测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证冲击功能的有效性</p>
+                <p><strong>测试方法：</strong>测量冲击频率和冲击能量</p>
+                <p><strong>合格判据：</strong>冲击频率和能量符合规格要求</p>
+            </div>
+            <h4>🔒 钻头防松脱测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证钻头夹持的可靠性</p>
+                <p><strong>测试方法：</strong>在最大扭矩下运行，检查钻头是否松脱</p>
+                <p><strong>合格判据：</strong>无松脱、无掉落</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💣</span> 防爆电动工具专项测试</h2>
+        <div class="special-box">
+            <h4>🔐 防爆性能测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证防爆结构的有效性</p>
+                <p><strong>测试方法：</strong>在爆炸性气体环境中测试</p>
+                <p><strong>合格判据：</strong>符合Exd II BT3等防爆等级要求</p>
+            </div>
+            <h4>⚡ 绝缘性能测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>评估绝缘材料的耐爆性能</p>
+                <p><strong>测试方法：</strong>高电压耐压测试</p>
+                <p><strong>合格判据：</strong>无击穿、无闪络</p>
+            </div>
+            <h4>🛡️ 外壳防护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证外壳的密封性</p>
+                <p><strong>测试方法：</strong>IP等级测试</p>
+                <p><strong>合格判据：</strong>达到IP54及以上等级</p>
+            </div>
+            <h4>⚡ 静电防护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证防静电性能</p>
+                <p><strong>测试方法：</strong>测量表面电阻</p>
+                <p><strong>合格判据：</strong>表面电阻10^6~10^9Ω</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 保护装置功能测试</h2>
+        <div class="special-box">
+            <h4>⏸️ 过载保护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证过载保护功能</p>
+                <p><strong>测试方法：</strong>逐渐增加负载至过载状态</p>
+                <p><strong>触发参数：</strong>1.2~1.5倍额定负载</p>
+                <p><strong>复位要求：</strong>自动复位或手动复位</p>
+            </div>
+            <h4>🌡️ 过热保护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证过热保护功能</p>
+                <p><strong>测试方法：</strong>在高温环境下连续运行</p>
+                <p><strong>触发参数：</strong>温度达到85~100℃（根据部件调整）</p>
+                <p><strong>复位要求：</strong>温度降至安全范围后自动复位</p>
+            </div>
+            <h4>⚠️ 漏电保护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证漏电保护功能</p>
+                <p><strong>测试方法：</strong>模拟漏电故障</p>
+                <p><strong>触发参数：</strong>漏电电流≥30mA</p>
+                <p><strong>复位要求：</strong>手动复位</p>
+            </div>
+            <h4>🔋 电池保护测试</h4>
+            <div class="test-item">
+                <p><strong>测试目的：</strong>验证电池保护功能</p>
+                <p><strong>测试方法：</strong>模拟过充、过放、短路等故障</p>
+                <p><strong>保护功能：</strong>过充保护、过放保护、短路保护、过温保护</p>
+                <p><strong>合格判据：</strong>各项保护功能正常触发</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

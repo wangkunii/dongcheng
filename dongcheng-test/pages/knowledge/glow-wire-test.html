@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灼热丝测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #e74c3c; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #e74c3c; color: white; }
+        .knowledge-header { border-bottom: 3px solid #e74c3c; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #e74c3c; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #e74c3c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #e74c3c; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #c0392b; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #e74c3c; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #e74c3c; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff5f5; border: 1px solid #e74c3c; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #c0392b; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #e74c3c; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #c0392b; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">灼热丝测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60695-2-10 / GB/T 5169.10</span>
+                <span>🏷️ 分类：耐热耐燃测试</span>
+                <span>🔥 测试温度：550℃～960℃</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                灼热丝测试（Glow-Wire Test）用于评估电工电子产品及其塑料部件在故障条件下的着火风险。测试时使用通电加热的灼热丝接触试样，模拟元件或产品内部过载时的热应力，评估材料是否会燃烧或点燃。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 27</td>
+                    <td>耐热和耐燃要求</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 30</td>
+                    <td>耐热和耐燃</td>
+                </tr>
+                <tr>
+                    <td>IEC 60695-2-10</td>
+                    <td>-</td>
+                    <td>灼热丝装置通用要求</td>
+                </tr>
+                <tr>
+                    <td>GB/T 5169.10</td>
+                    <td>-</td>
+                    <td>灼热丝试验方法</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-types">
+            <h2><span class="section-num">03</span> 测试类型</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试类型</th>
+                    <th>温度</th>
+                    <th>适用对象</th>
+                    <th>判定要求</th>
+                </tr>
+                <tr>
+                    <td>Glow-Wire</td>
+                    <td>550℃～960℃</td>
+                    <td>承载带电部件的绝缘材料</td>
+                    <td>无火焰或灼烧≤2s</td>
+                </tr>
+                <tr>
+                    <td>Glow-Wire Flammability Index (GWFI)</td>
+                    <td>550℃～960℃</td>
+                    <td>材料可燃性指数测试</td>
+                    <td>燃烧时间≤30s</td>
+                </tr>
+                <tr>
+                    <td>Glow-Wire Ignition Temperature (GWIT)</td>
+                    <td>550℃～960℃</td>
+                    <td>材料点燃温度测试</td>
+                    <td>温度高于点燃温度25℃</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">04</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>试样制备：</strong>将样品切成规定尺寸（通常60mm×60mm，厚度≤13mm）</li>
+                        <li><strong>状态调节：</strong>将试样在23±2℃、50±5%RH条件下放置至少48小时</li>
+                        <li><strong>设备校准：</strong>校准灼热丝温度至规定值</li>
+                        <li><strong>安装试样：</strong>将试样固定在测试夹具上</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>灼热丝加热：</strong>使用规定电流加热灼热丝至试验温度</li>
+                        <li><strong>接触试样：</strong>用灼热丝端部接触试样表面，保持规定时间（通常30秒）</li>
+                        <li><strong>观察记录：</strong>观察并记录是否起燃、火焰高度、持续时间</li>
+                        <li><strong>铺底层测试：</strong>试验结束后，移去灼热丝，检查铺底层是否点燃</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">05</span> 判定标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>要求</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>火焰持续时间</td>
+                    <td>≤ 2秒</td>
+                    <td>灼热丝移开后火焰持续时间</td>
+                </tr>
+                <tr>
+                    <td>铺底层点燃</td>
+                    <td>无</td>
+                    <td>绢纸和松木板不得点燃</td>
+                </tr>
+                <tr>
+                    <td>滴落物引燃</td>
+                    <td>无</td>
+                    <td>滴落物不得引燃绢纸</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <h4>⚠️ 注意事项</h4>
+                <p>
+                    1. 测试应在通风橱或排风良好的环境中进行<br>
+                    2. 操作人员需佩戴防护手套和护目镜<br>
+                    3. 灼热丝温度需使用校准的热电偶验证<br>
+                    4. 试验过程中注意观察试样下方铺底层
+                </p>
+            </div>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">06</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>灼热丝试验仪</h4>
+                    <p>
+                        灼热丝温度：550℃～1000℃<br>
+                        温度精度：±5℃<br>
+                        试验时间：0.1～999.9s<br>
+                        符合IEC 60695-2-10要求
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>温度校准系统</h4>
+                    <p>
+                        银箔：纯度≥99.8%<br>
+                        校准热电偶：K型，0.5mm<br>
+                        温度记录仪
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>铺底层材料</h4>
+                    <p>
+                        绢纸：12g/m²～30g/m²<br>
+                        松木板：厚度约10mm<br>
+                        白木板：白色，规定距离
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="needle-flame-test.html">针焰测试</a>
+                <a href="temperature.html">温升限值</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电焊机测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚡ 电焊机测试</h1>
+        <p>电焊机测试知识</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+    <a href="../electromechanical/electromechanical.html" class="back-link">← 返回机电产品测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 电焊机测试概述</h2>
+        <p><strong>电焊机测试</strong>是确保电焊机性能和安全的重要环节，主要包括焊接性能测试、安全测试和温升测试等。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">GB 15578-2008</span> 电阻焊机的安全要求</li>
+            <li><span class="tag">GB/T 8366-2017</span> 电阻焊机</li>
+            <li><span class="tag">GB/T 8118-2010</span> 电弧焊机通用试验方法</li>
+            <li><span class="tag">GB/T 15579.10-2020</span> 弧焊设备 第10部分：电磁兼容性（EMC）要求</li>
+            <li><span class="tag">GB 4343.1-2024</span> 家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 焊接性能测试</h2>
+        <ul>
+            <li><strong>焊接电流测试：</strong>测量实际焊接电流范围和稳定性</li>
+            <li><strong>焊接电压测试：</strong>测量电弧电压的稳定性</li>
+            <li><strong>负载持续率测试：</strong>验证焊机在额定负载下的持续工作能力</li>
+            <li><strong>焊接质量测试：</strong>验证焊缝的质量和强度</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 安全测试</h2>
+        <ul>
+            <li><strong>绝缘电阻测试：</strong>测量初级和次级绕组的绝缘电阻</li>
+            <li><strong>耐压测试：</strong>验证电气系统的耐压能力</li>
+            <li><strong>接地测试：</strong>测量保护接地的有效性</li>
+            <li><strong>防护等级测试：</strong>验证外壳的防护等级</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> EMC电磁兼容测试</h2>
+        <h3>发射测试（EMI）</h3>
+        <ul>
+            <li><strong>谐波电流发射：</strong>依据GB 17625.1-2022，测量输入电流谐波</li>
+            <li><strong>电压波动与闪烁：</strong>依据GB 17625.2-2007</li>
+            <li><strong>传导发射：</strong>依据GB/T 15579.10-2020，150kHz-30MHz</li>
+            <li><strong>辐射发射：</strong>依据GB/T 15579.10-2020，30MHz-1GHz</li>
+        </ul>
+        <h3>抗扰度测试（EMS）</h3>
+        <ul>
+            <li><strong>静电放电抗扰度：</strong>±4kV接触放电，±8kV空气放电，依据GB/T 17626.2</li>
+            <li><strong>射频电磁场辐射抗扰度：</strong>80MHz-1GHz，10V/m，依据GB/T 17626.3</li>
+            <li><strong>电快速瞬变脉冲群抗扰度：</strong>±2kV电源端口，依据GB/T 17626.4</li>
+            <li><strong>浪涌（冲击）抗扰度：</strong>±1kV线对地，±0.5kV线对线，依据GB/T 17626.5</li>
+            <li><strong>电压暂降、短时中断抗扰度：</strong>依据GB/T 17626.11</li>
+        </ul>
+    </div>
+</body>
+</html>

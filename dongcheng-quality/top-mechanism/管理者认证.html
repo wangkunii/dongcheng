@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者认证 - 质量战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .back-link {
+            display: inline-block;
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .back-link:hover { opacity: 1; text-decoration: underline; }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .content {
+            background: rgba(255,255,255,0.98);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f0e6ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--color-primary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content h2 {
+            color: var(--color-primary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        .tab-content p, .tab-content li {
+            color: #555;
+            line-height: 1.8;
+        }
+        .tab-content ul {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        .tab-content li { margin: 8px 0; }
+        .highlight-box {
+            background: linear-gradient(135deg, #f3e8ff, #e8d5ff);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .process-step {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 130px;
+        }
+        .process-step .step-title { font-weight: bold; margin-top: 5px; }
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .criteria-item {
+            background: #f9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0d0ff;
+        }
+        .criteria-item strong { color: var(--color-primary); }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .content { padding: 20px; }
+            .nav-tabs { flex-direction: column; }
+            .process-flow { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回总览</a>
+        <header>
+            <h1>📜 管理者质量认证</h1>
+            <p>系统化认证确保管理者质量管理能力</p>
+        </header>
+        
+        <div class="content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('content')">认证内容</button>
+                <button class="nav-tab" onclick="showTab('process')">认证流程</button>
+                <button class="nav-tab" onclick="showTab('criteria')">考核标准</button>
+                <button class="nav-tab" onclick="showTab('cycle')">认证周期</button>
+            </div>
+            
+            <div id="content" class="tab-content active">
+                <h2>📚 认证内容</h2>
+                <div class="highlight-box">
+                    <p>管理者质量认证涵盖质量理念、质量管理知识、质量管理实践三大模块，确保管理者具备全面的质量管理能力。</p>
+                </div>
+                <h2>模块一：质量理念</h2>
+                <ul>
+                    <li>质量战略与公司战略的关系</li>
+                    <li>质量文化的构建与传承</li>
+                    <li>以客户为中心的质量管理思维</li>
+                    <li>质量公平与质量责任意识</li>
+                </ul>
+                <h2>模块二：质量管理知识</h2>
+                <ul>
+                    <li>ISO9001质量管理体系核心知识</li>
+                    <li>质量管理工具（APQP、FMEA、SPC等）</li>
+                    <li>质量成本分析与控制</li>
+                    <li>供应商质量管理体系</li>
+                </ul>
+                <h2>模块三：质量管理实践</h2>
+                <ul>
+                    <li>质量策划与目标设定</li>
+                    <li>过程质量控制与改进</li>
+                    <li>质量问题分析与解决</li>
+                    <li>质量团队建设与管理</li>
+                </ul>
+            </div>
+            
+            <div id="process" class="tab-content">
+                <h2>🔄 认证流程</h2>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div>Step 1</div>
+                        <div class="step-title">培训学习</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 2</div>
+                        <div class="step-title">在线考试</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 3</div>
+                        <div class="step-title">案例答辩</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 4</div>
+                        <div class="step-title">认证审批</div>
+                    </div>
+                    <div>→</div>
+                    <div class="process-step">
+                        <div>Step 5</div>
+                        <div class="step-title">证书颁发</div>
+                    </div>
+                </div>
+                <h2>详细说明</h2>
+                <ul>
+                    <li><strong>培训学习</strong>：完成40学时线上课程+16学时线下工作坊</li>
+                    <li><strong>在线考试</strong>：满分100分，70分及格，题型包括单选、多选、判断、简答</li>
+                    <li><strong>案例答辩</strong>：随机抽取质量案例，进行30分钟答辩评审</li>
+                    <li><strong>认证审批</strong>：由质量管理委员会审批认证结果</li>
+                    <li><strong>证书颁发</strong>：颁发管理者质量认证证书，有效期3年</li>
+                </ul>
+            </div>
+            
+            <div id="criteria" class="tab-content">
+                <h2>📏 考核标准</h2>
+                <div class="criteria-grid">
+                    <div class="criteria-item">
+                        <strong>考试权重</strong>
+                        <p>占总成绩50%</p>
+                    </div>
+                    <div class="criteria-item">
+                        <strong>答辩权重</strong>
+                        <p>占总成绩40%</p>
+                    </div>
+                    <div class="criteria-item">
+                        <strong>课堂参与</strong>
+                        <p>占总成绩10%</p>
+                    </div>
+                    <div class="criteria-item">
+                        <strong>及格分数线</strong>
+                        <p>总分≥70分</p>
+                    </div>
+                </div>
+                <h2>考试科目与分值</h2>
+                <ul>
+                    <li>质量理念：20分</li>
+                    <li>质量管理知识：40分</li>
+                    <li>质量管理实践：40分</li>
+                </ul>
+                <h2>答辩评分维度</h2>
+                <ul>
+                    <li>案例分析的逻辑性（25%）</li>
+                    <li>解决方案的可行性（25%）</li>
+                    <li>专业知识的准确性（25%）</li>
+                    <li>表达能力与应变能力（25%）</li>
+                </ul>
+            </div>
+            
+            <div id="cycle" class="tab-content">
+                <h2>📅 认证周期</h2>
+                <div class="highlight-box">
+                    <p>管理者质量认证证书有效期为<strong>3年</strong>，到期前需进行换证审核。</p>
+                </div>
+                <h2>认证级别</h2>
+                <ul>
+                    <li><strong>初级认证</strong>：适用于基层管理者，侧重基础质量管理能力</li>
+                    <li><strong>中级认证</strong>：适用于中层管理者，侧重质量策划与改进</li>
+                    <li><strong>高级认证</strong>：适用于高层管理者，侧重质量战略与文化建设</li>
+                </ul>
+                <h2>换证审核要求</h2>
+                <ul>
+                    <li>每3年需参加复训，更新知识体系</li>
+                    <li>提交任期内质量管理实践报告</li>
+                    <li>复训考试合格后换发新证</li>
+                </ul>
+                <h2>认证时间安排</h2>
+                <p>每年3月、6月、9月、12月各组织一次认证考试。</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

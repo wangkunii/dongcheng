@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>人力资源 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 300px; }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">👥 人力资源</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">5800</div><div class="stat-label">员工总数</div></div>
+    <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value">96.2%</div><div class="stat-label">出勤率</div></div>
+    <div class="stat-card"><div class="stat-icon">🎂</div><div class="stat-value">28岁</div><div class="stat-label">平均年龄</div></div>
+    <div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-value">35%</div><div class="stat-label">大专以上</div></div>
+  </div>
+  <div class="table-container">
+    <div class="table-title">📊 部门人员分布</div>
+    <table class="data-table">
+      <tr><th>部门</th><th>人数</th><th>出勤率</th><th>平均年龄</th><th>大专以上</th><th>绩效优秀率</th></tr>
+      <tr><td>生产部</td><td>3200</td><td>97.5%</td><td>28</td><td>8%</td><td>15.2%</td></tr>
+      <tr><td>研发部</td><td>850</td><td>94.8%</td><td>32</td><td>85%</td><td>18.5%</td></tr>
+      <tr><td>销售部</td><td>680</td><td>95.2%</td><td>30</td><td>65%</td><td>16.8%</td></tr>
+      <tr><td>采购部</td><td>180</td><td>96.8%</td><td>35</td><td>72%</td><td>14.5%</td></tr>
+      <tr><td>财务部</td><td>120</td><td>98.5%</td><td>38</td><td>88%</td><td>14.2%</td></tr>
+      <tr><td>管理部</td><td>200</td><td>98.1%</td><td>40</td><td>92%</td><td>14.8%</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

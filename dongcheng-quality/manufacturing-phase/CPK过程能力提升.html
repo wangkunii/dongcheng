@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPK过程能力提升</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #8B5CF6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #6B7280;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 100px;
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            color: #8B5CF6;
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8B5CF6;
+        }
+        .section h3 {
+            color: #7C3AED;
+            font-size: 22px;
+            margin: 25px 0 15px 0;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #4B5563;
+        }
+        .section ul, .section ol {
+            margin: 20px 0;
+            padding-left: 30px;
+            line-height: 2;
+        }
+        .card {
+            background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+            border: 2px solid #8B5CF6;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+        }
+        .back-home {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        .formula {
+            background: #fef3c7;
+            border-left: 4px solid #F59E0B;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        table th {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        .risk-high { background: #fee2e2; color: #991b1b; }
+        .risk-medium { background: #fef3c7; color: #92400e; }
+        .risk-low { background: #dcfce7; color: #166534; }
+        .risk-excellent { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 CPK过程能力提升</h1>
+            <p>Process Capability Index - 过程能力指数详解</p>
+        </div>
+        <div class="nav">
+            <ul>
+                <li><a href="index.html">返回首页</a></li>
+                <li><a href="#concept">基本概念</a></li>
+                <li><a href="#calculation">CPK计算</a></li>
+                <li><a href="#difference">CP与CPK区别</a></li>
+                <li><a href="#level">能力等级判定</a></li>
+                <li><a href="#improvement">提升方法</a></li>
+                <li><a href="#case">案例分析</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <a href="index.html" class="back-home">← 返回首页</a>
+            
+            <div class="section" id="concept">
+                <h2>一、基本概念</h2>
+                <div class="card">
+                    <h3>1.1 什么是过程能力</h3>
+                    <p>过程能力是指过程在受控状态下，能够稳定地生产符合规格要求产品的能力。它反映了过程的固有变异。</p>
+                    <h3>1.2 过程能力指数</h3>
+                    <p>过程能力指数是衡量过程能力满足规格要求程度的指标，常用的有Cp、Cpk、Pp、Ppk等。</p>
+                    <h3>1.3 前提条件</h3>
+                    <ul>
+                        <li>过程处于统计控制状态（受控）</li>
+                        <li>数据服从正态分布</li>
+                        <li>样本数据具有代表性</li>
+                        <li>规格限是合理的</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="calculation">
+                <h2>二、CPK计算</h2>
+                <div class="card">
+                    <h3>2.1 基本符号</h3>
+                    <ul>
+                        <li><strong>USL</strong>：上规格限</li>
+                        <li><strong>LSL</strong>：下规格限</li>
+                        <li><strong>μ</strong>：过程均值</li>
+                        <li><strong>σ</strong>：过程标准差（组内）</li>
+                        <li><strong>s</strong>：样本标准差</li>
+                    </ul>
+                    <h3>2.2 Cpu（上单侧过程能力指数）</h3>
+                    <div class="formula">
+                        Cpu = (USL - μ) / (3σ)
+                    </div>
+                    <h3>2.3 Cpl（下单侧过程能力指数）</h3>
+                    <div class="formula">
+                        Cpl = (μ - LSL) / (3σ)
+                    </div>
+                    <h3>2.4 Cpk（综合过程能力指数）</h3>
+                    <div class="formula">
+                        Cpk = min(Cpu, Cpl)
+                    </div>
+                    <p>Cpk取Cpu和Cpl中的较小值，反映了过程中心偏离规格中心时的实际过程能力。</p>
+                    <h3>2.5 标准差的估计方法</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>方法</th><th>适用条件</th><th>公式</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>极差法</td><td>子组样本量≤10</td><td>σ = R̄ / d₂</td></tr>
+                                <tr><td>标准差法</td><td>子组样本量&gt;10</td><td>σ = s̄ / c₄</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>2.6 常用系数表</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>n</th><th>d₂</th><th>c₄</th><th>D₃</th><th>D₄</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>2</td><td>1.128</td><td>0.7979</td><td>0</td><td>3.267</td></tr>
+                                <tr><td>3</td><td>1.693</td><td>0.8862</td><td>0</td><td>2.574</td></tr>
+                                <tr><td>4</td><td>2.059</td><td>0.9213</td><td>0</td><td>2.282</td></tr>
+                                <tr><td>5</td><td>2.326</td><td>0.9400</td><td>0</td><td>2.114</td></tr>
+                                <tr><td>6</td><td>2.534</td><td>0.9515</td><td>0</td><td>2.004</td></tr>
+                                <tr><td>7</td><td>2.704</td><td>0.9594</td><td>0.076</td><td>1.924</td></tr>
+                                <tr><td>8</td><td>2.847</td><td>0.9650</td><td>0.136</td><td>1.864</td></tr>
+                                <tr><td>9</td><td>2.970</td><td>0.9693</td><td>0.184</td><td>1.816</td></tr>
+                                <tr><td>10</td><td>3.078</td><td>0.9727</td><td>0.223</td><td>1.777</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="difference">
+                <h2>三、CP与CPK区别</h2>
+                <div class="card">
+                    <h3>3.1 Cp（过程能力指数）</h3>
+                    <div class="formula">
+                        Cp = (USL - LSL) / (6σ)
+                    </div>
+                    <p>Cp仅考虑过程的变异程度，不考虑过程中心与规格中心的偏移情况，反映的是"潜在"过程能力。</p>
+                    <h3>3.2 Cpk（实际过程能力指数）</h3>
+                    <p>Cpk同时考虑了过程变异和过程偏移，反映的是"实际"过程能力。</p>
+                    <h3>3.3 Cp与Cpk的关系</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>比较项目</th><th>Cp</th><th>Cpk</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>考虑偏移</td><td>否</td><td>是</td></tr>
+                                <tr><td>反映内容</td><td>潜在能力</td><td>实际能力</td></tr>
+                                <tr><td>数值关系</td><td>Cp ≥ Cpk</td><td>Cpk ≤ Cp</td></tr>
+                                <tr><td>当μ=M时</td><td>Cp = Cpk</td><td>Cpk = Cp</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>3.4 偏移系数K</h3>
+                    <div class="formula">
+                        K = |μ - M| / [(USL - LSL) / 2]<br>
+                        Cpk = Cp × (1 - K)
+                    </div>
+                    <p>其中M为规格中心，K的取值范围为0~1。</p>
+                </div>
+            </div>
+
+            <div class="section" id="level">
+                <h2>四、能力等级判定</h2>
+                <div class="card">
+                    <h3>3.5 Ppk与Cpk的区别</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>比较项目</th><th>Cpk</th><th>Ppk</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>标准差来源</td><td>组内变异</td><td>整体变异</td></tr>
+                                <tr><td>反映内容</td><td>短期过程能力</td><td>长期过程性能</td></tr>
+                                <tr><td>受控要求</td><td>要求过程受控</td><td>不要求过程受控</td></tr>
+                                <tr><td>使用时机</td><td>过程分析/改进</td><td>性能报告/验收</td></tr>
+                                <tr><td>数值关系</td><td>Cpk ≥ Ppk</td><td>Ppk ≤ Cpk</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>4.1 过程能力等级标准</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Cpk</th><th>等级</th><th>评价</th><th>不合格品率</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="risk-excellent">Cpk ≥ 1.67</td><td>特级</td><td>能力过高</td><td>&lt; 0.6 ppm</td></tr>
+                                <tr><td class="risk-low">1.33 ≤ Cpk < 1.67</td><td>一级</td><td>能力充分</td><td>0.6 ~ 63 ppm</td></tr>
+                                <tr><td class="risk-medium">1.00 ≤ Cpk < 1.33</td><td>二级</td><td>能力尚可</td><td>63 ~ 2700 ppm</td></tr>
+                                <tr><td class="risk-medium">0.67 ≤ Cpk < 1.00</td><td>三级</td><td>能力不足</td><td>0.27 ~ 4.5 %</td></tr>
+                                <tr><td class="risk-high">Cpk < 0.67</td><td>四级</td><td>能力严重不足</td><td>> 4.5 %</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>4.2 各等级处理原则</h3>
+                    <ul>
+                        <li><strong>特级（Cpk ≥ 1.67）</strong>：可考虑降低成本，适当放宽控制</li>
+                        <li><strong>一级（1.33 ≤ Cpk < 1.67）</strong>：保持现有控制方式</li>
+                        <li><strong>二级（1.00 ≤ Cpk < 1.33）</strong>：需改进，提升至一级</li>
+                        <li><strong>三级（0.67 ≤ Cpk < 1.00）</strong>：立即采取措施改进</li>
+                        <li><strong>四级（Cpk < 0.67）</strong>：停产整顿，彻底改进</li>
+                    </ul>
+                    <h3>4.3 常见行业要求</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>行业</th><th>Cpk要求</th><th>说明</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>汽车行业</td><td>≥ 1.67</td><td>关键特性</td></tr>
+                                <tr><td>汽车行业</td><td>≥ 1.33</td><td>重要特性</td></tr>
+                                <tr><td>电子行业</td><td>≥ 1.33</td><td>一般要求</td></tr>
+                                <tr><td>机械加工</td><td>≥ 1.33</td><td>批量生产</td></tr>
+                                <tr><td>医药/食品</td><td>≥ 1.67</td><td>安全相关</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="improvement">
+                <h2>五、提升方法</h2>
+                <div class="card">
+                    <h3>5.1 诊断分析</h3>
+                    <ul>
+                        <li><strong>Cp和Cpk都低</strong>：过程变异大，需减少波动</li>
+                        <li><strong>Cp高但Cpk低</strong>：过程偏移，需调整中心</li>
+                        <li><strong>Cp和Cpk都高</strong>：过程能力好，保持现状</li>
+                    </ul>
+                    <h3>5.2 减少过程变异（提高Cp）</h3>
+                    <ul>
+                        <li><strong>设备方面</strong>：
+                            <ul>
+                                <li>设备维护保养，确保设备精度</li>
+                                <li>更换或升级设备</li>
+                                <li>改进工装夹具</li>
+                            </ul>
+                        </li>
+                        <li><strong>工艺方面</strong>：
+                            <ul>
+                                <li>优化工艺参数</li>
+                                <li>改进加工方法</li>
+                                <li>采用自动化或半自动化</li>
+                            </ul>
+                        </li>
+                        <li><strong>材料方面</strong>：
+                            <ul>
+                                <li>控制原材料质量</li>
+                                <li>减少材料批次变异</li>
+                                <li>改进供应商管理</li>
+                            </ul>
+                        </li>
+                        <li><strong>人员方面</strong>：
+                            <ul>
+                                <li>加强培训</li>
+                                <li>标准化作业</li>
+                                <li>减少人为误差</li>
+                            </ul>
+                        </li>
+                        <li><strong>环境方面</strong>：
+                            <ul>
+                                <li>控制温度、湿度</li>
+                                <li>改善照明、清洁度</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>5.3 调整过程中心（提高Cpk）</h3>
+                    <ul>
+                        <li>调整设备或工装的定位</li>
+                        <li>修正工艺参数设定值</li>
+                        <li>改进加工基准</li>
+                        <li>使用补偿装置</li>
+                    </ul>
+                    <h3>5.4 质量改进工具</h3>
+                    <ul>
+                        <li>直方图：了解分布形态</li>
+                        <li>控制图：监控过程稳定性</li>
+                        <li>鱼骨图：分析原因</li>
+                        <li>DOE：优化参数</li>
+                        <li>防错设计：预防错误</li>
+                    </ul>
+                    <h3>5.5 改进步骤</h3>
+                    <ol>
+                        <li>确定关键特性和目标</li>
+                        <li>收集数据，计算当前Cpk</li>
+                        <li>分析变异来源和偏移原因</li>
+                        <li>制定改进方案</li>
+                        <li>实施改进措施</li>
+                        <li>验证改进效果</li>
+                        <li>标准化和维持</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" id="case">
+                <h2>六、案例分析</h2>
+                <div class="card">
+                    <h3>6.1 案例背景</h3>
+                    <p>某零件尺寸规格为100±0.5mm，生产过程不稳定，需要提升过程能力。</p>
+                    <h3>6.2 现状调查</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>项目</th><th>数值</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>上规格限USL</td><td>100.5 mm</td></tr>
+                                <tr><td>下规格限LSL</td><td>99.5 mm</td></tr>
+                                <tr><td>规格中心M</td><td>100.0 mm</td></tr>
+                                <tr><td>样本量n</td><td>100件</td></tr>
+                                <tr><td>样本均值μ</td><td>100.3 mm</td></tr>
+                                <tr><td>样本标准差s</td><td>0.15 mm</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>6.3 计算过程能力</h3>
+                    <div class="formula">
+                        Cpu = (USL - μ) / (3σ) = (100.5 - 100.3) / (3 × 0.15) ≈ 0.44<br>
+                        Cpl = (μ - LSL) / (3σ) = (100.3 - 99.5) / (3 × 0.15) ≈ 1.78<br>
+                        Cpk = min(Cpu, Cpl) = 0.44
+                    </div>
+                    <p>结论：Cpk=0.44，属于四级，过程能力严重不足！</p>
+                    <h3>6.4 原因分析</h3>
+                    <ul>
+                        <li>过程均值100.3mm，偏离规格中心100.0mm（偏移0.3mm）</li>
+                        <li>标准差0.15mm，变异较大</li>
+                    </ul>
+                    <h3>6.5 改进措施</h3>
+                    <ul>
+                        <li><strong>调整偏移</strong>：调整设备定位，将均值调整到100.0mm</li>
+                        <li><strong>减少变异</strong>：
+                            <ul>
+                                <li>改进夹具，提高定位精度</li>
+                                <li>加强刀具管理，定期更换</li>
+                                <li>优化切削参数</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>6.6 改进效果</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>项目</th><th>改进前</th><th>改进后</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>样本均值μ</td><td>100.3 mm</td><td>100.0 mm</td></tr>
+                                <tr><td>样本标准差s</td><td>0.15 mm</td><td>0.10 mm</td></tr>
+                                <tr><td>Cpk</td><td>0.44</td><td>1.67</td></tr>
+                                <tr><td>等级</td><td>四级</td><td>特级</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>6.7 总结</h3>
+                    <p>通过调整过程中心和减少变异，Cpk从0.44提升到1.67，达到特级水平，大幅降低了不合格品率。</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>© 2024 质量战略体系 - CPK过程能力提升</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .electronic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .electronic-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #3498db; }
+        .electronic-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .electronic-card p { font-size: 14px; color: #666; }
+        .electronic-card a:not(.read-more) { color: #3498db; text-decoration: none; }
+        .electronic-card a:not(.read-more):hover { text-decoration: underline; }
+        .battery-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #16a085; }
+        .battery-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .battery-card p { font-size: 14px; color: #666; }
+        .battery-card a:not(.read-more) { color: #16a085; text-decoration: none; }
+        .battery-card a:not(.read-more):hover { text-decoration: underline; }
+        .read-more { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #3498db; color: #fff !important; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .read-more:hover { background: #2980b9; }
+        .read-more-battery { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #16a085; color: #fff !important; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .read-more-battery:hover { background: #1abc9c; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8f4f8; color: #3498db; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .tag-battery { display: inline-block; padding: 5px 12px; background: #e8f5f0; color: #16a085; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔌 电子测试</h1>
+        <p>电子电路与元器件测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 电子测试概述</h2>
+        <p><strong>电子测试</strong>是对电子电路、元器件、PCB等进行全面测试的重要环节，确保产品电气性能和可靠性。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">IPC-A-610</span> 电子组件的可接受性</li>
+            <li><span class="tag">IPC J-STD-001</span> 焊接电气和电子组件的要求</li>
+            <li><span class="tag">GB/T 4677-2002</span> 印制板测试方法</li>
+            <li><span class="tag">IEC 61180</span> 低压电气设备的基本试验方法</li>
+        </ul>
+        <h3>测试分类</h3>
+        <ul>
+            <li><span class="tag">PCB测试</span> 印制电路板测试</li>
+            <li><span class="tag">元器件测试</span> 电子元器件测试</li>
+            <li><span class="tag">电路测试</span> 电路功能测试</li>
+            <li><span class="tag">信号测试</span> 信号完整性测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> PCB测试</h2>
+        <div class="electronic-grid">
+            <div class="electronic-card">
+                <h4>🔍 PCB外观检查</h4>
+                <p>PCB外观质量检查标准和方法。</p>
+                <a href="pcb-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>⚡ PCB电气测试</h4>
+                <p>PCB电气性能测试方法。</p>
+                <a href="pcb-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🔥 PCB热测试</h4>
+                <p>PCB热性能测试方法。</p>
+                <a href="pcb-thermal.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 元器件测试</h2>
+        <div class="electronic-grid">
+            <div class="electronic-card">
+                <h4>📦 电阻测试</h4>
+                <p>电阻器参数测试方法。</p>
+                <a href="component-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🔋 电容测试</h4>
+                <p>电容器参数测试方法。</p>
+                <a href="component-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🧲 电感测试</h4>
+                <p>电感器参数测试方法。</p>
+                <a href="component-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🔌 二极管测试</h4>
+                <p>二极管特性测试方法。</p>
+                <a href="component-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🔲 三极管测试</h4>
+                <p>三极管特性测试方法。</p>
+                <a href="component-test.html" class="read-more">查看详情 →</a>
+            </div>
+            <div class="electronic-card">
+                <h4>🔲 IC芯片测试</h4>
+                <p>集成电路测试方法。</p>
+                <a href="ic-test.html" class="read-more">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔋</span> 电池测试</h2>
+        <p><strong>电池测试</strong>包括锂电池安全、电池性能测试、充放电循环等内容，确保电池产品的安全性和可靠性。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag-battery">GB 31241-2022</span> 便携式电子产品用锂离子电池和电池组 安全技术规范</li>
+            <li><span class="tag-battery">IEC 62133-2:2017</span> 便携式密封二次电池及其制成的电池组的安全要求</li>
+            <li><span class="tag-battery">UL 2595</span> 电动工具用电池组安全标准</li>
+            <li><span class="tag-battery">UN 38.3</span> 联合国危险货物运输试验和标准手册</li>
+        </ul>
+        <div class="electronic-grid">
+            <div class="battery-card">
+                <h4>🔐 锂电池安全</h4>
+                <p>锂电池的安全保护机制和测试方法。</p>
+                <a href="../battery/battery-safety.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>🔄 电池循环</h4>
+                <p>电池充放电循环寿命测试。</p>
+                <a href="../battery/battery-cycle.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>📊 电池性能测试</h4>
+                <p>电池容量、内阻等性能测试方法。</p>
+                <a href="../battery/battery-test.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>🧠 BMS管理</h4>
+                <p>电池管理系统的功能和要求。</p>
+                <a href="../battery/bms.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>💥 跌落测试</h4>
+                <p>电池跌落安全性测试。</p>
+                <a href="../battery/drop-test.html" class="read-more-battery">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔌</span> 充电器测试</h2>
+        <p><strong>充电器测试</strong>包括充电器安全要求、充电保护功能、充电温升等测试内容。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag-battery">GB 4706.1-2024</span> 家用和类似用途电器的安全 第1部分：通用要求</li>
+            <li><span class="tag-battery">GB 4706.18-2005</span> 家用和类似用途电器的安全 电池充电器的特殊要求</li>
+            <li><span class="tag-battery">IEC 60335-2-29</span> 家用和类似用途电器的安全 电池充电器的特殊要求</li>
+        </ul>
+        <div class="electronic-grid">
+            <div class="battery-card">
+                <h4>🔌 充电器安全</h4>
+                <p>充电器的安全要求和测试方法。</p>
+                <a href="../battery/charger-safety.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>⚡ 充电保护</h4>
+                <p>过充、过流、短路保护测试。</p>
+                <a href="../battery/charger-safety.html" class="read-more-battery">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>🌡️ 充电温升</h4>
+                <p>充电器工作时的温升测试。</p>
+                <a href="../battery/charger-safety.html" class="read-more-battery">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESD整改 - EMC知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #e74c3c; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #e74c3c; color: white; }
+        .knowledge-header { border-bottom: 3px solid #e74c3c; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #e74c3c; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #e74c3c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #e74c3c; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #c0392b; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .solution-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+        .solution-item { background: white; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; }
+        .solution-item h4 { color: #e74c3c; margin-bottom: 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .solution-item p { color: #555; font-size: 14px; line-height: 1.7; }
+        .solution-item ul { margin-left: 20px; margin-top: 8px; }
+        .solution-item li { color: #555; font-size: 14px; margin-bottom: 6px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #e74c3c; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #c0392b; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">EMC整改思路</div>
+            <h1 class="knowledge-title">ESD整改</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 61000-4-2</span>
+                <span>🏷️ 分类：EMC整改</span>
+                <span>🎯 目标：±6kV接触，±8kV空气</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 问题分析</h2>
+            <p style="color: #555; line-height: 1.8;">
+                ESD失效通常表现为设备在静电放电后出现复位、死机、功能异常等现象。需要分析放电路径和敏感电路。
+            </p>
+        </div>
+
+        <div class="section" id="solutions">
+            <h2><span class="section-num">02</span> 整改方案</h2>
+            <div class="solution-list">
+                <div class="solution-item">
+                    <h4>🔹 增加ESD保护器件</h4>
+                    <p>在关键端口添加ESD保护</p>
+                    <ul>
+                        <li>TVS二极管</li>
+                        <li>ESD抑制器</li>
+                        <li>放电管</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 优化接地</h4>
+                    <p>提供良好的放电路径</p>
+                    <ul>
+                        <li>增加接地引脚</li>
+                        <li>缩短接地路径</li>
+                        <li>增加接地面积</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 屏蔽措施</h4>
+                    <p>对敏感电路进行屏蔽</p>
+                    <ul>
+                        <li>金属外壳接地</li>
+                        <li>屏蔽电缆</li>
+                        <li>屏蔽内部电路</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 滤波措施</h4>
+                    <p>添加滤波电路</p>
+                    <ul>
+                        <li>RC滤波</li>
+                        <li>LC滤波</li>
+                        <li>磁珠</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 软件优化</h4>
+                    <p>增强软件抗干扰能力</p>
+                    <ul>
+                        <li>看门狗定时器</li>
+                        <li>数据校验</li>
+                        <li>状态机保护</li>
+                    </ul>
+                </div>
+                <div class="solution-item">
+                    <h4>🔹 布局优化</h4>
+                    <p>PCB布局优化</p>
+                    <ul>
+                        <li>远离敏感电路</li>
+                        <li>增加隔离距离</li>
+                        <li>优化走线</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="esd.html">ESD静电放电测试</a>
+                <a href="eft.html">EFT电快速脉冲群测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电池安全 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #16a085; }
+        .content-box h3 { color: #16a085; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .battery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .battery-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #16a085; }
+        .battery-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .battery-card p { font-size: 14px; color: #666; }
+        .battery-card a { color: #16a085; text-decoration: none; }
+        .battery-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8f5f0; color: #16a085; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔋 电池安全</h1>
+        <p>锂电池安全与测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 电池安全概述</h2>
+        <p><strong>电池安全</strong>是电动工具安全的重要组成部分，包括锂电池安全、充电器安全、电池循环测试等内容。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">GB 31241-2022</span> 便携式电子产品用锂离子电池和电池组 安全技术规范</li>
+            <li><span class="tag">IEC 62133-2:2017</span> 便携式密封二次电池及其制成的电池组的安全要求 第2部分：锂离子系统</li>
+            <li><span class="tag">UL 2595</span> 电动工具用电池组安全标准</li>
+            <li><span class="tag">UN 38.3</span> 联合国危险货物运输试验和标准手册 第38.3节</li>
+        </ul>
+        <h3>核心要点</h3>
+        <ul>
+            <li><span class="tag">锂电池安全</span> 过充保护、热失控、短路保护</li>
+            <li><span class="tag">充电器安全</span> 充电保护、充电温升</li>
+            <li><span class="tag">电池循环</span> 充放电循环寿命</li>
+            <li><span class="tag">BMS管理</span> 电池管理系统</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔐</span> 锂电池安全</h2>
+        <div class="battery-grid">
+            <div class="battery-card">
+                <h4>🔐 锂电池安全</h4>
+                <p>锂电池的安全保护机制和测试方法。</p>
+                <a href="battery-safety.html">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>🔌 充电器安全</h4>
+                <p>充电器的安全要求和测试。</p>
+                <a href="charger-safety.html">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>🧠 BMS管理</h4>
+                <p>电池管理系统的功能和要求。</p>
+                <a href="bms.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔄</span> 电池测试</h2>
+        <div class="battery-grid">
+            <div class="battery-card">
+                <h4>🔄 电池循环</h4>
+                <p>电池充放电循环寿命测试。</p>
+                <a href="battery-cycle.html">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>📊 电池测试</h4>
+                <p>电池性能测试方法。</p>
+                <a href="battery-test.html">查看详情 →</a>
+            </div>
+            <div class="battery-card">
+                <h4>💥 跌落测试</h4>
+                <p>电池跌落安全性测试。</p>
+                <a href="drop-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

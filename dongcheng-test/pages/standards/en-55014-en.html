@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EN IEC 55014-1 EMC Emission Standard - Knowledge Base</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #667eea; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #667eea; color: white; }
+        .standard-header { border-bottom: 3px solid #667eea; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #667eea; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #667eea; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #764ba2; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #667eea; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #667eea; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #667eea; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #764ba2; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #667eea; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; }
+        .toc-list a:hover { background: rgba(102, 126, 234, 0.1); }
+        .lang-badge { display: inline-block; padding: 4px 12px; background: #667eea; color: white; border-radius: 20px; font-size: 12px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← Back to Home</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">EN IEC 55014-1:2021 <span class="lang-badge">English Version</span></div>
+            <h1 class="standard-title">Electromagnetic Compatibility - Requirements for Household Appliances, Electric Tools and Similar Apparatus - Part 1: Emission</h1>
+            <div class="standard-meta">
+                <span>📅 Publication Date: 2021-03</span>
+                <span>🔄 Supersedes: EN 55014-1:2017</span>
+                <span>🌍 Standard Type: European Harmonized Standard</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 Table of Contents</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. Scope</a></li>
+                <li><a href="#normative">2. Normative References</a></li>
+                <li><a href="#terms">3. Terms and Definitions</a></li>
+                <li><a href="#classification">4. Classification of Equipment</a></li>
+                <li><a href="#radiated">5. Radiated Emissions</a></li>
+                <li><a href="#conducted">6. Conducted Emissions</a></li>
+                <li><a href="#harmonic">7. Harmonic Current Emissions</a></li>
+                <li><a href="#flicker">8. Voltage Fluctuations and Flicker</a></li>
+                <li><a href="#equipment">9. Test Equipment</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> Scope</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">Application</span>
+                </div>
+                <p>EN IEC 55014-1:2021 specifies requirements that apply to the emission of radio-frequency disturbances in the frequency range 9 kHz to 400 GHz from:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Household appliances or similar equipment</li>
+                    <li>Electric tools</li>
+                    <li>Similar apparatus</li>
+                </ul>
+                <p style="margin-top: 10px;">Products which incorporate radio transmit/receive functions are also within the scope. Equipment under the scope making use of IPT (Inductive Power Transfer) is also included.</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">Equipment Classification</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Class</th>
+                        <th>Application</th>
+                        <th>Emission Limits</th>
+                    </tr>
+                    <tr>
+                        <td>Class B</td>
+                        <td>Household and similar purposes (residential environment)</td>
+                        <td>More stringent limits</td>
+                    </tr>
+                    <tr>
+                        <td>Class A</td>
+                        <td>Industrial and commercial environments</td>
+                        <td>Less stringent limits</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="radiated">
+            <h2><span class="section-num">02</span> Radiated Emissions</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 4</span>
+                    <span class="clause-title">Radiated Emission Limits</span>
+                </div>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Setup:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Test Site:</strong> Semi-anechoic chamber (3m or 10m method), compliant with CISPR 16-1-4</li>
+                        <li><strong>Environmental:</strong> Temperature 15～35°C, Relative humidity 30%～60%</li>
+                        <li><strong>EUT Setup:</strong> Typical operating conditions, turntable rotated 360°</li>
+                        <li><strong>Antenna Height:</strong> 1m～4m scan (vertical) or fixed 1m (horizontal)</li>
+                        <li><strong>Frequency Range:</strong> 30 MHz to 1 GHz</li>
+                        <li><strong>Detector:</strong> Quasi-peak (QP) and Average (AV)</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Limits (30 MHz - 300 MHz):</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Frequency Range</th>
+                        <th>Class B QP Limit</th>
+                        <th>Class B AV Limit</th>
+                        <th>Class A QP Limit</th>
+                    </tr>
+                    <tr>
+                        <td>30～230 MHz</td>
+                        <td>30 dBμV/m</td>
+                        <td>20 dBμV/m</td>
+                        <td>37 dBμV/m</td>
+                    </tr>
+                    <tr>
+                        <td>230～1000 MHz</td>
+                        <td>37 dBμV/m</td>
+                        <td>30 dBμV/m</td>
+                        <td>45 dBμV/m</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 10px; font-size: 13px; color: #666;">Note: Limits at 3m measurement distance; for 10m, subtract 10 dB</p>
+
+                <div class="warning-box">
+                    <h4>⚠️ Class B vs Class A</h4>
+                    <p>Class B: For household and direct-to-consumer environments (stricter limits)<br>
+                    Class A: For industrial/commercial environments (less strict limits)</p>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Equipment:</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>Semi-Anechoic Chamber</h4>
+                        <p>Compliant with CISPR 16-1-4<br>Shielding: ≥80 dB<br>NSA: ±4 dB</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Spectrum Analyzer/Receiver</h4>
+                        <p>Frequency: 9kHz～18GHz<br>RBW: 9kHz (<1GHz) / 120kHz (>1GHz)<br>Compliant with CISPR 16-1-1</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Receiving Antenna</h4>
+                        <p>Frequency: 30MHz～1GHz<br>Biconical or Log-periodic</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>Turntable & Antenna Tower</h4>
+                        <p>Turntable: 0～360° continuous<br>Antenna mast: 1～4m electric<br>Control: Automatic</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="conducted">
+            <h2><span class="section-num">03</span> Conducted Emissions</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 4</span>
+                    <span class="clause-title">Conducted Emission Limits</span>
+                </div>
+                
+                <h4 style="margin: 16px 0 12px; color: #333;">Test Setup:</h4>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>Test Site:</strong> Shielded room compliant with CISPR 16-1-4</li>
+                        <li><strong>LISN Installation:</strong> Line Impedance Stabilization Network between EUT and power supply</li>
+                        <li><strong>EUT Setup:</strong> 0.4m from reference ground plane, cables arranged per standard</li>
+                        <li><strong>Frequency Range:</strong> 150 kHz to 30 MHz</li>
+                        <li><strong>Measurement:</strong> At each LISN measurement port</li>
+                    </ol>
+                </div>
+
+                <h4 style="margin: 16px 0 12px; color: #333;">Limits (Class B):</h4>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Frequency Range</th>
+                        <th>QP Limit (Live/Neutral)</th>
+                        <th>AV Limit (Live/Neutral)</th>
+                    </tr>
+                    <tr>
+                        <td>150 kHz - 500 kHz</td>
+                        <td>66/56 dBμV</td>
+                        <td>56/46 dBμV</td>
+                    </tr>
+                    <tr>
+                        <td>500 kHz - 5 MHz</td>
+                        <td>56 dBμV</td>
+                        <td>46 dBμV</td>
+                    </tr>
+                    <tr>
+                        <td>5 MHz - 30 MHz</td>
+                        <td>60 dBμV</td>
+                        <td>50 dBμV</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="harmonic">
+            <h2><span class="section-num">04</span> Harmonic Current Emissions</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 6</span>
+                    <span class="clause-title">Harmonics Limits</span>
+                </div>
+                <p>Requirements for limitation of harmonic currents emitted by equipment with rated current ≤16A per phase:</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Harmonic Order (n)</th>
+                        <th>Max Current (A)</th>
+                    </tr>
+                    <tr>
+                        <td>Odd harmonics (3, 5, 7, 9, 11, 13...)</td>
+                        <td>Class A limits apply</td>
+                    </tr>
+                    <tr>
+                        <td>Even harmonics (2, 4, 6, 8...)</td>
+                        <td>Class A limits apply</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="flicker">
+            <h2><span class="section-num">05</span> Voltage Fluctuations and Flicker</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">Chapter 7</span>
+                    <span class="clause-title">Flicker Limits</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Limit</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Pst</td>
+                        <td>≤ 1.0</td>
+                        <td>Short-term flicker severity</td>
+                    </tr>
+                    <tr>
+                        <td>Plt</td>
+                        <td>≤ 0.65</td>
+                        <td>Long-term flicker severity</td>
+                    </tr>
+                    <tr>
+                        <td>dmax</td>
+                        <td>≤ 4%</td>
+                        <td>Maximum relative voltage change</td>
+                    </tr>
+                    <tr>
+                        <td>dc</td>
+                        <td>≤ 3%</td>
+                        <td>Relative steady-state voltage change</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> Related Standards</h2>
+            <div class="related-standards">
+                <a href="iec-62841-en.html">IEC 62841-1 Electric Tools</a>
+                <a href="iec-60335-en.html">IEC 60335-1 Household Appliances</a>
+                <a href="en-55014.html">EN 55014-1 (Chinese Version)</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>耐压测试 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #e74c3c; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #e74c3c; color: white; }
+        .knowledge-header { border-bottom: 3px solid #e74c3c; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #e74c3c; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #e74c3c; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #e74c3c; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #c0392b; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #e74c3c; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #e74c3c; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff5f5; border: 1px solid #e74c3c; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #c0392b; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #e74c3c; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #c0392b; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">耐压测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60745 / GB 3883 / IEC 60335</span>
+                <span>🏷️ 分类：电气安全测试</span>
+                <span>⚡ 测试电压：1.5-2倍额定电压</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                耐压测试（Dielectric Withstand Test / Hipot Test）用于验证产品绝缘系统在规定电压下的耐压能力。测试时在带电部件与易触及金属部件之间施加规定的交流或直流高压，保持规定时间，检查是否发生绝缘击穿。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准条款</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>条款号</th>
+                    <th>要求描述</th>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>Clause 13</td>
+                    <td>介电强度测试要求</td>
+                </tr>
+                <tr>
+                    <td>GB 3883.1</td>
+                    <td>第13章</td>
+                    <td>介电强度测试</td>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>Clause 19</td>
+                    <td>电气强度测试</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">03</span> 测试步骤</h2>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤1</span>
+                    <span class="clause-title">测试准备</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>断开电源：</strong>确保被测设备（EUT）处于断电状态</li>
+                        <li><strong>连接测试电极：</strong>将高压输出端连接到带电部件</li>
+                        <li><strong>连接回路线：</strong>将回路端连接到易触及金属部件</li>
+                        <li><strong>设置测试参数：</strong>根据产品类别设置电压和时间</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">步骤2</span>
+                    <span class="clause-title">测试执行</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>缓慢升压：</strong>在10秒内将电压升至规定值</li>
+                        <li><strong>保持时间：</strong>维持规定电压1分钟（或按标准规定）</li>
+                        <li><strong>观察状态：</strong>观察是否有击穿、飞弧或明显发热</li>
+                        <li><strong>缓慢降压：</strong>测试结束后缓慢降低电压至零</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 测试电压规定</h2>
+            <h4 style="margin-bottom: 12px;">电动工具耐压测试电压（参考IEC 60745）：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>绝缘类型</th>
+                    <th>测试电压（AC）</th>
+                    <th>保持时间</th>
+                </tr>
+                <tr>
+                    <td>基本绝缘</td>
+                    <td>1000V + 2×额定电压</td>
+                    <td>1分钟</td>
+                </tr>
+                <tr>
+                    <td>加强绝缘</td>
+                    <td>2000V + 2×额定电压</td>
+                    <td>1分钟</td>
+                </tr>
+                <tr>
+                    <td>双重绝缘</td>
+                    <td>2000V + 2×额定电压</td>
+                    <td>1分钟</td>
+                </tr>
+                <tr>
+                    <td>辅助绝缘</td>
+                    <td>1000V + 2×额定电压</td>
+                    <td>1分钟</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>耐压测试仪</h4>
+                    <p>
+                        输出电压：0～5kV AC/DC<br>
+                        电流范围：0～20mA（或更高）<br>
+                        定时功能：0～999秒<br>
+                        具备击穿检测功能
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>测试电极</h4>
+                    <p>
+                        高压电极：金属箔或导电橡胶<br>
+                        回路线：鳄鱼夹或导电带<br>
+                        需符合安全间距要求
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>安全防护</h4>
+                    <p>
+                        绝缘垫：≥10MΩ表面电阻<br>
+                        绝缘手套：Class 00或更高<br>
+                        安全围栏和警示标识
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="environment">
+            <h2><span class="section-num">06</span> 环境要求</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>项目</th>
+                    <th>要求</th>
+                </tr>
+                <tr>
+                    <td>环境温度</td>
+                    <td>15℃～35℃</td>
+                </tr>
+                <tr>
+                    <td>相对湿度</td>
+                    <td>≤85%</td>
+                </tr>
+                <tr>
+                    <td>大气压力</td>
+                    <td>86kPa～106kPa</td>
+                </tr>
+                <tr>
+                    <td>测试场地</td>
+                    <td>绝缘地面，无杂物</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="judgment">
+            <h2><span class="section-num">07</span> 判定标准</h2>
+            <div class="warning-box">
+                <h4>✅ 合格判定条件：</h4>
+                <p>
+                    1. 测试过程中无绝缘击穿现象<br>
+                    2. 无明显飞弧或闪烁<br>
+                    3. 漏电流不超过规定限值（通常≤10mA）<br>
+                    4. 无冒烟、异味或部件损坏
+                </p>
+            </div>
+            <div class="warning-box">
+                <h4>❌ 不合格情况：</h4>
+                <p>
+                    1. 绝缘击穿（电流急剧增大）<br>
+                    2. 持续飞弧超过标准允许时间<br>
+                    3. 漏电流超过限值<br>
+                    4. 部件发热变形或损坏
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="../standards/gb-3883.html">GB 3883 国标</a>
+                <a href="insulation.html">绝缘等级详解</a>
+                <a href="grounding.html">接地连续性</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

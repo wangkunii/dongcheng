@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可靠性测试 - 测试中心知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; color: white; }
+        h1 { color: white; font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .test-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #3498db; }
+        .test-item strong { color: #3498db; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛠️ 可靠性测试</h1>
+        <p>环境适应 · 寿命评估 · 耐久验证</p>
+    </header>
+    <a href="tests.html" class="back-link">← 返回测试库</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 可靠性测试概述</h2>
+        <p><strong>可靠性测试</strong>评估电动工具在各种环境条件和使用场景下的耐久性和稳定性。通过模拟实际使用环境和应力条件，验证产品设计和工艺的可靠性，确保产品在整个使用寿命周期内安全可靠。</p>
+        <h3>测试依据标准</h3>
+        <ul>
+            <li>IEC 60745-1《手持式电动工具安全 通用要求》</li>
+            <li>GB/T 18271《过程测量和控制装置 通用性能评价方法》</li>
+            <li>企业标准或客户技术规范</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🌡️</span> 环境应力测试</h2>
+        
+        <div class="test-item">
+            <strong>1. 高低温测试</strong>
+            <p>高温测试：评估产品在高温环境下的工作能力，通常测试条件为40℃或50℃下运行。低温测试：评估产品在低温环境下的启动和运行能力，通常测试条件为-10℃或-20℃下启动。判定：产品应能正常启动和运行，功能正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>2. 温度循环测试</strong>
+            <p>模拟温度交替变化对产品的影响。测试条件：高温(如70℃)与低温(如-20℃)循环转换。判定：产品无裂纹、变形、功能丧失。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>3. 冷热冲击测试</strong>
+            <p>评估产品对温度剧烈变化的承受能力。测试条件：高温区(如85℃)与低温区(如-40℃)快速转换，停留时间通常15-30分钟。判定：产品外观、结构、功能无异常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>4. 恒定湿热测试</strong>
+            <p>评估产品在高温高湿环境下的性能。测试条件：40℃±2℃，湿度93%±3%RH，持续48-96小时。判定：绝缘电阻、耐压性能符合要求，无锈蚀、功能丧失。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 机械应力测试</h2>
+        
+        <div class="test-item">
+            <strong>5. 振动测试</strong>
+            <p>正弦振动：评估产品对正弦振动环境的适应性，频率范围5-500Hz，加速度1-5g。随机振动：更真实模拟实际运输和使用环境。判定：产品无结构损坏、功能正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>6. 冲击测试</strong>
+            <p>模拟产品在运输和使用过程中受到的冲击。测试条件：峰值加速度50-100g，脉冲持续时间11ms。判定：产品无损坏、功能正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>7. 跌落测试</strong>
+            <p>评估产品意外跌落时的承受能力。测试条件：从0.5-1m高度自由跌落到硬质地面。判定：产品外壳不开裂、功能正常、安全性能保持。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>8. 盐雾测试</strong>
+            <p>评估产品防腐蚀能力。测试条件：5%NaCl溶液，35℃±2℃，持续时间24-96小时（根据等级）。判定：金属部件无明显锈蚀（≥ Rating 7）。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⏱️</span> 寿命与耐久测试</h2>
+        
+        <div class="test-item">
+            <strong>9. 耐久性测试</strong>
+            <p>模拟产品长期使用的磨损和老化。测试时间：100-500小时（或根据企业标准）。判定：产品性能无明显下降，安全指标符合要求。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>10. 开关寿命测试</strong>
+            <p>验证开关按键的使用寿命。测试次数：10000-50000次（根据等级）。判定：开关功能正常，无粘连或接触不良。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>11. 轴承寿命测试</strong>
+            <p>评估电机轴承的耐久性能。测试时间：通常1000-5000小时连续运行。判定：轴承无异常磨损、噪音、温度正常。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>12. 堵转寿命测试</strong>
+            <p>模拟电机堵转工况下的耐久能力。测试时间：24-72小时。判定：绕组温度、绝缘性能符合要求。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>13. 负载工况测试</strong>
+            <p>模拟实际使用工况，评估产品在负载条件下的性能。测试条件：额定负载或变负载循环。判定：产品功能正常，性能稳定。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>14. 连续运行测试</strong>
+            <p>评估产品在连续运行条件下的可靠性。测试时间：100小时以上连续运行。判定：无异常停机，性能稳定。</p>
+        </div>
+
+        <div class="test-item">
+            <strong>15. 冲击工况测试</strong>
+            <p>评估产品在冲击负载工况下的性能。测试条件：半正弦波冲击，峰值加速度50-100g。判定：结构完整，功能正常。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 可靠性测试原理</h2>
+        
+        <div class="test-item">
+            <strong>可靠性概论</strong>
+            <p>介绍可靠性的基本概念、指标体系（可靠度、MTBF、MTTF、失效率等）、失效分析方法（FMEA、FTA）。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>疲劳寿命</strong>
+            <p>讲解材料疲劳特性、S-N曲线、疲劳累积损伤理论（Miner法则）、疲劳极限。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>加速测试</strong>
+            <p>介绍加速寿命测试原理、加速因子计算方法（Arrhenius模型、逆幂律模型）。</p>
+        </div>
+        
+        <div class="test-item">
+            <strong>并行测试</strong>
+            <p>讲解多样本并行测试方法、样本量确定、数据统计分析技术、置信区间计算。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💧</span> 防护等级测试</h2>
+        
+        <div class="test-item">
+            <strong>16. IP防护等级测试</strong>
+            <p>防尘试验(X6)：评估外壳防止固体异物进入的能力。防水试验(X7/X8)：评估外壳防止水进入的能力。常用等级：IP20（一般防护）、IP54（防溅水）、IP67（防短时浸水）。</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 相关知识页面链接</h2>
+        <p style="margin-bottom: 10px;">
+            <a href="../../reliability/reliability.html" style="color: #3498db; text-decoration: none; font-weight: 500;">🔗 可靠性试验知识库首页</a>
+        </p>
+        <p>
+            <a href="../../reliability/reliability-intro.html" style="color: #27ae60; margin-right: 15px;">可靠性概论</a>
+            <a href="../../reliability/fatigue-life.html" style="color: #27ae60; margin-right: 15px;">疲劳寿命</a>
+            <a href="../../reliability/accelerated-test.html" style="color: #27ae60; margin-right: 15px;">加速测试</a>
+            <a href="../../reliability/parallel-test.html" style="color: #27ae60; margin-right: 15px;">并行测试</a>
+            <a href="../../reliability/durability-test.html" style="color: #27ae60; margin-right: 15px;">耐久测试</a>
+            <a href="../../reliability/load-condition-test.html" style="color: #27ae60; margin-right: 15px;">负载工况测试</a>
+            <a href="../../reliability/continuous-run-test.html" style="color: #27ae60; margin-right: 15px;">连续运行测试</a>
+            <a href="../../reliability/impact-condition-test.html" style="color: #27ae60;">冲击工况测试</a>
+        </p>
+    </div>
+</body>
+</html>

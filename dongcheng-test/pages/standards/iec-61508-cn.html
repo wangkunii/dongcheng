@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 61508:2010 电气/电子/可编程电子安全相关系统的功能安全 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); min-height: 100vh; padding: 15px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #00b894; text-decoration: none; font-weight: 500; margin-bottom: 20px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #00b894; color: white; }
+        .standard-header { border-bottom: 3px solid #00b894; padding-bottom: 18px; margin-bottom: 25px; }
+        .standard-code { font-size: 14px; color: #00b894; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+        .standard-meta { display: flex; gap: 15px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 35px; }
+        .section h2 { color: #333; font-size: 19px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #00b894; color: white; padding: 4px 10px; border-radius: 18px; font-size: 13px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 18px; margin-bottom: 14px; border-left: 4px solid #00b894; }
+        .clause-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .clause-num { background: #00a383; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .clause p { color: #555; line-height: 1.7; margin-bottom: 12px; }
+        .clause ul, .clause ol { margin-left: 20px; margin-top: 10px; }
+        .clause li { color: #555; margin-bottom: 8px; line-height: 1.6; }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .toc h3 { margin-bottom: 14px; color: #333; font-size: 16px; }
+        .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 15px; }
+        .toc-list li { margin-bottom: 8px; break-inside: avoid; }
+        .toc-list a { color: #00b894; text-decoration: none; padding: 5px 8px; border-radius: 5px; transition: background 0.2s ease; display: inline-block; }
+        .toc-list a:hover { background: rgba(0, 184, 148, 0.15); }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .judgment-table th { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); color: white; padding: 12px 14px; text-align: left; font-weight: 500; font-size: 14px; }
+        .judgment-table td { padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-standards a { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); color: white; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; }
+        .related-standards a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3); }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .detail-container { padding: 18px; }
+            .standard-title { font-size: 18px; }
+            .toc-list { columns: 1; }
+            .section h2 { font-size: 17px; }
+            .clause { padding: 14px; }
+        }
+        @media (max-width: 480px) {
+            .detail-container { padding: 14px; }
+            .standard-title { font-size: 16px; }
+            .section h2 { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="standards.html" class="back-link">← 返回标准文库</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 61508:2010</div>
+            <h1 class="standard-title">电气/电子/可编程电子安全相关系统的功能安全</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2010年</span>
+                <span>🔄 代替标准：IEC 61508:2000</span>
+                <span>🌍 标准类型：国际标准（推荐性）</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#terms">2. 术语和定义</a></li>
+                <li><a href="#sil">3. SIL等级</a></li>
+                <li><a href="#lifecycle">4. 安全生命周期</a></li>
+                <li><a href="#requirements">5. 技术要求</a></li>
+                <li><a href="#testing">6. 验证和确认</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准规定了电气/电子/可编程电子(E/E/PE)安全相关系统的功能安全要求。适用于所有工业领域的安全相关系统，包括安全仪表系统(SIS)、紧急停车系统(ESD)等。</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">核心目标</span>
+                </div>
+                <ul>
+                    <li>确保安全相关系统在规定条件下正确执行其安全功能</li>
+                    <li>提供一套完整的生命周期方法</li>
+                    <li>定义安全完整性等级(SIL)</li>
+                    <li>确保系统的可靠性和可用性</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="terms">
+            <h2><span class="section-num">02</span> 术语和定义</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">2.1</span>
+                    <span class="clause-title">关键术语</span>
+                </div>
+                <ul>
+                    <li><strong>安全相关系统(Safety-Related System)：</strong>用于实现一个或多个安全功能的系统</li>
+                    <li><strong>安全功能(Safety Function)：</strong>针对特定危险的安全措施</li>
+                    <li><strong>安全完整性(Safety Integrity)：</strong>安全功能实现预期安全目标的能力</li>
+                    <li><strong>危险失效(Hazardous Failure)：</strong>导致安全功能丧失的失效</li>
+                    <li><strong>安全失效(Safe Failure)：</strong>不会导致危险状态的失效</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="sil">
+            <h2><span class="section-num">03</span> SIL等级</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.1</span>
+                    <span class="clause-title">SIL分类</span>
+                </div>
+                <p>SIL（Safety Integrity Level）是安全完整性等级，分为四个等级：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>SIL等级</th>
+                        <th>风险降低因子</th>
+                        <th>危险失效概率(PFDavg)</th>
+                        <th>安全失效分数(SFF)</th>
+                    </tr>
+                    <tr><td>SIL 1</td><td>10-100</td><td>10^-2 ~ 10^-1</td><td>≥ 60%</td></tr>
+                    <tr><td>SIL 2</td><td>100-1000</td><td>10^-3 ~ 10^-2</td><td>≥ 90%</td></tr>
+                    <tr><td>SIL 3</td><td>1000-10000</td><td>10^-4 ~ 10^-3</td><td>≥ 99%</td></tr>
+                    <tr><td>SIL 4</td><td>10000-100000</td><td>10^-5 ~ 10^-4</td><td>≥ 99.9%</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="lifecycle">
+            <h2><span class="section-num">04</span> 安全生命周期</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.1</span>
+                    <span class="clause-title">生命周期阶段</span>
+                </div>
+                <ol>
+                    <li><strong>概念阶段：</strong>定义安全需求和风险分析</li>
+                    <li><strong>定义阶段：</strong>定义安全功能和SIL等级</li>
+                    <li><strong>实现阶段：</strong>设计、开发和集成</li>
+                    <li><strong>操作维护阶段：</strong>运行、维护和修改</li>
+                    <li><strong>停用阶段：</strong>系统退役和处置</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section" id="requirements">
+            <h2><span class="section-num">05</span> 技术要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.1</span>
+                    <span class="clause-title">硬件要求</span>
+                </div>
+                <ul>
+                    <li><strong>单点故障指标(SFFI)：</strong>单点故障导致危险的概率</li>
+                    <li><strong>安全失效分数(SFF)：</strong>安全失效占总失效的比例</li>
+                    <li><strong>故障检测覆盖率：</strong>检测到的故障比例</li>
+                    <li><strong>共因故障预防：</strong>防止多个元件同时失效</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.2</span>
+                    <span class="clause-title">软件要求</span>
+                </div>
+                <ul>
+                    <li><strong>需求管理：</strong>完整的需求追踪</li>
+                    <li><strong>设计规范：</strong>模块化、结构化设计</li>
+                    <li><strong>编码标准：</strong>符合安全编码规范</li>
+                    <li><strong>验证和确认：</strong>全面的测试覆盖</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="testing">
+            <h2><span class="section-num">06</span> 验证和确认</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">6.1</span>
+                    <span class="clause-title">验证方法</span>
+                </div>
+                <ul>
+                    <li><strong>设计审查：</strong>检查设计文档</li>
+                    <li><strong>静态分析：</strong>代码审查和分析</li>
+                    <li><strong>动态测试：</strong>功能测试和性能测试</li>
+                    <li><strong>现场测试：</strong>实际运行环境测试</li>
+                    <li><strong>FMEA分析：</strong>故障模式和影响分析</li>
+                    <li><strong>FTA分析：</strong>故障树分析</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iso-26262-cn.html">ISO 26262 汽车功能安全</a>
+                <a href="iec-61511-cn.html">IEC 61511 过程工业安全仪表</a>
+                <a href="gb-20438-cn.html">GB/T 20438 功能安全</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

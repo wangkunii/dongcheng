@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安规知识库 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e74c3c; }
+        .content-box h3 { color: #e74c3c; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .knowledge-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #e74c3c; }
+        .knowledge-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .knowledge-card p { font-size: 14px; color: #666; }
+        .knowledge-card a { color: #e74c3c; text-decoration: none; }
+        .knowledge-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #fdecea; color: #e74c3c; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .standard-tag { display: inline-block; padding: 5px 12px; background: #fff3cd; color: #856404; border-radius: 20px; font-size: 12px; margin-left: 8px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔒 安规知识库</h1>
+        <p>电气安全测试知识汇总 <span class="standard-tag">依据 IEC 60745-1:2022 / IEC 60335-1:2020</span></p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 安规概述</h2>
+        <p><strong>安规测试</strong>是确保电动工具在正常使用和故障条件下对使用者和环境安全的关键测试。包括电气安全、机械安全、热安全、阻燃安全等多个方面。</p>
+        <h3>引用标准 <span class="standard-tag">最新版本</span></h3>
+        <ul>
+            <li><span class="tag">GB 3883.1-2014</span> 手持式电动工具的安全 第1部分：通用要求 <span class="standard-tag">最新</span></li>
+            <li><span class="tag">IEC 60745-1:2022</span> Hand-held motor-operated electric tools - Safety - Part 1: General requirements <span class="standard-tag">最新</span></li>
+            <li><span class="tag">GB 4706.1-2005</span> 家用和类似用途电器的安全 第1部分：通用要求</li>
+            <li><span class="tag">IEC 60335-1:2020</span> Household and similar electrical appliances - Safety - Part 1: General requirements <span class="standard-tag">最新</span></li>
+        </ul>
+        <h3>安规测试分类</h3>
+        <ul>
+            <li><span class="tag">电气安全</span> 耐压、绝缘电阻、接地、泄漏电流</li>
+            <li><span class="tag">热安全</span> 温升测试、起动性能</li>
+            <li><span class="tag">结构安全</span> 爬电距离、电气间隙、机械强度</li>
+            <li><span class="tag">阻燃安全</span> 灼热丝、针焰测试</li>
+            <li><span class="tag">故障安全</span> 堵转测试、单一故障测试</li>
+            <li><span class="tag">环境安全</span> 防潮测试、IP防护等级</li>
+            <li><span class="tag">连接安全</span> 电源线拉力、扭矩测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔥</span> 耐热耐燃测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>🔥 灼热丝测试</h4>
+                <p>评估绝缘材料承受热应力着火风险的能力。依据 IEC 60695-2-10。</p>
+                <a href="glow-wire-test.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>🔥 针焰测试</h4>
+                <p>评估产品在故障条件下起燃的火焰是否会蔓延。依据 IEC 60695-2-2。</p>
+                <a href="needle-flame-test.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>🌡️ 温升测试</h4>
+                <p>评估电动工具在正常工作条件下各部件的温升情况。</p>
+                <a href="temperature.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 电气安全测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>⚡ 耐压测试</h4>
+                <p>检验绝缘材料承受过电压的能力，验证电气强度。</p>
+                <a href="voltage-test.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>🔌 绝缘电阻</h4>
+                <p>测量绝缘材料的电阻值，评估绝缘性能。依据 GB/T 3883.1 第14章。</p>
+                <a href="insulation.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>⚙️ 接地连续性</h4>
+                <p>验证接地系统的有效性和可靠性，确保故障电流安全导流。</p>
+                <a href="grounding.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>⚠️ 泄漏电流</h4>
+                <p>测量从带电部件流向可触及部件的泄漏电流。</p>
+                <a href="leakage-current.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 异常工况测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>⚠️ 单一故障测试</h4>
+                <p>模拟单一故障条件下的安全性能。依据 IEC 60745-1 第17章。</p>
+                <a href="single-fault.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>⚠️ 堵转测试</h4>
+                <p>模拟电机转子堵住时的安全性能，验证过热保护。</p>
+                <a href="locked-rotor.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>⚡ 起动性能</h4>
+                <p>验证工具在额定电压下能够正常启动，测量启动电流。</p>
+                <a href="starting-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📏</span> 结构安全测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>📏 爬电距离与电气间隙</h4>
+                <p>测量带电部件与可触及部件之间的最短距离。依据 IEC 60664。</p>
+                <a href="creepage.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>🛡️ 机械强度</h4>
+                <p>验证外壳、手柄等部件承受规定机械冲击的能力。</p>
+                <a href="mechanical-strength.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>📦 跌落测试</h4>
+                <p>模拟工具从规定高度跌落，检验结构完整性。</p>
+                <a href="drop-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💧</span> 环境适应性测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>💧 防潮测试</h4>
+                <p>验证电动工具在潮湿环境下使用时的安全性。依据 IEC 60745-1 第13章。</p>
+                <a href="moisture-test.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>🛡️ IP防护等级</h4>
+                <p>验证外壳对固体异物和水的防护能力。</p>
+                <a href="ip-rating.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔌</span> 电气连接测试</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>🔌 电源线拉力与扭矩</h4>
+                <p>验证电源软线与本体连接处的可靠性。依据 IEC 60745-1 第22章。</p>
+                <a href="power-cord-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 电池与充电器安全</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>🔋 电池安全</h4>
+                <p>锂电池、镍氢电池等的安全测试要求。</p>
+                <a href="battery-safety.html">查看详情 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>⚡ 充电器安全</h4>
+                <p>充电器电气安全测试要求。</p>
+                <a href="charger-safety.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 相关标准链接</h2>
+        <div class="knowledge-grid">
+            <div class="knowledge-card">
+                <h4>📖 IEC 60745 标准</h4>
+                <p>手持式电动工具安全通用要求</p>
+                <a href="../standards/iec-60745.html">查看标准 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>📖 IEC 60335 标准</h4>
+                <p>家用和类似用途电器安全通用要求</p>
+                <a href="../standards/iec-60335.html">查看标准 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>📖 GB 3883 标准</h4>
+                <p>手持式电动工具安全国家标准</p>
+                <a href="../standards/gb-3883.html">查看标准 →</a>
+            </div>
+            <div class="knowledge-card">
+                <h4>📖 GB 4706 标准</h4>
+                <p>家用电器安全国家标准</p>
+                <a href="../standards/gb-4706.html">查看标准 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>过程能力CPK - Process Capability</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="index.html" style="color: white; text-decoration: none;">← 返回模块首页</a>
+            <span style="color: white; margin: 0 10px;">|</span>
+            <a href="../index.html" style="color: white; text-decoration: none;">← 返回总览</a>
+        </div>
+        
+        <header class="header">
+            <h1>📈 过程能力CPK</h1>
+            <p>Process Capability Index | 能力评估</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 概念解释</h2>
+            <div class="highlight-box">
+                <p><strong>CPK(Complex Process Capability Index)</strong>是衡量过程能力的指标，表示过程能够生产符合规格产品的能力。</p>
+            </div>
+
+            <h2 class="section-title">💡 CPK等级</h2>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>CPK ≥ 1.67</strong> - 过程能力充足</li>
+                    <li><strong>1.33 ≤ CPK < 1.67</strong> - 过程能力尚可</li>
+                    <li><strong>1.0 ≤ CPK < 1.33</strong> - 过程能力不足，需改善</li>
+                    <li><strong>CPK < 1.0</strong> - 过程能力严重不足</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📝 实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否确定了关键质量特性</li>
+                    <li>☐ 是否收集了足够的数据</li>
+                    <li>☐ 是否计算了CPK值</li>
+                    <li>☐ 是否制定了改进措施</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>过程能力CPK | 量化能力，持续改进</p>
+        </footer>
+    </div>
+</body>
+</html>

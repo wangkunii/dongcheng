@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生产阶段风险详情</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+        .header { position: relative; padding: 40px 20px; background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%); color: white; text-align: center; }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+        .header p { font-size: 1.1em; opacity: 0.9; }
+        .back-link { position: absolute; top: 20px; left: 20px; color: var(--color-primary); text-decoration: none; font-size: 0.9em; font-weight: bold; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        .section { margin-bottom: 30px; padding: 25px; border: 2px solid var(--border-color); background: var(--bg-card); border-radius: 10px; }
+        .section h2 { color: #e67e22; border-left: 4px solid #f39c12; padding-left: 15px; margin-bottom: 20px; font-size: 1.4em; }
+        .risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .risk-card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; }
+        .risk-card h3 { color: #e67e22; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #f39c12; }
+        .risk-item { margin-bottom: 15px; }
+        .risk-item h4 { color: #555; font-size: 0.95em; margin-bottom: 5px; }
+        .risk-item p { color: #777; font-size: 0.9em; padding-left: 10px; border-left: 2px solid #ddd; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 0.9em; }
+        th { background: #e67e22; color: white; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .oee-chart { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .oee-item { background: linear-gradient(135deg, #fff8e1, #ffecb3); padding: 15px; border-radius: 8px; text-align: center; }
+        .oee-item h4 { color: #e65100; margin-bottom: 5px; }
+        .oee-item .value { font-size: 1.5em; font-weight: bold; color: #e67e22; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回总览</a>
+        <h1>🏭 生产阶段风险详情</h1>
+        <p>工艺稳定性 · 设备故障 · 人员操作 · 环境影响 · 质量波动</p>
+    </div>
+    <div class="container">
+        <div class="section">
+            <h2>风险识别方法</h2>
+            <div class="risk-grid">
+                <div class="risk-card">
+                    <h3>🔍 工艺稳定性风险</h3>
+                    <div class="risk-item">
+                        <h4>识别方法</h4>
+                        <p>SPC统计过程控制、工艺能力分析(Cpk)、趋势监控</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>常见问题</h4>
+                        <p>工艺漂移、参数变异、批次一致性差</p>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <h3>🔍 设备故障风险</h3>
+                    <div class="risk-item">
+                        <h4>识别方法</h4>
+                        <p>TPM全员生产维护、振动分析、温度监控、MTBF统计</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>常见问题</h4>
+                        <p>突发故障、效率下降、精度劣化</p>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <h3>🔍 人员操作风险</h3>
+                    <div class="risk-item">
+                        <h4>识别方法</h4>
+                        <p>操作观察、技能矩阵、错误proof分析、培训记录</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>常见问题</h4>
+                        <p>操作失误、技能不足、疲劳作业、违规操作</p>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <h3>🔍 环境影响风险</h3>
+                    <div class="risk-item">
+                        <h4>识别方法</h4>
+                        <p>环境监测、温湿度记录、能耗分析、环保合规检查</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>常见问题</h4>
+                        <p>温湿度超标、污染排放、能源短缺</p>
+                    </div>
+                </div>
+                <div class="risk-card">
+                    <h3>🔍 质量波动风险</h3>
+                    <div class="risk-item">
+                        <h4>识别方法</h4>
+                        <p>IPQC巡检、不良品分析、QCC活动、MSA测量系统分析</p>
+                    </div>
+                    <div class="risk-item">
+                        <h4>常见问题</h4>
+                        <p>不良率上升、报废增加、客诉增多</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>评估标准</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>风险类别</th>
+                        <th>评估维度</th>
+                        <th>高风险标准</th>
+                        <th>中风险标准</th>
+                        <th>低风险标准</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>工艺稳定性风险</td>
+                        <td>Cpk值、CP/PP偏移</td>
+                        <td>Cpk<1.0</td>
+                        <td>Cpk 1.0-1.33</td>
+                        <td>Cpk>1.33</td>
+                    </tr>
+                    <tr>
+                        <td>设备故障风险</td>
+                        <td>设备可用率、故障频率、MTBF</td>
+                        <td>可用率<85%，MTBF<500h</td>
+                        <td>可用率85-92%</td>
+                        <td>可用率>92%，MTBF>1000h</td>
+                    </tr>
+                    <tr>
+                        <td>人员操作风险</td>
+                        <td>操作失误率、培训覆盖率、技能达标率</td>
+                        <td>失误率>2%，技能达标<80%</td>
+                        <td>失误率1-2%</td>
+                        <td>失误率<1%</td>
+                    </tr>
+                    <tr>
+                        <td>环境影响风险</td>
+                        <td>环境超标时长、环保合规性</td>
+                        <td>超标>8h/月，合规不合格</td>
+                        <td>超标2-8h/月</td>
+                        <td>无超标，完全合规</td>
+                    </tr>
+                    <tr>
+                        <td>质量波动风险</td>
+                        <td>FPY一次合格率、不良率</td>
+                        <td>FPY<92%，不良率>3%</td>
+                        <td>FPY 92-96%</td>
+                        <td>FPY>96%，不良率<1%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>OEE设备综合效率监控</h2>
+            <p>OEE = 可用率 × 性能率 × 良品率，是衡量生产效率的核心指标</p>
+            <div class="oee-chart">
+                <div class="oee-item">
+                    <h4>可用率</h4>
+                    <div class="value">≥95%</div>
+                    <p>计划停机 + 故障停机</p>
+                </div>
+                <div class="oee-item">
+                    <h4>性能率</h4>
+                    <div class="value">≥90%</div>
+                    <p>实际产量 / 理论产量</p>
+                </div>
+                <div class="oee-item">
+                    <h4>良品率</h4>
+                    <div class="value">≥99%</div>
+                    <p>合格品数量 / 总产量</p>
+                </div>
+                <div class="oee-item">
+                    <h4>OEE目标</h4>
+                    <div class="value">≥85%</div>
+                    <p>世界级标准</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>控制措施</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>风险类别</th>
+                        <th>预防措施</th>
+                        <th>应急措施</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>工艺稳定性风险</td>
+                        <td>SPC监控、预警机制、定期工艺审核、DOE实验</td>
+                        <td>工艺冻结、紧急调整、批次隔离</td>
+                    </tr>
+                    <tr>
+                        <td>设备故障风险</td>
+                        <td>TPM计划、点检制度、预测性维护、备件管理</td>
+                        <td>紧急维修、备机调用、产能调整</td>
+                    </tr>
+                    <tr>
+                        <td>人员操作风险</td>
+                        <td>标准化作业指导书、技能培训、轮岗制度</td>
+                        <td>停线培训、重新认证、岗位调整</td>
+                    </tr>
+                    <tr>
+                        <td>环境影响风险</td>
+                        <td>环境控制系统、应急预案、合规审计</td>
+                        <td>停产整改、紧急减排、政府报告</td>
+                    </tr>
+                    <tr>
+                        <td>质量波动风险</td>
+                        <td>IPQC巡检、不良品分析、纠正预防措施</td>
+                        <td>批次追溯、隔离、召回准备</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>监控机制</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>监控指标</th>
+                        <th>监控频率</th>
+                        <th>预警阈值</th>
+                        <th>责任人</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cpk工艺能力指数</td>
+                        <td>每批次</td>
+                        <td>Cpk<1.0</td>
+                        <td>工艺工程师</td>
+                    </tr>
+                    <tr>
+                        <td>设备可用率</td>
+                        <td>每日</td>
+                        <td><90%</td>
+                        <td>设备主管</td>
+                    </tr>
+                    <tr>
+                        <td>操作失误次数</td>
+                        <td>每周</td>
+                        <td>>2次/月</td>
+                        <td>生产主管</td>
+                    </tr>
+                    <tr>
+                        <td>环境温湿度偏差</td>
+                        <td>实时</td>
+                        <td>>±2℃或±5%RH</td>
+                        <td>环境工程师</td>
+                    </tr>
+                    <tr>
+                        <td>FPY一次合格率</td>
+                        <td>每日</td>
+                        <td><95%</td>
+                        <td>质量工程师</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

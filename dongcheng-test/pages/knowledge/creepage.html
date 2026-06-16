@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爬电距离与电气间隙 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #9b59b6; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #8e44ad; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #9b59b6; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #9b59b6; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #f5f0ff; border: 1px solid #9b59b6; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #8e44ad; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #8e44ad; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">爬电距离与电气间隙</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60664 / GB/T 16935</span>
+                <span>🏷️ 分类：绝缘安全</span>
+                <span>⚡ 污染等级：PD1-PD4</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                爬电距离是沿绝缘表面测量的两个导电部件之间的最短距离；电气间隙是两个导电部件之间的最短空气距离。两者需满足IEC 60664标准要求，防止电弧击穿和漏电，是电气安全设计的基础。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>适用范围</th>
+                </tr>
+                <tr>
+                    <td>IEC 60664-1</td>
+                    <td>低压系统内设备的绝缘配合</td>
+                    <td>国际标准</td>
+                </tr>
+                <tr>
+                    <td>GB/T 16935.1</td>
+                    <td>低压系统内设备的绝缘配合</td>
+                    <td>中国国家标准</td>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>电动工具安全要求</td>
+                    <td>电动工具专用</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="concepts">
+            <h2><span class="section-num">03</span> 基本概念</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">定义</span>
+                    <span class="clause-title">爬电距离 vs 电气间隙</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>爬电距离（Creepage Distance）：</strong>沿绝缘材料表面测量的两个导电部件之间的最短路径</li>
+                        <li><strong>电气间隙（Clearance）：</strong>两个导电部件之间的最短空气距离（直线距离）</li>
+                        <li><strong>两者关系：</strong>爬电距离 ≥ 电气间隙，爬电距离考虑表面泄漏，电气间隙考虑空气击穿</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="limits">
+            <h2><span class="section-num">04</span> 限值要求（污染等级2）</h2>
+            <h4 style="margin-bottom: 12px;">工作电压≤250V AC时的最小距离：</h4>
+            <table class="judgment-table">
+                <tr>
+                    <th>绝缘类型</th>
+                    <th>电气间隙（mm）</th>
+                    <th>爬电距离（mm）</th>
+                </tr>
+                <tr>
+                    <td>功能绝缘</td>
+                    <td>1.0</td>
+                    <td>1.0</td>
+                </tr>
+                <tr>
+                    <td>基本绝缘</td>
+                    <td>2.0</td>
+                    <td>2.5</td>
+                </tr>
+                <tr>
+                    <td>辅助绝缘</td>
+                    <td>2.0</td>
+                    <td>2.5</td>
+                </tr>
+                <tr>
+                    <td>加强绝缘</td>
+                    <td>4.0</td>
+                    <td>5.0</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">05</span> 测量工具</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>卡尺/千分尺</h4>
+                    <p>
+                        精度：0.01mm<br>
+                        量程：0～150mm<br>
+                        用于精确测量距离
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>塞尺</h4>
+                    <p>
+                        片厚：0.02～1.0mm<br>
+                        用于测量狭窄间隙
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>爬电距离测量规</h4>
+                    <p>
+                        专用测量工具<br>
+                        模拟电流泄漏路径<br>
+                        准确测量沿面距离
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="judgment">
+            <h2><span class="section-num">06</span> 判定标准</h2>
+            <div class="warning-box">
+                <h4>✅ 合格判定条件：</h4>
+                <p>
+                    1. 爬电距离 ≥ 标准规定最小值<br>
+                    2. 电气间隙 ≥ 标准规定最小值<br>
+                    3. 绝缘材料符合CTI等级要求<br>
+                    4. 考虑污染等级和材料组别
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="../standards/iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="insulation.html">绝缘等级详解</a>
+                <a href="voltage-test.html">耐压测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

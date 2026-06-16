@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应链学院 - 东成大学</title>
+    <link rel="stylesheet" href="../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #3f51b5 0%, #3949ab 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .course-card {
+            padding: 20px;
+            background: #f3f5ff;
+            border-radius: 8px;
+            border-left: 4px solid #3f51b5;
+        }
+        .course-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">供应链学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html">首页</a>
+                <a href="../index.html#academies">学院体系</a>
+                <a href="index.html" class="active">供应链学院</a>
+                <a href="pages/supplier-management.html">供应商管理</a>
+                <a href="pages/purchasing-strategy.html">采购策略</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">🚚 供应链学院</h2>
+            <p>供应商管理、采购策略、仓储优化、物流配送、供应链协同等能力培养</p>
+        </div>
+    </section>
+
+    <section class="content-section" style="padding: 40px 0;">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 学院简介</h3>
+                <p>供应链学院致力于培养供应链管理专业人才，从供应商管理到采购策略，从仓储优化到物流配送，全面提升供应链运营效率和成本控制能力。</p>
+            </div>
+
+            <div class="section-content">
+                <h3>🎯 核心课程</h3>
+                <div class="course-list">
+                    <a href="pages/supplier-management.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">供应商管理</div>
+                        <p>供应商评估、选择、绩效管理和关系维护</p>
+                    </a>
+                    <a href="pages/purchasing-strategy.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">采购策略</div>
+                        <p>采购成本控制、谈判技巧、采购合同管理</p>
+                    </a>
+                    <a href="pages/warehouse-optimization.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">仓储优化</div>
+                        <p>库存管理、仓储布局、WMS系统应用</p>
+                    </a>
+                    <a href="pages/logistics-distribution.html" class="course-card" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+                        <div class="course-title">物流配送</div>
+                        <p>物流规划、运输管理、配送效率优化</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🔗 供应链协同</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
+                    <a href="pages/supplier-collaboration.html" style="padding: 16px; background: #e8eaf6; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>🤝 供应商协同</strong>
+                        <p>与供应商建立战略合作伙伴关系</p>
+                    </a>
+                    <a href="pages/inventory-collaboration.html" style="padding: 16px; background: #e8eaf6; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>📦 库存协同</strong>
+                        <p>VMI供应商管理库存模式应用</p>
+                    </a>
+                    <a href="pages/demand-forecasting.html" style="padding: 16px; background: #e8eaf6; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>📊 需求预测</strong>
+                        <p>销售预测与库存计划协同</p>
+                    </a>
+                    <a href="pages/global-sourcing.html" style="padding: 16px; background: #e8eaf6; border-radius: 8px; text-decoration:none; color:inherit; display:block; cursor:pointer; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <strong>🌐 全球化采购</strong>
+                        <p>跨境采购、关税与合规管理</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 供应链学院</h4>
+                    <p>打造高效供应链体系</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>改善工具总览 - 质量管理策略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.8; background: var(--bg-primary); color: var(--text-primary); }
+        .header { 
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%); 
+            color: white; 
+            padding: 40px 20px; 
+            text-align: center; 
+            box-shadow: 0 8px 30px rgba(170, 150, 218, 0.4);
+        }
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; color: var(--color-accent); }
+        .header p { font-size: 1.1em; opacity: 0.95; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .nav { 
+            background: var(--bg-card); 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--border-color);
+        }
+        .nav h3 { color: var(--color-primary); margin-bottom: 15px; }
+        .nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; list-style: none; }
+        .nav a { 
+            color: var(--text-secondary); 
+            text-decoration: none; 
+            padding: 10px 15px; 
+            display: block; 
+            border-radius: 5px; 
+            transition: all 0.3s; 
+        }
+        .nav a:hover { 
+            background: var(--color-primary); 
+            color: white; 
+            padding-left: 20px; 
+        }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+        .card { 
+            background: var(--bg-card); 
+            border-radius: 10px; 
+            padding: 25px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            transition: all 0.3s;
+            border: 2px solid var(--border-color);
+        }
+        .card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.2);
+            border-color: var(--color-primary);
+        }
+        .card h2 { 
+            color: var(--color-primary); 
+            font-size: 1.5em; 
+            margin-bottom: 15px; 
+            border-bottom: 3px solid var(--color-accent); 
+            padding-bottom: 10px; 
+        }
+        .card p { color: var(--text-secondary); margin-bottom: 15px; }
+        .card .tag { 
+            display: inline-block; 
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent3) 100%); 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 0.85em; 
+            margin: 5px 5px 5px 0; 
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+        .footer { 
+            text-align: center; 
+            padding: 30px; 
+            color: var(--text-secondary); 
+            font-size: 0.9em; 
+            margin-top: 40px; 
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+            box-shadow: 0 -4px 20px rgba(170, 150, 218, 0.3);
+        }
+        .footer p { opacity: 0.95; }
+        .back-link { 
+            display: inline-block; 
+            margin: 20px 0; 
+            color: var(--color-accent); 
+            text-decoration: none; 
+            font-size: 1rem;
+        }
+        .back-link:hover { 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html" class="back-link">← 返回质量管理策略首页</a>
+        <h1>改善工具总览</h1>
+        <p>六西格玛、精益生产、QC七大手法等质量管理改善工具完整指南</p>
+    </div>
+    <div class="container">
+        <div class="nav">
+            <h3>工具导航</h3>
+            <ul>
+                <li><a href="六西格玛.html">六西格玛 Six Sigma</a></li>
+                <li><a href="DMAIC方法.html">DMAIC方法</a></li>
+                <li><a href="精益生产.html">精益生产 Lean Production</a></li>
+                <li><a href="5S管理.html">5S管理</a></li>
+                <li><a href="PDCA循环.html">PDCA循环</a></li>
+                <li><a href="QC七大手法.html">QC七大手法</a></li>
+                <li><a href="新QC七大手法.html">新QC七大手法</a></li>
+                <li><a href="QCC小组.html">QCC小组</a></li>
+            </ul>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <h2>六西格玛 Six Sigma</h2>
+                <p>六西格玛是一种数据驱动的质量管理方法，旨在通过减少过程变异和缺陷来提高质量和效率。它使用统计方法来识别和消除问题，达到每百万机会中不超过3.4个缺陷的目标。</p>
+                <span class="tag">DMAIC</span>
+                <span class="tag">DMADV</span>
+                <span class="tag">统计方法</span>
+            </div>
+            <div class="card">
+                <h2>DMAIC方法</h2>
+                <p>DMAIC是六西格玛改进项目的核心方法论，代表定义(Define)、测量(Measure)、分析(Analyze)、改进(Improve)、控制(Control)五个阶段。它是一个系统化的解决问题的方法。</p>
+                <span class="tag">定义</span>
+                <span class="tag">测量</span>
+                <span class="tag">分析</span>
+                <span class="tag">改进</span>
+                <span class="tag">控制</span>
+            </div>
+            <div class="card">
+                <h2>精益生产 Lean Production</h2>
+                <p>精益生产起源于丰田生产系统，核心思想是消除浪费、创造价值。它通过识别和消除七大浪费，优化价值流，实现准时制生产(JIT)和持续改进。</p>
+                <span class="tag">七大浪费</span>
+                <span class="tag">价值流</span>
+                <span class="tag">JIT</span>
+                <span class="tag">看板</span>
+            </div>
+            <div class="card">
+                <h2>5S管理</h2>
+                <p>5S管理是一种源自日本的现场管理方法，通过整理、整顿、清扫、清洁、素养五个步骤，创造一个有序、高效、安全的工作环境，提升企业整体管理水平。</p>
+                <span class="tag">整理</span>
+                <span class="tag">整顿</span>
+                <span class="tag">清扫</span>
+                <span class="tag">清洁</span>
+                <span class="tag">素养</span>
+            </div>
+            <div class="card">
+                <h2>PDCA循环</h2>
+                <p>PDCA循环又称戴明环，是一种持续改进的管理方法。它通过计划(Plan)、执行(Do)、检查(Check)、行动(Act)四个阶段的循环往复，实现产品和过程的持续优化。</p>
+                <span class="tag">计划</span>
+                <span class="tag">执行</span>
+                <span class="tag">检查</span>
+                <span class="tag">行动</span>
+                <span class="tag">持续改进</span>
+            </div>
+            <div class="card">
+                <h2>QC七大手法</h2>
+                <p>QC七大手法是质量管理中最常用的七种基础工具，包括检查表、分层法、排列图、因果图、直方图、控制图和散布图，用于数据分析和问题解决。</p>
+                <span class="tag">检查表</span>
+                <span class="tag">排列图</span>
+                <span class="tag">因果图</span>
+                <span class="tag">直方图</span>
+                <span class="tag">控制图</span>
+            </div>
+            <div class="card">
+                <h2>新QC七大手法</h2>
+                <p>新QC七大手法又称管理七工具，是在旧七大手法基础上发展起来的，更侧重于定性分析和系统化思维，包括亲和图、关联图、系统图等七种工具。</p>
+                <span class="tag">亲和图</span>
+                <span class="tag">关联图</span>
+                <span class="tag">系统图</span>
+                <span class="tag">矩阵图</span>
+                <span class="tag">PDPC法</span>
+            </div>
+            <div class="card">
+                <h2>QCC小组</h2>
+                <p>QCC小组是由同一工作现场的员工自愿组成的质量改善小组，运用质量管理方法进行持续改进活动，体现全员参与的质量管理理念。</p>
+                <span class="tag">自主管理</span>
+                <span class="tag">全员参与</span>
+                <span class="tag">持续改进</span>
+                <span class="tag">团队合作</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>质量管理策略 - 改善工具模块</p>
+    </div>
+</body>
+</html>

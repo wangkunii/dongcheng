@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心结构 - 基础知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 24px; padding-bottom: 12px; border-bottom: 3px solid #1976d2; display: flex; align-items: center; gap: 10px; }
+        .content-box h3 { color: #1976d2; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e3f2fd; color: #1976d2; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 24px; }
+        .structure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .structure-card { background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #1976d2; transition: transform 0.3s, box-shadow 0.3s; }
+        .structure-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .structure-card h4 { color: #333; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .structure-card p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .structure-card a { color: #1976d2; text-decoration: none; font-weight: 500; font-size: 14px; }
+        .structure-card a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏗️ 核心结构</h1>
+        <p>电动工具内部结构组成解析</p>
+    </header>
+
+    <a href="basics.html" class="back-link">← 返回基础知识库</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 核心结构概述</h2>
+        <p><strong>电动工具的核心结构</strong>通常包括电机、传动系统、外壳、开关控制、电源系统等部分，各部分协同工作实现工具的功能。点击下方词条可查看详细内容。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 电机系统</h2>
+        <div class="structure-grid">
+            <div class="structure-card">
+                <h4>🔌 电机类型</h4>
+                <p>常见类型：串激电机、无刷直流电机、感应电机、直流电机</p>
+                <a href="structure-motor-types.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>🌀 电机组成</h4>
+                <p>定子、转子、电刷、换向器、轴承、风扇等部件</p>
+                <a href="structure-motor-components.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>💨 冷却系统</h4>
+                <p>风冷散热、散热片设计、风道优化</p>
+                <a href="structure-cooling-system.html">查看详细 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 传动系统</h2>
+        <div class="structure-grid">
+            <div class="structure-card">
+                <h4>⚙️ 齿轮箱</h4>
+                <p>减速齿轮组、行星齿轮机构、齿轮材质与热处理</p>
+                <a href="structure-gearbox.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>🔩 离合器</h4>
+                <p>扭矩限制离合器、滚珠离合器、过载保护</p>
+                <a href="structure-clutch.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>🔄 输出轴</h4>
+                <p>主轴设计、轴承配置、冲击吸收结构</p>
+                <a href="structure-output-shaft.html">查看详细 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📦</span> 外壳与机身</h2>
+        <div class="structure-grid">
+            <div class="structure-card">
+                <h4>🛡️ 外壳材料</h4>
+                <p>工程塑料（ABS、尼龙）、金属外壳、复合材料</p>
+                <a href="structure-housing-materials.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>👤 人机工程设计</h4>
+                <p>手柄设计、握持舒适度、防滑设计、重量平衡</p>
+                <a href="structure-ergonomics.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>🔒 安全结构</h4>
+                <p>双重绝缘、接地保护、防尘防水等级</p>
+                <a href="structure-safety-structure.html">查看详细 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🎛️</span> 控制与电源</h2>
+        <div class="structure-grid">
+            <div class="structure-card">
+                <h4>🔘 开关系统</h4>
+                <p>扳机开关、电子调速、正反转控制、安全锁定</p>
+                <a href="structure-switch-system.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>🔋 电源系统</h4>
+                <p>电池包设计、充电器接口、电源线与插头</p>
+                <a href="structure-power-system.html">查看详细 →</a>
+            </div>
+            <div class="structure-card">
+                <h4>💡 电子控制</h4>
+                <p>PCB电路板、MOSFET驱动、保护电路、智能控制</p>
+                <a href="structure-electronic-control.html">查看详细 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

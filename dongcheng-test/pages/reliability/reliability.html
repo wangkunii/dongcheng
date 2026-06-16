@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可靠性试验 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #27ae60; }
+        .content-box h3 { color: #27ae60; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .reliability-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .reliability-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #27ae60; }
+        .reliability-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .reliability-card p { font-size: 14px; color: #666; }
+        .reliability-card a { color: #27ae60; text-decoration: none; }
+        .reliability-card a:hover { text-decoration: underline; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8f5e9; color: #27ae60; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .principle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+        .principle-card { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); padding: 20px; border-radius: 10px; color: white; }
+        .principle-card h4 { margin-bottom: 10px; font-size: 16px; }
+        .principle-card p { font-size: 13px; opacity: 0.9; line-height: 1.6; }
+        .principle-card a { color: rgba(255,255,255,0.9); text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛠️ 可靠性试验</h1>
+        <p>环境与耐久性测试知识汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 可靠性概述</h2>
+        <p><strong>可靠性测试</strong>是评估产品在规定条件下和规定时间内完成规定功能的能力。包括气候环境测试、机械耐久测试、防护耐蚀测试等。通过可靠性测试，可以发现产品设计和制造中的薄弱环节，提高产品的可靠性和安全性。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">IEC 60068</span> 环境测试标准</li>
+            <li><span class="tag">GB/T 2423.1-2008</span> 电工电子产品环境试验 第1部分：试验A（低温）</li>
+            <li><span class="tag">GB/T 2423.2-2008</span> 电工电子产品环境试验 第2部分：试验B（高温）</li>
+            <li><span class="tag">GB/T 2423.3-2016</span> 环境试验 第3部分：试验Cab：恒定湿热试验</li>
+            <li><span class="tag">GB/T 2423.17-2008</span> 电工电子产品环境试验 第2部分：试验方法 试验Ka：盐雾</li>
+            <li><span class="tag">ISO 16750-4:2010</span> 道路车辆 电气电子设备的环境条件和试验 第4部分：气候负荷</li>
+        </ul>
+        <h3>可靠性测试分类</h3>
+        <ul>
+            <li><span class="tag">气候环境</span> 高低温、温湿度、冷热冲击</li>
+            <li><span class="tag">机械耐久</span> 振动、寿命、开关寿命</li>
+            <li><span class="tag">防护耐蚀</span> 盐雾、IP防护、绝缘老化</li>
+            <li><span class="tag">负载工况</span> 负载耐久、工况模拟</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📚</span> 可靠性测试原理</h2>
+        <div class="principle-grid">
+            <div class="principle-card">
+                <h4>📖 可靠性概论</h4>
+                <p>介绍可靠性的基本概念、指标体系、失效分析方法。<br><a href="reliability-intro.html">了解更多 →</a></p>
+            </div>
+            <div class="principle-card">
+                <h4>🔄 疲劳寿命</h4>
+                <p>讲解材料疲劳特性、S-N曲线、疲劳累积损伤理论。<br><a href="fatigue-life.html">了解更多 →</a></p>
+            </div>
+            <div class="principle-card">
+                <h4>⚡ 加速测试</h4>
+                <p>介绍加速寿命测试原理、加速因子计算方法。<br><a href="accelerated-test.html">了解更多 →</a></p>
+            </div>
+            <div class="principle-card">
+                <h4>📊 并行测试</h4>
+                <p>讲解多样本并行测试方法、数据统计分析技术。<br><a href="parallel-test.html">了解更多 →</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🌡️</span> 气候环境测试</h2>
+        <div class="reliability-grid">
+            <div class="reliability-card">
+                <h4>🌡️ 高低温测试</h4>
+                <p>评估产品在极端温度环境下的性能稳定性。</p>
+                <a href="high-low-temp.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>💧 温湿度循环</h4>
+                <p>评估产品在温度和湿度循环变化环境中的可靠性。</p>
+                <a href="temp-humidity.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>❄️ 冷热冲击</h4>
+                <p>评估产品在快速温度变化环境下的可靠性。</p>
+                <a href="thermal-shock.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🧂 盐雾测试</h4>
+                <p>评估产品的防腐蚀能力。</p>
+                <a href="salt-spray.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⏱️</span> 耐久与寿命测试</h2>
+        <div class="reliability-grid">
+            <div class="reliability-card">
+                <h4>⏱️ 耐久测试</h4>
+                <p>评估产品在长期负载条件下的耐久性和可靠性。</p>
+                <a href="durability-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🔄 寿命测试</h4>
+                <p>评估产品的使用寿命和可靠性指标。</p>
+                <a href="life-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🔘 开关寿命</h4>
+                <p>评估开关的耐久性和可靠性。</p>
+                <a href="switch-life-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🔋 电池循环</h4>
+                <p>评估电池的充放电循环寿命。</p>
+                <a href="battery-cycle.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚙️</span> 工况测试</h2>
+        <div class="reliability-grid">
+            <div class="reliability-card">
+                <h4>⚙️ 负载工况测试</h4>
+                <p>模拟实际使用工况，评估产品在负载条件下的性能。</p>
+                <a href="load-condition-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🔄 连续运行测试</h4>
+                <p>评估产品在连续运行条件下的可靠性。</p>
+                <a href="continuous-run-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🎯 冲击工况测试</h4>
+                <p>评估产品在冲击负载工况下的性能。</p>
+                <a href="impact-condition-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔄</span> 机械测试</h2>
+        <div class="reliability-grid">
+            <div class="reliability-card">
+                <h4>🔄 振动测试</h4>
+                <p>评估产品在振动环境下的结构可靠性。</p>
+                <a href="vibration-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>📦 冲击测试</h4>
+                <p>评估产品承受机械冲击的能力。</p>
+                <a href="shock-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>📐 跌落测试</h4>
+                <p>评估产品意外跌落时的承受能力。</p>
+                <a href="drop-test.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 防护测试</h2>
+        <div class="reliability-grid">
+            <div class="reliability-card">
+                <h4>💧 IP防护</h4>
+                <p>评估产品的防水防尘能力。</p>
+                <a href="ip-test.html">查看详情 →</a>
+            </div>
+            <div class="reliability-card">
+                <h4>🔌 绝缘老化</h4>
+                <p>评估绝缘材料的老化性能。</p>
+                <a href="insulation-aging.html">查看详情 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>疲劳寿命 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #2980b9 0%, #3498db 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #2980b9; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #2980b9; color: white; }
+        .knowledge-header { border-bottom: 3px solid #2980b9; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #2980b9; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #2980b9; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .concept-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #2980b9; }
+        .concept-box h4 { color: #2980b9; margin-bottom: 10px; }
+        .concept-box p { color: #555; line-height: 1.7; }
+        .formula-box { background: #e3f2fd; border-radius: 8px; padding: 16px; margin: 16px 0; font-family: 'Consolas', monospace; font-size: 14px; }
+        .s-n-box { background: #fff; border: 2px solid #2980b9; border-radius: 12px; padding: 20px; margin: 16px 0; }
+        .s-n-box h4 { color: #2980b9; margin-bottom: 12px; }
+        .s-n-box .curve-description { color: #555; font-size: 14px; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #2980b9; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #3498db; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性原理</div>
+            <h1 class="knowledge-title">疲劳寿命</h1>
+            <div class="knowledge-meta">
+                <span>📖 核心概念：S-N曲线、疲劳累积损伤、疲劳极限</span>
+                <span>🏷️ 分类：可靠性基础</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 疲劳现象概述</h2>
+            <div class="concept-box">
+                <h4>什么是材料疲劳？</h4>
+                <p><strong>疲劳</strong>是材料在循环应力或循环应变作用下，由于累积损伤而引起的失效现象。即使应力水平低于材料的屈服强度，经过足够次数的循环后也可能发生断裂。</p>
+            </div>
+            <div class="concept-box">
+                <h4>疲劳失效特点</h4>
+                <ul>
+                    <li><strong>低应力断裂：</strong>应力水平低于屈服强度仍可能失效</li>
+                    <li><strong>突发性：</strong>疲劳裂纹扩展到临界尺寸后突然断裂</li>
+                    <li><strong>累积损伤：</strong>损伤随循环次数累积</li>
+                    <li><strong>可预测性：</strong>通过S-N曲线可预测寿命</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="s-n-curve">
+            <h2><span class="section-num">02</span> S-N曲线</h2>
+            <div class="s-n-box">
+                <h4>S-N曲线（应力-寿命曲线）</h4>
+                <div class="curve-description">
+                    <p>S-N曲线描述材料在不同应力水平下的疲劳寿命关系：</p>
+                    <ul>
+                        <li><strong>高应力区：</strong>循环次数少，寿命短</li>
+                        <li><strong>中应力区：</strong>遵循Basquin公式</li>
+                        <li><strong>低应力区：</strong>存在疲劳极限（无限寿命区）</li>
+                    </ul>
+                    <div style="width: 100%; height: 200px; background: linear-gradient(180deg, #e3f2fd 0%, #fff 100%); border-radius: 8px; margin-top: 16px; display: flex; align-items: center; justify-content: center;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 32px; margin-bottom: 8px;">📈</div>
+                            <div style="color: #666; font-size: 14px;">S-N曲线示意图</div>
+                            <div style="color: #2980b9; font-size: 12px; margin-top: 4px;">应力(S) ↓ 寿命(N) ↑</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="formula-box">
+                Basquin公式：σ = σ_f' · (2N_f)^b
+                <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：σ_f'为疲劳强度系数，b为疲劳强度指数，N_f为失效循环次数</p>
+            </div>
+        </div>
+
+        <div class="section" id="cumulative-damage">
+            <h2><span class="section-num">03</span> 疲劳累积损伤理论</h2>
+            <div class="concept-box">
+                <h4>Miner法则（线性累积损伤法则）</h4>
+                <p>当材料承受不同水平的循环应力时，损伤按线性累积：</p>
+            </div>
+            <div class="formula-box">
+                Σ(n_i / N_i) = 1
+                <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：n_i为在应力水平σ_i下的循环次数，N_i为在应力水平σ_i下的疲劳寿命</p>
+            </div>
+            <div class="concept-box">
+                <h4>累积损伤应用</h4>
+                <p>Miner法则广泛应用于：</p>
+                <ul>
+                    <li>预测变幅载荷下的疲劳寿命</li>
+                    <li>制定加速疲劳试验方案</li>
+                    <li>评估实际使用工况下的可靠性</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="fatigue-limit">
+            <h2><span class="section-num">04</span> 疲劳极限</h2>
+            <div class="concept-box">
+                <h4>定义</h4>
+                <p><strong>疲劳极限</strong>是材料能够承受无限次循环而不发生疲劳失效的最大应力值。当应力低于疲劳极限时，理论上材料具有无限寿命。</p>
+            </div>
+            <div class="concept-box">
+                <h4>影响疲劳极限的因素</h4>
+                <ul>
+                    <li><strong>材料特性：</strong>不同材料的疲劳极限不同</li>
+                    <li><strong>表面状态：</strong>表面粗糙度、残余应力</li>
+                    <li><strong>应力集中：</strong>缺口、孔洞等会降低疲劳极限</li>
+                    <li><strong>环境因素：</strong>温度、腐蚀环境</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="reliability-intro.html">可靠性概论</a>
+                <a href="accelerated-test.html">加速测试</a>
+                <a href="durability-test.html">耐久测试</a>
+                <a href="vibration-test.html">振动测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

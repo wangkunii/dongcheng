@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冰山模型 · 人才评估与胜任力工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .ice-tool-section .tool-detail h2 { font-size: 30px; }
+        .ice-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+        .ice-tool-section .sub-block { background-color: #ffffff; border: 1px solid #ebe6de; border-radius: 10px; padding: 24px 26px; margin: 18px 0 26px; }
+        .ice-tool-section .sub-block h3 { font-size: 20px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid #5a6a8a; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; }
+        .ice-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .ice-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .ice-tool-section .sub-block li::before { display: none; }
+        .iceberg-visual { background: linear-gradient(180deg, #dde3ec 0%, #b8c5d8 50%, #8a9aba 100%); border-radius: 12px; padding: 20px; margin: 16px 0; font-family: monospace; }
+        .iceberg-above { background-color: #eef2f5; border: 1px solid #b8c5d8; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+        .iceberg-below { background-color: #d8dce8; border: 1px solid #8a9aba; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+        .iceberg-above h5, .iceberg-below h5 { font-size: 14px; color: #3a4a5e; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; font-family: initial; }
+        .iceberg-above li, .iceberg-below li { font-size: 13px; color: #3a4a5e; line-height: 1.7; font-family: initial; }
+        .layer-card { background: linear-gradient(135deg, #eef2f5 0%, #dde3ec 100%); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; border-left: 5px solid #5a6a8a; }
+        .layer-card h5 { font-size: 15.5px; color: #3a4a5e; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+        .layer-card ul { padding-left: 20px; }
+        .layer-card li { font-size: 13.5px; color: #3a4a5e; line-height: 1.8; }
+        .ice-table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 13px; }
+        .ice-table th, .ice-table td { border: 1px solid #d4cbc0; padding: 10px 12px; text-align: left; line-height: 1.7; vertical-align: top; }
+        .ice-table th { background-color: #ebe6de; color: #3a4a5e; font-weight: 700; }
+        .ice-table td.layer-label { background-color: #dde3ec; color: #3a4a5e; font-weight: 700; width: 18%; }
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+        .practice-box { background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%); border-radius: 10px; padding: 22px 26px; margin: 16px 0 10px; }
+        .practice-box h5 { font-size: 16px; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+        .related-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-tools a { display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #f5f2ed, #ebe6de); color: #3a4a5e; border-radius: 20px; font-size: 13.5px; text-decoration: none; border: 1px solid #d4cbc0; transition: all 0.3s; }
+        .related-tools a:hover { background: linear-gradient(135deg, #5a6a8a, #3a4a5e); color: #fff; }
+        .mistake-card { background-color: #fafaf7; border: 1px solid #ebe6de; border-left: 4px solid #5a6a8a; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+        .mistake-card h6 { font-size: 14px; color: #3a4a5e; font-weight: 700; margin-bottom: 6px; }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header"><div class="container site-header-inner"><div class="brand"><div class="brand-logo" aria-hidden="true">管</div><div class="brand-text"><h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1><p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p></div></div><div class="header-extra"><span class="tagline">面向一线 / 中层 / 高层管理者</span></div></div></header>
+    <nav class="main-nav"><div class="container"><ul class="nav-list"><li><a href="../index.html">首页</a></li><li class="dropdown"><a href="#">基础概念</a><ul class="dropdown-content"><li><a href="concept.html">管理定义</a></li><li><a href="roles.html">管理者角色</a></li><li><a href="responsibilities.html">核心职责</a></li><li><a href="work-content.html">工作内容</a></li></ul></li><li class="dropdown"><a href="#" class="active">工具方法</a><ul class="dropdown-content"><li><a href="tools.html" class="active">管理工具</a></li><li><a href="templates.html">实用模板</a></li></ul></li><li class="dropdown"><a href="#">管理层级</a><ul class="dropdown-content"><li><a href="top-management.html">高层管理</a></li><li><a href="middle-management.html">中层管理</a></li><li><a href="first-line.html">一线管理</a></li></ul></li><li><a href="cases.html">实战案例</a></li><li><a href="learning-path.html">学习路径</a></li><li><a href="recommendations.html">资源推荐</a></li></ul></div></nav>
+
+    <section class="content-section ice-tool-section">
+        <div class="container tool-detail">
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>冰山模型 · 人才评估与胜任力工具</h2>
+            <p class="tool-intro">
+                冰山模型（Iceberg Model）由美国著名心理学家<strong>大卫·麦克利兰（David C. McClelland）</strong>于 1973 年在《Testing Competence Rather Than Intelligence》一文中提出。他认为：<strong>一个人的能力就像一座冰山——水面以上的部分是可见的知识和技能，水面以下的部分是隐藏的价值观、自我认知、特质和动机，而真正决定一个人长期表现的是水下看不见的那部分</strong>。<br>
+                这个模型被广泛应用于<strong>人才招聘、绩效管理、领导力发展、岗位设计</strong>等领域。IBM、微软、华为等公司的胜任力模型（Competency Model）都以冰山模型为基础——它改变了"招人看学历和经验"的传统思路，转向"招人看动机和特质"。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、冰山七层模型详解</h3>
+                <p>冰山模型从水面到水下，通常分为以下 7 个层次（不同版本略有差异，但核心思想一致）。水面以上约占 1/7，水面以下约占 6/7——这就是"冰山"的寓意。</p>
+
+                <div class="iceberg-visual">
+                    <div class="iceberg-above">
+                        <h5>🌊 水面以上 · 可见部分（约 15%）——容易观察、可以通过培训获得</h5>
+                        <ul>
+                            <li><strong>1. 技能（Skill）：</strong>完成具体任务的能力。如：编程、写作、演讲、数据分析、Excel 操作</li>
+                            <li><strong>2. 知识（Knowledge）：</strong>对特定领域的了解。如：行业知识、产品知识、公司政策、专业理论</li>
+                        </ul>
+                    </div>
+                    <div class="iceberg-below">
+                        <h5>🧊 水面以下 · 隐藏部分（约 85%）——难以观察、短期内难以改变，决定长期表现</h5>
+                        <ul>
+                            <li><strong>3. 角色定位（Role / Social Role）：</strong>你认为自己"应该"做什么。如："我是一个管理者" vs "我是一个技术专家"——不同的角色定位会产生不同的行为</li>
+                            <li><strong>4. 价值观（Values）：</strong>你认为"什么是重要的"。如："成就比稳定重要" vs "工作与生活平衡最重要"——价值观是决策的底层标准</li>
+                            <li><strong>5. 自我认知（Self-Image / Self-Concept）：</strong>你对自己的认知和评价。如："我是一个有影响力的人" vs "我是一个追随者"</li>
+                            <li><strong>6. 特质（Traits / Personality）：</strong>长期稳定的行为倾向。如：内向 vs 外向、谨慎 vs 冒险、同理心 vs 理性分析——这部分接近性格</li>
+                            <li><strong>7. 动机（Motives）：</strong>最底层、最核心、最稳定的驱动力。如：成就动机（想把事情做好）、权力动机（想影响他人）、亲和动机（想被人喜欢）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、每个层次的详细说明</h3>
+
+                <div class="layer-card">
+                    <h5>1. 技能（Skill）——最表层，最容易改变</h5>
+                    <p>技能是"怎么做"的能力。可以通过<strong>培训、练习、经验</strong>在相对较短的时间内获得和提升。</p>
+                    <ul>
+                        <li><strong>怎么评估：</strong>技能测试、案例分析、上机操作、任务完成质量</li>
+                        <li><strong>怎么培养：</strong>课程培训、导师辅导、在职实践、项目轮换</li>
+                        <li><strong>举例：</strong>"这位工程师能熟练使用 React"——这是可以验证的技能</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>2. 知识（Knowledge）——通过学习可获得</h5>
+                    <p>知识是"知道什么"。包括专业知识、行业知识、公司知识、产品知识等。知识可以通过<strong>阅读、上课、分享</strong>获得，但"知道"不等于"做到"。</p>
+                    <ul>
+                        <li><strong>怎么评估：</strong>笔试、面试问答、知识测验</li>
+                        <li><strong>怎么培养：</strong>培训课程、阅读材料、内部知识库、研讨会</li>
+                        <li><strong>注意：</strong>很多人把"有知识"误判为"有能力"——两者完全不同。一个读过 100 本管理学书籍的人，不一定是好管理者。</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>3. 角色定位（Role / Social Role）——开始进入水下部分</h5>
+                    <p>角色定位是你对"我是谁、我应该做什么"的认知。同一个人，在不同的角色定位下会表现出完全不同的行为。</p>
+                    <ul>
+                        <li><strong>管理者常见的角色定位变化：</strong>从"我是一个技术高手"转变为"我是一个团队赋能者"——这个转变对新晋管理者尤其困难</li>
+                        <li><strong>怎么评估：</strong>行为事件访谈（BEI）、情境模拟、360 度反馈</li>
+                        <li><strong>怎么改变：</strong>角色模型（看到新角色的榜样）、角色实践（在安全环境下练习新角色）、成功体验（从小成功开始积累）</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>4. 价值观（Values）——决策的底层标准</h5>
+                    <p>价值观是"对我来说，什么重要、什么不重要"的排序。价值观决定了你在面临选择时的判断——它是你所有决策的底层标准。</p>
+                    <ul>
+                        <li><strong>价值观冲突是团队矛盾的根源：</strong>一个认为"质量第一"的人和一个认为"速度第一"的人，在每个决策上都会产生冲突</li>
+                        <li><strong>怎么评估：</strong>价值观卡片排序、关键决策情境问答、深度访谈</li>
+                        <li><strong>注意：</strong>价值观在成年后非常稳定，除非遇到重大人生事件。招聘时选"价值观匹配"比"培训改变价值观"有效得多。</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>5. 自我认知（Self-Image）——你对自己的看法</h5>
+                    <p>自我认知是"我认为我是一个什么样的人"。它决定了你的自信程度、面对挑战的态度、以及对失败的解读方式。</p>
+                    <ul>
+                        <li><strong>成长型思维 vs 固定型思维：</strong>本质上就是自我认知的不同——"我的能力可以通过努力提升" vs "我的能力是天生固定的"</li>
+                        <li><strong>怎么评估：</strong>行为事件访谈、自我评价量表、观察失败后的反应</li>
+                        <li><strong>怎么培养：</strong>教练辅导（Coaching）、定期自我反思、成功日志</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>6. 特质（Traits）——长期稳定的行为倾向</h5>
+                    <p>特质是你在不同情境下反复表现出来的行为倾向。如："这个人做决定总是很谨慎"、"这个人遇到压力总是保持冷静"——特质是相对稳定的。</p>
+                    <ul>
+                        <li><strong>MBTI、Big Five（大五人格）、DISC</strong>等工具都是在测量这个层次</li>
+                        <li><strong>怎么评估：</strong>专业的性格测评工具（如 MBTI、Hogan、Big Five）、360 度反馈、长期观察</li>
+                        <li><strong>注意：</strong>特质很难通过培训改变——更有效的策略是"把人放在适合他特质的岗位上"，而不是"把人改造得符合岗位"</li>
+                    </ul>
+                </div>
+
+                <div class="layer-card">
+                    <h5>7. 动机（Motives）——冰山最底层，最稳定的核心驱动力</h5>
+                    <p>动机是"你内心真正想要什么"。麦克利兰提出了三大动机理论：成就动机（Achievement）、权力动机（Power）、亲和动机（Affiliation）。</p>
+                    <ul>
+                        <li><strong>成就动机高的人：</strong>喜欢挑战、追求卓越、渴望把事情做到最好——适合做创业者、研发、销售</li>
+                        <li><strong>权力动机高的人：</strong>喜欢影响他人、推动变革、建立秩序——适合做管理者、政治家、组织变革推动者</li>
+                        <li><strong>亲和动机高的人：</strong>喜欢建立关系、维护团队和谐、帮助他人——适合做 HR、客户成功、团队协调者</li>
+                        <li><strong>怎么评估：</strong>主题统觉测试（TAT，看图片讲故事）、行为事件访谈（BEI）——动机不能用问卷直接测量，必须通过行为分析</li>
+                        <li><strong>注意：</strong>动机是冰山最底层、最难改变的部分。一个"成就动机低"的人，无论怎么"激励"都很难长期保持高绩效——这也是为什么"选对人"比"激励人"更重要。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、五步法使用冰山模型进行人才评估</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 定义岗位胜任力模型：</strong>这个岗位真正需要的是什么？把冰山 7 个层次的要求写下来——哪些是必须的？哪些是加分项？不是每个岗位都需要同样的能力组合。</li>
+                    <li><strong>第二步 · 评估水面以上（知识/技能）：</strong>使用技能测试、笔试、案例分析验证候选人是否具备基础能力。这一步简单、快、容易操作——但只能评估冰山 15% 的部分。</li>
+                    <li><strong>第三步 · 评估水面以下（角色/价值观/自我认知/特质/动机）：</strong>使用行为事件访谈（BEI）——让候选人讲具体故事"请告诉我一个你克服困难完成重要目标的经历"，然后分析故事中暴露的水下特质。配合使用情景模拟、360 度反馈、专业测评工具。</li>
+                    <li><strong>第四步 · 综合判断，寻找"匹配"而不是"完美"：</strong>不要追求"全才"——评估候选人的水下特质与岗位要求是否匹配。一个"成就动机高但亲和动机低"的人可能不适合做客户成功，但非常适合做销售。</li>
+                    <li><strong>第五步 · 制定发展计划：</strong>把评估结果转化为发展计划。水面以上的能力（知识/技能）通过培训提升；水面以下的能力（角色/价值观/特质/动机）通过教练辅导、角色实践、工作轮换等方式逐步培养——需要耐心，不能急于求成。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、完整案例：某关键岗位（销售总监）的冰山模型评估</h3>
+
+                <table class="ice-table">
+                    <thead>
+                        <tr><th>冰山层次</th><th>岗位要求</th><th>候选人 A 评估</th><th>候选人 B 评估</th><th>结论</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="layer-label">技能</td><td>销售管理、团队辅导、数据分析、谈判</td><td>★★★★☆ 4/5 强，数据分析略弱</td><td>★★★☆☆ 3/5 强，谈判经验少</td><td>都可以通过培训补足</td></tr>
+                        <tr><td class="layer-label">知识</td><td>行业知识、产品知识、客户知识</td><td>★★★★☆ 4/5，行业老兵</td><td>★★★☆☆ 3/5，跨行业过来，需要时间学习</td><td>A 在知识上有短期优势</td></tr>
+                        <tr><td class="layer-label">角色定位</td><td>"我是通过团队拿结果的人"</td><td>★★★☆☆ 3/5，倾向自己下场做事，不太放心放权</td><td>★★★★★ 5/5，清楚地知道"管理者"角色，善于培养团队</td><td>B 的管理者角色认知更成熟</td></tr>
+                        <tr><td class="layer-label">价值观</td><td>客户第一、结果导向、团队合作</td><td>★★★☆☆ 3/5，"结果第一"但有时牺牲客户长期满意度</td><td>★★★★☆ 4/5，客户第一与结果导向平衡较好</td><td>B 的价值观与公司更匹配</td></tr>
+                        <tr><td class="layer-label">自我认知</td><td>成长型思维、相信能力可培养</td><td>★★★★☆ 4/5，成长型思维</td><td>★★★★☆ 4/5，成长型思维</td><td>持平</td></tr>
+                        <tr><td class="layer-label">特质</td><td>抗压、坚韧、影响力、同理心</td><td>★★★★☆ 4/5，抗压和坚韧强，但同理心偏弱</td><td>★★★★☆ 4/5，影响力和同理心强，坚韧略弱</td><td>各有侧重，但都在合格线以上</td></tr>
+                        <tr><td class="layer-label">动机</td><td>成就动机高、权力动机中等以上、亲和动机不太低</td><td>★★★★★ 5/5，成就动机极强，权力动机中，亲和动机低</td><td>★★★★☆ 4/5，成就动机中高，权力动机高，亲和动机中</td><td>关键差异：A 的动机驱动"自己成为英雄"，B 的动机驱动"带领团队成功"——销售总监更需要后者</td></tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 12px; background-color: #dde3ec; padding: 14px 18px; border-radius: 8px; color: #3a4a5e;">
+                    <strong>最终结论：</strong>候选人 A 在前两层（知识/技能）上表现更好，但水下三层（角色定位、价值观、动机）与岗位的匹配度不如候选人 B。<strong>选择 B，因为长期绩效由水下部分决定。</strong>这就是冰山模型的核心价值——它让你看到"面试中表现好的人"与"在岗位上长期成功的人"之间的区别。
+                </p>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、常见错误与注意事项</h3>
+                <div class="mistake-card"><h6>❌ 错误 1：只看水面以上——"这个人技术很强，一定能当好技术主管"</h6><p>大量研究和实践表明，<strong>从优秀个人贡献者提拔为管理者的失败率高达 50% 以上</strong>。原因很简单：当好技术主管需要的不是更强的编程技能，而是角色定位、影响力、动机等水下能力。很多公司在提拔时只看水面以上，忽视水下部分。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 2：试图培训改变动机和特质——"他只要更努力/更有野心就好了"</h6><p>冰山越往下，越难改变。试图通过"培训"改变一个人的动机或特质，就像试图教猫游泳——短期有效果，但长期会反弹。正确策略：<strong>选择合适的人（匹配动机/特质/价值观）</strong>，而不是<strong>改造人</strong>。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 3：用问卷评估动机——"请在以下 5 句话中选择最符合你的一项"</h6><p>动机不能被自评问卷有效测量——因为人自己也说不清（潜意识），而且问卷很容易被"社会期望"污染（回答你认为正确的答案而不是真实的答案）。正确方法：行为事件访谈（BEI）+ 长期行为观察。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 4：将冰山模型作为"贴标签"工具——"他是成就动机型，所以不适合做管理"</h6><p>冰山模型是理解人的工具，不是给人贴标签的工具。成就动机高的人<strong>可以</strong>做管理——只要他同时有中等以上的权力动机（影响他人的意愿）。模型帮助你理解差异、设计互补方案，而不是简单分类。</p></div>
+                <div class="mistake-card"><h6>❌ 错误 5：只在招聘时使用冰山模型——"招对了就没事了"</h6><p>冰山模型不仅用在招聘——在<strong>绩效评估（为什么同样努力的人产出不同？）、领导力发展（管理者需要发展哪些水下能力？）、团队设计（不同动机的人如何互补？）、晋升决策（提拔谁、不提拔谁？）、离职分析（为什么优秀员工离开？）</strong>等场景下同样有效。冰山模型是一套关于"人"的思维方式，而不仅仅是一个招聘工具。</p></div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：对你团队中一个关键成员做一次冰山分析</h5>
+                <p>选一个你团队中你最熟悉的人（或者你自己也可以），用 45 分钟做一次完整的冰山模型分析。这个练习不用于"评价"这个人，而是"理解"这个人——帮助你调整管理方式和发展计划。</p>
+                <ol>
+                    <li><strong>第 1-2 层（5 分钟）：</strong>写下来他/她当前最突出的<strong>技能</strong>（能做什么）和<strong>知识</strong>（知道什么）。</li>
+                    <li><strong>第 3 层（10 分钟）：</strong>观察他/她在团队中的<strong>角色定位</strong>——他认为自己"应该做什么"？从哪些行为能看出来？</li>
+                    <li><strong>第 4 层（10 分钟）：</strong>从过去 3 个月的决策和冲突中，推测他/她的<strong>价值观</strong>——什么事情对他最重要？什么事情会让他不满？</li>
+                    <li><strong>第 5 层（5 分钟）：</strong>他/她的<strong>自我认知</strong>——他认为自己是一个什么样的人？是"一个解决问题的人"还是"一个支持团队的人"？</li>
+                    <li><strong>第 6 层（10 分钟）：</strong>观察在不同情境下反复出现的行为倾向——他/她的<strong>特质</strong>是什么？（谨慎 vs 冒险？冷静 vs 热情？任务导向 vs 人际导向？）</li>
+                    <li><strong>第 7 层（5 分钟）：</strong>推测他/她的<strong>动机</strong>——什么事情真正能驱动他？（把事情做好？影响他人？被人喜欢？还是其他？）</li>
+                </ol>
+                <p><strong>关键收获：</strong>做完这个练习，你会对"这个人为什么这样做事"有一个全新的理解。很多你之前无法理解的行为会突然变得合理——因为你开始看到冰山的水下部分。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>六、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-mbti.html">MBTI 性格类型</a>
+                    <a href="tool-belbin.html">贝尔宾团队角色</a>
+                    <a href="tool-feedback.html">结构化反馈模型</a>
+                    <a href="tool-raci.html">RACI 矩阵</a>
+                    <a href="tool-okr.html">OKR 目标与关键成果</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer"><div class="container site-footer-inner"><div class="footer-brand"><div class="brand-logo" aria-hidden="true">管</div><div class="footer-brand-text"><h3 class="brand-title">管理者学习平台</h3><p>系统化学习 · 从业务骨干到卓越管理者</p></div></div><p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p></div></footer>
+</body>
+</html>

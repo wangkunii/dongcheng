@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>仓储管理 - 江苏东成集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+  color: #E2E8F0;
+  font-family: "Microsoft YaHei", sans-serif;
+  padding: 20px;
+  min-height: 100vh;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+}
+.title { font-size: 22px; font-weight: bold; color: #4A90D9; }
+.back-btn {
+  padding: 8px 20px;
+  background: rgba(74, 144, 217, 0.2);
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  border-radius: 20px;
+  color: #4A90D9;
+  cursor: pointer;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-size: 26px; font-weight: bold; color: #4A90D9; }
+.stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+.table-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.table-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+}
+.data-table th, .data-table td {
+  padding: 12px; text-align: left;
+  border-bottom: 1px solid rgba(74, 144, 217, 0.15);
+}
+.data-table th { color: #4A90D9; font-size: 13px; }
+.data-table td { color: #94A3B8; font-size: 13px; }
+.chart-container {
+  background: rgba(30, 41, 59, 0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(74, 144, 217, 0.2);
+  padding: 20px;
+}
+.chart-title { color: #4A90D9; font-size: 16px; margin-bottom: 15px; }
+.chart-canvas { width: 100%; height: 300px; }
+.container { max-width: 1400px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">🏬 仓储管理</div>
+  <button class="back-btn" onclick="window.location.href='../index.html'">← 返回总览</button>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">1.87亿</div><div class="stat-label">库存总量</div></div>
+    <div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-value">8.5次</div><div class="stat-label">周转率</div></div>
+    <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-value">15天</div><div class="stat-label">平均库存</div></div>
+    <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value">2.1%</div><div class="stat-label">呆滞库存</div></div>
+  </div>
+  <div class="table-container">
+    <div class="table-title">📊 库存分类</div>
+    <table class="data-table">
+      <tr><th>类别</th><th>金额(万)</th><th>占比</th><th>数量(万件)</th><th>周转天数</th><th>状态</th></tr>
+      <tr><td>原材料</td><td>8500</td><td>45.5%</td><td>1200</td><td>25</td><td>正常</td></tr>
+      <tr><td>半成品</td><td>3200</td><td>17.1%</td><td>450</td><td>12</td><td>正常</td></tr>
+      <tr><td>成品</td><td>5800</td><td>31.0%</td><td>320</td><td>8</td><td>正常</td></tr>
+      <tr><td>备件</td><td>1200</td><td>6.4%</td><td>85</td><td>90</td><td>关注</td></tr>
+      <tr><td>呆滞库存</td><td>393</td><td>2.1%</td><td>45</td><td>180</td><td>处理中</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大厂规范 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .companies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        .column { background: #f8f9fa; padding: 25px; border-radius: 10px; display: flex; flex-direction: column; }
+        .column-title { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-size: 18px; font-weight: bold; text-align: center; }
+        .column-title.china { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); }
+        .company-card { background: #fff; padding: 18px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #9b59b6; box-shadow: 0 2px 8px rgba(0,0,0,0.05); min-height: 110px; display: flex; flex-direction: column; }
+        .company-card:last-child { margin-bottom: 0; }
+        .company-card.rank-1 { border-left-color: #f1c40f; }
+        .company-card.rank-2 { border-left-color: #95a5a6; }
+        .company-card.rank-3 { border-left-color: #e67e22; }
+        .company-card.rank-4 { border-left-color: #3498db; }
+        .company-card.rank-5 { border-left-color: #9b59b6; }
+        .company-card.rank-6 { border-left-color: #bdc3c7; }
+        .company-card.rank-7 { border-left-color: #7f8c8d; }
+        .company-card h4 { color: #333; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-size: 16px; }
+        .company-card p { font-size: 13px; color: #666; margin-bottom: 10px; flex-grow: 1; }
+        .company-card a { color: #9b59b6; text-decoration: none; font-size: 13px; margin-top: auto; }
+        .company-card a:hover { text-decoration: underline; }
+        .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: #9b59b6; color: white; border-radius: 50%; font-size: 12px; font-weight: bold; margin-right: 8px; }
+        .rank-badge.top3 { background: #f1c40f; color: #333; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 18px; }
+        .flag { margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏭 大厂规范</h1>
+        <p>国内外知名企业标准汇总</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 大厂规范概述</h2>
+        <p><strong>大厂规范</strong>指博世、得伟、牧田等国际知名电动工具企业制定的企业标准，这些标准通常高于行业标准，是产品质量的重要参考。</p>
+        <h3>核心要点</h3>
+        <ul>
+            <li><span class="tag">可靠性要求</span> 多数大厂要求产品寿命超过1000小时</li>
+            <li><span class="tag">安全标准</span> 必须符合IEC 61841及当地法规</li>
+            <li><span class="tag">EMC要求</span> 严格符合EN 55014标准</li>
+            <li><span class="tag">环境合规</span> 符合RoHS、REACH等环保法规</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🏢</span> 企业标准列表</h2>
+        <div class="companies-grid">
+            <!-- 国外企业 -->
+            <div class="column">
+                <div class="column-title">🌍 国外企业（按实力排行）</div>
+                
+                <div class="company-card rank-1">
+                    <h4><span class="rank-badge top3">1</span>🔷 TTI创科</h4>
+                    <p>全球最大电动工具制造商<br>旗下拥有Milwaukee、Ryobi等品牌</p>
+                    <a href="ttigroup.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-2">
+                    <h4><span class="rank-badge top3">2</span>🔷 博世 (Bosch)</h4>
+                    <p>德国知名企业，精密制造高品质<br>全球电动工具市场领导者</p>
+                    <a href="bosch.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-3">
+                    <h4><span class="rank-badge top3">3</span>🔶 得伟 (DeWalt)</h4>
+                    <p>美国专业级工具品牌<br>史丹利百得旗下，注重耐用性</p>
+                    <a href="dewalt.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-4">
+                    <h4><span class="rank-badge">4</span>🔵 牧田 (Makita)</h4>
+                    <p>日本知名品牌，无刷电机技术领先<br>电动工具产品线丰富齐全</p>
+                    <a href="makita.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-5">
+                    <h4><span class="rank-badge">5</span>🟡 米沃奇 (Milwaukee)</h4>
+                    <p>专业级工具领导者<br>RED LITHIUM电池技术领先</p>
+                    <a href="milwaukee.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-6">
+                    <h4><span class="rank-badge">6</span>🔴 喜利得 (Hilti)</h4>
+                    <p>专注建筑行业工具<br>专业性强，高端市场定位</p>
+                    <a href="hilti.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-7">
+                    <h4><span class="rank-badge">7</span>🟢 日立 (Hitachi)</h4>
+                    <p>多元化产品线<br>注重人机工程学设计</p>
+                    <a href="hitachi.html">查看详情 →</a>
+                </div>
+            </div>
+
+            <!-- 国内企业 -->
+            <div class="column">
+                <div class="column-title china">🇨🇳 国内企业（按实力排行）</div>
+                
+                <div class="company-card rank-1">
+                    <h4><span class="rank-badge top3">1</span>🔩 东成 (Dongcheng)</h4>
+                    <p>中国电动工具领军品牌<br>规模最大，市场份额领先</p>
+                    <a href="dongcheng.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-2">
+                    <h4><span class="rank-badge top3">2</span>🏗️ 泉峰 (Chervon)</h4>
+                    <p>全球领先电动工具制造商<br>旗下有大有、Flex等品牌</p>
+                    <a href="jcb.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-3">
+                    <h4><span class="rank-badge top3">3</span>🔧 大有 (Devon)</h4>
+                    <p>泉峰集团旗下专业级工具品牌<br>高端定位，品质卓越</p>
+                    <a href="dayou.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-4">
+                    <h4><span class="rank-badge">4</span>⚡ 威克士 (WORX)</h4>
+                    <p>宝时得集团旗下高端工具品牌<br>创新设计，颜值出众</p>
+                    <a href="worx.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-5">
+                    <h4><span class="rank-badge">5</span>🔌 锐奇 (KEN)</h4>
+                    <p>中国电动工具行业首家上市公司<br>品质可靠，技术领先</p>
+                    <a href="kaifeng.html">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-6">
+                    <h4><span class="rank-badge">6</span>🔨 博大 (Broad)</h4>
+                    <p>浙江知名品牌<br>性价比高，产品线齐全</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+                
+                <div class="company-card rank-7">
+                    <h4><span class="rank-badge">7</span>🎨 大艺 (DAYI)</h4>
+                    <p>江苏知名品牌<br>专注电动工具研发制造</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

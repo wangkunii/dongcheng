@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>销售数据分析 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 销售数据分析</h1>
+    <p>销售数据统计、业绩报表制作、客户分类分析</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="excel-analysis.html">Excel数据分析</a>
+    <a href="crm-management.html">CRM客户管理</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、销售数据分析概述</h2>
+      <p>销售数据分析是指对销售数据进行收集、整理、分析和解读的过程，帮助企业了解销售状况、发现问题、制定决策。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、数据收集与整理</h2>
+      <div class="tool-card">
+        <h4>🔹 数据来源</h4>
+        <ul>
+          <li>CRM系统数据</li>
+          <li>销售订单数据</li>
+          <li>客户反馈数据</li>
+          <li>市场调研数据</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 数据整理</h4>
+        <ul>
+          <li>数据清洗和标准化</li>
+          <li>数据分类和汇总</li>
+          <li>数据存储和管理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、业绩报表制作</h2>
+      <ol>
+        <li><strong>日报：</strong>每日销售情况汇总</li>
+        <li><strong>周报：</strong>每周销售分析和趋势</li>
+        <li><strong>月报：</strong>月度销售总结和预测</li>
+        <li><strong>年报：</strong>年度销售回顾和规划</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>四、客户分类分析</h2>
+      <ul>
+        <li><strong>RFM模型：</strong>根据最近购买时间、购买频率、购买金额分类</li>
+        <li><strong>ABC分类：</strong>根据销售额贡献分类</li>
+        <li><strong>客户价值分析：</strong>评估客户生命周期价值</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：销售数据分析应用</h4>
+        <p><strong>问题：</strong>销售业绩下滑，但原因不明</p>
+        <p><strong>分析：</strong>通过数据分析发现某区域客户流失严重</p>
+        <p><strong>措施：</strong>针对性制定客户维护策略</p>
+        <p><strong>效果：</strong>客户流失率降低20%</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

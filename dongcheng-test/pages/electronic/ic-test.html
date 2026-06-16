@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IC芯片测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #e8f4f8; color: #3498db; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔲 IC芯片测试</h1>
+        <p>集成电路测试知识</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+    <a href="../electronic/electronic.html" class="back-link">← 返回电子测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> IC芯片测试概述</h2>
+        <p><strong>IC芯片测试</strong>是评估集成电路功能和性能的重要测试，包括功能测试、性能测试、可靠性测试等。</p>
+        <h3>引用标准</h3>
+        <ul>
+            <li><span class="tag">IEEE 1149.1</span> JTAG边界扫描测试标准</li>
+            <li><span class="tag">IEEE 1500</span> 嵌入式核测试标准</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 测试类型</h2>
+        <ul>
+            <li><strong>功能测试：</strong>验证IC的逻辑功能正确性</li>
+            <li><strong>性能测试：</strong>测量IC的速度、功耗等参数</li>
+            <li><strong>可靠性测试：</strong>评估IC在各种环境下的可靠性</li>
+            <li><strong>边界扫描测试：</strong>使用JTAG接口进行测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛠️</span> 测试设备</h2>
+        <ul>
+            <li><strong>ATE测试设备：</strong>自动测试设备</li>
+            <li><strong>探针台：</strong>用于晶圆级测试</li>
+            <li><strong>测试夹具：</strong>用于封装后测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔬</span> 测试方法</h2>
+        <ul>
+            <li><strong>功能测试法：</strong>验证IC的逻辑功能正确性</li>
+            <li><strong>性能测试法：</strong>测量IC的速度、功耗等参数</li>
+            <li><strong>边界扫描测试：</strong>使用JTAG接口进行测试</li>
+            <li><strong>IDDQ测试法：</strong>测试静态电流，检测短路故障</li>
+            <li><strong>扫描链测试：</strong>测试时序电路的可测试性</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试步骤</h2>
+        <ol>
+            <li><strong>测试准备：</strong>准备测试程序、测试设备、测试夹具</li>
+            <li><strong>器件安装：</strong>将IC安装到测试夹具中</li>
+            <li><strong>功能测试：</strong>运行功能测试向量，验证逻辑功能</li>
+            <li><strong>性能测试：</strong>测量速度、功耗、时序等参数</li>
+            <li><strong>边界扫描：</strong>使用JTAG进行边界扫描测试</li>
+            <li><strong>结果分析：</strong>分析测试结果，判断是否合格</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <table style="width:100%;border-collapse:collapse;margin-top:15px;">
+            <tr><th style="background:#3498db;color:white;padding:10px;text-align:left;">测试项目</th><th style="background:#3498db;color:white;padding:10px;text-align:left;">合格标准</th><th style="background:#3498db;color:white;padding:10px;text-align:left;">不合格标准</th></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">功能测试</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">所有测试向量通过</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">存在功能故障</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">工作频率</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">满足标称频率要求</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">低于标称频率</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">功耗测试</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">功耗在规定范围内</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">功耗超出范围</td></tr>
+            <tr><td style="padding:10px;border-bottom:1px solid #e0e0e0;">IDDQ测试</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">静态电流在正常范围内</td><td style="padding:10px;border-bottom:1px solid #e0e0e0;">静态电流过大</td></tr>
+        </table>
+    </div>
+</body>
+</html>

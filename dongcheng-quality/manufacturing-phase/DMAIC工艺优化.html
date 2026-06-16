@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMAIC工艺优化</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #8B5CF6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #6B7280;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 100px;
+            border: 2px solid var(--border-color);
+        }
+        .section h2 {
+            color: #8B5CF6;
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8B5CF6;
+        }
+        .section h3 {
+            color: #7C3AED;
+            font-size: 22px;
+            margin: 25px 0 15px 0;
+        }
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #4B5563;
+        }
+        .section ul, .section ol {
+            margin: 20px 0;
+            padding-left: 30px;
+            line-height: 2;
+        }
+        .card {
+            background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+            border: 2px solid #8B5CF6;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        table th {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            color: white;
+        }
+        .back-home {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        .phase-box {
+            border: 2px solid #8B5CF6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .phase-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #7C3AED;
+            margin-bottom: 10px;
+        }
+        .tool-tag {
+            display: inline-block;
+            background: #E9D5FF;
+            color: #7C3AED;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 DMAIC工艺优化</h1>
+            <p>六西格玛改进方法论 - Define, Measure, Analyze, Improve, Control</p>
+        </div>
+        <div class="nav">
+            <ul>
+                <li><a href="index.html">返回首页</a></li>
+                <li><a href="#overview">DMAIC概述</a></li>
+                <li><a href="#define">定义阶段</a></li>
+                <li><a href="#measure">测量阶段</a></li>
+                <li><a href="#analyze">分析阶段</a></li>
+                <li><a href="#improve">改进阶段</a></li>
+                <li><a href="#control">控制阶段</a></li>
+                <li><a href="#case">案例分析</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <a href="index.html" class="back-home">← 返回首页</a>
+            
+            <div class="section" id="overview">
+                <h2>一、DMAIC概述</h2>
+                <div class="card">
+                    <h3>1.1 什么是DMAIC</h3>
+                    <p>DMAIC是六西格玛方法论中用于改进现有流程的结构化方法，它通过五个阶段的系统化工作，实现流程优化和质量提升。</p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>阶段</th><th>英文</th><th>核心任务</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>D</td><td>Define</td><td>定义问题和目标</td></tr>
+                                <tr><td>M</td><td>Measure</td><td>测量当前状态</td></tr>
+                                <tr><td>A</td><td>Analyze</td><td>分析根本原因</td></tr>
+                                <tr><td>I</td><td>Improve</td><td>实施改进方案</td></tr>
+                                <tr><td>C</td><td>Control</td><td>维持改进成果</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>1.2 DMAIC的特点</h3>
+                    <ul>
+                        <li>数据驱动：基于数据和事实做决策</li>
+                        <li>结构化：五个阶段逐步推进</li>
+                        <li>客户导向：关注客户需求</li>
+                        <li>跨职能：需要团队协作</li>
+                        <li>持续改进：循环优化</li>
+                    </ul>
+                    <h3>1.3 适用场景</h3>
+                    <ul>
+                        <li>解决复杂的质量问题</li>
+                        <li>优化生产工艺</li>
+                        <li>降低不良率</li>
+                        <li>提升过程能力</li>
+                        <li>缩短周期时间</li>
+                        <li>降低成本</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="define">
+                <h2>二、定义阶段(Define)</h2>
+                <div class="card">
+                    <h3>2.1 阶段目标</h3>
+                    <p>明确项目范围、问题、目标和团队，确保项目方向正确。</p>
+                    <h3>2.2 主要工作</h3>
+                    <div class="phase-box">
+                        <div class="phase-title">① 组建项目团队</div>
+                        <ul>
+                            <li>确定倡导者（Sponsor）</li>
+                            <li>选择黑带/绿带（BB/GB）</li>
+                            <li>组建跨职能团队</li>
+                            <li>明确角色和职责</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">RACI矩阵</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">② 确定客户需求(CTQ)</div>
+                        <ul>
+                            <li>识别内部/外部客户</li>
+                            <li>收集客户声音(VOC)</li>
+                            <li>转化为关键质量特性(CTQ)</li>
+                            <li>设定质量目标</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">VOC分析</span> <span class="tool-tag">CTQ树</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">③ 编制项目章程</div>
+                        <ul>
+                            <li>问题陈述</li>
+                            <li>目标设定（SMART原则）</li>
+                            <li>项目范围</li>
+                            <li>预期收益</li>
+                            <li>时间计划</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">SIPOC</span> <span class="tool-tag">项目章程</span></p>
+                    </div>
+                    <h3>2.3 关键输出</h3>
+                    <ul>
+                        <li>项目章程</li>
+                        <li>团队名单</li>
+                        <li>SIPOC图</li>
+                        <li>CTQ分解</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="measure">
+                <h2>三、测量阶段(Measure)</h2>
+                <div class="card">
+                    <h3>3.1 阶段目标</h3>
+                    <p>了解当前流程状况，收集可靠数据，建立基线。</p>
+                    <h3>3.2 主要工作</h3>
+                    <div class="phase-box">
+                        <div class="phase-title">① 流程分析</div>
+                        <ul>
+                            <li>绘制详细流程图</li>
+                            <li>识别关键输入和输出</li>
+                            <li>确定数据收集点</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">流程图</span> <span class="tool-tag">价值流图</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">② 测量系统分析(MSA)</div>
+                        <ul>
+                            <li>评估测量仪器</li>
+                            <li>进行重复性和再现性研究</li>
+                            <li>确认测量系统合格</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">GR&R</span> <span class="tool-tag">偏倚分析</span> <span class="tool-tag">线性分析</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">③ 数据收集</div>
+                        <ul>
+                            <li>制定数据收集计划</li>
+                            <li>确定样本量</li>
+                            <li>收集过程数据</li>
+                            <li>验证数据准确性</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">检查表</span> <span class="tool-tag">抽样方案</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">④ 建立基线</div>
+                        <ul>
+                            <li>描述性统计分析</li>
+                            <li>计算过程能力（Cpk/Ppk）</li>
+                            <li>计算西格玛水平</li>
+                            <li>绘制现状控制图</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">直方图</span> <span class="tool-tag">控制图</span> <span class="tool-tag">过程能力分析</span></p>
+                    </div>
+                    <h3>3.3 关键输出</h3>
+                    <ul>
+                        <li>详细流程图</li>
+                        <li>MSA报告</li>
+                        <li>基线数据报告</li>
+                        <li>过程能力报告</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="analyze">
+                <h2>四、分析阶段(Analyze)</h2>
+                <div class="card">
+                    <h3>4.1 阶段目标</h3>
+                    <p>识别问题的根本原因，验证关键影响因素。</p>
+                    <h3>4.2 主要工作</h3>
+                    <div class="phase-box">
+                        <div class="phase-title">① 探索性分析</div>
+                        <ul>
+                            <li>识别所有可能原因</li>
+                            <li>分析输入与输出关系</li>
+                            <li>筛选潜在关键因素</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">鱼骨图</span> <span class="tool-tag">5Why</span> <span class="tool-tag">散点图</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">② 数据分析</div>
+                        <ul>
+                            <li>假设检验</li>
+                            <li>回归分析</li>
+                            <li>方差分析(ANOVA)</li>
+                            <li>相关性分析</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">t检验</span> <span class="tool-tag">卡方检验</span> <span class="tool-tag">回归</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">③ 确定根本原因</div>
+                        <ul>
+                            <li>验证因果关系</li>
+                            <li>确定关键少数因素</li>
+                            <li>量化影响程度</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">FMEA</span> <span class="tool-tag">帕累托图</span></p>
+                    </div>
+                    <h3>4.3 关键输出</h3>
+                    <ul>
+                        <li>原因分析报告</li>
+                        <li>关键影响因素清单</li>
+                        <li>根本原因验证结果</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="improve">
+                <h2>五、改进阶段(Improve)</h2>
+                <div class="card">
+                    <h3>5.1 阶段目标</h3>
+                    <p>开发并验证改进方案，实现项目目标。</p>
+                    <h3>5.2 主要工作</h3>
+                    <div class="phase-box">
+                        <div class="phase-title">① 生成解决方案</div>
+                        <ul>
+                            <li>头脑风暴</li>
+                            <li>借鉴最佳实践</li>
+                            <li>创意筛选</li>
+                            <li>方案整合</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">头脑风暴</span> <span class="tool-tag">亲和图</span> <span class="tool-tag">矩阵图</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">② 方案优化</div>
+                        <ul>
+                            <li>设计实验(DOE)</li>
+                            <li>执行实验</li>
+                            <li>分析结果</li>
+                            <li>确定最优参数</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">DOE</span> <span class="tool-tag">响应面法</span> <span class="tool-tag">田口方法</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">③ 方案验证</div>
+                        <ul>
+                            <li>小规模试点</li>
+                            <li>验证改进效果</li>
+                            <li>评估风险</li>
+                            <li>调整方案</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">试运行</span> <span class="tool-tag">FMEA</span> <span class="tool-tag">防错设计</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">④ 全面实施</div>
+                        <ul>
+                            <li>制定实施计划</li>
+                            <li>准备资源</li>
+                            <li>培训人员</li>
+                            <li>正式推行</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">甘特图</span> <span class="tool-tag">标准化作业</span></p>
+                    </div>
+                    <h3>5.3 关键输出</h3>
+                    <ul>
+                        <li>改进方案</li>
+                        <li>DOE报告</li>
+                        <li>验证结果</li>
+                        <li>新标准文件</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="control">
+                <h2>六、控制阶段(Control)</h2>
+                <div class="card">
+                    <h3>6.1 阶段目标</h3>
+                    <p>维持改进成果，防止问题复发。</p>
+                    <h3>6.2 主要工作</h3>
+                    <div class="phase-box">
+                        <div class="phase-title">① 制定控制计划</div>
+                        <ul>
+                            <li>确定关键控制点</li>
+                            <li>制定监控方法</li>
+                            <li>定义反应计划</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">控制计划</span> <span class="tool-tag">SPC</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">② 文件化和标准化</div>
+                        <ul>
+                            <li>更新作业指导书</li>
+                            <li>制定检查清单</li>
+                            <li>记录最佳实践</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">SOP</span> <span class="tool-tag">工作指导</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">③ 建立监控系统</div>
+                        <ul>
+                            <li>设置控制图</li>
+                            <li>建立KPI指标</li>
+                            <li>定期评审</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">控制图</span> <span class="tool-tag">仪表板</span></p>
+                    </div>
+                    <div class="phase-box">
+                        <div class="phase-title">④ 知识分享</div>
+                        <ul>
+                            <li>编制项目报告</li>
+                            <li>经验总结</li>
+                            <li>横向推广</li>
+                        </ul>
+                        <p>常用工具：<span class="tool-tag">经验教训</span> <span class="tool-tag">最佳实践库</span></p>
+                    </div>
+                    <h3>6.3 关键输出</h3>
+                    <ul>
+                        <li>控制计划</li>
+                        <li>更新的SOP</li>
+                        <li>监控系统</li>
+                        <li>项目总结报告</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="case">
+                <h2>七、案例分析</h2>
+                <div class="card">
+                    <h3>7.1 案例背景</h3>
+                    <p>某汽车零部件生产企业，其焊接工序的不良率长期在8%左右，客户投诉频繁，需要通过DMAIC进行改进。</p>
+                    <h3>7.2 项目实施</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>阶段</th><th>主要工作</th><th>成果</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Define</td>
+                                    <td>组建团队、确定目标：将不良率从8%降到2%</td>
+                                    <td>项目章程、SIPOC图</td>
+                                </tr>
+                                <tr>
+                                    <td>Measure</td>
+                                    <td>收集3个月数据，分析测量系统，建立基线</td>
+                                    <td>基线报告：不良率8.2%, Cpk=0.68</td>
+                                </tr>
+                                <tr>
+                                    <td>Analyze</td>
+                                    <td>鱼骨图、DOE分析，确定3个关键因素：电流、压力、时间</td>
+                                    <td>关键影响因素确认</td>
+                                </tr>
+                                <tr>
+                                    <td>Improve</td>
+                                    <td>优化参数组合，小批量试验验证</td>
+                                    <td>最佳参数：电流280A,压力0.4MPa,时间1.2s</td>
+                                </tr>
+                                <tr>
+                                    <td>Control</td>
+                                    <td>制定控制计划，实施SPC监控</td>
+                                    <td>控制计划、更新的SOP</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>7.3 改进效果</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>指标</th><th>改进前</th><th>改进后</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>不良率</td><td>8.2%</td><td>1.5%</td></tr>
+                                <tr><td>Cpk</td><td>0.68</td><td>1.42</td></tr>
+                                <tr><td>西格玛水平</td><td>2.8σ</td><td>4.2σ</td></tr>
+                                <tr><td>年节约成本</td><td>-</td><td>120万元</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>7.4 成功经验</h3>
+                    <ul>
+                        <li>领导支持和资源保障</li>
+                        <li>跨职能团队有效协作</li>
+                        <li>数据驱动决策</li>
+                        <li>严格按照DMAIC步骤执行</li>
+                        <li>注重控制阶段的标准化</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>© 2024 质量战略体系 - DMAIC工艺优化</p>
+        </div>
+    </div>
+</body>
+</html>

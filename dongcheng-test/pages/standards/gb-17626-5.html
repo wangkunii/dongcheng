@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB/T 17626.5-2008 电磁兼容 试验和测量技术 浪涌(冲击)抗扰度试验 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 15px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #667eea; text-decoration: none; font-weight: 500; margin-bottom: 20px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #667eea; color: white; }
+        .standard-header { border-bottom: 3px solid #667eea; padding-bottom: 18px; margin-bottom: 25px; }
+        .standard-code { font-size: 14px; color: #667eea; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+        .standard-meta { display: flex; gap: 15px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 35px; }
+        .section h2 { color: #333; font-size: 19px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #667eea; color: white; padding: 4px 10px; border-radius: 18px; font-size: 13px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 18px; margin-bottom: 14px; border-left: 4px solid #667eea; }
+        .clause-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .clause-num { background: #764ba2; color: white; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .clause p { color: #555; line-height: 1.7; margin-bottom: 12px; }
+        .clause ul, .clause ol { margin-left: 20px; margin-top: 10px; }
+        .clause li { color: #555; margin-bottom: 8px; line-height: 1.6; }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px; }
+        .toc h3 { margin-bottom: 14px; color: #333; font-size: 16px; }
+        .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 15px; }
+        .toc-list li { margin-bottom: 8px; break-inside: avoid; }
+        .toc-list a { color: #667eea; text-decoration: none; padding: 5px 8px; border-radius: 5px; transition: background 0.2s ease; display: inline-block; }
+        .toc-list a:hover { background: rgba(102, 126, 234, 0.15); }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .judgment-table th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 14px; text-align: left; font-weight: 500; font-size: 14px; }
+        .judgment-table td { padding: 12px 14px; border-bottom: 1px solid #eee; font-size: 14px; color: #555; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .waveform-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .waveform-table th { background: #f0f0f0; color: #333; padding: 10px; text-align: left; font-weight: 500; font-size: 13px; }
+        .waveform-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; color: #555; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .related-standards a { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; }
+        .related-standards a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .detail-container { padding: 18px; }
+            .standard-title { font-size: 18px; }
+            .toc-list { columns: 1; }
+            .section h2 { font-size: 17px; }
+            .clause { padding: 14px; }
+        }
+        @media (max-width: 480px) {
+            .detail-container { padding: 14px; }
+            .standard-title { font-size: 16px; }
+            .section h2 { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="standards.html" class="back-link">← 返回标准文库</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">GB/T 17626.5-2008</div>
+            <h1 class="standard-title">电磁兼容 试验和测量技术 浪涌(冲击)抗扰度试验</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2008年12月31日</span>
+                <span>🔄 代替标准：GB/T 17626.5-1999</span>
+                <span>🌍 标准类型：国家标准（推荐性）</span>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围</a></li>
+                <li><a href="#terms">2. 术语和定义</a></li>
+                <li><a href="#levels">3. 试验等级</a></li>
+                <li><a href="#waveform">4. 波形参数</a></li>
+                <li><a href="#test">5. 测试方法</a></li>
+                <li><a href="#criteria">6. 验收准则</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>本标准规定了电气和电子设备对浪涌(冲击)干扰的抗扰度要求和试验方法。浪涌干扰主要来源于雷电感应、电网开关操作等产生的瞬时过电压。</p>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">应用场景</span>
+                </div>
+                <p>本试验适用于连接到交流或直流电源端口、信号端口和控制端口的设备，特别适用于户外设备、电动工具、工业控制设备等。</p>
+            </div>
+        </div>
+
+        <div class="section" id="terms">
+            <h2><span class="section-num">02</span> 术语和定义</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">2.1</span>
+                    <span class="clause-title">关键术语</span>
+                </div>
+                <ul>
+                    <li><strong>浪涌(冲击)：</strong>持续时间较短的高能量瞬态过电压</li>
+                    <li><strong>开路电压波形：</strong>1.2/50 μs波形，用于模拟雷电感应电压</li>
+                    <li><strong>短路电流波形：</strong>8/20 μs波形，用于模拟雷电感应电流</li>
+                    <li><strong>组合波：</strong>同时包含电压和电流特性的波形</li>
+                    <li><strong>耦合网络：</strong>用于将浪涌信号耦合到被测设备的装置</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="levels">
+            <h2><span class="section-num">03</span> 试验等级</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">3.1</span>
+                    <span class="clause-title">试验等级分类</span>
+                </div>
+                <p>根据设备使用环境的雷电风险等级，将试验等级分为以下四级：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>试验等级</th>
+                        <th>线-线(kV)</th>
+                        <th>线-地(kV)</th>
+                        <th>适用环境</th>
+                    </tr>
+                    <tr><td>Level 1</td><td>0.5</td><td>1.0</td><td>低雷电风险环境（如室内设备）</td></tr>
+                    <tr><td>Level 2</td><td>1.0</td><td>2.0</td><td>普通室内环境</td></tr>
+                    <tr><td>Level 3</td><td>2.0</td><td>4.0</td><td>工业环境或靠近户外</td></tr>
+                    <tr><td>Level 4</td><td>4.0</td><td>6.0</td><td>高雷电风险环境（如户外设备）</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="waveform">
+            <h2><span class="section-num">04</span> 波形参数</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.1</span>
+                    <span class="clause-title">电压波形(1.2/50 μs)</span>
+                </div>
+                <table class="waveform-table">
+                    <tr>
+                        <th>参数</th>
+                        <th>数值</th>
+                        <th>容差</th>
+                    </tr>
+                    <tr><td>上升时间</td><td>1.2 μs</td><td>±30%</td></tr>
+                    <tr><td>半峰值时间</td><td>50 μs</td><td>±20%</td></tr>
+                    <tr><td>峰值电压</td><td>根据试验等级</td><td>±10%</td></tr>
+                </table>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">4.2</span>
+                    <span class="clause-title">电流波形(8/20 μs)</span>
+                </div>
+                <table class="waveform-table">
+                    <tr>
+                        <th>参数</th>
+                        <th>数值</th>
+                        <th>容差</th>
+                    </tr>
+                    <tr><td>上升时间</td><td>8 μs</td><td>±20%</td></tr>
+                    <tr><td>半峰值时间</td><td>20 μs</td><td>±20%</td></tr>
+                    <tr><td>峰值电流</td><td>根据试验等级</td><td>±10%</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="test">
+            <h2><span class="section-num">05</span> 测试方法</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.1</span>
+                    <span class="clause-title">测试配置</span>
+                </div>
+                <ul>
+                    <li><strong>耦合方式：</strong>使用耦合网络将浪涌信号耦合到被测设备</li>
+                    <li><strong>测试顺序：</strong>依次对线-线、线-地进行测试</li>
+                    <li><strong>测试次数：</strong>每个极性至少施加5次浪涌</li>
+                    <li><strong>间隔时间：</strong>两次浪涌之间至少间隔1分钟</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">5.2</span>
+                    <span class="clause-title">测试步骤</span>
+                </div>
+                <ol>
+                    <li><strong>设备准备：</strong>被测设备在正常工作状态下运行</li>
+                    <li><strong>连接耦合网络：</strong>将耦合网络连接到被测设备的端口</li>
+                    <li><strong>设置参数：</strong>设置浪涌电压等级和波形参数</li>
+                    <li><strong>施加浪涌：</strong>向被测设备施加正负极性各5次浪涌</li>
+                    <li><strong>观察响应：</strong>记录被测设备在浪涌期间和浪涌后的性能</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section" id="criteria">
+            <h2><span class="section-num">06</span> 验收准则</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">6.1</span>
+                    <span class="clause-title">性能等级</span>
+                </div>
+                <ul>
+                    <li><strong>等级A：</strong>设备在测试期间和测试后均能正常工作，无任何性能下降</li>
+                    <li><strong>等级B：</strong>测试期间可能出现暂时的性能下降或功能丧失，但测试后自动恢复</li>
+                    <li><strong>等级C：</strong>测试期间可能出现性能下降或功能丧失，需人工干预恢复</li>
+                    <li><strong>等级D：</strong>设备损坏或性能永久性下降</li>
+                </ul>
+                <p style="margin-top: 12px;"><strong>合格判定：</strong>根据产品标准要求，通常要求达到等级A或等级B。对于户外设备，通常要求达到等级A。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="gb-17626.html">GB/T 17626.1-2022 EMC通用要求</a>
+                <a href="gb-17626-4.html">GB/T 17626.4-2018 电快速瞬变脉冲群</a>
+                <a href="gb-17626-6.html">GB/T 17626.6-2017 射频场感应的传导骚扰抗扰度</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

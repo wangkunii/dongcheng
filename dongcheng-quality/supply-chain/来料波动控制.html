@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>来料波动控制</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .content {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border: 2px solid var(--border-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--color-primary);
+            margin: 20px 0 15px;
+            font-size: 1.3em;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #764ba2;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>来料波动控制</h1>
+        </div>
+
+        <div class="nav">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="供方CPK管控.html">供方CPK管控</a></li>
+                <li><a href="来料波动控制.html">来料波动控制</a></li>
+                <li><a href="DMAIC项目.html">DMAIC项目</a></li>
+                <li><a href="能力验证.html">能力验证</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>🔬 IQC检验</h2>
+                <p>进料质量控制（Incoming Quality Control）是来料波动控制的第一道关卡，通过严格的检验确保来料质量符合要求。</p>
+
+                <h3>检验流程</h3>
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div><strong>收料确认</strong>：核对物料信息、数量、包装状态</div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div><strong>抽样</strong>：根据抽样方案抽取样品</div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div><strong>检验</strong>：按检验标准进行外观、尺寸、功能测试</div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div><strong>判定</strong>：根据检验结果作出合格/不合格判定</div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div><strong>处理</strong>：合格入库，不合格按规定处理</div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div><strong>记录</strong>：保存检验记录，建立质量档案</div>
+                </div>
+
+                <h3>检验项目</h3>
+                <ul>
+                    <li><strong>外观检验</strong>：包装、标识、表面质量、颜色等</li>
+                    <li><strong>尺寸检验</strong>：关键尺寸、形位公差等</li>
+                    <li><strong>性能检验</strong>：功能测试、电气性能、机械性能等</li>
+                    <li><strong>材质检验</strong>：材质证明、成分分析、硬度测试等</li>
+                    <li><strong>可靠性检验</strong>：环境测试、寿命测试等（根据需要）</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📋 抽样方案</h2>
+                <p>科学合理的抽样方案是确保检验有效性和经济性的关键。</p>
+
+                <div class="info-box">
+                    <h4>GB/T 2828.1 计数抽样检验标准</h4>
+                    <p>国家标准GB/T 2828.1（等同ISO 2859-1）是常用的计数抽样检验标准，适用于连续批检验。</p>
+                </div>
+
+                <h3>抽样方案要素</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>要素</th>
+                                <th>说明</th>
+                                <th>常见选择</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>检验水平</td>
+                                <td>样本量与批量的比例关系</td>
+                                <td>Ⅰ（低）、Ⅱ（正常）、Ⅲ（高）</td>
+                            </tr>
+                            <tr>
+                                <td>AQL值</td>
+                                <td>可接受质量水平</td>
+                                <td>0.01、0.025、0.065、0.1、0.25、0.65、1.0、2.5、4.0、6.5</td>
+                            </tr>
+                            <tr>
+                                <td>严格度</td>
+                                <td>检验的严格程度</td>
+                                <td>正常检验、加严检验、放宽检验</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>转移规则</h3>
+                <ul>
+                    <li><strong>正常→加严</strong>：连续5批中有2批不接收</li>
+                    <li><strong>加严→正常</strong>：连续5批都接收</li>
+                    <li><strong>正常→放宽</strong>：连续10批都接收，且过程稳定</li>
+                    <li><strong>放宽→正常</strong>：1批不接收，或生产不稳定</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📊 SPC应用</h2>
+                <p>统计过程控制（Statistical Process Control）通过统计方法监控来料质量波动，及时发现异常。</p>
+
+                <h3>常用控制图</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>控制图类型</th>
+                                <th>适用场景</th>
+                                <th>监控内容</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>X̄-R图</td>
+                                <td>计量值，子组大小≤9</td>
+                                <td>均值和极差</td>
+                            </tr>
+                            <tr>
+                                <td>X̄-S图</td>
+                                <td>计量值，子组大小≥10</td>
+                                <td>均值和标准差</td>
+                            </tr>
+                            <tr>
+                                <td>X-MR图</td>
+                                <td>单值，子组大小=1</td>
+                                <td>单值和移动极差</td>
+                            </tr>
+                            <tr>
+                                <td>p图</td>
+                                <td>计件值，样本量可变</td>
+                                <td>不合格品率</td>
+                            </tr>
+                            <tr>
+                                <td>c图</td>
+                                <td>计点值，样本量固定</td>
+                                <td>单位缺陷数</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>控制图判异准则</h3>
+                <ul>
+                    <li>1点超出3σ控制限</li>
+                    <li>连续9点在中心线同一侧</li>
+                    <li>连续6点递增或递减</li>
+                    <li>连续14点交替上下</li>
+                    <li>连续3点中有2点在2σ~3σ之间</li>
+                    <li>连续5点中有4点在1σ~3σ之间</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📉 波动分析</h2>
+                <p>通过波动分析识别来料质量波动的来源和规律，为改进提供依据。</p>
+
+                <h3>波动类型</h3>
+                <ul>
+                    <li><strong>普通原因波动</strong>：过程固有的、随机的、不可避免的波动</li>
+                    <li><strong>特殊原因波动</strong>：可查明原因的、系统性的、可避免的波动</li>
+                </ul>
+
+                <h3>分析方法</h3>
+                <ul>
+                    <li><strong>直方图</strong>：观察数据分布形态，判断是否正态</li>
+                    <li><strong>排列图</strong>：识别主要问题和次要问题</li>
+                    <li><strong>因果图</strong>：分析问题的可能原因</li>
+                    <li><strong>散点图</strong>：分析两个变量之间的关系</li>
+                    <li><strong>分层法</strong>：按不同维度（供方、批次、时间等）分析数据</li>
+                </ul>
+
+                <div class="info-box">
+                    <h4>波动来源分析（5M1E）</h4>
+                    <ul>
+                        <li><strong>人（Man）</strong>：操作人员技能、状态、培训等</li>
+                        <li><strong>机（Machine）</strong>：设备状态、工装夹具、精度等</li>
+                        <li><strong>料（Material）</strong>：原材料质量、规格等</li>
+                        <li><strong>法（Method）</strong>：工艺方法、操作规程等</li>
+                        <li><strong>测（Measurement）</strong>：测量系统、量具精度等</li>
+                        <li><strong>环（Environment）</strong>：温度、湿度、清洁度等</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ 改进措施</h2>
+                <p>针对来料波动问题，采取系统性的改进措施，持续提升来料质量。</p>
+
+                <h3>短期措施（围堵）</h3>
+                <ul>
+                    <li>对可疑批次进行全检或增加抽样比例</li>
+                    <li>隔离不合格品，防止误用</li>
+                    <li>要求供方提供纠正措施报告</li>
+                    <li>增加进货检验频次</li>
+                </ul>
+
+                <h3>中期措施（改进）</h3>
+                <ul>
+                    <li>与供方一起分析根本原因</li>
+                    <li>协助供方优化工艺参数</li>
+                    <li>要求供方实施SPC监控</li>
+                    <li>开展供方质量改进项目</li>
+                </ul>
+
+                <h3>长期措施（预防）</h3>
+                <ul>
+                    <li>更新检验标准和规范</li>
+                    <li>建立供方分级管理机制</li>
+                    <li>开展供方质量能力提升培训</li>
+                    <li>建立长期战略合作关系</li>
+                    <li>推动供方实施六西格玛或精益生产</li>
+                </ul>
+
+                <div class="info-box">
+                    <h4>改进跟踪验证</h4>
+                    <p>所有改进措施都需要设定明确的目标、时间表和责任人，并进行跟踪验证，确保措施有效落地。</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-home">← 返回首页</a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 供应链质量策略管理系统</p>
+        </div>
+    </div>
+</body>
+</html>

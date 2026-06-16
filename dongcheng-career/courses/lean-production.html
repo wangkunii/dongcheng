@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>精益生产基础 - 学习课程</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .lesson-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary); }
+    .lesson-card h3 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 8px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .tips-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚙️ 精益生产基础</h1>
+    <p>掌握精益生产理念与工具</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="project-management.html">项目管理基础</a>
+    <a href="quality-management.html">质量管理基础</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>课程简介</h2>
+      <p>本课程系统介绍精益生产的核心概念、原则和工具，帮助您理解精益思想，掌握消除浪费、提升效率的方法，推动企业持续改进。</p>
+    </div>
+
+    <div class="section">
+      <h2>课程大纲</h2>
+      
+      <div class="lesson-card">
+        <h3>📚 第1章：精益生产概述</h3>
+        <ul>
+          <li>精益生产的起源和发展</li>
+          <li>丰田生产方式（TPS）</li>
+          <li>精益思想的核心原则</li>
+          <li>精益与传统生产方式的区别</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h3>📚 第2章：七大浪费</h3>
+        <ul>
+          <li>生产过剩</li>
+          <li>等待</li>
+          <li>搬运</li>
+          <li>加工</li>
+          <li>库存</li>
+          <li>动作</li>
+          <li>缺陷</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h3>📚 第3章：精益工具（一）</h3>
+        <ul>
+          <li>5S管理法</li>
+          <li>目视管理</li>
+          <li>标准化作业</li>
+          <li>TPM全员生产维护</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h3>📚 第4章：精益工具（二）</h3>
+        <ul>
+          <li>价值流分析（VSM）</li>
+          <li>快速换模（SMED）</li>
+          <li>看板管理</li>
+          <li>连续流生产</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h3>📚 第5章：持续改善（Kaizen）</h3>
+        <ul>
+          <li>Kaizen理念</li>
+          <li>改善提案制度</li>
+          <li>全员参与机制</li>
+          <li>改善案例分析</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h3>📚 第6章：精益实施</h3>
+        <ul>
+          <li>精益转型路径</li>
+          <li>领导支持与文化建设</li>
+          <li>精益评估与指标</li>
+          <li>持续改进机制</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心工具</h2>
+      <ul>
+        <li><strong>价值流图：</strong>流程可视化工具</li>
+        <li><strong>看板：</strong>拉动生产工具</li>
+        <li><strong>5S检查表：</strong>现场管理工具</li>
+        <li><strong>标准作业指导书：</strong>作业标准化工具</li>
+        <li><strong>改善提案表：</strong>持续改进工具</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>学习建议</h2>
+      <div class="tips-box">
+        <strong>💡 学习建议：</strong>
+        <ul>
+          <li>深入生产现场观察和实践</li>
+          <li>从5S做起，逐步推进精益</li>
+          <li>参与改善项目，积累实战经验</li>
+          <li>关注行业最佳实践案例</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

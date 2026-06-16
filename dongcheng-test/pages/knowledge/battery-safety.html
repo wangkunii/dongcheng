@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锂电池安全 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #e67e22; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #e67e22; color: white; }
+        .knowledge-header { border-bottom: 3px solid #e67e22; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #e67e22; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #e67e22; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #e67e22; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #d35400; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #e67e22; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #e67e22; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fef5e7; border: 1px solid #e67e22; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #d35400; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #e67e22; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #d35400; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">锂电池安全</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 62133 / UN 38.3</span>
+                <span>🏷️ 分类：电池安全</span>
+                <span>⚠️ 测试类型：滥用测试</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                锂电池安全测试确保电池在正常使用和滥用条件下的安全性。锂电池需满足IEC 62133标准，包括过充保护、过放保护、短路保护、温度保护等。电池包需通过挤压、穿刺、跌落等滥用测试。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>适用范围</th>
+                </tr>
+                <tr>
+                    <td>IEC 62133</td>
+                    <td>便携式锂电池安全要求</td>
+                    <td>国际标准</td>
+                </tr>
+                <tr>
+                    <td>UN 38.3</td>
+                    <td>锂电池航空运输要求</td>
+                    <td>运输安全</td>
+                </tr>
+                <tr>
+                    <td>GB 31241</td>
+                    <td>便携式电子产品用锂离子电池和电池组安全要求</td>
+                    <td>中国国家标准</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="tests">
+            <h2><span class="section-num">03</span> 主要测试项目</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>测试项目</th>
+                    <th>测试方法</th>
+                    <th>合格判定</th>
+                </tr>
+                <tr>
+                    <td>过充测试</td>
+                    <td>以规定电流充电至规定电压以上</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+                <tr>
+                    <td>过放测试</td>
+                    <td>放电至规定电压以下</td>
+                    <td>无损坏</td>
+                </tr>
+                <tr>
+                    <td>短路测试</td>
+                    <td>外部短路</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+                <tr>
+                    <td>挤压测试</td>
+                    <td>机械挤压至厚度减少50%</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+                <tr>
+                    <td>穿刺测试</td>
+                    <td>钢针穿刺电池</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+                <tr>
+                    <td>跌落测试</td>
+                    <td>从规定高度跌落</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+                <tr>
+                    <td>热滥用</td>
+                    <td>加热至130℃</td>
+                    <td>无起火、爆炸</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">04</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>电池测试系统</h4>
+                    <p>
+                        充电/放电能力：0～100A<br>
+                        电压范围：0～60V<br>
+                        具备过充/过放保护
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>滥用测试设备</h4>
+                    <p>
+                        挤压试验机：压力可控<br>
+                        穿刺试验机：钢针穿刺<br>
+                        跌落试验机：高度可调
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>环境试验箱</h4>
+                    <p>
+                        温度范围：-40℃～150℃<br>
+                        加热速率可控<br>
+                        具备安全防护
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="judgment">
+            <h2><span class="section-num">05</span> 判定标准</h2>
+            <div class="warning-box">
+                <h4>✅ 合格判定条件：</h4>
+                <p>
+                    1. 测试后无起火、爆炸<br>
+                    2. 无危险物质泄漏<br>
+                    3. 外壳无破裂（允许轻微变形）<br>
+                    4. 电池电压可恢复（除破坏性测试）
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="charger-safety.html">充电器安全</a>
+                <a href="../standards/iec-60335.html">IEC 60335 家电标准</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

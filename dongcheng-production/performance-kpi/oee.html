@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OEE设备效率</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="index.html" style="color: white; text-decoration: none;">← 返回模块首页</a>
+            <span style="color: white; margin: 0 10px;">|</span>
+            <a href="../index.html" style="color: white; text-decoration: none;">← 返回总览</a>
+        </div>
+        
+        <header class="header">
+            <h1>⚙️ OEE设备效率</h1>
+            <p>Overall Equipment Effectiveness</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">概念解释</h2>
+            <div class="highlight-box">
+                <p><strong>OEE(Overall Equipment Effectiveness)</strong>是衡量设备综合效率的指标，由可用率、性能效率和质量合格率三个维度组成。</p>
+            </div>
+
+            <h2 class="section-title">OEE计算公式</h2>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>可用率 = 实际运行时间 / 计划运行时间</strong></li>
+                    <li><strong>性能效率 = 实际产量 / 理论产量</strong></li>
+                    <li><strong>质量合格率 = 合格品数量 / 总产量</strong></li>
+                    <li><strong>OEE = 可用率 × 性能效率 × 质量合格率</strong></li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否建立了OEE数据采集</li>
+                    <li>☐ 是否分析了OEE损失原因</li>
+                    <li>☐ 是否设定了OEE目标</li>
+                    <li>☐ 是否制定了改进措施</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>OEE设备效率 | 提升设备综合效率</p>
+        </footer>
+    </div>
+</body>
+</html>

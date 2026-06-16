@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨团队协作 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+    .tool-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 10px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    .example-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin-top: 15px; border-radius: 0 8px 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤝 跨团队协作</h1>
+    <p>研发协作、敏捷开发、项目推进</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="roadmap-planning.html">产品路线图规划</a>
+    <a href="project-management.html">项目管理基础</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>一、跨团队协作概述</h2>
+      <p>跨团队协作是指不同部门或团队之间为实现共同目标而进行的协作。在产品开发中，通常涉及产品、研发、设计、测试、运营等多个团队的协作。</p>
+    </div>
+
+    <div class="section">
+      <h2>二、协作模式</h2>
+      
+      <div class="tool-card">
+        <h4>🔹 敏捷开发</h4>
+        <ul>
+          <li><strong>Sprint规划：</strong>定期规划迭代内容</li>
+          <li><strong>每日站会：</strong>同步进度和问题</li>
+          <li><strong>迭代回顾：</strong>总结经验教训</li>
+          <li><strong>持续集成：</strong>代码集成和测试自动化</li>
+        </ul>
+      </div>
+
+      <div class="tool-card">
+        <h4>🔹 Scrum框架</h4>
+        <ul>
+          <li><strong>Product Backlog：</strong>产品需求列表</li>
+          <li><strong>Sprint Backlog：</strong>迭代任务列表</li>
+          <li><strong>Sprint Review：</strong>迭代成果展示</li>
+          <li><strong>Scrum Master：</strong>敏捷教练</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>三、协作工具</h2>
+      <ul>
+        <li><strong>项目管理：</strong>Jira、Trello、飞书项目</li>
+        <li><strong>沟通协作：</strong>钉钉、企业微信、Slack</li>
+        <li><strong>文档协作：</strong>Confluence、飞书文档、Notion</li>
+        <li><strong>代码管理：</strong>Git、GitHub、GitLab</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>四、协作要点</h2>
+      <ol>
+        <li><strong>明确目标：</strong>所有团队对齐共同目标</li>
+        <li><strong>清晰沟通：</strong>建立有效的沟通机制</li>
+        <li><strong>角色分工：</strong>明确各团队职责</li>
+        <li><strong>及时反馈：</strong>建立快速反馈机制</li>
+        <li><strong>持续改进：</strong>定期回顾和优化协作流程</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>五、实战案例</h2>
+      <div class="example-box">
+        <h4>案例：新产品开发项目</h4>
+        <p><strong>团队：</strong>产品、设计、前端、后端、测试</p>
+        <p><strong>流程：</strong>需求评审 → 设计评审 → 开发 → 测试 → 上线</p>
+        <p><strong>工具：</strong>Jira管理任务、飞书沟通、Confluence文档</p>
+        <p><strong>效果：</strong>按时交付，团队协作效率提升</p>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

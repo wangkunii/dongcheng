@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汽车电子测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #ebf5fb; color: #3498db; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .test-item { background: #f8f9fa; padding: 20px; margin-bottom: 15px; border-radius: 8px; }
+        .test-item h4 { color: #2c3e50; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔌 汽车电子测试</h1>
+        <p>汽车电子系统的测试方法与标准</p>
+    </header>
+
+    <a href="other.html" class="back-link">← 返回更多测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 汽车电子概述</h2>
+        <p>汽车电子系统是现代汽车的核心组成部分，包括发动机控制系统、安全系统、信息娱乐系统等。汽车电子测试确保这些系统在各种条件下可靠运行。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🎯</span> 测试分类</h2>
+        
+        <div class="test-item">
+            <h4>📡 车载通信系统测试</h4>
+            <ul>
+                <li><span class="tag">CAN总线测试</span> 控制器局域网通信测试</li>
+                <li><span class="tag">LIN总线测试</span> 局域互联网络测试</li>
+                <li><span class="tag">以太网测试</span> 车载以太网性能测试</li>
+                <li><span class="tag">蓝牙/WiFi测试</span> 无线通信功能测试</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>🔧 电控单元(ECU)测试</h4>
+            <ul>
+                <li><span class="tag">功能测试</span> ECU各项功能验证</li>
+                <li><span class="tag">可靠性测试</span> 高低温、振动等环境测试</li>
+                <li><span class="tag">诊断测试</span> OBD诊断功能测试</li>
+                <li><span class="tag">软件升级测试</span> ECU固件升级测试</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>🛡️ 安全系统测试</h4>
+            <ul>
+                <li><span class="tag">ABS测试</span> 防抱死制动系统测试</li>
+                <li><span class="tag">ESP测试</span> 电子稳定程序测试</li>
+                <li><span class="tag">气囊控制测试</span> 安全气囊触发测试</li>
+                <li><span class="tag">ADAS测试</span> 高级驾驶辅助系统测试</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>🎮 信息娱乐系统测试</h4>
+            <ul>
+                <li><span class="tag">HMI测试</span> 人机界面测试</li>
+                <li><span class="tag">导航测试</span> GPS导航功能测试</li>
+                <li><span class="tag">多媒体测试</span> 音频视频播放测试</li>
+                <li><span class="tag">CarPlay/Android Auto测试</span> 手机互联测试</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 测试标准</h2>
+        <ul>
+            <li><span class="tag">ISO 14229</span> 统一诊断服务(UDS)</li>
+            <li><span class="tag">ISO 15765</span> CAN总线诊断协议</li>
+            <li><span class="tag">SAE J1939</span> 重型车辆通信协议</li>
+            <li><span class="tag">ISO 26262</span> 汽车功能安全标准</li>
+            <li><span class="tag">IEC 61508</span> 电气/电子/可编程电子安全相关系统</li>
+            <li><span class="tag">GB/T 18655-2025</span> 车辆、船和内燃机 无线电骚扰特性 用于保护车载接收机的限值和测量方法</li>
+            <li><span class="tag">GB/T 17619-1998</span> 机动车电子电器组件的电磁辐射抗扰性限值和测量方法</li>
+            <li><span class="tag">GB/T 21437.2-2021</span> 道路车辆 电气/电子部件对传导和耦合引起的电骚扰试验方法</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> EMC电磁兼容测试</h2>
+        <h3>发射测试（EMI）</h3>
+        <ul>
+            <li><strong>传导发射测试：</strong>测量电源端子和信号线的传导骚扰（150kHz-108MHz），依据GB/T 18655-2025</li>
+            <li><strong>辐射发射测试：</strong>测量150kHz-2.5GHz频段的辐射骚扰场强</li>
+            <li><strong>瞬态传导发射：</strong>测量沿电源线的瞬态传导骚扰，依据GB/T 21437.2</li>
+        </ul>
+        <h3>抗扰度测试（EMS）</h3>
+        <ul>
+            <li><strong>辐射抗扰度：</strong>400MHz-3GHz，100V/m（雷达波段），依据GB/T 17619</li>
+            <li><strong>大电流注入(BCI)：</strong>1MHz-400MHz，100mA，依据GB/T 17619</li>
+            <li><strong>瞬态脉冲抗扰度：</strong>脉冲1、2a、2b、3a、3b、4、5，依据GB/T 21437.2</li>
+            <li><strong>静电放电抗扰度：</strong>±4kV/±8kV接触/空气放电，依据GB/T 17619</li>
+            <li><strong>电源线瞬态抗扰度：</strong>电压跌落、中断和变化测试</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛠️</span> 常用测试工具</h2>
+        <ul>
+            <li><span class="tag">CANoe/CANalyzer</span> CAN总线测试工具</li>
+            <li><span class="tag">Vector VN1630</span> 车载网络接口设备</li>
+            <li><span class="tag">ETAS LABCAR</span> ECU硬件在环测试平台</li>
+            <li><span class="tag">NI VeriStand</span> 实时测试软件</li>
+            <li><span class="tag">MATLAB/Simulink</span> 控制系统仿真与测试</li>
+        </ul>
+    </div>
+</body>
+</html>

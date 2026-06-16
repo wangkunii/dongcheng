@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>敏捷与精益的结合 - Lean-Agile</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0; }
+        .compare-card { background: #f8f9fa; padding: 25px; border-radius: 12px; }
+        .compare-card.lean { border-top: 5px solid #ff9800; }
+        .compare-card.agile { border-top: 5px solid #2196f3; }
+        .compare-card.combo { border-top: 5px solid #4caf50; }
+        .compare-card h4 { color: #1b5e20; margin-bottom: 12px; font-size: 1.2em; }
+        
+        .integration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; }
+        .integration-item { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 20px; border-radius: 10px; border-left: 5px solid #2e7d32; }
+        .integration-item h5 { color: #1b5e20; margin-bottom: 8px; }
+        
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        
+        .back-links { text-align: center; margin-bottom: 20px; }
+        .back-links a { color: white; text-decoration: none; margin: 0 15px; }
+        .back-links a:hover { text-decoration: underline; }
+        
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-links">
+            <a href="index.html">← 返回敏捷制造首页</a>
+            <span style="color: white;">|</span>
+            <a href="../index.html">← 返回总览</a>
+        </div>
+
+        <header class="header">
+            <h1>🔄 敏捷与精益的结合</h1>
+            <p>Lean-Agile | 精益敏捷 | 消除浪费 + 快速响应</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 为什么要结合敏捷与精益</h2>
+            <div class="highlight-box">
+                <p><strong>敏捷(Agile)</strong>擅长快速响应变化、迭代开发和客户反馈。<strong>精益(Lean)</strong>擅长消除浪费、优化流程和持续改进。两者结合可以形成强大的协同效应。</p>
+                <p><strong>精益敏捷(Lean-Agile)</strong> = 精益的效率 + 敏捷的响应速度</p>
+            </div>
+
+            <h2 class="section-title">⚖️ 敏捷与精益的异同</h2>
+            <div class="compare-grid">
+                <div class="compare-card lean">
+                    <h4>🍀 精益思想</h4>
+                    <p><strong>起源：</strong>丰田生产系统(TPS)</p>
+                    <p><strong>核心：</strong>消除浪费、价值流优化、持续改进</p>
+                    <p><strong>关注点：</strong>流程效率、价值流动、完美追求</p>
+                    <p><strong>工具：</strong>VSM价值流图、5S、看板、SMED</p>
+                </div>
+                <div class="compare-card agile">
+                    <h4>⚡ 敏捷思维</h4>
+                    <p><strong>起源：</strong>敏捷宣言</p>
+                    <p><strong>核心：</strong>快速响应、迭代开发、客户价值</p>
+                    <p><strong>关注点：</strong>变化适应、团队协作、持续交付</p>
+                    <p><strong>工具：</strong>Scrum、Kanban、每日站会、回顾会议</p>
+                </div>
+                <div class="compare-card combo">
+                    <h4>🎯 精益敏捷</h4>
+                    <p><strong>核心：</strong>快速响应 + 高效流程</p>
+                    <p><strong>目标：</strong>快速交付价值 + 消除浪费</p>
+                    <p><strong>优势：</strong>敏捷的速度 + 精益的效率</p>
+                    <p><strong>应用：</strong>软件、制造、服务等各领域</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🔗 敏捷与精益的结合点</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">两者的共同理念：</h3>
+                <ul>
+                    <li><strong>客户价值导向</strong> - 两者都以交付客户价值为核心</li>
+                    <li><strong>持续改进</strong> - 精益的Kaizen与敏捷的回顾会议</li>
+                    <li><strong>消除浪费</strong> - 精益的七大浪费与敏捷的最小可行产品</li>
+                    <li><strong>可视化管理</strong> - 精益的看板与敏捷的Scrum看板</li>
+                    <li><strong>尊重员工</strong> - 精益的全员参与与敏捷的自组织团队</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">💡 具体结合方法</h2>
+            <div class="integration-grid">
+                <div class="integration-item">
+                    <h5>🎯 价值流 + 用户故事</h5>
+                    <p>用价值流图识别价值，用用户故事描述需求</p>
+                </div>
+                <div class="integration-item">
+                    <h5>📋 看板系统整合</h5>
+                    <p>将精益看板与敏捷看板融合，实现可视化管理</p>
+                </div>
+                <div class="integration-item">
+                    <h5>⚡ 快速换模 + 持续集成</h5>
+                    <p>SMED快速切换 + CI/CD自动化部署</p>
+                </div>
+                <div class="integration-item">
+                    <h5>🔄 回顾会议 + Kaizen</h5>
+                    <p>敏捷回顾与精益改善活动相结合</p>
+                </div>
+                <div class="integration-item">
+                    <h5>📦 小批量生产 + MVP</h5>
+                    <p>精益小批量 + 敏捷最小可行产品</p>
+                </div>
+                <div class="integration-item">
+                    <h5>🏭 拉动式生产 + 需求拉动</h5>
+                    <p>精益拉动系统 + 敏捷需求驱动</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🔄 精益敏捷工作流程示例</h2>
+            <div class="highlight-box">
+                <ol>
+                    <li><strong>价值识别</strong> - 使用价值流图识别客户价值</li>
+                    <li><strong>需求收集</strong> - 用用户故事收集需求</li>
+                    <li><strong>优先级排序</strong> - 确定最重要的价值</li>
+                    <li><strong>迭代规划</strong> - 制定短期迭代计划</li>
+                    <li><strong>小批量交付</strong> - 快速交付最小可行产品</li>
+                    <li><strong>持续反馈</strong> - 收集客户反馈</li>
+                    <li><strong>消除浪费</strong> - 识别并消除流程浪费</li>
+                    <li><strong>持续改进</strong> - 通过回顾会议和Kaizen改进</li>
+                </ol>
+            </div>
+
+            <h2 class="section-title">🏢 组织层面的结合</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">在组织层面实现精益敏捷：</h3>
+                <ul>
+                    <li><strong>扁平化结构</strong> - 减少层级，提高响应速度</li>
+                    <li><strong>跨职能团队</strong> - 打破部门壁垒</li>
+                    <li><strong>授权赋能</strong> - 让团队自主决策</li>
+                    <li><strong>透明沟通</strong> - 信息公开共享</li>
+                    <li><strong>持续学习</strong> - 培养精益敏捷思维</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📝 实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否用价值流图分析流程？</li>
+                    <li>☐ 是否建立了可视化看板系统？</li>
+                    <li>☐ 是否采用小批量生产方式？</li>
+                    <li>☐ 是否建立了反馈闭环？</li>
+                    <li>☐ 是否定期进行回顾和改进？</li>
+                    <li>☐ 是否消除了不必要的浪费？</li>
+                    <li>☐ 是否以客户价值为导向？</li>
+                    <li>☐ 是否建立了持续改进文化？</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>精益敏捷 | 结合敏捷的速度与精益的效率</p>
+        </footer>
+    </div>
+</body>
+</html>

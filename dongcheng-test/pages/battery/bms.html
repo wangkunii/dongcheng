@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMS管理 - 电池安全</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%); border-radius: 10px; color: white; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; padding-bottom: 12px; border-bottom: 2px solid #16a085; }
+        .content-box h3 { color: #16a085; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧠 BMS管理</h1>
+        <p>电池安全</p>
+    </header>
+    <a href="../battery.html" class="back-link">← 返回电池安全</a>
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 电池管理系统(BMS)</h2>
+        <p>BMS是电池管理系统的缩写，用于监控和保护锂电池的充电和放电过程。</p>
+        <h3>BMS功能</h3>
+        <ul>
+            <li><strong>电芯监控：</strong>监测每个电芯的电压、电流和温度</li>
+            <li><strong>均衡管理：</strong>平衡各电芯的电量</li>
+            <li><strong>安全保护：</strong>过充、过放、过流、过温保护</li>
+            <li><strong>状态估算：</strong>估算电池剩余容量(SOC)和健康状态(SOH)</li>
+            <li><strong>通信功能：</strong>与主机通信</li>
+        </ul>
+        <h3>BMS组成</h3>
+        <ul>
+            <li>主控单元</li>
+            <li>采样单元</li>
+            <li>保护单元</li>
+            <li>均衡单元</li>
+        </ul>
+    </div>
+</body>
+</html>

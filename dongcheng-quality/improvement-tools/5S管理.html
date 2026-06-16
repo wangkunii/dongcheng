@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5S管理 - 质量管理策略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2.2em; margin-bottom: 10px; }
+        .header p { font-size: 1.1em; opacity: 0.9; }
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section h2 { color: #1a5276; font-size: 1.5em; margin-bottom: 20px; border-left: 5px solid #2980b9; padding-left: 15px; }
+        .section p { margin-bottom: 15px; text-align: justify; }
+        .s5-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .s5-item { background: #f8f9fa; padding: 25px; border-radius: 10px; border-top: 4px solid #2980b9; }
+        .s5-item:nth-child(1) { border-top-color: #e74c3c; }
+        .s5-item:nth-child(2) { border-top-color: #f39c12; }
+        .s5-item:nth-child(3) { border-top-color: #27ae60; }
+        .s5-item:nth-child(4) { border-top-color: #3498db; }
+        .s5-item:nth-child(5) { border-top-color: #9b59b6; }
+        .s5-item h3 { color: #1a5276; font-size: 1.2em; margin-bottom: 15px; display: flex; align-items: center; }
+        .s5-item .jp { font-size: 1.5em; margin-right: 10px; }
+        .s5-item h4 { color: #555; font-size: 1em; margin: 15px 0 10px; }
+        .checklist { background: var(--bg-card); padding: 15px; border-radius: 5px; margin-top: 15px; }
+        .checklist li { margin: 8px 0; color: #555; }
+        .steps-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .steps-table th, .steps-table td { border: 1px solid #ddd; padding: 15px; text-align: left; }
+        .steps-table th { background: #1a5276; color: white; }
+        .steps-table tr:nth-child(even) { background: #f8f9fa; }
+        .case { background: #e8f4fc; padding: 20px; border-radius: 8px; margin-top: 15px; }
+        .case h4 { color: #1a5276; margin-bottom: 10px; }
+        .            color: white;
+        .back-link { display: inline-block; margin: 20px 0; color: #2980b9; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>5S管理</h1>
+        <p>源自日本的现场管理方法论</p>
+    </div>
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回改善工具总览</a>
+        
+        <div class="section">
+            <h2>起源发展</h2>
+            <p>5S管理起源于日本的现场管理方法，最早可追溯到1950年代日本企业提出的"安全始于整理、整顿"的理念。5S是五个日语单词罗马拼音首字母的组合，代表了现场管理的五个步骤。</p>
+            <p>最初，5S只有前两个S(整理和整顿)，后来逐渐发展到五个S。1986年，日本整理整顿研究专家清水吾一等人系统化了5S理论，使其成为一套完整的管理方法。</p>
+            <p>5S在日本的制造业得到广泛应用，丰田、松下、索尼等知名企业都通过实施5S取得了显著成效。1990年代，5S传播到欧美和中国，如今已成为全球制造业和服务业最基础的现场管理方法。</p>
+            <p>后来在实践中，又有学者提出了6S(增加安全Safety)、7S(增加节约Save)等扩展概念，但5S仍是其核心基础。</p>
+        </div>
+
+        <div class="section">
+            <h2>核心概念</h2>
+            <p>5S是一种创造安全、有序、整洁工作环境的现场管理方法。通过实施5S，企业可以提高生产效率、保证产品质量、保障生产安全、改善员工精神面貌。</p>
+            <p><strong>五个S的含义：</strong></p>
+            <div class="s5-grid">
+                <div class="s5-item">
+                    <h3><span class="jp">整理</span>Seiri</h3>
+                    <p>区分必需品和非必需品，处理非必需品。工作现场只保留必需的物品。</p>
+                    <h4>目的</h4>
+                    <p>腾出空间，防止误用，提高效率</p>
+                </div>
+                <div class="s5-item">
+                    <h3><span class="jp">整顿</span>Seiton</h3>
+                    <p>将必需品按定位置放，做好标识，确保需要时能立即找到。</p>
+                    <h4>目的</h4>
+                    <p>减少寻找时间，消灭浪费，提高效率</p>
+                </div>
+                <div class="s5-item">
+                    <h3><span class="jp">清扫</span>Seiso</h3>
+                    <p>清除工作场所的灰尘、污垢、杂物，保持设备清洁和现场整洁。</p>
+                    <h4>目的</h4>
+                    <p>消除脏污，保持设备精度，预防故障发生</p>
+                </div>
+                <div class="s5-item">
+                    <h3><span class="jp">清洁</span>Seiketsu</h4>
+                    <p>将整理、整顿、清扫的成果制度化、规范化，保持常态化执行。</p>
+                    <h4>目的</h4>
+                    <p>标准化管理，巩固前期成果，维持良好状态</p>
+                </div>
+                <div class="s5-item">
+                    <h3><span class="jp">素养</span>Shitsuke</h3>
+                    <p>培养员工良好的工作习惯和职业素养，自觉遵守规章制度。</p>
+                    <h4>目的</h4>
+                    <p>提升员工素质，形成良好企业文化</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>实施步骤</h2>
+            <table class="steps-table">
+                <tr>
+                    <th>步骤</th>
+                    <th>内容</th>
+                    <th>具体做法</th>
+                    <th>检查要点</th>
+                </tr>
+                <tr>
+                    <td><strong>1. 整理</strong></td>
+                    <td>区分必要与非必要物品</td>
+                    <td>全面检查工作场所，制定判定标准，区分必需品和非必需品，处理不需要的物品</td>
+                    <td>有无不需要的物品？物品是否有使用价值？</td>
+                </tr>
+                <tr>
+                    <td><strong>2. 整顿</strong></td>
+                    <td>合理布局，定置管理</td>
+                    <td>规划场地和设备布局，确定物品放置位置，明确标识方法</td>
+                    <td>物品是否定位？标识是否清晰？拿取是否方便？</td>
+                </tr>
+                <tr>
+                    <td><strong>3. 清扫</strong></td>
+                    <td>清洁打扫，消除污染源</td>
+                    <td>划分清扫责任区，进行设备清扫，清理脏污根源</td>
+                    <td>现场是否整洁？设备是否清洁？有无污染源？</td>
+                </tr>
+                <tr>
+                    <td><strong>4. 清洁</strong></td>
+                    <td>标准化，制度化</td>
+                    <td>制定5S执行标准，建立检查机制，明确奖惩制度</td>
+                    <td>标准是否明确？执行是否到位？</td>
+                </tr>
+                <tr>
+                    <td><strong>5. 素养</strong></td>
+                    <td>习惯养成，文化塑造</td>
+                    <td>开展教育培训，推行早会制度，实施改善提案</td>
+                    <td>员工是否自觉执行？良好习惯是否形成？</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>5S执行检查表</h2>
+            <div class="checklist">
+                <h4>整理(Seiri)检查项目</h4>
+                <ul>
+                    <li>□ 工作场所是否有不需要的物品？</li>
+                    <li>□ 抽屉和柜子内是否有杂物？</li>
+                    <li>□ 是否有超过3个月不使用的物品？</li>
+                    <li>□ 是否有损坏的工装夹具？</li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>整顿(Seiton)检查项目</h4>
+                <ul>
+                    <li>□ 物品是否有明确的定置位置？</li>
+                    <li>□ 物品是否在规定位置整齐摆放？</li>
+                    <li>□ 通道是否畅通无阻？</li>
+                    <li>□ 标识是否清晰准确？</li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>清扫(Seiso)检查项目</h4>
+                <ul>
+                    <li>□ 地面是否干净无垃圾？</li>
+                    <li>□ 设备是否清洁无灰尘？</li>
+                    <li>□ 是否有漏油、漏水现象？</li>
+                    <li>□ 边角部位是否清洁？</li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>清洁(Seiketsu)检查项目</h4>
+                <ul>
+                    <li>□ 是否有明确的5S执行标准？</li>
+                    <li>□ 是否有定期检查机制？</li>
+                    <li>□ 检查结果是否有记录？</li>
+                    <li>□ 异常问题是否及时处理？</li>
+                </ul>
+            </div>
+            <div class="checklist">
+                <h4>素养(Shitsuke)检查项目</h4>
+                <ul>
+                    <li>□ 员工是否按规定着装？</li>
+                    <li>□ 员工是否遵守作业标准？</li>
+                    <li>□ 早会制度是否正常执行？</li>
+                    <li>□ 改善提案是否有提交？</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>应用案例</h2>
+            <div class="case">
+                <h4>案例一：制造车间5S全面改造</h4>
+                <p>某机械制造企业实施5S管理，改造前车间物品乱堆乱放，通道堵塞，设备积满灰尘。通过5S整顿：整理阶段清理出30%无用物品；整顿阶段重新规划布局，绘制车间平面图；清扫阶段进行全面大扫除；清洁阶段制定20项管理标准；素养阶段开展每日早会和月度评比。改善后：车间整洁有序，设备故障率降低40%，找东西时间减少80%，员工满意度提升50%。</p>
+            </div>
+            <div class="case">
+                <h4>案例二：办公室5S提升效率</h4>
+                <p>某设计公司办公区实施5S：整理阶段清理出大量过期文件和无用物品；整顿阶段建立文件归档系统和物品定位标识；清扫阶段进行彻底的清洁打扫；清洁阶段制定办公环境标准；素养阶段培养员工良好习惯。改善后：文件检索时间减少70%，办公空间节省25%，客户来访印象显著改善。</p>
+            </div>
+            <div class="case">
+                <h4>案例三：餐饮企业后厨5S管理</h4>
+                <p>某连锁餐饮企业将5S引入后厨管理：整理阶段清理过期食材和闲置设备；整顿阶段实现工具"形迹管理"；清扫阶段建立每日清洁流程；清洁阶段制定食品安全标准；素养阶段强化卫生意识。改善后：食品安全检查合格率达100%，出餐速度提升20%，厨房安全事故为零。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>效果评估</h2>
+            <p><strong>1. 现场改善效果</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>现场整洁度提升(通过目视化评分)</li>
+                <li>物品寻找时间减少</li>
+                <li>通道堵塞现象消除</li>
+                <li>设备清洁度和精度提高</li>
+            </ul>
+            <p><strong>2. 效率提升效果</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>生产效率提升</li>
+                <li>换产时间缩短</li>
+                <li>库存周转率提高</li>
+            </ul>
+            <p><strong>3. 质量改善效果</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>产品不良率降低</li>
+                <li>客户投诉减少</li>
+                <li>食品安全合格率提升</li>
+            </ul>
+            <p><strong>4. 安全改善效果</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>安全事故数量下降</li>
+                <li>安全隐患消除</li>
+                <li>安全意识提升</li>
+            </ul>
+            <p><strong>5. 员工素养提升</strong></p>
+            <ul style="margin-left: 20px; margin-bottom: 15px;">
+                <li>员工精神面貌改善</li>
+                <li>团队凝聚力增强</li>
+                <li>改善提案数量增加</li>
+            </ul>
+            <p><strong>评估方法：</strong>采用5S评分表进行定期评估(每月或每季度)，满分100分，设定目标分数并跟踪改善趋势。</p>
+        </div>
+    </div>
+    <div class="footer">
+        <p>质量管理策略 - 改善工具模块</p>
+    </div>
+</body>
+</html>

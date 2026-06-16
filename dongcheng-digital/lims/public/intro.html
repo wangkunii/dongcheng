@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>东成LIMS - 系统架构</title>
+  <style>
+    :root {
+      --color-primary: #2C5F7C;      /* 深海蓝 - 主色调 */
+      --color-secondary: #4A7C59;    /* 抹茶绿 - 辅助色 */
+      --color-accent: #D4A373;       /* 米色/和纸色 - 强调色 */
+      --color-accent2: #F5F5DC;      /* 奶油米 - 浅背景 */
+      --color-accent3: #E8DCC4;      /* 和纸色 - 卡片背景 */
+      --color-accent4: #8B7355;      /* 茶色 - 文字/装饰 */
+      --color-accent5: #B8C9A3;      /* 浅抹茶 - 点缀 */
+      --bg-primary: #FAFAF8;         /* 纯白微暖背景 */
+      --bg-secondary: #F5F5F0;       /* 浅米色背景 */
+      --bg-card: #FFFFFF;            /* 白卡 */
+      --text-primary: #3D3D3D;       /* 炭灰色文字 */
+      --text-secondary: #6B6B6B;     /* 中灰色 */
+      --text-light: #A0A0A0;         /* 浅灰色 */
+      --border-color: #E0E0D8;       /* 浅米色边框 */
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-primary);
+      min-height: 100vh;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #1A4A6E 100%);
+      color: white;
+      padding: 50px 0;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(44, 95, 124, 0.3);
+    }
+    header h1 {
+      font-size: 40px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    header p {
+      opacity: 0.9;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: rgba(74, 124, 89, 0.4);
+      box-shadow: 0 6px 20px rgba(74, 124, 89, 0.3);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(74, 124, 89, 0.2);
+      border-color: var(--color-secondary);
+    }
+    .content {
+      padding: 60px 0;
+    }
+    .diagram-container {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 30px rgba(44, 95, 124, 0.1);
+      margin-bottom: 40px;
+      border: 1px solid var(--border-color);
+    }
+    .diagram-title {
+      font-size: 26px;
+      margin-bottom: 30px;
+      color: var(--text-primary);
+      text-align: center;
+      font-weight: 600;
+    }
+    .diagram {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 25px;
+      overflow-x: auto;
+    }
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .module-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(44, 95, 124, 0.08);
+      border-left: 5px solid var(--color-primary);
+      transition: all 0.3s;
+    }
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(74, 124, 89, 0.15);
+      border-left-color: var(--color-secondary);
+    }
+    .module-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .module-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .module-features {
+      list-style: none;
+    }
+    .module-features li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+    }
+    .module-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .tech-stack {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 35px;
+      margin-top: 40px;
+      box-shadow: 0 4px 15px rgba(44, 95, 124, 0.08);
+      border: 1px solid var(--border-color);
+    }
+    .tech-stack h3 {
+      font-size: 22px;
+      margin-bottom: 22px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .tech-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .tech-item {
+      background: var(--color-accent3);
+      color: var(--text-primary);
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s;
+      border: 1px solid var(--border-color);
+    }
+    .tech-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(74, 124, 89, 0.2);
+      border-color: var(--color-secondary);
+    }
+    footer {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #1A4A6E 100%);
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+    footer p {
+      opacity: 0.9;
+      font-size: 15px;
+    }
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 30px;
+      }
+      .modules {
+        grid-template-columns: 1fr;
+      }
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🧪 系统架构设计</h1>
+      <p>东成LIMS实验室信息管理系统技术架构与模块设计</p>
+      <div class="cta-buttons">
+        <a href="/home.html" class="btn btn-secondary">
+          <span>🏠</span> 返回首页
+        </a>
+        <a href="/dashboard" class="btn btn-primary">
+          <span>🚀</span> 进入系统
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container content">
+    <div class="diagram-container">
+      <h2 class="diagram-title">📊 系统架构图</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; min-height: 500px;">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#2C5F7C;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#1A4A6E;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#4A7C59;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#3D6B4B;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#D4A373;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#C49463;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#B8C9A3;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#A8B993;stop-opacity:1" />
+            </linearGradient>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#6B6B6B"/>
+            </marker>
+          </defs>
+          
+          <!-- Background -->
+          <rect width="1200" height="600" fill="#F5F5F0" rx="15"/>
+          
+          <!-- Frontend -->
+          <rect x="880" y="40" width="240" height="100" rx="15" fill="url(#grad1)" stroke="#2C5F7C" stroke-width="2"/>
+          <text x="1000" y="75" text-anchor="middle" font-size="16" fill="white" font-weight="bold">前端应用</text>
+          <text x="1000" y="100" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.9)">Vue3 + Element Plus</text>
+          <text x="1000" y="120" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.9)">SPA单页应用</text>
+
+          <!-- Backend -->
+          <rect x="480" y="40" width="240" height="100" rx="15" fill="url(#grad2)" stroke="#4A7C59" stroke-width="2"/>
+          <text x="600" y="75" text-anchor="middle" font-size="16" fill="white" font-weight="bold">LIMS核心系统</text>
+          <text x="600" y="100" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.9)">业务逻辑处理</text>
+          <text x="600" y="120" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.9)">流程引擎 + 权限控制</text>
+
+          <!-- Database -->
+          <rect x="520" y="180" width="160" height="100" rx="15" fill="url(#grad3)" stroke="#D4A373" stroke-width="2"/>
+          <text x="600" y="220" text-anchor="middle" font-size="14" fill="white" font-weight="bold">数据库</text>
+          <text x="600" y="245" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.9)">业务数据存储</text>
+          <text x="600" y="265" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.9)">历史记录归档</text>
+
+          <!-- External Systems -->
+          <rect x="40" y="40" width="180" height="80" rx="12" fill="url(#grad4)" stroke="#B8C9A3" stroke-width="2"/>
+          <text x="130" y="75" text-anchor="middle" font-size="14" fill="#3D3D3D" font-weight="bold">检测设备</text>
+          <text x="130" y="100" text-anchor="middle" font-size="11" fill="#6B6B6B">数据自动采集</text>
+
+          <rect x="40" y="140" width="180" height="80" rx="12" fill="url(#grad4)" stroke="#B8C9A3" stroke-width="2"/>
+          <text x="130" y="175" text-anchor="middle" font-size="14" fill="#3D3D3D" font-weight="bold">检验系统</text>
+          <text x="130" y="200" text-anchor="middle" font-size="11" fill="#6B6B6B">第三方集成</text>
+
+          <rect x="40" y="240" width="180" height="80" rx="12" fill="url(#grad4)" stroke="#B8C9A3" stroke-width="2"/>
+          <text x="130" y="275" text-anchor="middle" font-size="14" fill="#3D3D3D" font-weight="bold">客户门户</text>
+          <text x="130" y="300" text-anchor="middle" font-size="11" fill="#6B6B6B">在线委托查询</text>
+
+          <!-- Arrows -->
+          <line x1="220" y1="80" x2="480" y2="80" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5,5"/>
+          <line x1="220" y1="180" x2="480" y2="100" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5,5"/>
+          <line x1="220" y1="280" x2="480" y2="120" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="5,5"/>
+          <line x1="720" y1="90" x2="880" y2="90" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="600" y1="140" x2="600" y2="180" stroke="#6B6B6B" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Labels -->
+          <rect x="300" y="60" width="100" height="24" rx="6" fill="#E8DCC4"/>
+          <text x="350" y="77" text-anchor="middle" font-size="11" fill="#3D3D3D">数据采集</text>
+          
+          <rect x="760" y="70" width="100" height="24" rx="6" fill="#E8DCC4"/>
+          <text x="810" y="87" text-anchor="middle" font-size="11" fill="#3D3D3D">API调用</text>
+          
+          <rect x="610" y="150" width="80" height="24" rx="6" fill="#E8DCC4"/>
+          <text x="650" y="167" text-anchor="middle" font-size="11" fill="#3D3D3D">数据存储</text>
+
+          <!-- Legend -->
+          <rect x="40" y="400" width="1120" height="180" rx="15" fill="white" stroke="#E0E0D8" stroke-width="1"/>
+          <text x="600" y="430" text-anchor="middle" font-size="16" fill="#3D3D3D" font-weight="bold">核心功能模块</text>
+          
+          <g transform="translate(60, 450)">
+            <rect width="200" height="40" rx="10" fill="#E8DCC4" stroke="#2C5F7C"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#2C5F7C">业务流程管理</text>
+          </g>
+          <g transform="translate(280, 450)">
+            <rect width="200" height="40" rx="10" fill="#D5E8D4" stroke="#4A7C59"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#4A7C59">资源管理</text>
+          </g>
+          <g transform="translate(500, 450)">
+            <rect width="200" height="40" rx="10" fill="#F5E6D3" stroke="#D4A373"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#8B7355">质量管理</text>
+          </g>
+          <g transform="translate(720, 450)">
+            <rect width="200" height="40" rx="10" fill="#E8F5E9" stroke="#4A7C59"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#4A7C59">办公自动化</text>
+          </g>
+          <g transform="translate(940, 450)">
+            <rect width="200" height="40" rx="10" fill="#E8DCC4" stroke="#B8C9A3"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#4A7C59">系统管理</text>
+          </g>
+          
+          <g transform="translate(60, 510)">
+            <rect width="200" height="40" rx="10" fill="#D5E8D4" stroke="#B8C9A3"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#4A7C59">数据分析</text>
+          </g>
+          <g transform="translate(280, 510)">
+            <rect width="200" height="40" rx="10" fill="#F5E6D3" stroke="#D4A373"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#8B7355">报表管理</text>
+          </g>
+          <g transform="translate(500, 510)">
+            <rect width="200" height="40" rx="10" fill="#E8F5E9" stroke="#4A7C59"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#4A7C59">权限管理</text>
+          </g>
+          <g transform="translate(720, 510)">
+            <rect width="200" height="40" rx="10" fill="#F5E6D3" stroke="#D4A373"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#8B7355">日志审计</text>
+          </g>
+          <g transform="translate(940, 510)">
+            <rect width="200" height="40" rx="10" fill="#F5F5F0" stroke="#E0E0D8"/>
+            <text x="100" y="25" text-anchor="middle" font-size="12" fill="#6B6B6B">移动端支持</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="modules">
+      <div class="module-card">
+        <h3>📋 业务流程模块</h3>
+        <p>完整的实验室业务流程管理，从合同到报告的全生命周期追踪</p>
+        <ul class="module-features">
+          <li>合同评审与审批</li>
+          <li>样品登记与条码管理</li>
+          <li>任务分配与调度</li>
+          <li>检测执行与原始记录</li>
+          <li>结果审核与报告编制</li>
+        </ul>
+      </div>
+      <div class="module-card">
+        <h3>🔧 资源管理模块</h3>
+        <p>人、机、料、法、环全方位资源管理，确保检测质量</p>
+        <ul class="module-features">
+          <li>设备台账与校准提醒</li>
+          <li>人员资质与培训管理</li>
+          <li>材料库存与有效期预警</li>
+          <li>标准规范库管理</li>
+          <li>环境监控与报警</li>
+        </ul>
+      </div>
+      <div class="module-card">
+        <h3>✅ 质量管理模块</h3>
+        <p>基于ISO17025标准的质量管理体系，确保合规性</p>
+        <ul class="module-features">
+          <li>内审计划与记录</li>
+          <li>纠正预防措施</li>
+          <li>不符合项管理</li>
+          <li>风险管控</li>
+          <li>能力验证</li>
+        </ul>
+      </div>
+      <div class="module-card">
+        <h3>📊 数据分析模块</h3>
+        <p>强大的数据分析与可视化功能，为决策提供支持</p>
+        <ul class="module-features">
+          <li>实时统计报表</li>
+          <li>趋势分析图表</li>
+          <li>自定义报表</li>
+          <li>数据导出</li>
+          <li>仪表盘展示</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tech-stack">
+      <h3>🛠️ 技术栈</h3>
+      <div class="tech-items">
+        <div class="tech-item">Vue 3</div>
+        <div class="tech-item">Vite</div>
+        <div class="tech-item">Element Plus</div>
+        <div class="tech-item">Pinia</div>
+        <div class="tech-item">Vue Router</div>
+        <div class="tech-item">ECharts</div>
+        <div class="tech-item">Axios</div>
+        <div class="tech-item">Netlify</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 东成LIMS实验室信息管理系统 | 基于ISO17025标准设计</p>
+    </div>
+  </footer>
+</body>
+</html>

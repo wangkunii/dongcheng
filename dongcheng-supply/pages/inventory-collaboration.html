@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>库存协同 - 供应链学院 - 东成大学</title>
+    <link rel="stylesheet" href="../../assets/css/academy.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #3f51b5 0%, #3949ab 100%);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .content-section {
+            padding: 40px 0;
+        }
+        .section-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .inventory-card {
+            padding: 20px;
+            background: #f3f5ff;
+            border-radius: 8px;
+            border-left: 4px solid #3f51b5;
+        }
+        .inventory-card h4 {
+            color: #3949ab;
+            margin-bottom: 8px;
+        }
+        .highlight-box {
+            background: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3f51b5;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-logo">東</div>
+                <div class="brand-text">
+                    <h1 class="brand-title">东成大学</h1>
+                    <p class="brand-sub">供应链学院</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../../index.html">首页</a>
+                <a href="../../index.html#academies">学院体系</a>
+                <a href="index.html">供应链学院</a>
+                <a href="inventory-collaboration.html" class="active">库存协同</a>
+            </nav>
+        </div>
+    </header>
+
+    <div style="padding: 16px 0 0 0;">
+        <div class="container">
+            <a href="../../index.html" style="color: #3f51b5; text-decoration: none;">首页</a> &gt; 
+            <a href="index.html" style="color: #3f51b5; text-decoration: none;">供应链学院</a> &gt; 
+            <span>库存协同</span>
+        </div>
+    </div>
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="hero-title">📦 库存协同</h2>
+            <p>通过供应链库存协同，降低整体库存水平，提高库存周转率</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-content">
+                <h3>📚 库存协同概述</h3>
+                <p>库存协同是指供应链上下游企业之间共享库存信息、协同库存管理，从而实现供应链整体库存优化。通过库存协同，可以减少"牛鞭效应"，降低库存成本，提高服务水平。</p>
+                
+                <div class="highlight-box">
+                    <strong>牛鞭效应：</strong> 需求信息从下游向上游传递时，波动会被逐级放大，导致上游库存积压。库存协同可以缓解这一现象。
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>🔗 库存协同模式</h3>
+                <div class="inventory-grid">
+                    <div class="inventory-card">
+                        <h4>VMI（供应商管理库存）</h4>
+                        <p>供应商根据客户的库存水平和需求预测，主动补货。</p>
+                    </div>
+                    <div class="inventory-card">
+                        <h4>JIT（准时制供货）</h4>
+                        <p>供应商在需要的时候，按需供货，减少库存。</p>
+                    </div>
+                    <div class="inventory-card">
+                        <h4>CPFR（协同计划、预测与补货）</h4>
+                        <p>供应链各方协同制定计划、共享预测、协同补货。</p>
+                    </div>
+                    <div class="inventory-card">
+                        <h4>联合库存管理</h4>
+                        <p>供应链各方共同管理库存，分担库存风险。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>📊 VMI实施步骤</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <ol>
+                        <li><strong>选择供应商：</strong> 选择适合的供应商实施VMI（通常是战略供应商）</li>
+                        <li><strong>达成协议：</strong> 签订VMI协议，明确双方权责、库存目标、补货规则</li>
+                        <li><strong>系统对接：</strong> 实现库存信息系统对接，供应商可以实时查看库存</li>
+                        <li><strong>设定参数：</strong> 设定安全库存、最高库存、补货点等参数</li>
+                        <li><strong>启动VMI：</strong> 供应商开始主动监控库存并安排补货</li>
+                        <li><strong>持续优化：</strong> 定期评估VMI效果，优化库存参数</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>📈 库存协同的收益</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                    <thead>
+                        <tr style="background: #3f51b5; color: #fff;">
+                            <th style="padding: 12px; text-align: left;">收益方</th>
+                            <th style="padding: 12px; text-align: left;">收益内容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>制造商</strong></td>
+                            <td style="padding: 12px;">降低库存成本、提高库存周转率、减少缺货</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>供应商</strong></td>
+                            <td style="padding: 12px;">稳定需求、优化生产计划、降低库存</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;"><strong>经销商</strong></td>
+                            <td style="padding: 12px;">提高现货率、减少库存积压、加快周转</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee; background: #f9f9f9;">
+                            <td style="padding: 12px;"><strong>最终客户</strong></td>
+                            <td style="padding: 12px;">更快的交付、更稳定的供应</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-content">
+                <h3>⚠️ 库存协同的挑战</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <h4>主要挑战：</h4>
+                    <ul>
+                        <li>⚠️ <strong>信息系统对接：</strong> 需要双方系统能够对接，技术难度较大</li>
+                        <li>⚠️ <strong>信任问题：</strong> 需要共享敏感信息，建立信任需要时间</li>
+                        <li>⚠️ <strong>利益分配：</strong> 库存协同的收益如何在各方之间分配</li>
+                        <li>⚠️ <strong>流程变革：</strong> 需要改变传统的库存管理模式</li>
+                        <li>⚠️ <strong>风险分担：</strong> 库存风险如何在各方之间分担</li>
+                    </ul>
+                    <h4 style="margin-top: 20px;">应对措施：</h4>
+                    <ul>
+                        <li>✅ 先试点，后推广</li>
+                        <li>✅ 签订完善的协议</li>
+                        <li>✅ 建立信任机制</li>
+                        <li>✅ 明确利益分配机制</li>
+                        <li>✅ 持续优化改进</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-content">
+                <h3>✅ 库存协同检查清单</h3>
+                <div style="background: #f9f9f9; padding: 24px; border-radius: 8px;">
+                    <h4>协同准备：</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>☐ 是否选择了合适的协同模式？</li>
+                        <li>☐ 是否签订了完善的协议？</li>
+                        <li>☐ 信息系统是否对接成功？</li>
+                        <li>☐ 库存参数是否设定合理？</li>
+                    </ul>
+                    <h4 style="margin-top: 20px;">协同效果：</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>☐ 库存水平是否降低？</li>
+                        <li>☐ 库存周转率是否提高？</li>
+                        <li>☐ 缺货率是否降低？</li>
+                        <li>☐ 客户满意度是否提升？</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">東</div>
+                <div>
+                    <h4>东成大学 · 供应链学院</h4>
+                    <p>打造高效供应链体系</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <span>© 2026 东成大学</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

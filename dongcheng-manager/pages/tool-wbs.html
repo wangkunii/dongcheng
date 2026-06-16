@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WBS · 工作分解结构 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .wbs-tool-section .tool-detail h2 { font-size: 30px; }
+        .wbs-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+
+        .wbs-tool-section .sub-block {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 24px 26px;
+            margin: 18px 0 26px;
+        }
+        .wbs-tool-section .sub-block h3 {
+            font-size: 20px;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid #7a8fa6;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .wbs-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .wbs-tool-section .sub-block ul { padding-left: 20px; margin-bottom: 10px; }
+        .wbs-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; list-style-type: disc; }
+        .wbs-tool-section .sub-block li::before { display: none; }
+
+        .wbs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13.5px;
+        }
+        .wbs-table th, .wbs-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 14px;
+            text-align: left;
+            line-height: 1.75;
+            vertical-align: top;
+        }
+        .wbs-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .wbs-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .wbs-table .level-1 { background-color: #e8eef5; font-weight: 700; color: #3a4a5e; }
+        .wbs-table .level-2 { background-color: #f5f2ed; color: #4a4a4a; padding-left: 24px; }
+        .wbs-table .level-3 { color: #5a5a5a; padding-left: 48px; font-style: italic; }
+
+        .decomp-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .method-card {
+            background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%);
+            border: 1px solid #d4cbc0;
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+        .method-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .method-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.85; margin-bottom: 8px; }
+
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+
+        .practice-box {
+            background: linear-gradient(135deg, #f5f2ed 0%, #ebe6de 100%);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 16px 0 10px;
+        }
+        .practice-box h5 {
+            font-size: 16px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+
+        .related-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .related-tools a {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #f5f2ed, #ebe6de);
+            color: #3a4a5e;
+            border-radius: 20px;
+            font-size: 13.5px;
+            text-decoration: none;
+            border: 1px solid #d4cbc0;
+            transition: all 0.3s;
+        }
+        .related-tools a:hover {
+            background: linear-gradient(135deg, #7a8fa6, #5a7a8f);
+            color: #fff;
+        }
+
+        .mistake-card {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-left: 4px solid #7a8fa6;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .mistake-card h6 {
+            font-size: 14px;
+            color: #4a5a6a;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .mistake-card p { font-size: 13.5px; color: #5a5a5a; line-height: 1.8; margin-bottom: 0; }
+
+        .wbs-principle {
+            background-color: #e8eef5;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            color: #3a4a5e;
+        }
+        .wbs-principle strong { font-size: 15px; }
+
+        @media (max-width: 960px) {
+            .decomp-methods { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html" class="active">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section wbs-tool-section">
+        <div class="container tool-detail">
+
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>WBS · 工作分解结构</h2>
+            <p class="tool-intro">
+                WBS（Work Breakdown Structure，工作分解结构）是项目管理领域最经典的工具之一，由美国国防部在 1950 年代首次系统化应用于军事项目，后被 PMBOK（项目管理知识体系指南）列为项目范围管理的核心工具。它的核心思想是：<strong>"把一个复杂的项目，层层分解为可管理、可分配、可追踪的工作包（Work Package）"</strong>。<br>
+                WBS 是项目计划的"骨架"——没有 WBS，就无法准确估算工期和成本，无法分配责任，无法追踪进度，无法控制变更。可以说，<strong>WBS 做不好，项目从一开始就已经失败了一半</strong>。
+            </p>
+
+            <div class="sub-block">
+                <h3>一、什么是 WBS？工作包的概念</h3>
+                <p>WBS 是一个<strong>面向可交付成果的层级分解结构</strong>。注意关键词是"可交付成果"（Deliverable），而不是"活动"（Activity）。一个典型的 WBS 从顶层的"项目总目标"开始，逐层向下分解，直到最底层的"工作包"。</p>
+                <div class="wbs-principle">
+                    <strong>💡 工作包（Work Package）：</strong>WBS 最底层的单元，是可以<strong>分配给一个人或一个小组负责、可以估算工期和成本、可以追踪进度的最小工作单元</strong>。一个工作包通常建议 8-80 小时的工作量——太少则过度分解（管理成本过高），太多则难以控制。
+                </div>
+                <p>举一个生活中的例子：如果你要"组织一场 50 人的团建活动"（项目目标），第一层分解可能是：活动策划 / 场地资源 / 餐饮安排 / 交通协调 / 活动执行。每一项再继续分解，直到每个工作包都可以交给一个人负责并说清楚"交付什么、什么时候完成"。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>二、WBS 的 100% 原则与分解深度</h3>
+                <div class="wbs-principle">
+                    <strong>🎯 100% 原则（100% Rule）：</strong>WBS 必须覆盖项目 100% 的工作范围——没有遗漏、也没有额外。每一层的下一层工作内容之和，必须 100% 等于上一层的工作内容。反过来说：如果某个工作不在 WBS 里，它就"不在项目中"。
+                </div>
+                <p>关于分解深度，行业有两条经验法则：</p>
+                <ul>
+                    <li><strong>层级数量：</strong>通常 2-6 层。小项目 2-3 层，大型复杂项目 5-6 层。过多层级反而增加管理复杂度。</li>
+                    <li><strong>工作包大小：</strong>8-80 小时原则。一个工作包的预计工作量在 8 到 80 小时之间（约 1-10 个工作日）。少于 8 小时过度细化，多于 80 小时难以追踪。</li>
+                </ul>
+            </div>
+
+            <div class="sub-block">
+                <h3>三、WBS 的 4 种常用分解方式</h3>
+                <p>不同类型的项目适合不同的分解逻辑。选择正确的分解方式，可以让后续的计划、分配、追踪都变得顺畅。</p>
+                <div class="decomp-methods">
+                    <div class="method-card">
+                        <h5>① 按阶段分解（Phase-based）</h5>
+                        <p><strong>适用：</strong>流程清晰的传统项目（如建筑工程、软件开发瀑布模型）。</p>
+                        <p><strong>逻辑：</strong>按项目生命周期的阶段划分。</p>
+                        <p><strong>示例：</strong>需求分析 → 方案设计 → 开发实现 → 测试验收 → 上线部署 → 运维支持。</p>
+                    </div>
+                    <div class="method-card">
+                        <h5>② 按交付物分解（Deliverable-based）</h5>
+                        <p><strong>适用：</strong>产品类项目、明确产出物的项目。</p>
+                        <p><strong>逻辑：</strong>按最终需要交付的"东西"划分。</p>
+                        <p><strong>示例：</strong>新产品上线项目 → 网站系统 / 移动 App / 后台管理系统 / 运营支撑材料。</p>
+                    </div>
+                    <div class="method-card">
+                        <h5>③ 按职能/部门分解（Organization-based）</h5>
+                        <p><strong>适用：</strong>跨部门协作项目、组织变革项目。</p>
+                        <p><strong>逻辑：</strong>按负责的团队或部门划分。</p>
+                        <p><strong>示例：</strong>市场部工作 / 研发部工作 / 运营部工作 / 客户服务部工作 / HR 支持工作。</p>
+                    </div>
+                    <div class="method-card">
+                        <h5>④ 按地域/系统分解（Location/System-based）</h5>
+                        <p><strong>适用：</strong>多地点部署项目、大型系统集成项目。</p>
+                        <p><strong>逻辑：</strong>按地理位置或独立系统划分。</p>
+                        <p><strong>示例：</strong>华北区部署 / 华东区部署 / 华南区部署；或 核心系统 / 支付系统 / 物流系统。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3>四、七步法：建立一个合格的 WBS</h3>
+                <ol class="step-list">
+                    <li><strong>第一步 · 明确项目目标与范围：</strong>项目要"交付什么"？有哪些明确的边界和约束（时间、预算、质量）？写一份简单的范围说明（Scope Statement）。</li>
+                    <li><strong>第二步 · 选择分解方式：</strong>从上述 4 种方式中选择最适合本项目的一种（或组合使用，如顶层按阶段、下层按交付物）。</li>
+                    <li><strong>第三步 · 第一层分解（里程碑/主要交付物）：</strong>将项目分解为 3-7 个大模块（Level 1）。这一层通常是项目的主要阶段或核心交付物。</li>
+                    <li><strong>第四步 · 逐层向下分解至工作包：</strong>对每个 Level 1 元素继续分解为 Level 2、Level 3……直到每个最底层元素符合"8-80 小时"原则，可以分配责任人。</li>
+                    <li><strong>第五步 · 验证 100% 原则：</strong>检查下一层是否完整覆盖上一层。问团队："如果这些工作包都完成了，上一层是否就算完成了？"如果回答"否"，说明有遗漏。</li>
+                    <li><strong>第六步 · 建立 WBS 词典（WBS Dictionary）：</strong>为每个工作包编写说明：编号、名称、负责人、工期估算、成本估算、依赖关系、验收标准。没有词典的 WBS 只是一个空架子。</li>
+                    <li><strong>第七步 · 团队评审与基线化：</strong>让所有项目干系人（负责人、团队成员、客户代表）一起评审 WBS，确认无误后将其"基线化"（Baseline）——后续任何变更都需要正式的变更请求。</li>
+                </ol>
+            </div>
+
+            <div class="sub-block">
+                <h3>五、完整案例：新产品上线项目的 WBS</h3>
+                <p>以下是某公司"新产品 X 上线"项目的 WBS 表格示例（简化版，仅展示到第三层）。注意阅读时体会"层级分解 + 100% 原则"。</p>
+                <table class="wbs-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">WBS 编号</th>
+                            <th style="width: 45%;">工作内容</th>
+                            <th style="width: 10%;">负责人</th>
+                            <th style="width: 10%;">工期估算</th>
+                            <th style="width: 10%;">依赖</th>
+                            <th style="width: 13%;">交付物</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="6" class="level-1">1. 产品规划与设计阶段</td></tr>
+                        <tr><td>1.1</td><td class="level-2">用户需求调研与分析</td><td>产品经理</td><td>10 天</td><td>—</td><td>需求调研报告</td></tr>
+                        <tr><td>1.2</td><td class="level-2">产品原型设计</td><td>设计师</td><td>8 天</td><td>1.1</td><td>Figma 原型文件</td></tr>
+                        <tr><td>1.3</td><td class="level-2">UI 视觉设计</td><td>设计师</td><td>6 天</td><td>1.2</td><td>UI 设计稿 + 设计规范</td></tr>
+                        <tr><td>1.4</td><td class="level-2">技术方案评审</td><td>技术负责人</td><td>5 天</td><td>1.2</td><td>技术架构文档</td></tr>
+
+                        <tr><td colspan="6" class="level-1">2. 开发实现阶段</td></tr>
+                        <tr><td>2.1</td><td class="level-2">前端开发</td><td>前端组</td><td>30 天</td><td>1.3</td><td>可部署前端代码</td></tr>
+                        <tr><td>2.1.1</td><td class="level-3">首页与商品列表页</td><td>前端 A</td><td>10 天</td><td>—</td><td>—</td></tr>
+                        <tr><td>2.1.2</td><td class="level-3">商品详情与购物车</td><td>前端 B</td><td>12 天</td><td>—</td><td>—</td></tr>
+                        <tr><td>2.1.3</td><td class="level-3">个人中心与订单</td><td>前端 C</td><td>8 天</td><td>—</td><td>—</td></tr>
+                        <tr><td>2.2</td><td class="level-2">后端开发</td><td>后端组</td><td>35 天</td><td>1.4</td><td>可部署后端服务</td></tr>
+                        <tr><td>2.3</td><td class="level-2">数据库设计与迁移</td><td>DBA</td><td>10 天</td><td>1.4</td><td>数据库 Schema</td></tr>
+
+                        <tr><td colspan="6" class="level-1">3. 测试与质量保障</td></tr>
+                        <tr><td>3.1</td><td class="level-2">单元测试与集成测试</td><td>开发团队</td><td>10 天</td><td>2.1, 2.2</td><td>测试报告</td></tr>
+                        <tr><td>3.2</td><td class="level-2">用户验收测试（UAT）</td><td>QA + 业务方</td><td>7 天</td><td>3.1</td><td>UAT 签字确认</td></tr>
+                        <tr><td>3.3</td><td class="level-2">性能与安全测试</td><td>QA 专项组</td><td>5 天</td><td>3.1</td><td>性能测试报告</td></tr>
+
+                        <tr><td colspan="6" class="level-1">4. 上线与运营准备</td></tr>
+                        <tr><td>4.1</td><td class="level-2">生产环境部署</td><td>运维组</td><td>3 天</td><td>3.2</td><td>上线完成确认</td></tr>
+                        <tr><td>4.2</td><td class="level-2">运营内容准备</td><td>运营组</td><td>15 天</td><td>1.1</td><td>商品 / 图文内容</td></tr>
+                        <tr><td>4.3</td><td class="level-2">客服培训</td><td>客服负责人</td><td>5 天</td><td>4.2</td><td>培训记录 + FAQ</td></tr>
+                        <tr><td>4.4</td><td class="level-2">上线发布会/启动仪式</td><td>市场部</td><td>7 天</td><td>4.1</td><td>活动执行报告</td></tr>
+
+                        <tr><td colspan="6" class="level-1">5. 项目管理与支持</td></tr>
+                        <tr><td>5.1</td><td class="level-2">项目管理（周会/风险/沟通）</td><td>项目经理</td><td>全周期</td><td>—</td><td>项目周报</td></tr>
+                        <tr><td>5.2</td><td class="level-2">文档管理与知识沉淀</td><td>项目助理</td><td>全周期</td><td>—</td><td>项目知识库</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sub-block">
+                <h3>六、WBS 词典（WBS Dictionary）</h3>
+                <p>WBS 词典是 WBS 的"使用说明书"。上面的表格告诉我们"有哪些工作"，而词典告诉我们"每项工作到底是什么"。一个完整的工作包词典条目应包含以下字段：</p>
+                <table class="wbs-table">
+                    <thead>
+                        <tr><th style="width: 20%;">字段</th><th>说明</th><th style="width: 40%;">示例（工作包 2.1.1：首页与商品列表页）</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>WBS 编号</td><td>工作包唯一标识</td><td>2.1.1</td></tr>
+                        <tr><td>工作包名称</td><td>简短明确的名称</td><td>首页与商品列表页开发</td></tr>
+                        <tr><td>负责人</td><td>最终责任人（Owner）</td><td>前端工程师 A</td></tr>
+                        <tr><td>工作描述</td><td>具体做什么、边界是什么</td><td>完成电商首页 Banner、商品分类导航、商品列表页的前端开发；不含推荐算法、不含商品详情页</td></tr>
+                        <tr><td>工期估算</td><td>预计需要多少人天</td><td>10 个工作日（2 人周）</td></tr>
+                        <tr><td>成本估算</td><td>预计花费（人力成本 + 外包/采购）</td><td>约 ¥15,000（基于 2 人 × ¥750/天）</td></tr>
+                        <tr><td>前置依赖</td><td>必须先完成哪些工作包</td><td>WBS 1.3（UI 视觉设计完成）</td></tr>
+                        <tr><td>验收标准</td><td>如何判定"完成了"</td><td>① 通过 QA 功能测试；② 在 Chrome/Safari/移动端浏览器通过率 ≥ 95%；③ 首屏加载 ≤ 2 秒</td></tr>
+                        <tr><td>交付物</td><td>完成后产出什么</td><td>可部署的前端代码分支 + 单元测试报告</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sub-block">
+                <h3>七、常见错误与误区</h3>
+                <div class="mistake-card">
+                    <h6>❌ 错误 1：分解成"活动清单"而不是"可交付成果"</h6>
+                    <p>WBS 关注"交付什么"而不是"做什么动作"。"开会讨论需求"是活动，不是交付物；"需求调研报告"才是可交付成果。把 WBS 写成活动清单，会导致遗漏（因为活动本身不代表结果）。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 2：分解不均匀——有的层过细、有的过粗</h6>
+                    <p>一个工作包 2 小时、另一个 200 小时，会导致进度追踪失真。统一控制在 8-80 小时范围内。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 3：没有验证 100% 原则——遗漏关键工作</h6>
+                    <p>最常见的遗漏是"项目管理本身"（开会、风险控制、文档管理）和"上线后的运营准备"。请确保 WBS 的顶层包含"项目管理与支持"模块。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 4：项目经理"一个人做 WBS"</h6>
+                    <p>WBS 不是项目经理在办公室写出来的，而是和团队一起"做出来"的。没有实际执行的人参与，分解出的工作包必然不切实际。正确做法是：组织 2-3 次团队共创会议来完成 WBS。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 5：做完 WBS 就"归档"，不做变更管理</h6>
+                    <p>项目执行中范围一定会变化。WBS 基线化后，任何新增工作必须通过"变更请求"流程来管理，否则 WBS 很快就变成"没人信的历史文件"。</p>
+                </div>
+                <div class="mistake-card">
+                    <h6>❌ 错误 6：没有 WBS 词典</h6>
+                    <p>只有 WBS 编号和名称而没有词典，等于"写了一堆名词但没人知道是什么意思"。项目经理 A 理解的"测试"和 QA 负责人 B 理解的"测试"可能完全不是一回事。</p>
+                </div>
+            </div>
+
+            <div class="practice-box">
+                <h5>📝 实操练习：为你正在推进的一个项目做 WBS</h5>
+                <p>选择你当前负责或参与的一个项目（如果没有，就虚拟一个"公司团建活动组织"或"新产品发布会筹备"），按以下步骤完成：</p>
+                <ol>
+                    <li><strong>写 1 句话项目目标：</strong>这个项目最终要交付什么？有什么时间和预算约束？</li>
+                    <li><strong>选择分解方式：</strong>按阶段 / 按交付物 / 按职能，你选择哪种？为什么？</li>
+                    <li><strong>完成第一层分解：</strong>写出 3-7 个 Level 1 模块。</li>
+                    <li><strong>对其中 2 个模块继续分解至工作包：</strong>至少分解到 3 层，确保每个工作包 8-80 小时、有明确负责人。</li>
+                    <li><strong>验证 100% 原则：</strong>如果所有工作包都完成了，项目是否算完成？有没有遗漏？</li>
+                    <li><strong>为 3 个工作包写简易词典：</strong>包含负责人 / 工期 / 验收标准 / 交付物。</li>
+                </ol>
+                <p><strong>建议时间：</strong>45-60 分钟。如果能找到 1-2 个项目相关同事一起做，效果会更好。</p>
+            </div>
+
+            <div class="sub-block">
+                <h3>八、相关工具</h3>
+                <div class="related-tools">
+                    <a href="tool-raci.html">RACI 矩阵（责任分配）</a>
+                    <a href="tool-smart.html">SMART 原则（目标设定）</a>
+                    <a href="tool-okr.html">OKR（目标与关键成果）</a>
+                    <a href="tool-pdca.html">PDCA 循环（持续改进）</a>
+                    <a href="tool-5w1h.html">5W1H 分析法</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="footer-brand-text">
+                    <h3 class="brand-title">管理者学习平台</h3>
+                    <p>系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2024 管理者学习平台 · 持续更新</p>
+        </div>
+    </footer>
+</body>
+</html>

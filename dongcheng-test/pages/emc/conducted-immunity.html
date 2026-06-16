@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传导抗扰度测试 - EMC专题</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 24px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 20px; padding-bottom: 12px; border-bottom: 2px solid #f39c12; }
+        .content-box h3 { color: #f39c12; font-size: 17px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .icon { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔌 传导抗扰度测试</h1>
+        <p>Conducted Immunity Test</p>
+    </header>
+    <a href="emc.html" class="back-link">← 返回EMC专题首页</a>
+    
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 测试概述</h2>
+        <p><strong>传导抗扰度测试</strong>用于评估设备对通过电源线、信号线等传导路径进入的射频干扰的抗扰能力。</p>
+        <h3>标准依据</h3>
+        <ul>
+            <li>IEC 61000-4-6:2013 《电磁兼容 试验和测量技术 射频场感应的传导骚扰抗扰度》</li>
+            <li>CISPR 14-2:2020 《家用电器、电动工具和类似器具的电磁兼容要求 第2部分：抗扰度》</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔍</span> 测试方法</h2>
+        <h3>测试原理</h3>
+        <p>模拟射频电磁场在电缆上感应产生的干扰信号，通过电流注入钳或耦合变压器将干扰信号注入到被测设备的电源线或信号线上，评估设备在干扰环境下的工作稳定性。</p>
+        
+        <h3>测试参数</h3>
+        <ul>
+            <li><strong>频率范围：</strong>150kHz - 80MHz</li>
+            <li><strong>测试等级：</strong>3V（rms）</li>
+            <li><strong>调制方式：</strong>AM 80%（1kHz）</li>
+            <li><strong>注入方式：</strong>电流注入钳</li>
+        </ul>
+        
+        <h3>测试步骤</h3>
+        <ol>
+            <li>将电流注入钳夹在被测设备的电源线上</li>
+            <li>设置信号发生器输出干扰信号</li>
+            <li>设备在正常工作模式下运行</li>
+            <li>在整个频率范围内扫描测试</li>
+            <li>观察设备是否出现功能异常</li>
+        </ol>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 判定标准</h2>
+        <p>根据CISPR 14-2标准，设备在测试过程中应满足以下要求：</p>
+        <ul>
+            <li><strong>A类：</strong>设备性能正常，无任何异常</li>
+            <li><strong>B类：</strong>允许暂时的性能下降，但测试后能自动恢复</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 整改措施</h2>
+        <h3>常见整改方法</h3>
+        <ul>
+            <li><strong>增加滤波器：</strong>在电源线入口处增加EMI滤波器</li>
+            <li><strong>使用屏蔽线缆：</strong>对敏感信号线使用屏蔽电缆</li>
+            <li><strong>优化接地：</strong>确保良好的接地系统</li>
+            <li><strong>增加共模扼流圈：</strong>抑制共模干扰</li>
+        </ul>
+    </div>
+</body>
+</html>

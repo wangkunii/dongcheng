@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汽车测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #3498db; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #ebf5fb; color: #3498db; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .auto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .auto-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #3498db; }
+        .auto-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .auto-card p { font-size: 14px; color: #666; }
+        .read-more { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #3498db; color: #fff !important; text-decoration: none; border-radius: 4px; font-size: 13px; }
+        .read-more:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚗 汽车测试</h1>
+        <p>汽车电子、零部件与新能源汽车的测试方法汇总</p>
+    </header>
+
+    <a href="other.html" class="back-link">← 返回更多测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 汽车测试概述</h2>
+        <p>汽车测试涵盖汽车电子系统、零部件和新能源汽车等多个领域，确保汽车在各种条件下的性能、可靠性和安全性。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔌</span> 汽车电子测试</h2>
+        <div class="auto-grid">
+            <div class="auto-card">
+                <h4>📡 车载通信测试</h4>
+                <p>CAN总线、LIN总线、以太网通信测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>🔧 ECU测试</h4>
+                <p>电控单元功能、可靠性、诊断测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>🛡️ 安全系统测试</h4>
+                <p>ABS、ESP、气囊控制、ADAS测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="automotive-electronic-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 汽车零部件测试</h2>
+        <div class="auto-grid">
+            <div class="auto-card">
+                <h4>⚙️ 发动机部件测试</h4>
+                <p>气缸、活塞、凸轮轴、气门测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>🔧 底盘部件测试</h4>
+                <p>悬挂、制动、转向系统测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>🚗 车身部件测试</h4>
+                <p>车身结构、车门、座椅、玻璃测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="automotive-parts-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔋</span> 新能源汽车测试</h2>
+        <div class="auto-grid">
+            <div class="auto-card">
+                <h4>🔋 动力电池测试</h4>
+                <p>容量、循环寿命、安全、BMS测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>⚡ 电机系统测试</h4>
+                <p>性能、可靠性、NVH、控制器测试。</p>
+            </div>
+            <div class="auto-card">
+                <h4>🔌 充电系统测试</h4>
+                <p>充电性能、兼容性、安全性测试。</p>
+            </div>
+        </div>
+        <p style="text-align: right;"><a href="new-energy-vehicle-test.html" class="read-more">查看详细 →</a></p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 测试标准汇总</h2>
+        <ul>
+            <li><span class="tag">ISO 14229</span> 统一诊断服务(UDS)</li>
+            <li><span class="tag">ISO 26262</span> 汽车功能安全标准</li>
+            <li><span class="tag">GB/T 18384</span> 电动汽车安全要求</li>
+            <li><span class="tag">IATF 16949</span> 汽车行业质量管理体系</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>题库统计</title>
+</head>
+<body>
+    <script>
+        async function countQuestions() {
+            const files = [
+                'data/questions_single.json',
+                'data/questions_multiple.json', 
+                'data/questions_judge.json',
+                'data/questions_safety.json',
+                'data/questions_emc.json',
+                'data/questions_laboratory.json',
+                'data/questions_battery.json',
+                'data/questions_reliability.json',
+                'data/questions_essay.json',
+                'data/questions_standards.json'
+            ];
+            
+            let total = 0;
+            const results = [];
+            
+            for (const file of files) {
+                try {
+                    const response = await fetch(file);
+                    const data = await response.json();
+                    const count = data.length;
+                    total += count;
+                    results.push(`${file}: ${count}题`);
+                } catch (e) {
+                    results.push(`${file}: 加载失败`);
+                }
+            }
+            
+            results.push(`\n总计: ${total}题`);
+            document.body.innerHTML = '<pre>' + results.join('\n') + '</pre>';
+        }
+        countQuestions();
+    </script>
+</body>
+</html>

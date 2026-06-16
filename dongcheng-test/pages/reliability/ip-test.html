@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防尘防水测试 - 可靠性知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #f39c12; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #f8f9fa; color: #f39c12; }
+        .knowledge-header { border-bottom: 3px solid #f39c12; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #f39c12; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #f39c12; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .test-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+        .test-table th { background: #f39c12; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .test-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .test-table tr:last-child td { border-bottom: none; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #f39c12; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #e67e22; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #f39c12; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #e67e22; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性试验</div>
+            <h1 class="knowledge-title">防尘防水测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60529</span>
+                <span>🏷️ 分类：机械可靠性</span>
+                <span>💧 IP等级测试</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                防尘防水测试根据IP等级要求进行，评估设备的密封性能和防护能力。
+            </p>
+        </div>
+
+        <div class="section" id="test-steps">
+            <h2><span class="section-num">02</span> 测试步骤</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">防尘测试</span>
+                    <span class="clause-title">测试流程</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>准备样品：</strong>确保样品处于正常状态</li>
+                        <li><strong>放置样品：</strong>将样品放入防尘试验箱</li>
+                        <li><strong>设置参数：</strong>设定粉尘浓度和时间</li>
+                        <li><strong>执行测试：</strong>鼓入滑石粉</li>
+                        <li><strong>检查评估：</strong>测试后检查内部粉尘情况</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">防水测试</span>
+                    <span class="clause-title">测试流程</span>
+                </div>
+                <div class="test-steps">
+                    <ol>
+                        <li><strong>准备样品：</strong>确保样品处于正常状态</li>
+                        <li><strong>放置样品：</strong>将样品放入防水试验设备</li>
+                        <li><strong>设置参数：</strong>设定水压和时间</li>
+                        <li><strong>执行测试：</strong>喷水或浸水</li>
+                        <li><strong>检查评估：</strong>测试后检查内部进水情况</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">03</span> IP等级说明</h2>
+            <table class="test-table">
+                <tr>
+                    <th>IP等级</th>
+                    <th>防尘等级</th>
+                    <th>防水等级</th>
+                </tr>
+                <tr>
+                    <td>IP44</td>
+                    <td>防尘</td>
+                    <td>防溅水</td>
+                </tr>
+                <tr>
+                    <td>IP54</td>
+                    <td>防尘</td>
+                    <td>防溅水</td>
+                </tr>
+                <tr>
+                    <td>IP55</td>
+                    <td>防尘</td>
+                    <td>防喷水</td>
+                </tr>
+                <tr>
+                    <td>IP65</td>
+                    <td>完全防尘</td>
+                    <td>防喷水</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-standards">
+                <a href="../knowledge/ip-rating.html">IP防护等级</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加速测试 - 可靠性知识库</title>
+    <style>
+        body { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #9b59b6; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #9b59b6; color: white; }
+        .knowledge-header { border-bottom: 3px solid #9b59b6; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #9b59b6; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #9b59b6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .concept-box { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #9b59b6; }
+        .concept-box h4 { color: #9b59b6; margin-bottom: 10px; }
+        .concept-box p { color: #555; line-height: 1.7; }
+        .formula-box { background: #f5f0ff; border-radius: 8px; padding: 16px; margin: 16px 0; font-family: 'Consolas', monospace; font-size: 14px; }
+        .accelerate-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        .accelerate-table th { background: #9b59b6; color: white; padding: 12px; text-align: left; }
+        .accelerate-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .related-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-links a { background: #9b59b6; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-links a:hover { background: #8e44ad; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="reliability.html" class="back-link">← 返回可靠性试验首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">可靠性原理</div>
+            <h1 class="knowledge-title">加速测试</h1>
+            <div class="knowledge-meta">
+                <span>📖 核心概念：加速因子、加速模型、Arrhenius方程</span>
+                <span>🏷️ 分类：可靠性测试方法</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 加速测试概述</h2>
+            <div class="concept-box">
+                <h4>什么是加速测试？</h4>
+                <p><strong>加速测试</strong>是通过提高应力水平（如温度、电压、负载等）来加速产品失效过程，从而在较短时间内评估产品的可靠性和寿命。</p>
+            </div>
+            <div class="concept-box">
+                <h4>加速测试目的</h4>
+                <ul>
+                    <li>缩短测试时间，降低测试成本</li>
+                    <li>快速评估产品可靠性指标</li>
+                    <li>提前发现潜在失效模式</li>
+                    <li>验证设计改进效果</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" id="accelerate-factor">
+            <h2><span class="section-num">02</span> 加速因子</h2>
+            <div class="concept-box">
+                <h4>加速因子定义</h4>
+                <p><strong>加速因子(AF)</strong>是指在加速应力下的失效时间与正常应力下的失效时间之比。</p>
+            </div>
+            <div class="formula-box">
+                AF = t_normal / t_accelerated
+                <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：t_normal为正常应力下的失效时间，t_accelerated为加速应力下的失效时间</p>
+            </div>
+        </div>
+
+        <div class="section" id="accelerate-models">
+            <h2><span class="section-num">03</span> 常用加速模型</h2>
+            <div class="concept-box">
+                <h4>Arrhenius模型（温度加速）</h4>
+                <p>基于化学动力学理论，适用于热老化失效机制：</p>
+                <div class="formula-box">
+                    AF = exp[(Ea/k) · (1/T_ref - 1/T_accel)]
+                    <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：Ea为活化能(eV)，k为玻尔兹曼常数(8.617×10^-5 eV/K)，T_ref为参考温度(K)，T_accel为加速温度(K)</p>
+                </div>
+            </div>
+            <div class="concept-box">
+                <h4>逆幂律模型（电压/应力加速）</h4>
+                <p>适用于电应力引起的失效：</p>
+                <div class="formula-box">
+                    AF = (V_accel / V_ref)^n
+                    <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：V_ref为参考电压，V_accel为加速电压，n为加速指数</p>
+                </div>
+            </div>
+            <div class="concept-box">
+                <h4>温度-湿度模型</h4>
+                <p>适用于潮湿环境下的失效：</p>
+                <div class="formula-box">
+                    AF = exp[(Ea/k)(1/T_ref-1/T_accel)] · (RH_accel/RH_ref)^m
+                    <p style="font-family: 'Microsoft YaHei', sans-serif; margin-top: 8px; color: #666; font-size: 13px;">其中：RH为相对湿度，m为湿度加速指数</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="test-design">
+            <h2><span class="section-num">04</span> 加速测试设计步骤</h2>
+            <div class="concept-box">
+                <h4>测试设计流程</h4>
+                <ol>
+                    <li><strong>确定失效机制：</strong>分析产品可能的失效模式和失效机理</li>
+                    <li><strong>选择加速模型：</strong>根据失效机制选择合适的加速模型</li>
+                    <li><strong>确定加速应力：</strong>选择加速应力类型和水平</li>
+                    <li><strong>确定样本量：</strong>根据统计要求确定测试样本数</li>
+                    <li><strong>制定测试方案：</strong>确定测试时间、应力水平、测试环境</li>
+                    <li><strong>数据收集与分析：</strong>收集失效数据，进行寿命评估</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section" id="related">
+            <h2><span class="section-num">📎</span> 相关知识</h2>
+            <div class="related-links">
+                <a href="reliability-intro.html">可靠性概论</a>
+                <a href="fatigue-life.html">疲劳寿命</a>
+                <a href="parallel-test.html">并行测试</a>
+                <a href="life-test.html">寿命测试</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

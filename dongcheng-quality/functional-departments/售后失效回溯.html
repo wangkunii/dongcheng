@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>售后失效回溯</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        nav a.active {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border: 2px solid var(--border-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section h2 {
+            color: var(--color-primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 3px;
+        }
+
+        .section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .section ul {
+            margin-left: 30px;
+            color: #555;
+            line-height: 2;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .info-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #444;
+            margin-bottom: 0;
+        }
+
+        .step {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .step h4 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>售后失效回溯</h1>
+            <p>建立闭环管理，持续改进质量</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="设备CMK提升.html">设备CMK提升</a></li>
+                <li><a href="仓储破损率控制.html">仓储破损率控制</a></li>
+                <li><a href="售后失效回溯.html" class="active">售后失效回溯</a></li>
+                <li><a href="质量成本数据分析.html">质量成本数据分析</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="section">
+                <h2>售后质量数据收集</h2>
+                <ul>
+                    <li><strong>客户反馈记录：</strong>记录客户投诉、退换货、维修等信息</li>
+                    <li><strong>失效样品收集：</strong>及时回收失效产品，建立样品台账</li>
+                    <li><strong>使用环境调查：</strong>了解产品使用环境、操作方式等信息</li>
+                    <li><strong>历史数据追溯：</strong>追溯产品生产批次、检验记录等信息</li>
+                    <li><strong>数据分类整理：</strong>按产品类型、失效模式、原因等分类整理</li>
+                </ul>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>收集内容</h3>
+                        <p>产品信息、失效时间、失效现象、使用条件等</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>收集渠道</h3>
+                        <p>客服热线、电商平台、经销商反馈等</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>收集要求</h3>
+                        <p>及时、准确、完整、可追溯</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>8D报告</h2>
+                <div class="step">
+                    <h4><span class="step-number">D1</span> 建立小组</h4>
+                    <p>组建跨职能团队，明确成员职责</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D2</span> 问题描述</h4>
+                    <p>清晰、准确地描述问题现象</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D3</span> 遏制措施</h4>
+                    <p>立即采取临时措施，防止问题扩大</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D4</span> 根本原因分析</h4>
+                    <p>找出问题的真正原因</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D5</span> 选择纠正措施</h4>
+                    <p>制定并选择最佳解决方案</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D6</span> 实施纠正措施</h4>
+                    <p>执行方案并验证效果</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D7</span> 预防再发生</h4>
+                    <p>更新流程、体系，防止问题重复发生</p>
+                </div>
+                <div class="step">
+                    <h4><span class="step-number">D8</span> 小组祝贺</h4>
+                    <p>总结经验，表彰团队</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>根本原因分析</h2>
+                <p>常用分析工具：</p>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>5Why分析法</h3>
+                        <p>连续追问5个为什么，直达根本原因</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>鱼骨图</h3>
+                        <p>从人、机、料、法、环、测分析原因</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>FMEA</h3>
+                        <p>失效模式与影响分析</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>DOE</h3>
+                        <p>试验设计验证原因</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>纠正预防</h2>
+                <ul>
+                    <li><strong>纠正措施：</strong>针对已发生的问题采取措施，消除问题</li>
+                    <li><strong>预防措施：</strong>针对潜在问题采取措施，防止问题发生</li>
+                    <li><strong>措施验证：</strong>验证措施的有效性，确保问题解决</li>
+                    <li><strong>文件更新：</strong>更新相关图纸、标准、流程等文件</li>
+                    <li><strong>培训宣导：</strong>对相关人员进行培训，确保措施落地</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>改进闭环</h2>
+                <div class="card-grid">
+                    <div class="info-card">
+                        <h3>问题识别</h3>
+                        <p>及时发现和确认质量问题</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>原因分析</h3>
+                        <p>深入分析找出根本原因</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>措施制定</h3>
+                        <p>制定切实可行的改进措施</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>措施实施</h3>
+                        <p>认真执行改进措施</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>效果验证</h3>
+                        <p>验证改进效果</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>标准化</h3>
+                        <p>将有效措施标准化</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-home">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

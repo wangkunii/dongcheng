@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柔性制造 - 灵活响应市场变化</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .flex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0; }
+        .flex-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #43a047; }
+        .flex-card h4 { color: #1b5e20; margin-bottom: 10px; font-size: 1.1em; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        .checklist li { margin-bottom: 8px; }
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="index.html" style="color: white; text-decoration: none;">← 返回模块首页</a>
+            <span style="color: white; margin: 0 10px;">|</span>
+            <a href="../index.html" style="color: white; text-decoration: none;">← 返回总览</a>
+        </div>
+        
+        <header class="header">
+            <h1>🔄 柔性制造</h1>
+            <p>Flexible Manufacturing | 多品种小批量 | 快速响应</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 概念解释</h2>
+            <div class="highlight-box">
+                <p><strong>柔性制造(Flexible Manufacturing)</strong>是一种能够快速适应市场变化和产品多样性的生产方式。它通过灵活的设备配置、模块化设计和智能化控制，实现多品种、小批量生产的高效运作。</p>
+                <p>柔性制造系统(FMS)由统一的信息控制系统、物料储运系统和一组数字控制加工设备组成，能适应加工对象变换的自动化机械制造系统。</p>
+            </div>
+
+            <h2 class="section-title">🎯 柔性制造的核心价值</h2>
+            <div class="flex-grid">
+                <div class="flex-card">
+                    <h4>快速响应市场</h4>
+                    <p>能够在短时间内切换产品线，快速响应市场需求变化，缩短产品上市周期。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>多品种生产</h4>
+                    <p>在同一生产线上生产多种不同型号的产品，满足个性化定制需求。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>降低库存</h4>
+                    <p>通过小批量生产和快速切换，减少在制品和成品库存，降低资金占用。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>提高设备利用率</h4>
+                    <p>设备配置灵活，能够适应多种产品加工，提高设备综合利用率。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💡 核心特征</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">柔性制造的五大柔性能力：</h3>
+                <ul>
+                    <li><strong>设备柔性</strong> - 同一设备可加工多种产品，具备快速换模和工装调整能力</li>
+                    <li><strong>工艺柔性</strong> - 快速切换生产工艺，同一工件可用不同工艺加工</li>
+                    <li><strong>产量柔性</strong> - 灵活调整生产批量，适应不同订单量需求</li>
+                    <li><strong>产品柔性</strong> - 快速引入新产品，新老产品混合生产</li>
+                    <li><strong>扩展柔性</strong> - 系统易于扩展和升级，适应生产规模扩大</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">🏭 柔性制造系统组成</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">FMS的主要组成部分：</h3>
+                <ol>
+                    <li><strong>加工系统</strong> - 数控机床、加工中心、机器人等加工设备</li>
+                    <li><strong>物料储运系统</strong> - 自动导向车(AGV)、自动化立体仓库、输送带等</li>
+                    <li><strong>信息控制系统</strong> - 生产计划与控制、调度管理、数据采集与监控</li>
+                    <li><strong>刀具管理系统</strong> - 刀具存储、更换、监控与寿命管理</li>
+                    <li><strong>质量检测系统</strong> - 在线检测、自动测量、质量数据统计分析</li>
+                </ol>
+            </div>
+
+            <h2 class="section-title">🔧 关键技术与方法</h2>
+            <div class="flex-grid">
+                <div class="flex-card">
+                    <h4>快速换模(SMED)</h4>
+                    <p>将换模时间从小时级降到分钟级，实现产品间的快速切换。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>单元生产</h4>
+                    <p>按产品族组织生产单元，一人多机，实现单件流生产。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>模块化设计</h4>
+                    <p>产品模块化，通过组合不同模块快速定制化生产。</p>
+                </div>
+                <div class="flex-card">
+                    <h4>柔性夹具</h4>
+                    <p>通用化、可调整的工装夹具，适应多品种加工需求。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">📊 柔性制造的适用场景</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">适合采用柔性制造的情况：</h3>
+                <ul>
+                    <li><strong>多品种小批量生产</strong> - 产品型号多，单批数量少</li>
+                    <li><strong>市场变化快</strong> - 需求波动大，需要快速调整生产</li>
+                    <li><strong>产品生命周期短</strong> - 新产品更新快，需要快速导入</li>
+                    <li><strong>定制化需求</strong> - 客户个性化定制要求高</li>
+                    <li><strong>混流生产</strong> - 多种产品在同一生产线生产</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">⚙️ 实施路径与步骤</h2>
+            <div class="highlight-box">
+                <ol>
+                    <li><strong>现状评估</strong> - 分析现有生产模式，识别瓶颈和改进机会</li>
+                    <li><strong>产品族分析</strong> - 按产品工艺相似性分组，确定产品族</li>
+                    <li><strong>设备选型</strong> - 选择通用化、可调整的加工设备</li>
+                    <li><strong>布局设计</strong> - 采用U型或单元式布局，缩短物流路线</li>
+                    <li><strong>标准化作业</strong> - 制定标准作业程序，确保质量稳定</li>
+                    <li><strong>员工培训</strong> - 培养多能工，提高人员柔性</li>
+                    <li><strong>信息化支持</strong> - 导入MES等系统，实现生产数据化管理</li>
+                    <li><strong>持续改进</strong> - 建立持续改进机制，不断优化</li>
+                </ol>
+            </div>
+
+            <h2 class="section-title">📈 成功案例</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">丰田汽车的柔性生产线：</h3>
+                <p>丰田在同一生产线上可以生产多种不同型号的汽车，通过：</p>
+                <ul>
+                    <li>通用化工装夹具</li>
+                    <li>模块化设计的产品</li>
+                    <li>训练有素的多能工</li>
+                    <li>标准化的作业流程</li>
+                </ul>
+                <p>实现了从订单到交付的短周期生产，同时保持高品质和低成本。</p>
+            </div>
+
+            <h2 class="section-title">📝 实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否采用模块化设备布局</li>
+                    <li>☐ 是否实现快速换模(SMED)</li>
+                    <li>☐ 是否具备多技能员工</li>
+                    <li>☐ 是否采用单元生产方式</li>
+                    <li>☐ 是否建立柔性工装夹具系统</li>
+                    <li>☐ 是否进行产品族分析</li>
+                    <li>☐ 是否有灵活的物料配送系统</li>
+                    <li>☐ 是否建立快速响应机制</li>
+                    <li>☐ 是否有标准化作业指导书</li>
+                    <li>☐ 是否建立持续改进流程</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>柔性制造 | 灵活响应，快速适应</p>
+        </footer>
+    </div>
+</body>
+</html>

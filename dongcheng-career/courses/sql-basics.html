@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL入门教程 - 学习课程</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .lesson-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--color-primary); }
+    .lesson-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    .lesson-card ul { margin-left: 20px; }
+    .lesson-card li { margin-bottom: 8px; }
+    .sql-box { background: #2d3748; color: #e2e8f0; padding: 15px; border-radius: 8px; font-family: monospace; margin-top: 10px; font-size: 0.9rem; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SQL入门教程</h1>
+    <p>掌握数据库查询语言，提升数据分析能力</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="excel-basics.html">Excel基础</a>
+    <a href="excel-advanced.html">Excel高级</a>
+    <a href="ppt-design.html">PPT设计</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>课程概述</h2>
+      <p>本课程介绍SQL（结构化查询语言）的基本概念和常用语法，帮助您掌握数据库查询、数据筛选、数据聚合等核心技能，适用于数据分析和数据管理工作。</p>
+    </div>
+
+    <div class="section">
+      <h2>课程目录</h2>
+      
+      <div class="lesson-card">
+        <h4>📚 第1课：SQL简介与数据库基础</h4>
+        <ul>
+          <li>什么是SQL</li>
+          <li>关系型数据库概念</li>
+          <li>表、字段、记录的概念</li>
+          <li>常用数据库管理系统（MySQL、SQL Server、PostgreSQL）</li>
+        </ul>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔍 第2课：SELECT查询基础</h4>
+        <ul>
+          <li>SELECT语句基本语法</li>
+          <li>选择特定列</li>
+          <li>使用DISTINCT去重</li>
+          <li>使用AS重命名列</li>
+        </ul>
+        <div class="sql-box">SELECT column1, column2 FROM table_name;</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🎯 第3课：WHERE条件筛选</h4>
+        <ul>
+          <li>WHERE子句使用</li>
+          <li>比较运算符（=, &lt;, &gt;, &lt;&gt;）</li>
+          <li>逻辑运算符（AND, OR, NOT）</li>
+          <li>BETWEEN、IN、LIKE模糊查询</li>
+        </ul>
+        <div class="sql-box">SELECT * FROM sales WHERE region = '华东' AND amount > 1000;</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📊 第4课：数据排序与分页</h4>
+        <ul>
+          <li>ORDER BY排序</li>
+          <li>ASC升序和DESC降序</li>
+          <li>LIMIT分页查询</li>
+          <li>OFFSET偏移量</li>
+        </ul>
+        <div class="sql-box">SELECT * FROM products ORDER BY price DESC LIMIT 10;</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>📈 第5课：聚合函数与分组</h4>
+        <ul>
+          <li>COUNT、SUM、AVG、MAX、MIN</li>
+          <li>GROUP BY分组</li>
+          <li>HAVING筛选分组结果</li>
+          <li>分组统计案例</li>
+        </ul>
+        <div class="sql-box">SELECT region, SUM(amount) as total FROM sales GROUP BY region;</div>
+      </div>
+
+      <div class="lesson-card">
+        <h4>🔗 第6课：多表连接查询</h4>
+        <ul>
+          <li>INNER JOIN内连接</li>
+          <li>LEFT JOIN左连接</li>
+          <li>RIGHT JOIN右连接</li>
+          <li>自连接</li>
+        </ul>
+        <div class="sql-box">SELECT a.name, b.amount FROM customers a JOIN orders b ON a.id = b.customer_id;</div>
+      </div>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

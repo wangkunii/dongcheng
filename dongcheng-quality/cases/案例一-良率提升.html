@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>案例一：良率提升项目</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .breadcrumb { background: #e8f5e9; padding: 12px 20px; }
+        .breadcrumb a { color: #2e7d32; text-decoration: none; }
+        .breadcrumb span { color: #888; margin: 0 10px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section h2 { color: #43a047; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e8f5e9; font-size: 1.4em; }
+        .section h3 { color: #2e7d32; margin: 20px 0 10px; font-size: 1.15em; }
+        .section p { color: #555; margin-bottom: 15px; }
+        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0; }
+        .metric-card { background: linear-gradient(135deg, #43a047, #66bb6a); color: white; padding: 25px; border-radius: 10px; text-align: center; }
+        .metric-card.highlight { background: linear-gradient(135deg, #1a73e8, #0d47a1); }
+        .metric-card .value { font-size: 2.5em; font-weight: bold; margin-bottom: 5px; }
+        .metric-card .label { font-size: 0.95em; opacity: 0.9; }
+        .chart-container { background: #f8f9fa; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .chart-title { text-align: center; color: #333; margin-bottom: 20px; font-size: 1.1em; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #e8f5e9; color: #2e7d32; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        .process-step { display: flex; align-items: flex-start; margin: 20px 0; }
+        .step-number { background: #43a047; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; margin-right: 15px; }
+        .step-content h4 { color: #2e7d32; margin-bottom: 5px; }
+        .step-content p { color: #666; font-size: 0.95em; margin: 0; }
+        .            color: white;
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>案例一：良率提升项目</h1>
+        <p>某产品线良率提升项目 · DMAIC方法应用</p>
+    </div>
+    <div class="breadcrumb">
+        <a href="index.html">总览</a><span>/</span>案例一
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2>📋 项目背景</h2>
+            <p>某电子产品生产线在量产阶段面临严峻的质量挑战，产品良率长时间在92%附近徘徊，迟迟无法突破。同时，高返修率导致成本上升，交付延期问题频发，客户投诉日益增加。</p>
+            
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="value">92%</div>
+                    <div class="label">改善前良率</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">8%</div>
+                    <div class="label">返修率</div>
+                </div>
+                <div class="metric-card highlight">
+                    <div class="value">3个月</div>
+                    <div class="label">项目周期</div>
+                </div>
+            </div>
+            
+            <h3>核心问题</h3>
+            <ul style="padding-left: 20px; color: #555;">
+                <li>产品良率长期徘徊在92%，距目标98%差距明显</li>
+                <li>返修率高达8%，导致成本大幅增加</li>
+                <li>交付准时率不足75%，频繁延期</li>
+                <li>主要原因分析：工艺波动大、设备老化、检测覆盖不足</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🔍 问题分析 - DMAIC方法应用</h2>
+            
+            <div class="process-step">
+                <div class="step-number">D</div>
+                <div class="step-content">
+                    <h4>Define（定义问题）</h4>
+                    <p>通过质量损失函数计算，良率损失每月造成约85万元成本浪费。确定改善目标：良率提升至98%以上，返修率降至2%以下。</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">M</div>
+                <div class="step-content">
+                    <h4>Measure（测量现状）</h4>
+                    <p>收集6个月生产数据，建立测量系统分析(MSA)。发现关键工序CPK值仅0.67，工艺能力严重不足。</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">A</div>
+                <div class="step-content">
+                    <h4>Analyze（分析原因）</h4>
+                    <p>运用鱼骨图和5Why分析，确定5大根本原因：SPC监控缺失、工艺参数无标准、检测覆盖率低、设备预防性维护不足、员工技能参差不齐。</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">I</div>
+                <div class="step-content">
+                    <h4>Improve（改善措施）</h4>
+                    <p>实施SPC实时监控、工艺参数标准化、自动化检测引入、预防性维护计划制定、作业标准化培训等改善方案。</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">C</div>
+                <div class="step-content">
+                    <h4>Control（控制固化）</h4>
+                    <p>建立控制计划，更新SOP，设定过程控制限，定期审核。良率监控系统24小时运行，异常实时报警。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>⚙️ 改善措施</h2>
+            
+            <h3>1. SPC监控体系建立</h3>
+            <p>在关键工序部署统计过程控制系统，实时采集工艺参数数据，设置控制限。一旦超出控制限立即报警，实现从"事后检验"到"事前预防"的转变。</p>
+            
+            <h3>2. 工艺参数优化</h3>
+            <p>通过DOE实验设计，确定最优工艺参数组合。建立参数标准作业程序，确保每个操作员执行一致。将工艺窗口收窄至±2σ范围内。</p>
+            
+            <h3>3. 自动化检测引入</h3>
+            <p>投资引入自动光学检测设备(AOI)，检测覆盖率从60%提升至100%。检测速度提升5倍，漏检率降至0.1%以下。</p>
+            
+            <h3>4. 设备预防性维护</h3>
+            <p>建立设备健康档案，制定月度预防性维护计划。关键设备OEE从75%提升至88%，减少突发性停机。</p>
+        </div>
+        
+        <div class="section">
+            <h2>📊 改善成果</h2>
+            
+            <div class="metric-grid">
+                <div class="metric-card highlight">
+                    <div class="value">99.2%</div>
+                    <div class="label">改善后良率</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">1.2%</div>
+                    <div class="label">返修率（降低85%）</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">1.45</div>
+                    <div class="label">CPK值</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">良率改善对比</div>
+                <table>
+                    <tr><th>指标</th><th>改善前</th><th>改善后</th><th>改善幅度</th></tr>
+                    <tr><td>产品良率</td><td>92%</td><td>99.2%</td><td style="color: #43a047; font-weight: bold;">+7.2%</td></tr>
+                    <tr><td>返修率</td><td>8%</td><td>1.2%</td><td style="color: #43a047; font-weight: bold;">-85%</td></tr>
+                    <tr><td>工艺能力(CPK)</td><td>0.67</td><td>1.45</td><td style="color: #43a047; font-weight: bold;">+116%</td></tr>
+                    <tr><td>交付准时率</td><td>73%</td><td>96%</td><td style="color: #43a047; font-weight: bold;">+23%</td></tr>
+                    <tr><td>月均质量成本</td><td>85万元</td><td>18万元</td><td style="color: #43a047; font-weight: bold;">-79%</td></tr>
+                </table>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">良率逐月变化趋势</div>
+                <table>
+                    <tr><th>月份</th><th>第1月</th><th>第2月</th><th>第3月</th><th>第4月</th><th>第5月</th><th>第6月</th></tr>
+                    <tr><td>良率</td><td>92.1%</td><td>93.5%</td><td>95.8%</td><td>97.2%</td><td>98.6%</td><td>99.2%</td></tr>
+                    <tr><td>返修率</td><td>7.8%</td><td>6.5%</td><td>4.2%</td><td>2.8%</td><td>1.8%</td><td>1.2%</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><a href="index.html" style="color: #43a047;">← 返回案例总览</a></p>
+    </div>
+</body>
+</html>

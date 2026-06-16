@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSYS Fluent 使用教程</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 28px; margin: 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #3498db; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #3498db; }
+        .content-box h3 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul, .content-box ol { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .warning p { color: #856404; margin: 0; }
+        .icon { font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #3498db; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .step { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .step-number { display: inline-block; width: 30px; height: 30px; background: #3498db; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold; }
+        .module-box { background: #ebf5fb; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .module-box h4 { color: #3498db; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌊 ANSYS Fluent 使用教程</h1>
+        <p>计算流体力学(CFD)分析入门指南</p>
+    </header>
+    
+    <a href="../index.html" class="back-link">← 返回测试仪器与软件首页</a>
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 软件介绍</h2>
+        <p><strong>ANSYS Fluent</strong>是功能强大的计算流体力学(CFD)软件，用于模拟流体流动、传热、化学反应等现象。它支持多种物理模型和数值方法，广泛应用于航空航天、汽车、能源等领域。</p>
+        
+        <h3>主要功能模块</h3>
+        <div class="module-box">
+            <h4>流体流动模拟</h4>
+            <p>支持层流、湍流、多相流等流动类型</p>
+        </div>
+        <div class="module-box">
+            <h4>传热分析</h4>
+            <p>支持传导、对流、辐射换热</p>
+        </div>
+        <div class="module-box">
+            <h4>多相流分析</h4>
+            <p>支持VOF、Mixture、Eulerian等多相模型</p>
+        </div>
+        <div class="module-box">
+            <h4>化学反应模拟</h4>
+            <p>支持燃烧、化学反应动力学</p>
+        </div>
+        <div class="module-box">
+            <h4>动网格</h4>
+            <p>支持运动边界和变形网格</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🖥️</span> 软件界面</h2>
+        <h3>主界面布局</h3>
+        <ul>
+            <li><strong>菜单栏：</strong>包含所有操作命令</li>
+            <li><strong>工具栏：</strong>常用操作按钮</li>
+            <li><strong>图形窗口：</strong>显示几何模型和计算结果</li>
+            <li><strong>控制台：</strong>显示命令执行结果</li>
+            <li><strong>树状面板：</strong>显示模型结构和设置</li>
+        </ul>
+
+        <h3>主要操作面板</h3>
+        <table>
+            <tr><th>面板</th><th>功能</th></tr>
+            <tr><td>General</td><td>基本设置，单位、求解器类型等</td></tr>
+            <tr><td>Models</td><td>物理模型设置</td></tr>
+            <tr><td>Materials</td><td>材料属性设置</td></tr>
+            <tr><td>Boundary Conditions</td><td>边界条件设置</td></tr>
+            <tr><td>Cell Zone Conditions</td><td>区域条件设置</td></tr>
+            <tr><td>Solution</td><td>求解控制和初始化</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 使用步骤</h2>
+        
+        <h3>一、导入几何和网格</h3>
+        <div class="step">
+            <span class="step-number">1</span>打开ANSYS Fluent
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>选择求解器类型（2D/3D，单精度/双精度）
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>导入网格文件
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>检查网格质量
+        </div>
+
+        <h3>二、设置物理模型</h3>
+        <div class="step">
+            <span class="step-number">1</span>启用所需的物理模型
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>选择湍流模型（k-ε、k-ω等）
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置材料属性
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>定义边界条件
+        </div>
+
+        <h3>三、求解设置</h3>
+        <div class="step">
+            <span class="step-number">1</span>设置求解控制参数
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>初始化流场
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置监测器（残差、力、温度等）
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>开始计算
+        </div>
+
+        <h3>四、后处理</h3>
+        <div class="step">
+            <span class="step-number">1</span>检查残差收敛情况
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>创建等值面、流线等显示
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>生成报告和图表
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>导出数据
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 使用注意事项</h2>
+        <div class="warning">
+            <p><strong>⚠️ 重要提示：</strong>边界条件设置直接影响计算结果的正确性！</p>
+        </div>
+        <ul>
+            <li>选择合适的湍流模型</li>
+            <li>确保边界条件符合实际情况</li>
+            <li>检查网格质量和y+值</li>
+            <li>设置合适的收敛准则</li>
+            <li>验证计算结果的合理性</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 常用技巧</h2>
+        <ul>
+            <li><strong>网格划分：</strong>使用ANSYS Meshing或ICEM CFD</li>
+            <li><strong>初始化：</strong>使用合理的初始条件加速收敛</li>
+            <li><strong>求解策略：</strong>采用分步求解策略</li>
+            <li><strong>并行计算：</strong>使用多核加速求解</li>
+            <li><strong>结果验证：</strong>与实验数据或理论解对比</li>
+        </ul>
+    </div>
+</body>
+</html>

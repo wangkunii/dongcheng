@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平衡计分卡（BSC）· 战略落地工具 - 管理者学习平台</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .bsc-tool-section .tool-detail h2 { font-size: 30px; }
+        .bsc-tool-section .tool-intro { font-size: 15px; line-height: 2; padding: 20px 26px; }
+
+        .bsc-tool-section .sub-block {
+            background-color: #ffffff;
+            border: 1px solid #ebe6de;
+            border-radius: 10px;
+            padding: 24px 26px;
+            margin: 18px 0 26px;
+        }
+        .bsc-tool-section .sub-block h3 {
+            font-size: 20px;
+            margin: 0 0 14px;
+            padding-left: 12px;
+            border-left: 4px solid #b8a5b2;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .bsc-tool-section .sub-block p { font-size: 14.5px; color: #5a5a5a; line-height: 1.9; margin-bottom: 12px; }
+        .bsc-tool-section .sub-block ul, .bsc-tool-section .sub-block ol { padding-left: 22px; margin-bottom: 10px; }
+        .bsc-tool-section .sub-block li { font-size: 14.5px; color: #4a4a4a; line-height: 1.95; margin-bottom: 6px; }
+        .bsc-tool-section .sub-block li::before { display: none; }
+        .bsc-tool-section .sub-block ul li { list-style-type: disc; }
+        .bsc-tool-section .sub-block ol li { list-style-type: decimal; }
+
+        /* 四个维度卡片 */
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .dimension-card {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-top: 5px solid #7a8fa6;
+            border-radius: 8px;
+            padding: 18px 22px;
+        }
+        .dimension-card:nth-child(1) { border-top-color: #7a8fa6; }
+        .dimension-card:nth-child(2) { border-top-color: #c9a574; }
+        .dimension-card:nth-child(3) { border-top-color: #b8a5b2; }
+        .dimension-card:nth-child(4) { border-top-color: #7a9a7a; }
+        .dimension-card h5 {
+            font-size: 15px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .dimension-card .en-label { font-size: 11px; color: #8a8278; font-weight: normal; margin-left: 6px; letter-spacing: 2px; }
+        .dimension-card p { font-size: 13.5px; color:#5a5a5a; line-height:1.75; margin-bottom: 8px; }
+        .dimension-card ul { padding-left: 20px; margin-bottom: 0; }
+        .dimension-card li { font-size: 13.5px; color:#4a4a4a; line-height:1.85; list-style-type: disc; }
+        .dimension-card li::before { display: none; }
+
+        /* 战略地图 */
+        .strategy-map {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0 8px;
+        }
+        .map-cell {
+            background-color: #fafaf7;
+            border: 1px solid #ebe6de;
+            border-radius: 8px;
+            padding: 16px 18px;
+            text-align: center;
+        }
+        .map-cell.m1 { background: linear-gradient(180deg,#e8eef5 0%, #fafaf7 100%); }
+        .map-cell.m2 { background: linear-gradient(180deg,#faf0e6 0%, #fafaf7 100%); }
+        .map-cell.m3 { background: linear-gradient(180deg,#f3e8ec 0%, #fafaf7 100%); }
+        .map-cell.m4 { background: linear-gradient(180deg,#e6efe6 0%, #fafaf7 100%); }
+        .map-cell h6 {
+            font-size: 13px;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .map-cell ul { text-align: left; padding-left: 18px; margin-bottom: 0; }
+        .map-cell li { font-size: 12.5px; color:#4a4a4a; line-height:1.7; list-style-type: disc; margin-bottom: 4px; }
+        .map-cell li::before { display: none; }
+
+        /* 表格 */
+        .bsc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 8px;
+            font-size: 13.5px;
+        }
+        .bsc-table th, .bsc-table td {
+            border: 1px solid #d4cbc0;
+            padding: 10px 14px;
+            text-align: left;
+            line-height: 1.75;
+            vertical-align: top;
+        }
+        .bsc-table th {
+            background-color: #ebe6de;
+            color: #3a4a5e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+        .bsc-table tr:nth-child(even) td { background-color: #fafaf7; }
+        .bsc-table .dim { font-weight: 700; color: #3a4a5e; }
+
+        .step-list li { font-size: 14.5px; color: #4a4a4a; line-height: 2; }
+        .step-list li strong { color: #3a4a5e; }
+
+        .practice-box {
+            background: linear-gradient(135deg,#f5f2ed 0%,#ebe6de 100%);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 16px 0 10px;
+        }
+        .practice-box h5 { font-size: 16px; color: #3a4a5e; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+        .practice-box p { font-size: 14px; color:#5a5a5a; line-height:1.9; margin-bottom: 10px; }
+        .practice-box ol { padding-left: 22px; margin-bottom: 8px; }
+        .practice-box li { font-size: 14px; color:#4a4a4a; line-height: 2; list-style-type: decimal; }
+        .practice-box li::before { display: none; }
+
+        /* 响应式 */
+        @media (max-width: 960px) {
+            .dimension-grid { grid-template-columns: 1fr; }
+            .strategy-map { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">管</div>
+                <div class="brand-text">
+                    <h1 class="brand-title"><a href="../index.html">管理者学习平台</a></h1>
+                    <p class="brand-slogan">系统化学习 · 从业务骨干到卓越管理者</p>
+                </div>
+            </div>
+            <div class="header-extra">
+                <span class="tagline">面向一线 / 中层 / 高层管理者</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="../index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">基础概念</a>
+                    <ul class="dropdown-content">
+                        <li><a href="concept.html">管理定义</a></li>
+                        <li><a href="roles.html">管理者角色</a></li>
+                        <li><a href="responsibilities.html">核心职责</a></li>
+                        <li><a href="work-content.html">工作内容</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active">工具方法</a>
+                    <ul class="dropdown-content">
+                        <li><a href="tools.html" class="active">管理工具</a></li>
+                        <li><a href="templates.html">实用模板</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">管理层级</a>
+                    <ul class="dropdown-content">
+                        <li><a href="top-management.html">高层管理</a></li>
+                        <li><a href="middle-management.html">中层管理</a></li>
+                        <li><a href="first-line.html">一线管理</a></li>
+                    </ul>
+                </li>
+                <li><a href="cases.html">实战案例</a></li>
+                <li><a href="learning-path.html">学习路径</a></li>
+                <li><a href="recommendations.html">资源推荐</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section bsc-tool-section">
+        <div class="container tool-detail">
+
+            <a href="tools.html" class="back-link">← 返回工具列表</a>
+            <h2>平衡计分卡（BSC）</h2>
+            <p class="tool-intro">
+                平衡计分卡（Balanced Scorecard，简称 BSC）由哈佛商学院教授 <strong>罗伯特·卡普兰</strong>（Robert S. Kaplan）与咨询顾问 <strong>戴维·诺顿</strong>（David P. Norton）于 1992 年提出，是一套把<strong>战略转化为可执行指标</strong>的经典框架。它强调组织不能只看「财务指标」这一面后视镜，还要从<strong>财务、客户、内部流程、学习与成长</strong>四个维度综合衡量。BSC 被誉为「过去 75 年最有影响力的管理工具之一」。
+            </p>
+
+            <!-- 1. 什么是 BSC -->
+            <div class="sub-block">
+                <h3>一、什么是平衡计分卡？四个维度总览</h3>
+                <p>
+                    「平衡」体现在三个层面：<strong>① 财务与非财务的平衡；② 内部与外部的平衡；③ 短期与长期的平衡</strong>。传统 KPI 体系往往只盯着财务数字，而 BSC 让你同时关注「客户是否满意」「内部流程是否高效」「组织能力是否在持续提升」。
+                </p>
+                <ul>
+                    <li><strong>① 财务维度（Financial Perspective）：</strong>股东如何看待我们？（增长、利润、现金流、ROE 等）。</li>
+                    <li><strong>② 客户维度（Customer Perspective）：</strong>客户如何看待我们？（满意度、NPS、市场份额、客户留存等）。</li>
+                    <li><strong>③ 内部流程维度（Internal Business Processes）：</strong>我们必须擅长什么？（产品开发效率、交付周期、品质、运营效率等）。</li>
+                    <li><strong>④ 学习与成长维度（Learning & Growth）：</strong>我们能否持续创造价值？（员工能力、组织文化、知识管理、数字化能力等）。</li>
+                </ul>
+                <p><strong>核心理念：</strong>四个维度是<strong>因果链</strong>，不是四个孤岛——<em>学习与成长 → 驱动内部流程改善 → 提升客户体验 → 最终带来更好的财务结果</em>。</p>
+            </div>
+
+            <!-- 2. 四个维度详解 -->
+            <div class="sub-block">
+                <h3>二、四个维度详解（每维度的指标清单与说明）</h3>
+                <p>每一个维度通常建议选 <strong>3–5 个关键指标</strong>，整份 BSC 大约 12–18 个指标。过多会稀释焦点。以下是每个维度的典型示例指标。</p>
+
+                <div class="dimension-grid">
+                    <div class="dimension-card">
+                        <h5>① 财务维度 <span class="en-label">Financial</span></h5>
+                        <p><strong>核心问题：</strong>我们如何为股东创造价值？</p>
+                        <ul>
+                            <li>营收增长率 / 利润增长率</li>
+                            <li>毛利率 / 净利率 / EBITDA</li>
+                            <li>经营现金流 / 自由现金流</li>
+                            <li>ROE / ROIC / 资产周转率</li>
+                            <li>客均收入（ARPU）/ 客户生命周期价值（LTV）</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h5>② 客户维度 <span class="en-label">Customer</span></h5>
+                        <p><strong>核心问题：</strong>客户为什么选择我们？我们为客户提供什么独特价值？</p>
+                        <ul>
+                            <li>客户满意度 / NPS（净推荐值）</li>
+                            <li>客户留存率 / 客户流失率</li>
+                            <li>市场份额 / 关键客户份额</li>
+                            <li>品牌认知度 / 品牌溢价能力</li>
+                            <li>获客成本（CAC）/ 客户转化率</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h5>③ 内部流程维度 <span class="en-label">Internal</span></h5>
+                        <p><strong>核心问题：</strong>我们必须在哪些关键流程上做到卓越？</p>
+                        <ul>
+                            <li>产品开发周期（从立项到发布）</li>
+                            <li>订单交付周期 / 准时交付率</li>
+                            <li>一次合格率 / 返工率 / 缺陷率</li>
+                            <li>库存周转率 / 人均产出</li>
+                            <li>关键流程的数字化程度与自动化率</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension-card">
+                        <h5>④ 学习与成长维度 <span class="en-label">Learning</span></h5>
+                        <p><strong>核心问题：</strong>我们能否持续提升组织能力以适应未来？</p>
+                        <ul>
+                            <li>员工满意度 / 员工留存率 / 关键岗位继任计划</li>
+                            <li>人均培训时长 / 培训投入（每人每年）</li>
+                            <li>知识管理与内部最佳实践分享的覆盖范围</li>
+                            <li>研发投入占比 / 专利与新产品贡献度</li>
+                            <li>组织文化健康度 / 跨部门协作评分</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 战略地图 -->
+            <div class="sub-block">
+                <h3>三、战略地图概念：把战略画成一张图</h3>
+                <p>
+                    BSC 的进阶形式是「<strong>战略地图（Strategy Map）</strong>」——把四个维度之间的因果关系画出来。它是一张「如果……那么……」的因果逻辑链。管理者用它来回答一个关键问题：<em>「我们凭什么相信今年能达成财务目标？」</em>
+                </p>
+
+                <div class="strategy-map">
+                    <div class="map-cell m1">
+                        <h6>① 学习与成长（底层能力）</h6>
+                        <ul>
+                            <li>提升团队数据分析能力</li>
+                            <li>完善新产品研发流程</li>
+                            <li>强化关键岗位人才储备</li>
+                        </ul>
+                    </div>
+                    <div class="map-cell m2">
+                        <h6>② 内部流程（关键抓手）</h6>
+                        <ul>
+                            <li>缩短产品迭代周期</li>
+                            <li>提升客户服务响应速度</li>
+                            <li>优化供应链成本结构</li>
+                        </ul>
+                    </div>
+                    <div class="map-cell m3">
+                        <h6>③ 客户（价值主张）</h6>
+                        <ul>
+                            <li>提升客户满意度（NPS）</li>
+                            <li>扩大品牌在目标客群中的心智</li>
+                            <li>提升老客户复购率</li>
+                        </ul>
+                    </div>
+                    <div class="map-cell m4">
+                        <h6>④ 财务（最终结果）</h6>
+                        <ul>
+                            <li>营收增长 20%+</li>
+                            <li>毛利率提升至 45%</li>
+                            <li>经营现金流转正</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top:10px;"><strong>💡 关键要点：</strong>每一个单元格的指标都必须能被「由下一层驱动」——如果底层的学习与成长没变化，却期望财务指标大幅增长，那战略地图就失去了可信度。战略地图让管理者对「战略如何落地」做出可视化承诺。</p>
+            </div>
+
+            <!-- 4. 操作步骤 -->
+            <div class="sub-block">
+                <h3>四、实操步骤（7 步建立你的 BSC）</h3>
+                <ol class="step-list">
+                    <li><strong>澄清战略：</strong>先回答「我们的长期愿景是什么？未来 3 年的战略目标是什么？」。建议先做一次 SWOT / PEST 分析作为输入。</li>
+                    <li><strong>绘制战略地图：</strong>用「如果……那么……」的逻辑，自下而上把四个维度的因果关系画成一张图。</li>
+                    <li><strong>确定每个维度的战略目标（Objectives）：</strong>每个维度 2–4 个目标，总共 8–12 个。</li>
+                    <li><strong>为每个目标选择可衡量的指标（Measures）：</strong>问自己「我怎么知道这件事在变好？」。要求指标可量化、可获得、可影响。</li>
+                    <li><strong>设定目标值（Targets）：</strong>每个指标的基准值、今年目标值、3 年目标值，要敢于设置有挑战但可达成的目标。</li>
+                    <li><strong>明确关键行动与负责人（Initiatives）：</strong>为每一个战略目标列出至少 1 个关键行动项目，并指定唯一负责人。</li>
+                    <li><strong>发布、跟踪、复盘：</strong>把 BSC 作为战略会议（建议每季度一次）的核心议题，跟踪进展并动态调整。</li>
+                </ol>
+            </div>
+
+            <!-- 5. 案例：某产品部 BSC -->
+            <div class="sub-block">
+                <h3>五、完整案例：某互联网产品部 2026 年 BSC</h3>
+                <p>下面是一个真实业务场景的 BSC 示例（已做简化，便于理解）。团队规模约 80 人，产品年营收约 3 亿元。</p>
+                <table class="bsc-table">
+                    <thead>
+                        <tr>
+                            <th style="width:12%;">维度</th>
+                            <th style="width:22%;">战略目标</th>
+                            <th style="width:22%;">关键指标</th>
+                            <th style="width:12%;">2025 实际</th>
+                            <th style="width:12%;">2026 目标</th>
+                            <th style="width:20%;">关键行动 / 负责人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="dim" rowspan="3">① 财务</td>
+                            <td>营收快速增长</td>
+                            <td>年度营收增长率</td>
+                            <td>12%</td>
+                            <td>25%</td>
+                            <td>新定价模型上线（张 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>毛利结构改善</td>
+                            <td>产品毛利率</td>
+                            <td>38%</td>
+                            <td>45%</td>
+                            <td>关停低毛利 SKU（李 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>现金流健康</td>
+                            <td>经营性现金流 / 营收</td>
+                            <td>-5%</td>
+                            <td>8%</td>
+                            <td>应收账款回收专项（王 ×）</td>
+                        </tr>
+                        <tr>
+                            <td class="dim" rowspan="3">② 客户</td>
+                            <td>提升客户体验</td>
+                            <td>NPS / 客户满意度</td>
+                            <td>35 / 78</td>
+                            <td>50 / 85</td>
+                            <td>客户之声（VoC）项目（陈 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>扩大优质客户</td>
+                            <td>年度新增大客户数</td>
+                            <td>120</td>
+                            <td>200</td>
+                            <td>行业客户拓展计划（赵 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>提升客户留存</td>
+                            <td>年度留存率</td>
+                            <td>72%</td>
+                            <td>80%</td>
+                            <td>客户成功体系搭建（周 ×）</td>
+                        </tr>
+                        <tr>
+                            <td class="dim" rowspan="3">③ 内部流程</td>
+                            <td>加速产品迭代</td>
+                            <td>版本发布频率 / 按时交付率</td>
+                            <td>每 6 周 / 82%</td>
+                            <td>每 4 周 / 90%</td>
+                            <td>敏捷转型 + 发布流水线优化（孙 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>提升运营效率</td>
+                            <td>订单处理时长 / 一次合格率</td>
+                            <td>48h / 92%</td>
+                            <td>24h / 98%</td>
+                            <td>自动化流程改造（吴 ×）</td>
+                        </tr>
+                        <tr>
+                            <td>强化数据决策</td>
+                            <td>关键业务报表覆盖率</td>
+                            <td>40%</td>
+                            <td>80%</td>
+                            <td>数据中台 + BI 推广（郑 ×）</td>
+                        </tr>
+                        <tr>
+                            <td class="dim" rowspan="3">④ 学习与成长</td>
+                            <td>提升团队能力</td>
+                            <td>关键岗位人才满足率 / 培训时长</td>
+                            <td>70% / 8h</td>
+                            <td>90% / 24h</td>
+                            <td>产品 / 技术双通道晋升机制（HRBP）</td>
+                        </tr>
+                        <tr>
+                            <td>建设组织文化</td>
+                            <td>员工敬业度（eNPS）</td>
+                            <td>30</td>
+                            <td>45</td>
+                            <td>季度文化主题 + 1 对 1 辅导（全员管理者）</td>
+                        </tr>
+                        <tr>
+                            <td>沉淀知识资产</td>
+                            <td>内部知识库月活 / 跨团队分享次数</td>
+                            <td>未跟踪</td>
+                            <td>60% / 每月 10 次</td>
+                            <td>建立 Wiki 与分享机制（冯 ×）</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:10px;"><strong>💡 观察：</strong>你会发现这张表不是一串孤立指标——最底层的「eNPS 提升」「培训时长增加」支持了「订单处理效率提升」；「产品按时交付率」与「数据报表覆盖」支持了「NPS 提升」；最终 NPS、新增客户、交付效率共同驱动「营收增长 25%」。这就是 BSC 的核心魅力：<strong>让战略变成一条可验证的因果链</strong>。</p>
+            </div>
+
+            <!-- 6. 常见错误 -->
+            <div class="sub-block">
+                <h3>六、常见错误（6 条避坑指南）</h3>
+                <ul class="scenario-list">
+                    <li><strong>① 指标堆叠，没有因果：</strong>最常见的错误是把所有部门的 KPI 塞进一张表，却没有「战略地图」来表达因果关系。</li>
+                    <li><strong>② 只看结果指标、不看过程指标：</strong>只看「营收」却不看「客户留存率」「产品交付率」等先行指标，等于「看着后视镜开车」。</li>
+                    <li><strong>③ 指标太多：</strong>一个部门级 BSC 建议 12–18 个指标，超过 20 个会让团队失去焦点。</li>
+                    <li><strong>④ 只有高管在做：</strong>BSC 的成功关键在于中层与一线能理解「我的工作与公司战略的关系」。必须让执行层参与制定。</li>
+                    <li><strong>⑤ 只在年初定一次：</strong>BSC 需要作为<strong>季度战略回顾会</strong>的核心材料。束之高阁，它就是一张废纸。</li>
+                    <li><strong>⑥ 忽视「学习与成长」维度：</strong>很多公司把它写成「空话」。BSC 的真正威力在于把「组织能力建设」变成可衡量、可跟踪的硬指标。</li>
+                </ul>
+            </div>
+
+            <!-- 7. 实操练习 -->
+            <div class="sub-block">
+                <h3>七、给你的练习：为你负责的业务搭建一份 BSC</h3>
+                <div class="practice-box">
+                    <h5>📋 练习任务（建议 3–4 小时，可与核心团队一起完成）</h5>
+                    <ol>
+                        <li>用 30 分钟写一段话：「我的部门/业务 2026 年最重要的战略目标是什么？」。</li>
+                        <li>画一张战略地图（四个维度），用「如果……那么……」的逻辑连接各层目标。</li>
+                        <li>为每一层目标选择 3 个以内的「可衡量的关键指标」，并写下今年目标值（Target）。</li>
+                        <li>为每一行指定「唯一负责人」和「关键行动」。</li>
+                        <li>把完成的 BSC 压缩到 1 页纸（或一张表格），和你的团队对齐。</li>
+                        <li>约定下一次季度复盘会用这张 BSC 作为唯一议程，检查进展。</li>
+                    </ol>
+                    <p style="margin-top:10px;"><strong>💡 小提示：</strong>第一次做不必追求完美。BSC 是「living document（活文档）」，它的价值在于推动团队就「什么是重要的」达成共识，并在每个季度的复盘循环中不断迭代。</p>
+                </div>
+            </div>
+
+            <!-- 8. 相关工具 -->
+            <div class="next-tool-links">
+                <h4>相关工具 · 继续学习</h4>
+                <p><a href="tool-swot.html">SWOT 分析</a> · <a href="tool-pest.html">PEST 分析</a> · <a href="tool-okr.html">OKR 目标管理</a> · <a href="tool-kpi.html">KPI 指标体系</a></p>
+                <p style="margin-top:6px; font-size:13px; color:#8a8278;">建议学习顺序：SWOT/PEST → BSC（战略地图）→ OKR（季度拆解）→ KPI（日常执行）</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h4>管理者学习平台</h4>
+                <p>系统化学习 · 场景化实践 · 持续化成长</p>
+            </div>
+            <div class="footer-meta">
+                <span>&copy; 2026 管理者学习平台</span>
+                <span>·</span>
+                <span>仅供学习交流使用</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

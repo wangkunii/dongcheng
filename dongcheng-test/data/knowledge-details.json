@@ -1,0 +1,28 @@
+{
+  "insulation": {
+    "title": "绝缘等级详解",
+    "content": "电动工具的绝缘等级决定了工具的安全防护水平和使用场景。",
+    "relatedStandards": [
+      "GB 3883.1-2014"
+    ]
+  },
+  "voltageTest": {
+    "title": "耐压测试详解",
+    "content": "耐压测试是验证产品绝缘系统耐压能力的关键测试。",
+    "relatedStandards": [
+      "GB 3883.1-2014"
+    ]
+  },
+  "grounding": {
+    "title": "接地连续性详解",
+    "content": "接地连续性测试确保Class I工具的接地系统完整性。",
+    "relatedStandards": [
+      "GB 3883.1-2014"
+    ]
+  },
+  "emcClassAB": {
+    "title": "Class A与Class B详解",
+    "content": "Class A适用于工业环境，Class B适用于住宅和商业环境。",
+    "relatedStandards": []
+  }
+}

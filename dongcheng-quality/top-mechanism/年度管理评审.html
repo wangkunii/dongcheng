@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年度管理评审 - 质量战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .back-link {
+            display: inline-block;
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .back-link:hover { opacity: 1; text-decoration: underline; }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .content {
+            background: rgba(255,255,255,0.98);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f0e6ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--color-primary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content h2 {
+            color: var(--color-primary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        .tab-content p, .tab-content li {
+            color: #555;
+            line-height: 1.8;
+        }
+        .tab-content ul {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        .tab-content li { margin: 8px 0; }
+        .highlight-box {
+            background: linear-gradient(135deg, #f3e8ff, #e8d5ff);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .input-grid, .output-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .input-item, .output-item {
+            background: #f9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0d0ff;
+        }
+        .input-item strong, .output-item strong { color: var(--color-primary); }
+        .improvement-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .improvement-step {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 130px;
+        }
+        .improvement-step .step-title { font-weight: bold; margin-top: 5px; }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .content { padding: 20px; }
+            .nav-tabs { flex-direction: column; }
+            .improvement-flow { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回总览</a>
+        <header>
+            <h1>📊 年度管理评审</h1>
+            <p>评审质量管理体系有效性，推动持续改进</p>
+        </header>
+        
+        <div class="content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('purpose')">评审目的</button>
+                <button class="nav-tab" onclick="showTab('input')">评审输入</button>
+                <button class="nav-tab" onclick="showTab('output')">评审输出</button>
+                <button class="nav-tab" onclick="showTab('improvement')">改进机制</button>
+            </div>
+            
+            <div id="purpose" class="tab-content active">
+                <h2>🎯 评审目的</h2>
+                <div class="highlight-box">
+                    <p>年度管理评审是公司质量管理体系运行的关键环节，由最高管理者主持，评审质量管理体系的适宜性、充分性和有效性。</p>
+                </div>
+                <h2>核心目的</h2>
+                <ul>
+                    <li><strong>适宜性评审</strong>：评价质量管理体系是否适合公司当前的质量方针和目标</li>
+                    <li><strong>充分性评审</strong>：评价质量管理体系是否充分覆盖了所有关键过程和风险</li>
+                    <li><strong>有效性评审</strong>：评价质量管理体系是否有效实施并达到预期效果</li>
+                </ul>
+                <h2>评审价值</h2>
+                <ul>
+                    <li>识别质量管理体系改进机会</li>
+                    <li>确保质量战略与公司战略一致</li>
+                    <li>促进质量管理体系的持续优化</li>
+                    <li>强化全员质量意识</li>
+                </ul>
+            </div>
+            
+            <div id="input" class="tab-content">
+                <h2>📥 评审输入</h2>
+                <div class="highlight-box">
+                    <p>管理评审前应准备充分的输入信息，确保评审决策有据可依。</p>
+                </div>
+                <div class="input-grid">
+                    <div class="input-item">
+                        <strong>审核结果</strong>
+                        <p>内部审核、第三方审核、客户审核结果</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>客户反馈</strong>
+                        <p>客户满意度调查、投诉与表扬、返修数据</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>过程绩效</strong>
+                        <p>各关键过程KPI达成情况</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>质量目标</strong>
+                        <p>年度质量目标完成情况分析</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>纠正措施</strong>
+                        <p>往期管理评审改进措施执行情况</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>资源需求</strong>
+                        <p>质量管理资源需求与配置情况</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>风险与机遇</strong>
+                        <p>质量风险识别与应对情况</p>
+                    </div>
+                    <div class="input-item">
+                        <strong>法规变化</strong>
+                        <p>适用法律法规变化及合规性</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="output" class="tab-content">
+                <h2>📤 评审输出</h2>
+                <div class="highlight-box">
+                    <p>管理评审应形成明确的输出，作为下一阶段质量工作的指导和依据。</p>
+                </div>
+                <div class="output-grid">
+                    <div class="output-item">
+                        <strong>评审结论</strong>
+                        <p>质量管理体系适宜性、充分性、有效性的综合评价</p>
+                    </div>
+                    <div class="output-item">
+                        <strong>改进决定</strong>
+                        <p>针对发现问题的改进措施和责任分工</p>
+                    </div>
+                    <div class="output-item">
+                        <strong>资源决策</strong>
+                        <p>质量管理体系所需的资源增减与调配</p>
+                    </div>
+                    <div class="output-item">
+                        <strong>目标调整</strong>
+                        <p>下一年度质量目标的设定或调整</p>
+                    </div>
+                    <div class="output-item">
+                        <strong>体系变更</strong>
+                        <p>质量管理体系文件或流程的变更需求</p>
+                    </div>
+                    <div class="output-item">
+                        <strong>评审报告</strong>
+                        <p>形成正式管理评审报告并分发</p>
+                    </div>
+                </div>
+                <h2>输出要求</h2>
+                <ul>
+                    <li>评审输出应具体、可操作、有时间节点</li>
+                    <li>明确各项改进措施的责任人和验证方式</li>
+                    <li>评审报告需经最高管理者批准</li>
+                </ul>
+            </div>
+            
+            <div id="improvement" class="tab-content">
+                <h2>🔄 改进机制</h2>
+                <div class="improvement-flow">
+                    <div class="improvement-step">
+                        <div>Step 1</div>
+                        <div class="step-title">问题识别</div>
+                    </div>
+                    <div>→</div>
+                    <div class="improvement-step">
+                        <div>Step 2</div>
+                        <div class="step-title">原因分析</div>
+                    </div>
+                    <div>→</div>
+                    <div class="improvement-step">
+                        <div>Step 3</div>
+                        <div class="step-title">措施制定</div>
+                    </div>
+                    <div>→</div>
+                    <div class="improvement-step">
+                        <div>Step 4</div>
+                        <div class="step-title">执行验证</div>
+                    </div>
+                    <div>→</div>
+                    <div class="improvement-step">
+                        <div>Step 5</div>
+                        <div class="step-title">效果评审</div>
+                    </div>
+                </div>
+                <h2>改进分类</h2>
+                <ul>
+                    <li><strong>预防性改进</strong>：针对潜在风险采取的预防措施</li>
+                    <li><strong>纠正性改进</strong>：针对已发生问题采取的纠正措施</li>
+                    <li><strong>优化性改进</strong>：在现有基础上寻求更优方案</li>
+                </ul>
+                <h2>跟踪机制</h2>
+                <ul>
+                    <li>改进措施纳入质量目标管理</li>
+                    <li>每季度跟踪检查改进进展</li>
+                    <li>下年度管理评审验证改进效果</li>
+                    <li>重大改进事项向全员通报</li>
+                </ul>
+                <h2>闭环管理</h2>
+                <p>所有改进项目必须形成闭环，确保问题真正解决，防止问题重复发生。</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCC小组 - 华为质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+                    background: var(--bg-primary);
+                    background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .header h1 { font-size: 2rem; margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        .nav-bar { background: rgba(255,255,255,0.1); padding: 12px 30px; }
+        .nav-bar a { color: white; text-decoration: none; margin-right: 25px; font-weight: 500; }
+        .nav-bar a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+                    border: 2px solid var(--border-color);
+            background: var(--bg-card);
+        .section-title { font-size: 1.5rem; color: #333; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 3px solid #667eea; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 50px; height: 3px; background: #764ba2; }
+        .            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        .footer p { opacity: 0.8; }
+        .back-btn { display: inline-block; padding: 10px 25px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        .module-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .module-nav a { padding: 8px 16px; background: #f8f9fa; color: var(--color-primary); text-decoration: none; border-radius: 20px; font-size: 0.9rem; }
+        .module-nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+        .content-box h4 { color: #4a0080; margin-bottom: 15px; }
+        .content-box p { color: #555; line-height: 1.8; }
+        .content-box ul { list-style: none; padding-left: 0; }
+        .content-box li { padding: 8px 0; color: #555; border-bottom: 1px dotted #ddd; position: relative; padding-left: 20px; }
+        .content-box li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+        .content-box li:last-child { border-bottom: none; }
+        .qcc-step { display: flex; align-items: center; margin-bottom: 20px; }
+        .qcc-num { width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; }
+        .table-box { overflow-x: auto; }
+        .content-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .content-table th, .content-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .content-table th { background: #667eea; color: white; }
+        .content-table tr:hover { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>QCC小组</h1>
+        <p>Quality Control Circle - 质量控制圈</p>
+    </div>
+    <div class="nav-bar">
+        <a href="../index.html">首页</a>
+        <a href="../improvement-tools/index.html">改善工具总览</a>
+        <a href="../quality-policy/index.html">质量方针</a>
+        <a href="../top-mechanism/index.html">高层机制</a>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="section">
+            <h2 class="section-title">概念定义</h2>
+            <div class="content-box">
+                <h4>什么是QCC小组？</h4>
+                <p>QCC（Quality Control Circle）即质量控制圈，是指在同一工作现场内，由自发组织起来的小组成员，运用质量管理的理论和方法，持续不断地进行质量改善活动的小组。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">发展历史</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>1962年：</strong>日本石川馨教授首次提出QCC概念</li>
+                    <li><strong>1963年：</strong>日本正式开展QCC活动</li>
+                    <li><strong>1970年代：</strong>QCC活动在全球范围内推广</li>
+                    <li><strong>现在：</strong>QCC已成为企业质量改善的重要组织形式</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">QCC小组特点</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>自主性：</strong>小组成员自愿参与，自主管理</li>
+                    <li><strong>群众性：</strong>普通员工积极参与，体现全员质量管理</li>
+                    <li><strong>民主性：</strong>小组内充分讨论，民主决策</li>
+                    <li><strong>科学性：</strong>运用科学的质量工具和方法</li>
+                    <li><strong>针对性：</strong>针对特定问题开展改善活动</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">QCC活动步骤</h2>
+            <div class="content-box">
+                <div class="qcc-step">
+                    <div class="qcc-num">1</div>
+                    <div>
+                        <h4>选题</h4>
+                        <p>选择身边的质量问题作为改善课题</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">2</div>
+                    <div>
+                        <h4>现状调查</h4>
+                        <p>收集数据，了解现状</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">3</div>
+                    <div>
+                        <h4>设定目标</h4>
+                        <p>制定明确的改善目标</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">4</div>
+                    <div>
+                        <h4>分析原因</h4>
+                        <p>找出问题的根本原因</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">5</div>
+                    <div>
+                        <h4>制定对策</h4>
+                        <p>针对原因制定改进措施</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">6</div>
+                    <div>
+                        <h4>实施对策</h4>
+                        <p>执行改进措施</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">7</div>
+                    <div>
+                        <h4>效果检查</h4>
+                        <p>检查改善效果</p>
+                    </div>
+                </div>
+                <div class="qcc-step">
+                    <div class="qcc-num">8</div>
+                    <div>
+                        <h4>巩固成果</h4>
+                        <p>标准化、文件化改善成果</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">QCC活动成果评价标准</h2>
+            <div class="table-box">
+                <table class="content-table">
+                    <tr>
+                        <th>评价维度</th>
+                        <th>评价内容</th>
+                        <th>权重</th>
+                    </tr>
+                    <tr>
+                        <td>课题选择</td>
+                        <td>课题的重要性、针对性</td>
+                        <td>15%</td>
+                    </tr>
+                    <tr>
+                        <td>活动过程</td>
+                        <td>活动的科学性、完整性</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td>工具应用</td>
+                        <td>质量工具的正确应用</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>改善效果</td>
+                        <td>目标达成情况、经济效益</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td>成果巩固</td>
+                        <td>标准化、推广价值</td>
+                        <td>15%</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">模块内导航</h2>
+            <div class="module-nav">
+                <a href="../improvement-tools/index.html">返回改善工具总览</a>
+                <a href="../improvement-tools/六西格玛.html">六西格玛</a>
+                <a href="../improvement-tools/DMAIC方法.html">DMAIC方法</a>
+                <a href="../improvement-tools/QC七大手法.html">QC七大手法</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>华为质量管理战略 | 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

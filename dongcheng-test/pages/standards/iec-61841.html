@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEC 61841 电动工具安全标准 - 电动工具知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #11998e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #11998e; color: white; }
+        .standard-header { border-bottom: 3px solid #11998e; padding-bottom: 20px; margin-bottom: 30px; }
+        .standard-code { font-size: 14px; color: #11998e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .standard-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .standard-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 22px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #11998e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #11998e; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #38ef7d; color: #1a1a1a; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #11998e; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #11998e; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #856404; margin-bottom: 8px; }
+        .warning-box p { color: #856404; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #11998e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #0e7d73; transform: translateY(-2px); }
+        .toc { background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 30px; }
+        .toc h3 { margin-bottom: 16px; color: #333; }
+        .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+        .toc-list a { color: #11998e; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.2s ease; display: flex; align-items: center; gap: 8px; }
+        .toc-list a:hover { background: rgba(17, 153, 142, 0.1); }
+        .highlight-box { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 24px; }
+        .highlight-box h4 { margin-bottom: 8px; }
+        .highlight-box p { opacity: 0.95; }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="standard-header">
+            <div class="standard-code">IEC 61841</div>
+            <h1 class="standard-title">电动工具和类似电器的安全要求</h1>
+            <div class="standard-meta">
+                <span>📅 发布日期：2023年（最新版）</span>
+                <span>🔄 实施日期：2024年</span>
+                <span>🌍 标准类型：国际标准（取代IEC 60745）</span>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4>🚀 重要升级通知</h4>
+            <p>IEC 61841是电动工具安全领域的最新国际标准，全面取代旧版IEC 60745系列标准。该标准整合了最新的安全技术要求，提高了电动工具的安全性能和可靠性要求。</p>
+        </div>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul class="toc-list">
+                <li><a href="#scope">1. 范围与适用</a></li>
+                <li><a href="#general">2. 一般要求</a></li>
+                <li><a href="#protection">3. 电击防护</a></li>
+                <li><a href="#insulation">4. 绝缘要求</a></li>
+                <li><a href="#temperature">5. 温升要求</a></li>
+                <li><a href="#mechanical">6. 机械安全</a></li>
+                <li><a href="#emc">7. EMC要求</a></li>
+                <li><a href="#battery">8. 电池安全</a></li>
+                <li><a href="#new-reqs">9. 新增要求</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="scope">
+            <h2><span class="section-num">01</span> 范围与适用</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.1</span>
+                    <span class="clause-title">适用范围</span>
+                </div>
+                <p>IEC 61841适用于电动工具、园林工具及类似电器的安全要求，包括：</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>额定电压：单相交流或直流不超过250V，三相交流不超过440V</li>
+                    <li>手持式、台式、立式电动工具</li>
+                    <li>电池供电工具（新增章节）</li>
+                    <li>园林工具（割草机、修枝剪等）</li>
+                </ul>
+            </div>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">1.2</span>
+                    <span class="clause-title">标准结构</span>
+                </div>
+                <p>IEC 61841分为多个部分：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部分</th>
+                        <th>名称</th>
+                        <th>状态</th>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-1</td>
+                        <td>通用要求</td>
+                        <td>已发布</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-2系列</td>
+                        <td>特殊要求（各类工具）</td>
+                        <td>陆续发布中</td>
+                    </tr>
+                    <tr>
+                        <td>IEC 61841-3</td>
+                        <td>电池安全要求</td>
+                        <td>已发布</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="protection">
+            <h2><span class="section-num">02</span> 电击防护</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第6章</span>
+                    <span class="clause-title">防护等级分类</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>工具类别</th>
+                        <th>防护方式</th>
+                        <th>接地要求</th>
+                        <th>适用场景</th>
+                    </tr>
+                    <tr>
+                        <td>Class I</td>
+                        <td>基本绝缘+接地保护</td>
+                        <td>必须接地</td>
+                        <td>干燥场所</td>
+                    </tr>
+                    <tr>
+                        <td>Class II</td>
+                        <td>双重绝缘/加强绝缘</td>
+                        <td>无需接地</td>
+                        <td>潮湿场所、家庭使用</td>
+                    </tr>
+                    <tr>
+                        <td>Class III</td>
+                        <td>安全特低电压（SELV）</td>
+                        <td>无需接地</td>
+                        <td>特别危险场所</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="insulation">
+            <h2><span class="section-num">03</span> 绝缘要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第8章</span>
+                    <span class="clause-title">绝缘等级</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>绝缘等级</th>
+                        <th>最高工作温度</th>
+                        <th>耐压试验电压</th>
+                    </tr>
+                    <tr>
+                        <td>A级</td>
+                        <td>105℃</td>
+                        <td>1250V AC</td>
+                    </tr>
+                    <tr>
+                        <td>E级</td>
+                        <td>120℃</td>
+                        <td>1500V AC</td>
+                    </tr>
+                    <tr>
+                        <td>B级</td>
+                        <td>130℃</td>
+                        <td>1700V AC</td>
+                    </tr>
+                    <tr>
+                        <td>F级</td>
+                        <td>155℃</td>
+                        <td>2000V AC</td>
+                    </tr>
+                    <tr>
+                        <td>H级</td>
+                        <td>180℃</td>
+                        <td>2500V AC</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="temperature">
+            <h2><span class="section-num">04</span> 温升要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第10章</span>
+                    <span class="clause-title">温升限值（新增要求）</span>
+                </div>
+                <p>IEC 61841相比IEC 60745增加了更严格的温升监控要求：</p>
+                <table class="judgment-table">
+                    <tr>
+                        <th>部件</th>
+                        <th>IEC 60745限值</th>
+                        <th>IEC 61841限值</th>
+                        <th>变化</th>
+                    </tr>
+                    <tr>
+                        <td>绕组（A级）</td>
+                        <td>75K</td>
+                        <td>70K</td>
+                        <td>加严5K</td>
+                    </tr>
+                    <tr>
+                        <td>手柄（金属）</td>
+                        <td>30K</td>
+                        <td>28K</td>
+                        <td>加严2K</td>
+                    </tr>
+                    <tr>
+                        <td>外壳（非金属）</td>
+                        <td>45K</td>
+                        <td>40K</td>
+                        <td>加严5K</td>
+                    </tr>
+                    <tr>
+                        <td>电池包表面</td>
+                        <td>-</td>
+                        <td>50K</td>
+                        <td>新增</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" id="battery">
+            <h2><span class="section-num">05</span> 电池安全要求（新增）</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">第14章</span>
+                    <span class="clause-title">锂电池安全</span>
+                </div>
+                <h4 style="margin: 16px 0 12px; color: #333;">新增试验项目：</h4>
+                <div class="equipment-list">
+                    <div class="equipment-item">
+                        <h4>🔋 过充保护测试</h4>
+                        <p>电池包需具备过充保护功能，防止过充电导致起火爆炸</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>🔥 热失控测试</h4>
+                        <p>模拟电池热失控场景，评估安全性</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>💧 防水测试</h4>
+                        <p>电池包需满足至少IPX4防水等级</p>
+                    </div>
+                    <div class="equipment-item">
+                        <h4>⚡ 短路保护测试</h4>
+                        <p>短路保护装置应在规定时间内切断电路</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="new-reqs">
+            <h2><span class="section-num">06</span> IEC 61841新增要求</h2>
+            <div class="clause">
+                <div class="clause-header">
+                    <span class="clause-num">对比</span>
+                    <span class="clause-title">与IEC 60745的主要差异</span>
+                </div>
+                <table class="judgment-table">
+                    <tr>
+                        <th>项目</th>
+                        <th>IEC 60745</th>
+                        <th>IEC 61841</th>
+                    </tr>
+                    <tr>
+                        <td>电池安全</td>
+                        <td>无专门章节</td>
+                        <td>新增第14章</td>
+                    </tr>
+                    <tr>
+                        <td>EMC要求</td>
+                        <td>引用外部标准</td>
+                        <td>整合到主标准</td>
+                    </tr>
+                    <tr>
+                        <td>温升限值</td>
+                        <td>较宽松</td>
+                        <td>更严格</td>
+                    </tr>
+                    <tr>
+                        <td>智能控制</td>
+                        <td>无要求</td>
+                        <td>新增软件安全要求</td>
+                    </tr>
+                    <tr>
+                        <td>可维护性</td>
+                        <td>基本要求</td>
+                        <td>详细拆解要求</td>
+                    </tr>
+                    <tr>
+                        <td>生命周期</td>
+                        <td>无要求</td>
+                        <td>新增环境要求</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="iec-60745.html">IEC 60745 电动工具标准</a>
+                <a href="../emc/radiated-emission.html">EMC辐射骚扰测试</a>
+                <a href="../knowledge/battery-safety.html">锂电池安全知识</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

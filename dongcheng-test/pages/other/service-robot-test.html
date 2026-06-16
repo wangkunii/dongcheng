@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务机器人测试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #9b59b6; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f5eef8; color: #9b59b6; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .test-item { background: #f8f9fa; padding: 20px; margin-bottom: 15px; border-radius: 8px; }
+        .test-item h4 { color: #2c3e50; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 服务机器人测试</h1>
+        <p>服务机器人的功能与安全测试方法</p>
+    </header>
+
+    <a href="other.html" class="back-link">← 返回更多测试</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 服务机器人概述</h2>
+        <p>服务机器人是指为人类提供服务的机器人，包括迎宾机器人、导购机器人、医疗辅助机器人等。服务机器人测试重点关注导航能力、人机交互和续航能力。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🎯</span> 测试项目</h2>
+        
+        <div class="test-item">
+            <h4>🧭 导航与定位测试</h4>
+            <ul>
+                <li><span class="tag">自主导航</span> 在未知环境中的自主路径规划能力</li>
+                <li><span class="tag">定位精度</span> 机器人自身位置的确定精度</li>
+                <li><span class="tag">避障能力</span> 避开静态和动态障碍物的能力</li>
+                <li><span class="tag">路径规划</span> 最优路径规划和动态调整能力</li>
+                <li><span class="tag">地图构建</span> SLAM建图的准确性和完整性</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>💬 人机交互测试</h4>
+            <ul>
+                <li><span class="tag">语音识别</span> 语音指令的识别准确率</li>
+                <li><span class="tag">语义理解</span> 理解自然语言意图的能力</li>
+                <li><span class="tag">对话管理</span> 多轮对话的上下文保持能力</li>
+                <li><span class="tag">情感识别</span> 识别人类情感的能力</li>
+                <li><span class="tag">手势识别</span> 识别手势指令的能力</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>✅ 功能测试</h4>
+            <ul>
+                <li><span class="tag">任务完成率</span> 完成指定任务的成功率</li>
+                <li><span class="tag">响应时间</span> 对用户指令的响应速度</li>
+                <li><span class="tag">服务质量</span> 提供服务的质量评估</li>
+                <li><span class="tag">异常处理</span> 处理异常情况的能力</li>
+            </ul>
+        </div>
+
+        <div class="test-item">
+            <h4>🔋 续航与可靠性测试</h4>
+            <ul>
+                <li><span class="tag">续航时间</span> 单次充电的工作时长</li>
+                <li><span class="tag">充电效率</span> 充电速度和效率</li>
+                <li><span class="tag">工作可靠性</span> 连续工作的稳定性</li>
+                <li><span class="tag">故障恢复</span> 故障后自动恢复的能力</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📊</span> 测试标准</h2>
+        <ul>
+            <li><span class="tag">ISO 13482:2014</span> Safety requirements for service robots</li>
+            <li><span class="tag">GB/T 37414-2019</span> 服务机器人性能测试方法</li>
+            <li><span class="tag">GB/T 37415-2019</span> 服务机器人安全要求</li>
+            <li><span class="tag">GB/T 30245-2013</span> 服务机器人分类及型号编制方法</li>
+            <li><span class="tag">GB/T 36238-2018</span> 服务机器人导航性能测试方法</li>
+            <li><span class="tag">GB/T 38336-2019</span> 工业机器人 电磁兼容通用标准</li>
+            <li><span class="tag">GB 4343.1-2024</span> 家用电器、电动工具和类似器具的电磁兼容要求 第1部分：发射</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> EMC电磁兼容测试</h2>
+        <h3>发射测试（EMI）</h3>
+        <ul>
+            <li><strong>传导发射测试：</strong>测量电源端子的传导骚扰（150kHz-30MHz），依据GB 4343.1-2024</li>
+            <li><strong>辐射发射测试：</strong>测量30MHz-1GHz频段的辐射骚扰场强</li>
+            <li><strong>谐波电流测试：</strong>测量谐波电流发射，依据GB 17625.1-2022</li>
+            <li><strong>电压波动与闪烁：</strong>测量电压波动和闪烁值，依据GB 17625.2-2007</li>
+        </ul>
+        <h3>抗扰度测试（EMS）</h3>
+        <ul>
+            <li><strong>静电放电抗扰度：</strong>±4kV接触放电，±8kV空气放电，依据GB/T 17626.2</li>
+            <li><strong>射频电磁场辐射抗扰度：</strong>80MHz-1GHz，3V/m，依据GB/T 17626.3</li>
+            <li><strong>电快速瞬变脉冲群抗扰度：</strong>±1kV电源端口，依据GB/T 17626.4</li>
+            <li><strong>浪涌（冲击）抗扰度：</strong>±1kV线对地，依据GB/T 17626.5</li>
+            <li><strong>射频场感应的传导骚扰抗扰度：</strong>150kHz-80MHz，3V，依据GB/T 17626.6</li>
+            <li><strong>电压暂降、短时中断抗扰度：</strong>依据GB/T 17626.11</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛠️</span> 常用测试设备</h2>
+        <ul>
+            <li><span class="tag">激光雷达</span> 环境感知和定位测试</li>
+            <li><span class="tag">摄像头</span> 视觉识别测试</li>
+            <li><span class="tag">麦克风阵列</span> 语音识别测试</li>
+            <li><span class="tag">电池测试系统</span> 续航能力测试</li>
+            <li><span class="tag">测试场地</span> 模拟真实环境测试</li>
+        </ul>
+    </div>
+</body>
+</html>

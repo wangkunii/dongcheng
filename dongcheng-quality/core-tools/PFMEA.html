@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFMEA - 过程失效模式分析</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2.2em; color: #34d399; margin-bottom: 10px; }
+        .subtitle { color: #a0a0a0; font-size: 1.1em; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7c3aed;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 8px 15px;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .back-link:hover { background: rgba(124, 58, 237, 0.2); }
+        .content-section {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #00d4ff;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        h3 { color: #a78bfa; font-size: 1.2em; margin: 20px 0 12px; }
+        p { margin-bottom: 12px; color: #c0c0c0; }
+        ul, ol { margin: 15px 0 15px 25px; color: #b0b0b0; }
+        li { margin-bottom: 8px; }
+        .formula-box {
+            background: rgba(124, 58, 237, 0.15);
+            border-left: 4px solid #7c3aed;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: "Consolas", monospace;
+            color: #e0e0e0;
+        }
+        .case-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .case-box h4 { color: #34d399; margin-bottom: 10px; }
+        .note-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        th { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .flow-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+        }
+        .flow-step {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .flow-arrow { color: #7c3aed; font-size: 1.5em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">&#x2190; 返回总览</a>
+        
+        <header>
+            <h1>PFMEA - 过程失效模式与影响分析</h1>
+            <p class="subtitle">Process Failure Mode and Effects Analysis | 识别制造过程潜在失效，制定控制计划</p>
+        </header>
+
+        <div class="content-section">
+            <h2>&#x1F4C5; 工具原理</h2>
+            <p>PFMEA是一种系统性的过程分析方法，专注于识别生产制造过程中可能发生的失效模式，评估其对产品质量、交期和成本的影响，并制定相应的预防和控制措施。</p>
+            <h3>与DFMEA的核心区别</h3>
+            <table>
+                <tr><th>维度</th><th>DFMEA</th><th>PFMEA</th></tr>
+                <tr><td>分析对象</td><td>产品设计</td><td>制造/服务过程</td></tr>
+                <tr><td>关注焦点</td><td>设计缺陷导致的失效</td><td>过程控制不足导致的失效</td></tr>
+                <tr><td>失效来源</td><td>设计能力不足、计算错误</td><td>设备、工装、人为错误、材料变异</td></tr>
+                <tr><td>采取措施</td><td>设计变更、容差调整</td><td>工艺参数优化、控制计划强化</td></tr>
+                <tr><td>分析时机</td><td>产品开发阶段</td><td>工艺开发/量产准备阶段</td></tr>
+            </table>
+            <h3>PFMEA的价值</h3>
+            <ul>
+                <li>预防不合格品的产生，降低返工和报废成本</li>
+                <li>明确关键过程参数，指导作业标准制定</li>
+                <li>为控制计划提供输入，确保检验有效性</li>
+                <li>识别过程改进机会，提升生产效率</li>
+                <li>建立跨部门沟通平台，统一质量语言</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CB; 实施步骤</h2>
+            <div class="flow-chart">
+                <span class="flow-step">1. 确定范围</span>
+                <span class="flow-arrow">&#x2192;</span>
+                <span class="flow-step">2. 过程分解</span>
+                <span class="flow-arrow">&#x2192;</span>
+                <span class="flow-step">3. 功能分析</span>
+                <span class="flow-arrow">&#x2192;</span>
+                <span class="flow-step">4. 失效分析</span>
+                <span class="flow-arrow">&#x2192;</span>
+                <span class="flow-step">5. 风险评估</span>
+                <span class="flow-arrow">&#x2192;</span>
+                <span class="flow-step">6. 改进优化</span>
+            </div>
+            <ol>
+                <li><strong>确定分析范围</strong>：明确分析的产品族、工艺流程、边界条件，组建跨职能团队</li>
+                <li><strong>过程流程图编制</strong>：绘制详细的工艺流程图，识别所有工序、工作要素</li>
+                <li><strong>过程步骤识别</strong>：对每个工序进行详细描述，明确输入、输出、人机料法环</li>
+                <li><strong>失效模式识别</strong>：分析每个过程步骤可能出现的失效模式（部件加工错误、装配错误等）</li>
+                <li><strong>失效影响分析</strong>：评估每种失效模式对产品质量、安全、环保的影响</li>
+                <li><strong>失效原因分析</strong>：运用鱼骨图、5Why等工具找出失效根本原因</li>
+                <li><strong>SOD评分与RPN计算</strong>：对严重度、发生度、探测度进行评分，计算RPN</li>
+                <li><strong>制定控制措施</strong>：针对高风险项制定预防措施和探测措施</li>
+                <li><strong>编制控制计划</strong>：将控制措施转化为具体的控制计划文件</li>
+                <li><strong>评审与更新</strong>：组织评审，持续更新PFMEA文档</li>
+            </ol>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4CA; 过程步骤识别与典型失效模式</h2>
+            
+            <h3>典型制造过程步骤分解</h3>
+            <table>
+                <tr><th>工序类别</th><th>典型过程步骤</th><th>常见失效模式</th></tr>
+                <tr><td>来料检验</td><td>抽样、测量、判定</td><td>漏检、误判、记录错误</td></tr>
+                <tr><td>加工制造</td><td>切削、冲压、注塑、焊接</td><td>尺寸超差、表面缺陷、强度不足</td></tr>
+                <tr><td>装配作业</td><td>组装、螺栓紧固、线路连接</td><td>漏装、错装、松动、接触不良</td></tr>
+                <tr><td>检验测试</td><td>功能测试、性能测试、安全测试</td><td>测试漏项、设备校准偏差</td></tr>
+                <tr><td>包装发货</td><td>防护、标识、装箱</td><td>包装破损、标识错误、数量不符</td></tr>
+            </table>
+
+            <h3>失效模式与效应分析表（示例）</h3>
+            <div class="formula-box">
+                PFMEA分析结构：<br>
+                过程步骤 &#x2192; 潜在失效模式 &#x2192; 潜在失效影响 &#x2192; 严重度(S)<br>
+                &#x2192; 潜在失效原因 &#x2192; 发生度(O) &#x2192; 当前控制措施 &#x2192; 探测度(D)<br>
+                &#x2192; RPN &#x2192; 推荐措施 &#x2192; 责任人和目标日期
+            </div>
+
+            <h3>失效原因分析工具</h3>
+            <ul>
+                <li><strong>鱼骨图（因果图）</strong>：从人、机、料、法、环、测六个维度分析原因</li>
+                <li><strong>5Why分析</strong>：通过连续追问"为什么"找出根本原因</li>
+                <li><strong>故障模式分布</strong>：分析历史数据，识别高频失效原因</li>
+                <li><strong>过程能力分析</strong>：评估过程变异大小，识别关键参数</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4C1; 控制计划编制</h2>
+            <p>控制计划是PFMEA的输出文件之一，它详细说明了为控制过程变异、确保产品质量而采取的具体控制措施。</p>
+            
+            <h3>控制计划主要内容</h3>
+            <table>
+                <tr><th>项目</th><th>内容说明</th></tr>
+                <tr><td>过程名称与编号</td><td>唯一标识每个受控过程</td></tr>
+                <tr><td>关键产品特性/过程参数</td><td>CTQ/CTP清单</td></tr>
+                <tr><td>作业指导书编号</td><td>引用相关标准作业文件</td></tr>
+                <tr><td>控制方法</td><td>预防控制还是探测控制</td></tr>
+                <tr><td>反应计划</td><td>发现异常时的处置步骤</td></tr>
+                <tr><td>检验频率</td><td>首件、巡检、终检等</td></tr>
+                <tr><td>记录要求</td><td>需保存的检验记录</td></tr>
+            </table>
+
+            <h3>控制计划编制要点</h3>
+            <div class="note-box">
+                <ul>
+                    <li>控制计划应覆盖所有关键和重要特性</li>
+                    <li>特殊特性必须在控制计划中明确标识</li>
+                    <li>控制方法要与PFMEA中的措施保持一致</li>
+                    <li>控制计划需要随PFMEA更新而同步更新</li>
+                    <li>现场操作人员应参与控制计划的制定和评审</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x1F4C1; 应用案例</h2>
+            <div class="case-box">
+                <h4>案例：汽车发动机装配线PFMEA</h4>
+                <p><strong>分析对象：</strong>发动机曲轴箱与缸盖装配工序</p>
+                <table>
+                    <tr><th>过程步骤</th><th>失效模式</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>控制措施</th></tr>
+                    <tr><td>螺栓预紧</td><td>螺栓扭矩不足</td><td>8</td><td>4</td><td>3</td><td class="rpn-high">96</td><td>使用数显扭矩扳手，设置扭矩下限报警</td></tr>
+                    <tr><td>螺栓预紧</td><td>螺栓漏装</td><td>9</td><td>2</td><td>4</td><td class="rpn-medium">72</td><td>安装防错装置，自动检测螺栓数量</td></tr>
+                    <tr><td>密封胶涂布</td><td>涂布不均匀</td><td>7</td><td>3</td><td>5</td><td class="rpn-medium">105</td><td>增加视觉检测系统，监控涂布宽度</td></tr>
+                    <tr><td>气门间隙调整</td><td>间隙超差</td><td>6</td><td>2</td><td>4</td><td class="rpn-low">48</td><td>每件检验，记录数据</td></tr>
+                </table>
+                <p><strong>改进效果：</strong>通过实施防错装置和视觉检测，装配不良率从0.8%降至0.15%，年节省质量成本约50万元。</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>&#x26A0; 注意事项</h2>
+            <div class="note-box">
+                <h3>&#x1F6D1; 实施要点</h3>
+                <ul>
+                    <li><strong>团队协作：</strong>PFMEA需要工艺、质量、设备、操作人员共同参与</li>
+                    <li><strong>数据驱动：</strong>评分应基于实际数据和历史经验，而非主观臆断</li>
+                    <li><strong>动态管理：</strong>工艺变更、设备更换、人员调整时必须更新PFMEA</li>
+                    <li><strong>落地执行：</strong>控制措施必须转化为可执行的文件和作业标准</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4DD; 常见误区</h3>
+                <ul>
+                    <li>过程步骤划分过粗，遗漏重要工序</li>
+                    <li>失效模式与失效原因混淆</li>
+                    <li>探测措施写成预防措施</li>
+                    <li>RPN评分标准不统一，导致横向不可比</li>
+                    <li>控制计划与PFMEA脱节，无法指导生产</li>
+                </ul>
+            </div>
+            <div class="note-box">
+                <h3>&#x1F4BB; 最佳实践</h3>
+                <ul>
+                    <li>建立PFMEA评审机制，确保分析质量</li>
+                    <li>与质量门（Gate Review）结合，作为项目阶段交付物</li>
+                    <li>利用数字化系统管理PFMEA，支持版本控制和协同编辑</li>
+                    <li>定期统计分析PFMEA RPN分布，识别系统性问题</li>
+                    <li>将PFMEA与SPC、MSA结合，构建完整质量控制体系</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

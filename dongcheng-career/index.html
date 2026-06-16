@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职业学习装备站</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      background: var(--bg-card);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-nav {
+      background: var(--bg-card);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .nav-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s;
+      flex: 1;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .nav-item:hover {
+      background-color: var(--color-primary);
+      color: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      color: var(--color-primary);
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+      border-bottom: 3px solid var(--color-primary);
+      padding-bottom: 10px;
+    }
+
+    .section p {
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .level-badges {
+      margin-bottom: 12px;
+    }
+    
+    .level-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-right: 8px;
+      margin-bottom: 4px;
+    }
+
+    .level-badge.beginner { background: #22c55e; color: white; }
+    .level-badge.intermediate { background: #3b82f6; color: white; }
+    .level-badge.advanced { background: #f59e0b; color: white; }
+    .level-badge.manager { background: #8b5cf6; color: white; }
+
+    .job-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--color-primary);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .job-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--text-primary);
+    }
+
+    .job-card p {
+      color: var(--text-secondary);
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .floating-text {
+      display: inline-block;
+      animation: floatLeftRight 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLeftRight {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(10px);
+      }
+    }
+
+    .job-card .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .job-card .skill-tag {
+      background: #eee;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .job-card a {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .job-card a:hover {
+      background: var(--color-accent4);
+    }
+
+    .learning-path {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .level-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .level-card h4 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .level-card ul {
+      list-style: none;
+      text-align: left;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .level-card li {
+      margin-bottom: 5px;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .level-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>职业学习装备站</h1>
+    <p>针对性岗位知识梳理，助力职业发展与能力提升</p>
+  </header>
+
+  <nav class="top-nav">
+    <div class="nav-row">
+      <a href="index.html" class="nav-item">首页</a>
+      <a href="pages/product-manager.html" class="nav-item">产品经理</a>
+      <a href="pages/project-manager.html" class="nav-item">项目经理</a>
+      <a href="pages/market-manager.html" class="nav-item">市场经理</a>
+      <a href="pages/account-manager.html" class="nav-item">客户经理</a>
+      <a href="pages/lean-engineer.html" class="nav-item">精益工程师</a>
+    </div>
+    <div class="nav-row">
+      <a href="pages/certification-engineer.html" class="nav-item">认证工程师</a>
+      <a href="pages/tech-manager.html" class="nav-item">技术经理</a>
+      <a href="pages/hr-manager.html" class="nav-item">人力资源经理</a>
+      <a href="pages/data-analyst.html" class="nav-item">数据分析师</a>
+      <a href="pages/supply-chain-manager.html" class="nav-item">供应链经理</a>
+      <a href="pages/quality-manager.html" class="nav-item">质量经理</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section id="home" class="section">
+      <h2>岗位学习方向</h2>
+      <p class="floating-text">👈 点击下方岗位卡片，查看详细的职业需求和学习路径 👉</p>
+      
+      <div class="job-card">
+        <h3>产品经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责产品规划和生命周期管理，推动产品持续优化和市场竞争力提升。</p>
+        <div class="skills">
+          <span class="skill-tag">产品规划</span>
+          <span class="skill-tag">竞品分析</span>
+          <span class="skill-tag">需求管理</span>
+          <span class="skill-tag">生命周期管理</span>
+        </div>
+        <a href="pages/product-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>项目经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责规划、执行和监控项目，确保项目在规定的时间、成本和质量范围内完成。</p>
+        <div class="skills">
+          <span class="skill-tag">项目规划</span>
+          <span class="skill-tag">进度管理</span>
+          <span class="skill-tag">风险管理</span>
+          <span class="skill-tag">团队管理</span>
+        </div>
+        <a href="pages/project-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>市场经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责国内市场管理工作，制定并优化区域产品行销方案，推动市场业务发展。</p>
+        <div class="skills">
+          <span class="skill-tag">市场调研</span>
+          <span class="skill-tag">竞品分析</span>
+          <span class="skill-tag">销售策略</span>
+          <span class="skill-tag">产品推广</span>
+        </div>
+        <a href="pages/market-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>客户经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责国内市场的客户开发和维护，推动公司产品在国内市场的销售增长。</p>
+        <div class="skills">
+          <span class="skill-tag">客户开发</span>
+          <span class="skill-tag">客户管理</span>
+          <span class="skill-tag">商务谈判</span>
+          <span class="skill-tag">客户服务</span>
+        </div>
+        <a href="pages/account-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>精益工程师</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责精益生产推进工作，提升全员精益思维与实操能力，推动持续改进。</p>
+        <div class="skills">
+          <span class="skill-tag">精益理念</span>
+          <span class="skill-tag">改善方法</span>
+          <span class="skill-tag">工具应用</span>
+          <span class="skill-tag">项目管理</span>
+        </div>
+        <a href="pages/lean-engineer.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>认证工程师</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责产品认证和体系认证的全流程管理，确保产品和体系符合国内外认证标准要求。</p>
+        <div class="skills">
+          <span class="skill-tag">产品认证</span>
+          <span class="skill-tag">体系认证</span>
+          <span class="skill-tag">标准规范</span>
+          <span class="skill-tag">测试方法</span>
+        </div>
+        <a href="pages/certification-engineer.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>技术经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责技术架构设计和团队管理，推动技术团队高效运作，支撑业务发展。</p>
+        <div class="skills">
+          <span class="skill-tag">系统架构</span>
+          <span class="skill-tag">团队管理</span>
+          <span class="skill-tag">研发流程</span>
+          <span class="skill-tag">技术选型</span>
+        </div>
+        <a href="pages/tech-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>人力资源经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责人才招聘、绩效管理、员工发展和组织文化建设，打造高效团队。</p>
+        <div class="skills">
+          <span class="skill-tag">招聘配置</span>
+          <span class="skill-tag">绩效薪酬</span>
+          <span class="skill-tag">员工发展</span>
+          <span class="skill-tag">组织文化</span>
+        </div>
+        <a href="pages/hr-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>数据分析师</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责业务数据采集、分析和可视化，为业务决策提供数据支撑和洞察。</p>
+        <div class="skills">
+          <span class="skill-tag">数据分析</span>
+          <span class="skill-tag">SQL查询</span>
+          <span class="skill-tag">数据可视化</span>
+          <span class="skill-tag">业务洞察</span>
+        </div>
+        <a href="pages/data-analyst.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>供应链经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责供应链规划、库存管理和物流优化，提升供应链效率和成本竞争力。</p>
+        <div class="skills">
+          <span class="skill-tag">供应链规划</span>
+          <span class="skill-tag">库存管理</span>
+          <span class="skill-tag">物流优化</span>
+          <span class="skill-tag">成本控制</span>
+        </div>
+        <a href="pages/supply-chain-manager.html">查看详细学习指南 →</a>
+      </div>
+
+      <div class="job-card">
+        <h3>质量经理</h3>
+        <div class="level-badges">
+          <span class="level-badge beginner">初级</span>
+          <span class="level-badge intermediate">中级</span>
+          <span class="level-badge advanced">高级</span>
+          <span class="level-badge manager">管理者</span>
+        </div>
+        <p>负责质量管理体系建设、品质管控和持续改进，确保产品质量稳定可靠。</p>
+        <div class="skills">
+          <span class="skill-tag">质量体系</span>
+          <span class="skill-tag">品质管控</span>
+          <span class="skill-tag">持续改进</span>
+          <span class="skill-tag">客户满意</span>
+        </div>
+        <a href="pages/quality-manager.html">查看详细学习指南 →</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 职业学习装备站 | 助力职业发展</p>
+  </footer>
+</body>
+</html>

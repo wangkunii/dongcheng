@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>充电器安全 - 安规知识库</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <style>
+        body { background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); min-height: 100vh; padding: 20px; }
+        .detail-container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #34495e; text-decoration: none; font-weight: 500; margin-bottom: 24px; padding: 8px 16px; background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease; }
+        .back-link:hover { background: #34495e; color: white; }
+        .knowledge-header { border-bottom: 3px solid #34495e; padding-bottom: 20px; margin-bottom: 30px; }
+        .knowledge-category { font-size: 14px; color: #34495e; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+        .knowledge-title { font-size: 28px; color: #333; font-weight: 600; margin-bottom: 12px; }
+        .knowledge-meta { display: flex; gap: 20px; flex-wrap: wrap; color: #666; font-size: 14px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #333; font-size: 20px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0; display: flex; align-items: center; gap: 10px; }
+        .section h2 .section-num { background: #34495e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        .clause { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #34495e; }
+        .clause-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .clause-num { background: #2c3e50; color: white; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .clause-title { font-weight: 600; color: #333; }
+        .test-steps { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .test-steps ol { margin-left: 20px; }
+        .test-steps li { margin-bottom: 10px; color: #555; line-height: 1.7; }
+        .test-steps li strong { color: #333; }
+        .judgment-table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; border-radius: 8px; overflow: hidden; }
+        .judgment-table th { background: #34495e; color: white; padding: 12px 16px; text-align: left; font-weight: 500; }
+        .judgment-table td { padding: 12px 16px; border-bottom: 1px solid #e0e0e0; }
+        .judgment-table tr:last-child td { border-bottom: none; }
+        .equipment-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .equipment-item { background: white; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .equipment-item h4 { color: #34495e; margin-bottom: 8px; font-size: 15px; }
+        .equipment-item p { color: #666; font-size: 14px; line-height: 1.6; }
+        .warning-box { background: #f5f6f7; border: 1px solid #34495e; border-radius: 8px; padding: 16px; margin-top: 12px; }
+        .warning-box h4 { color: #2c3e50; margin-bottom: 8px; }
+        .warning-box p { color: #333; font-size: 14px; }
+        .related-standards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .related-standards a { background: #34495e; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .related-standards a:hover { background: #2c3e50; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="detail-container">
+        <a href="../../index.html" class="back-link">← 返回知识库首页</a>
+        
+        <div class="knowledge-header">
+            <div class="knowledge-category">安规知识库</div>
+            <h1 class="knowledge-title">充电器安全</h1>
+            <div class="knowledge-meta">
+                <span>📖 来源标准：IEC 60335 / IEC 60745</span>
+                <span>🏷️ 分类：电源安全</span>
+                <span>⚡ 输出类型：AC/DC适配器</span>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2><span class="section-num">01</span> 概述</h2>
+            <p style="color: #555; line-height: 1.8;">
+                充电器安全测试确保电源适配器在正常使用和故障条件下的安全性。充电器需符合IEC 60335或IEC 60745标准，具备输出过压保护、输出短路保护、反接保护等安全功能。
+            </p>
+        </div>
+
+        <div class="section" id="standards">
+            <h2><span class="section-num">02</span> 依据标准</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>标准号</th>
+                    <th>名称</th>
+                    <th>适用范围</th>
+                </tr>
+                <tr>
+                    <td>IEC 60335-1</td>
+                    <td>家用电器安全通用要求</td>
+                    <td>家电充电器</td>
+                </tr>
+                <tr>
+                    <td>IEC 60745-1</td>
+                    <td>电动工具安全通用要求</td>
+                    <td>工具充电器</td>
+                </tr>
+                <tr>
+                    <td>GB 4706.1</td>
+                    <td>家用电器安全通用要求</td>
+                    <td>中国国家标准</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="protections">
+            <h2><span class="section-num">03</span> 安全保护功能</h2>
+            <table class="judgment-table">
+                <tr>
+                    <th>保护功能</th>
+                    <th>测试方法</th>
+                    <th>合格判定</th>
+                </tr>
+                <tr>
+                    <td>输出过压保护</td>
+                    <td>模拟反馈环路故障</td>
+                    <td>输出电压不超过规定限值</td>
+                </tr>
+                <tr>
+                    <td>输出短路保护</td>
+                    <td>短路输出端</td>
+                    <td>无损坏、无危险</td>
+                </tr>
+                <tr>
+                    <td>反接保护</td>
+                    <td>反接电池极性</td>
+                    <td>无损坏</td>
+                </tr>
+                <tr>
+                    <td>过流保护</td>
+                    <td>过载输出</td>
+                    <td>自动限流或关断</td>
+                </tr>
+                <tr>
+                    <td>过热保护</td>
+                    <td>高温环境或堵塞散热</td>
+                    <td>自动保护</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="equipment">
+            <h2><span class="section-num">04</span> 测试设备</h2>
+            <div class="equipment-list">
+                <div class="equipment-item">
+                    <h4>电子负载</h4>
+                    <p>
+                        电流范围：0～100A<br>
+                        电压范围：0～100V<br>
+                        具备恒流/恒阻/恒压模式
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>示波器</h4>
+                    <p>
+                        带宽：≥100MHz<br>
+                        通道数：2-4<br>
+                        用于波形分析
+                    </p>
+                </div>
+                <div class="equipment-item">
+                    <h4>耐压测试仪</h4>
+                    <p>
+                        输出电压：0～5kV<br>
+                        用于绝缘测试
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-num">📎</span> 相关标准</h2>
+            <div class="related-standards">
+                <a href="battery-safety.html">锂电池安全</a>
+                <a href="../standards/iec-60335.html">IEC 60335 家电标准</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "factories": [
+    {
+      "id": "tianfen",
+      "name": "天汾总部",
+      "location": "江苏省启东市天汾镇",
+      "area": "500亩",
+      "buildings": [
+        {"id": "tech", "name": "东成科技", "type": "生产车间", "area": "35000㎡", "color": "#00d4ff"},
+        {"id": "electro", "name": "东成机电", "type": "生产车间", "area": "32000㎡", "color": "#76ff03"},
+        {"id": "rnd", "name": "研发中心", "type": "研发楼", "area": "18000㎡", "color": "#ff9800"},
+        {"id": "logistics", "name": "仓储物流", "type": "仓库", "area": "25000㎡", "color": "#9c27b0"}
+      ],
+      "data": {"revenue": 45.2, "sales": 1890, "capacity": 82, "quality": 98.1}
+    },
+    {
+      "id": "nanxingqiao",
+      "name": "南星桥厂区",
+      "location": "江苏省启东市南星桥",
+      "area": "300亩",
+      "buildings": [
+        {"id": "li-ion", "name": "锂电车间", "type": "生产车间", "area": "28000㎡", "color": "#00d4ff"},
+        {"id": "motor", "name": "电机车间", "type": "生产车间", "area": "25000㎡", "color": "#76ff03"},
+        {"id": "qc", "name": "质检中心", "type": "检测楼", "area": "12000㎡", "color": "#ff9800"}
+      ],
+      "data": {"revenue": 12.8, "sales": 567, "capacity": 68, "quality": 96.5}
+    },
+    {
+      "id": "tongzhouwan",
+      "name": "通州湾厂区",
+      "location": "江苏省南通市通州湾",
+      "area": "400亩",
+      "buildings": [
+        {"id": "assembly", "name": "组装车间", "type": "生产车间", "area": "32000㎡", "color": "#00d4ff"},
+        {"id": "packaging", "name": "包装车间", "type": "生产车间", "area": "22000㎡", "color": "#76ff03"},
+        {"id": "finished", "name": "成品仓库", "type": "仓库", "area": "28000㎡", "color": "#9c27b0"},
+        {"id": "distribution", "name": "配送中心", "type": "物流中心", "area": "15000㎡", "color": "#ff9800"}
+      ],
+      "data": {"revenue": 10.65, "sales": 490, "capacity": 70, "quality": 97.8}
+    }
+  ]
+}

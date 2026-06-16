@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件体系结构 - 四阶文件编写规范</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #1b5e20;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2e7d32;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        nav {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        nav h3 {
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        nav a {
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            color: #1b5e20;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #388e3c;
+        }
+        h3 {
+            color: #2e7d32;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+        }
+        h4 {
+            color: #1b5e20;
+            font-size: 1.1em;
+            margin: 15px 0 10px 0;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .standard-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-left: 5px solid #2e7d32;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .guide-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            padding: 20px;
+            border-left: 5px solid #f9a825;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .checklist {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-left: 5px solid #1976d2;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .checklist ul {
+            margin-left: 20px;
+        }
+        .checklist li {
+            margin-bottom: 8px;
+        }
+        .case-box {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 20px;
+            border-left: 5px solid #7b1fa2;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .case-title {
+            font-weight: bold;
+            color: #7b1fa2;
+            margin-bottom: 10px;
+        }
+        .doc-level {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border-top: 5px solid #2e7d32;
+        }
+        .level-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .level-badge {
+            background: #2e7d32;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background: #2e7d32;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .structure-visual {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pyramid-level {
+            padding: 20px;
+            margin: 5px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            width: 80%;
+            max-width: 500px;
+        }
+        .p1 { background: #1b5e20; width: 40%; }
+        .p2 { background: #2e7d32; width: 55%; }
+        .p3 { background: #388e3c; width: 70%; }
+        .p4 { background: #66bb6a; color: #333; width: 85%; }
+        .template-box {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: "Courier New", monospace;
+        }
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 文件体系结构</h1>
+            <p class="subtitle">四阶文件架构 | 一阶质量手册 | 二阶程序文件 | 三阶作业指导书编写规范</p>
+        </header>
+
+        <nav>
+            <h3>📚 ISO体系子页面导航</h3>
+            <ul>
+                <li><a href="index.html">🏛️ ISO体系总览</a></li>
+                <li><a href="ISO9001.html">📘 ISO9001详解 - 七项原则与核心要素</a></li>
+                <li><a href="IATF16949.html">🚗 IATF16949汽车行业标准详解</a></li>
+                <li><a href="体系认证流程.html">✅ 体系认证流程 - 从建立到持续改进</a></li>
+                <li><a href="内审管理.html">🔍 内审管理 - 审核实施与不符合项管理</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-section">
+            <h2>📋 ISO文件体系概述</h2>
+            <div class="standard-box">
+                <h3>四阶文件架构</h3>
+                <p>ISO质量管理体系采用金字塔式的四阶文件架构，从宏观到微观，层次分明：</p>
+            </div>
+
+            <div class="structure-visual">
+                <div class="pyramid">
+                    <div class="pyramid-level p1">一阶：质量手册<br><small>管理纲领 / 方针目标 / 体系架构</small></div>
+                    <div class="pyramid-level p2">二阶：程序文件<br><small>过程管理 / 职责分工 / 工作流程</small></div>
+                    <div class="pyramid-level p3">三阶：作业指导书<br><small>操作步骤 / 技术参数 / 安全事项</small></div>
+                    <div class="pyramid-level p4">四阶：记录表单<br><small>运作证据 / 数据追溯 / 绩效证明</small></div>
+                </div>
+            </div>
+
+            <h3>各阶文件特点对比</h3>
+            <table>
+                <tr>
+                    <th>文件阶数</th>
+                    <th>文件名称</th>
+                    <th>主要作用</th>
+                    <th>编制者</th>
+                    <th>审批者</th>
+                    <th>版本控制</th>
+                </tr>
+                <tr>
+                    <td>一阶</td>
+                    <td>质量手册</td>
+                    <td>体系纲领、方针目标</td>
+                    <td>质量部/管理者代表</td>
+                    <td>总经理</td>
+                    <td>严格控制</td>
+                </tr>
+                <tr>
+                    <td>二阶</td>
+                    <td>程序文件</td>
+                    <td>过程规范、职责流程</td>
+                    <td>归口部门</td>
+                    <td>管理者代表</td>
+                    <td>严格控制</td>
+                </tr>
+                <tr>
+                    <td>三阶</td>
+                    <td>作业指导书</td>
+                    <td>操作指引、技术要求</td>
+                    <td>技术/生产部门</td>
+                    <td>部门主管</td>
+                    <td>受控管理</td>
+                </tr>
+                <tr>
+                    <td>四阶</td>
+                    <td>记录表单</td>
+                    <td>运作证据、数据追溯</td>
+                    <td>使用部门</td>
+                    <td>部门主管</td>
+                    <td>编号受控</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>📘 一阶文件：质量手册</h2>
+            
+            <div class="doc-level">
+                <div class="level-header">
+                    <span class="level-badge">一阶</span>
+                    <h3>质量手册（Quality Manual）</h3>
+                </div>
+
+                <h4>定义与作用</h4>
+                <div class="standard-box">
+                    <p>质量手册是阐明组织的质量方针、质量目标，描述质量管理体系整体架构的纲领性文件。它向组织内部和外部提供关于质量管理体系的一致性信息。</p>
+                </div>
+
+                <h4>质量手册主要内容</h4>
+                <div class="guide-box">
+                    <ul>
+                        <li><strong>手册封面：</strong>公司名称、手册名称、文件编号、版本号、发布日期</li>
+                        <li><strong>修订历史：</strong>版本号、修订日期、修订内容、修订人、审批人</li>
+                        <li><strong>目录：</strong>章节编号和标题</li>
+                        <li><strong>1. 公司概况：</strong>公司基本信息、体系适用范围</li>
+                        <li><strong>2. 质量方针和质量目标：</strong>质量方针声明、目标体系</li>
+                        <li><strong>3. 组织架构和职责：</strong>组织机构图、岗位职责描述</li>
+                        <li><strong>4. 质量管理体系范围：</strong>体系覆盖的产品/过程/场所</li>
+                        <li><strong>5. 过程管理：</strong>过程清单、过程关系图</li>
+                        <li><strong>6. 引用文件：</strong>引用的标准、法规</li>
+                        <li><strong>附录：</strong>支持性表格、补充资料</li>
+                    </ul>
+                </div>
+
+                <h4>质量手册编写要点</h4>
+                <div class="checklist">
+                    <ul>
+                        <li>☐ 质量方针应与组织战略方向一致，切合实际</li>
+                        <li>☐ 质量目标应SMART（具体、可测量、可达成、相关、有时限）</li>
+                        <li>☐ 组织架构应清晰，职责权限应明确不交叉</li>
+                        <li>☐ 过程识别应完整，覆盖所有质量管理体系范围</li>
+                        <li>☐ 应体现行业特点和顾客特殊要求（如适用）</li>
+                        <li>☐ 内容与实际操作一致，避免"两张皮"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📗 二阶文件：程序文件</h2>
+            
+            <div class="doc-level">
+                <div class="level-header">
+                    <span class="level-badge">二阶</span>
+                    <h3>程序文件（Procedure）</h3>
+                </div>
+
+                <h4>定义与作用</h4>
+                <div class="standard-box">
+                    <p>程序文件是描述各个质量过程如何运作的规范性文件，规定职责分工、工作流程、控制方法和监控要求。它是质量手册的支撑文件，是连接质量手册和作业指导书的桥梁。</p>
+                </div>
+
+                <h4>程序文件结构要素（5W1H）</h4>
+                <table>
+                    <tr>
+                        <th>要素</th>
+                        <th>说明</th>
+                        <th>示例</th>
+                    </tr>
+                    <tr>
+                        <td>Why（目的）</td>
+                        <td>为什么要制定此程序</td>
+                        <td>确保产品退货得到正确处理</td>
+                    </tr>
+                    <tr>
+                        <td>What（范围）</td>
+                        <td>程序适用范围</td>
+                        <td>适用于所有客户退货品处理</td>
+                    </tr>
+                    <tr>
+                        <td>Who（职责）</td>
+                        <td>涉及哪些部门和人员</td>
+                        <td>质量部、生产部、仓库</td>
+                    </tr>
+                    <tr>
+                        <td>When（时机）</td>
+                        <td>何时执行此程序</td>
+                        <td>收到客户退货通知时</td>
+                    </tr>
+                    <tr>
+                        <td>Where（地点）</td>
+                        <td>在何处执行</td>
+                        <td>退货处理区</td>
+                    </tr>
+                    <tr>
+                        <td>How（方法）</td>
+                        <td>如何执行，具体步骤</td>
+                        <td>见退货处理流程</td>
+                    </tr>
+                </table>
+
+                <h4>程序文件编写规范</h4>
+                <div class="guide-box">
+                    <h5>1. 文件格式规范</h5>
+                    <ul>
+                        <li>文件编号：采用统一的编码规则，如QP-XXX（Quality Procedure）</li>
+                        <li>版本号：从A开始，每次修订后递增</li>
+                        <li>页眉页脚：包含文件编号、版本号、页码、公司名称</li>
+                        <li>审批栏：编制、审核、批准签字和日期</li>
+                    </ul>
+                </div>
+
+                <h4>常见程序文件清单</h4>
+                <div class="standard-box">
+                    <table>
+                        <tr>
+                            <th>序号</th>
+                            <th>程序文件名称</th>
+                            <th>文件编号</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>文件与资料控制程序</td>
+                            <td>QP-001</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>记录控制程序</td>
+                            <td>QP-002</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>管理评审控制程序</td>
+                            <td>QP-003</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>人力资源管理程序</td>
+                            <td>QP-004</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>设备管理程序</td>
+                            <td>QP-005</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>产品设计开发程序</td>
+                            <td>QP-006</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>采购控制程序</td>
+                            <td>QP-007</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>生产与服务提供控制程序</td>
+                            <td>QP-008</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>监视和测量设备控制程序</td>
+                            <td>QP-009</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>内部审核控制程序</td>
+                            <td>QP-010</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>不合格品控制程序</td>
+                            <td>QP-011</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>纠正措施控制程序</td>
+                            <td>QP-012</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>预防措施控制程序</td>
+                            <td>QP-013</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>客户投诉处理程序</td>
+                            <td>QP-014</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h4>程序文件编写检查清单</h4>
+                <div class="checklist">
+                    <ul>
+                        <li>☐ 文件编号唯一，版本标识清楚</li>
+                        <li>☐ 目的、范围定义明确</li>
+                        <li>☐ 职责分工清晰，不存在职责空白或交叉</li>
+                        <li>☐ 工作流程逻辑清晰，步骤完整</li>
+                        <li>☐ 引用了适当的表单和作业指导书</li>
+                        <li>☐ 与其他程序文件接口关系明确</li>
+                        <li>☐ 经过审核批准后发布</li>
+                        <li>☐ 相关人员已培训</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📙 三阶文件：作业指导书</h2>
+            
+            <div class="doc-level">
+                <div class="level-header">
+                    <span class="level-badge">三阶</span>
+                    <h3>作业指导书（Work Instruction）</h3>
+                </div>
+
+                <h4>定义与作用</h4>
+                <div class="standard-box">
+                    <p>作业指导书是详细描述具体作业步骤、操作要点、技术参数、安全注意事项的指导性文件。它是员工操作的直接依据，应简明扼要、通俗易懂、便于执行。</p>
+                </div>
+
+                <h4>作业指导书编写原则</h4>
+                <div class="guide-box">
+                    <ul>
+                        <li><strong>简单化：</strong>使用简单语言，避免复杂句式</li>
+                        <li><strong>具体化：</strong>步骤清晰，每个动作对应一个步骤</li>
+                        <li><strong>可视化：</strong>适当使用图片、照片、流程图</li>
+                        <li><strong>标准化：</strong>使用统一的格式和模板</li>
+                        <li><strong>可操作性：</strong>员工能按照指导书正确操作</li>
+                    </ul>
+                </div>
+
+                <h4>作业指导书基本内容</h4>
+                <div class="standard-box">
+                    <ul>
+                        <li><strong>文件信息：</strong>文件名称、文件编号、版本号、页码</li>
+                        <li><strong>基本信息：</strong>工序名称、适用产品、编写日期、编写人、审核人</li>
+                        <li><strong>设备与工具：</strong>所需设备、工具、量具、刀具</li>
+                        <li><strong>材料与参数：</strong>原材料规格、加工参数（速度、进给量、温度等）</li>
+                        <li><strong>操作步骤：</strong>详细的操作顺序，每步一个动作</li>
+                        <li><strong>质量要点：</strong>关键质量特性、检验方法、判定标准</li>
+                        <li><strong>安全事项：</strong>安全警示、防护要求、应急处理</li>
+                        <li><strong>相关记录：</strong>需要填写的记录表单</li>
+                    </ul>
+                </div>
+
+                <h4>作业指导书模板示例</h4>
+                <div class="template-box">
+                    <pre>
+【作业指导书封面】
+文件名称：数控车床操作指导书
+文件编号：WI-MC-001
+版本：B
+适用产品：XXX系列零件
+编制：XXX  审核：XXX  批准：XXX
+生效日期：2024-XX-XX
+
+【操作步骤】
+1. 开机前检查
+   1.1 检查润滑油液位...
+   1.2 检查气压...
+   1.3 清洁工作台...
+
+2. 程序调用
+   2.1 打开数控系统...
+   2.2 输入工件编号...
+   2.3 调用加工程序...
+
+3. 工件装夹
+   3.1 清洁夹具定位面...
+   3.2 放置工件并定位...
+   ...
+
+【关键质量特性】
+- 尺寸：φ25±0.05mm
+- 粗糙度：Ra1.6
+- 形位公差：圆跳动≤0.02mm
+
+【安全注意事项】
+- 操作前必须佩戴防护眼镜
+- 禁止带手套操作旋转设备
+- ...
+                    </pre>
+                </div>
+
+                <h4>作业指导书编写检查清单</h4>
+                <div class="checklist">
+                    <ul>
+                        <li>☐ 文件信息完整（编号、版本、日期）</li>
+                        <li>☐ 步骤描述清晰，一步一动作</li>
+                        <li>☐ 关键参数标注清楚（公差、速度、温度等）</li>
+                        <li>☐ 配有必要的图片或示意图</li>
+                        <li>☐ 安全注意事项标识明显</li>
+                        <li>☐ 引用了正确的检验标准和工具</li>
+                        <li>☐ 经实际验证可操作性</li>
+                        <li>☐ 使用部门已培训到位</li>
+                        <li>☐ 放置在作业现场便于取阅位置</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📕 四阶文件：记录表单</h2>
+            
+            <div class="doc-level">
+                <div class="level-header">
+                    <span class="level-badge">四阶</span>
+                    <h3>记录表单（Record/Form）</h3>
+                </div>
+
+                <h4>定义与作用</h4>
+                <div class="standard-box">
+                    <p>记录表单是填写实际运作数据和信息的凭证，证明过程按要求执行，是质量管理体系有效运行的证据。记录具有可追溯性，是体系审核的重要依据。</p>
+                </div>
+
+                <h4>记录表单设计原则</h4>
+                <div class="guide-box">
+                    <ul>
+                        <li><strong>必要性：</strong>每个表单都应有明确用途</li>
+                        <li><strong>简洁性：</strong>只收集必要的信息，避免冗余</li>
+                        <li><strong>可操作性：</strong>格式清晰，便于填写</li>
+                        <li><strong>可追溯性：</strong>有唯一的编号和版本控制</li>
+                        <li><strong>保存期限：</strong>明确记录的保存期限和处置方式</li>
+                    </ul>
+                </div>
+
+                <h4>记录表单基本要素</h4>
+                <div class="standard-box">
+                    <ul>
+                        <li><strong>表单名称：</strong>清晰表明表单用途</li>
+                        <li><strong>表单编号：</strong>唯一标识符，如FR-QC-001（Form Record）</li>
+                        <li><strong>版本号：</strong>追溯版本变更</li>
+                        <li><strong>基本信息区：</strong>产品名称、订单号、批号、日期等</li>
+                        <li><strong>数据填写区：</strong>各项参数的实际测量值或检查结果</li>
+                        <li><strong>判定区：</strong>合格/不合格判定、签名</li>
+                        <li><strong>审批区：</strong>复核人、批准人签字</li>
+                    </ul>
+                </div>
+
+                <h4>常见记录表单清单</h4>
+                <table>
+                    <tr>
+                        <th>类别</th>
+                        <th>表单名称</th>
+                        <th>表单编号</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">文件记录</td>
+                        <td>文件发放/回收记录</td>
+                        <td>FR-DC-001</td>
+                    </tr>
+                    <tr>
+                        <td>文件修订记录</td>
+                        <td>FR-DC-002</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">生产记录</td>
+                        <td>生产作业记录表</td>
+                        <td>FR-PD-001</td>
+                    </tr>
+                    <tr>
+                        <td>设备点检记录表</td>
+                        <td>FR-PD-002</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">检验记录</td>
+                        <td>进料检验记录表</td>
+                        <td>FR-QC-001</td>
+                    </tr>
+                    <tr>
+                        <td>过程检验记录表</td>
+                        <td>FR-QC-002</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">设备记录</td>
+                        <td>设备维护保养记录</td>
+                        <td>FR-MA-001</td>
+                    </tr>
+                    <tr>
+                        <td>计量器具校准记录</td>
+                        <td>FR-MA-002</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">培训记录</td>
+                        <td>培训记录表</td>
+                        <td>FR-HR-001</td>
+                    </tr>
+                    <tr>
+                        <td>岗位能力评价记录</td>
+                        <td>FR-HR-002</td>
+                    </tr>
+                </table>
+
+                <h4>记录表单管理要点</h4>
+                <div class="checklist">
+                    <ul>
+                        <li>☐ 表单编号唯一，不重复</li>
+                        <li>☐ 使用最新版本表单（已发放的旧版表单需回收）</li>
+                        <li>☐ 填写内容完整、清晰、真实</li>
+                        <li>☐ 采用黑色中性笔签字，字迹清晰</li>
+                        <li>☐ 不允许随意涂改，若有修改需签字确认</li>
+                        <li>☐ 按规定期限保存，便于检索查阅</li>
+                        <li>☐ 过期记录按规定方式处置</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📂 文件控制要求</h2>
+            <div class="guide-box">
+                <h3>ISO9001文件控制条款要求（7.5）</h3>
+                <p>组织应建立并实施文件控制程序，确保文件的适用性、充分性和有效性：</p>
+            </div>
+
+            <h3>文件控制要点</h3>
+            <table>
+                <tr>
+                    <th>控制环节</th>
+                    <th>要求</th>
+                    <th>实施要点</th>
+                </tr>
+                <tr>
+                    <td>文件审批</td>
+                    <td>文件发布前应经过审批</td>
+                    <td>明确审批权限和流程</td>
+                </tr>
+                <tr>
+                    <td>文件发放</td>
+                    <td>确保需要场所及时获得适用文件</td>
+                    <td>记录发放对象和数量</td>
+                </tr>
+                <tr>
+                    <td>文件评审</td>
+                    <td>定期评审文件的适宜性</td>
+                    <td>建立评审周期和触发条件</td>
+                </tr>
+                <tr>
+                    <td>文件修订</td>
+                    <td>必要时修订并重新审批</td>
+                    <td>保持修订记录</td>
+                </tr>
+                <tr>
+                    <td>版本控制</td>
+                    <td>防止使用作废/失效文件</td>
+                    <td>旧版本回收，新版本发放</td>
+                </tr>
+                <tr>
+                    <td>文件识别</td>
+                    <td>清晰识别文件状态</td>
+                    <td>版本号、修改状态标识</td>
+                </tr>
+                <tr>
+                    <td>外来文件</td>
+                    <td>识别并控制分发</td>
+                    <td>顾客图纸、标准、法规</td>
+                </tr>
+            </table>
+
+            <h3>记录控制要点</h3>
+            <div class="standard-box">
+                <ul>
+                    <li><strong>标识：</strong>记录应有唯一编号，便于识别和检索</li>
+                    <li><strong>存储：</strong>提供适当环境，防止损坏、丢失、变质</li>
+                    <li><strong>保护：</strong>防止未授权访问或修改</li>
+                    <li><strong>检索：</strong>便于查阅，建立索引或电子检索系统</li>
+                    <li><strong>保存期限：</strong>规定各类记录的保存期限</li>
+                    <li><strong>处置：</strong>超过保存期的记录按规定方式处置</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>📖 案例分析</h2>
+            <div class="case-box">
+                <div class="case-title">案例：某制造企业文件体系优化</div>
+                <p><strong>企业背景：</strong>某机械加工企业，员工约150人，产品约200种。</p>
+                <p><strong>存在问题：</strong></p>
+                <ul>
+                    <li>文件数量庞大（程序文件80多份，作业指导书300多份），管理混乱</li>
+                    <li>同一工序有多份作业指导书，内容相互矛盾</li>
+                    <li>现场使用的文件版本与受控文件不一致</li>
+                    <li>记录表单过多，填写负担重，员工应付了事</li>
+                    <li>文件找不到责任部门，互相推诿</li>
+                </ul>
+                <p><strong>改进措施：</strong></p>
+                <ul>
+                    <li>进行文件体系梳理，识别并整合重复文件</li>
+                    <li>建立文件编码规则，明确各部门职责</li>
+                    <li>实施文件电子化管理，建立文件管理系统</li>
+                    <li>精简记录表单，删除无实际意义的记录</li>
+                    <li>建立文件发放和回收台账，确保现场文件受控</li>
+                    <li>定期开展文件适用性评审（每年至少一次）</li>
+                </ul>
+                <p><strong>改进成效：</strong></p>
+                <ul>
+                    <li>程序文件从82份精简至45份</li>
+                    <li>作业指导书从320份优化至180份</li>
+                    <li>文件查找时间减少70%</li>
+                    <li>现场文件版本符合率达到100%</li>
+                    <li>审核中文件类不符合项下降80%</li>
+                </ul>
+            </div>
+
+            <div class="case-box">
+                <div class="case-title">案例：作业指导书可视化改进</div>
+                <p><strong>背景：</strong>某电子装配企业，操作工人流动性大，新员工培训周期长（2-3周），且经常因操作错误导致产品不良。</p>
+                <p><strong>改进前问题：</strong></p>
+                <ul>
+                    <li>作业指导书纯文字，步骤描述抽象难懂</li>
+                    <li>关键尺寸和参数标注不醒目</li>
+                    <li>新员工需要师傅带很长时间才能独立操作</li>
+                </ul>
+                <p><strong>改进措施：</strong></p>
+                <ul>
+                    <li>将纯文字指导书改为"图片+步骤"格式</li>
+                    <li>关键参数用红框/红字标注</li>
+                    <li>增加常见错误案例对比照片</li>
+                    <li>配套制作视频教程</li>
+                </ul>
+                <p><strong>改进成效：</strong></p>
+                <ul>
+                    <li>新员工培训周期从2-3周缩短至1周</li>
+                    <li>因操作错误导致的不良率下降60%</li>
+                    <li>作业指导书版本更新频率提高，但员工执行率反而提升</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>文件体系结构 | 质量管理体系知识库</p>
+        </footer>
+    </div>
+</body>
+</html>

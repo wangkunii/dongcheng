@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波特五力模型 - 工具方法详解</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2rem; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .force-card { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px; border-top: 3px solid #D72828; }
+    .force-card h4 { color: var(--color-primary); margin-bottom: 10px; }
+    ul { margin-left: 20px; line-height: 1.8; }
+    li { margin-bottom: 8px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>波特五力模型</h1>
+    <p>行业竞争格局分析工具</p>
+  </header>
+  
+  <nav>
+    <a href="../index.html">← 返回首页</a>
+    <a href="pest.html">PEST分析</a>
+    <a href="swot.html">SWOT分析</a>
+    <a href="value-stream.html">价值流分析</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>什么是波特五力模型</h2>
+      <p>波特五力模型是由迈克尔·波特提出的一种行业竞争分析框架，通过分析五种竞争力量来评估行业的吸引力和竞争强度。这五种力量分别是：现有竞争者的竞争、潜在进入者的威胁、替代品的威胁、供应商的议价能力和购买者的议价能力。</p>
+    </div>
+
+    <div class="section">
+      <h2>五力详解</h2>
+      
+      <div class="force-card">
+        <h4>⚔️ 1. 现有竞争者的竞争</h4>
+        <ul>
+          <li>行业内企业数量和规模</li>
+          <li>产品差异化程度</li>
+          <li>行业增长率和产能利用率</li>
+          <li>退出壁垒</li>
+        </ul>
+      </div>
+
+      <div class="force-card">
+        <h4>🚪 2. 潜在进入者的威胁</h4>
+        <ul>
+          <li>进入壁垒高度</li>
+          <li>规模经济效应</li>
+          <li>品牌忠诚度</li>
+          <li>资本需求</li>
+        </ul>
+      </div>
+
+      <div class="force-card">
+        <h4>🔄 3. 替代品的威胁</h4>
+        <ul>
+          <li>替代品的价格和性能</li>
+          <li>转换成本</li>
+          <li>替代品的可获得性</li>
+          <li>消费者对替代品的接受程度</li>
+        </ul>
+      </div>
+
+      <div class="force-card">
+        <h4>🏭 4. 供应商的议价能力</h4>
+        <ul>
+          <li>供应商集中度</li>
+          <li>原材料独特性</li>
+          <li>转换供应商成本</li>
+          <li>供应商前向一体化能力</li>
+        </ul>
+      </div>
+
+      <div class="force-card">
+        <h4>👥 5. 购买者的议价能力</h4>
+        <ul>
+          <li>购买者集中度</li>
+          <li>购买量占比</li>
+          <li>产品标准化程度</li>
+          <li>购买者后向一体化能力</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>分析步骤</h2>
+      <ol>
+        <li><strong>定义行业边界</strong>：明确分析的行业范围</li>
+        <li><strong>识别五种力量</strong>：分析每种力量的强度</li>
+        <li><strong>评估行业吸引力</strong>：综合判断行业盈利能力</li>
+        <li><strong>制定竞争策略</strong>：根据分析结果制定战略</li>
+      </ol>
+    </div>
+
+    <a href="../index.html" class="back-link">← 返回首页</a>
+  </div>
+</body>
+</html>

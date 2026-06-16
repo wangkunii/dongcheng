@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关键参数 - 基础知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #7b1fa2 0%, #4a148c 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #7b1fa2; }
+        .content-box h3 { color: #7b1fa2; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .tag { display: inline-block; padding: 5px 12px; background: #f3e5f5; color: #7b1fa2; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .params-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .params-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #7b1fa2; }
+        .params-card h4 { color: #333; margin-bottom: 10px; }
+        .params-card p { font-size: 14px; color: #666; }
+        .params-card .value { font-weight: bold; color: #7b1fa2; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 关键参数</h1>
+        <p>电动工具性能参数与技术指标解读</p>
+    </header>
+
+    <a href="basics.html" class="back-link">← 返回基础知识库</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 关键参数概述</h2>
+        <p><strong>电动工具的关键参数</strong>是衡量工具性能的重要指标，包括电气参数、机械参数、安全参数等，是选型和使用的重要参考。</p>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚡</span> 电气参数</h2>
+        <div class="params-grid">
+            <div class="params-card">
+                <h4>🔌 额定电压</h4>
+                <p>工具正常工作的电压值，常见：<span class="value">12V/18V/20V</span>（锂电）、<span class="value">220V</span>（交流）</p>
+            </div>
+            <div class="params-card">
+                <h4>⚙️ 额定功率</h4>
+                <p>工具输入功率，反映工具能力，单位：<span class="value">W</span>或<span class="value">kW</span></p>
+            </div>
+            <div class="params-card">
+                <h4>🔋 电池容量</h4>
+                <p>锂电池容量，单位：<span class="value">Ah</span>（安时），容量越大续航越长</p>
+            </div>
+            <div class="params-card">
+                <h4>⚡ 充电电流</h4>
+                <p>充电器输出电流，单位：<span class="value">A</span>，电流越大充电越快</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🔧</span> 机械参数</h2>
+        <div class="params-grid">
+            <div class="params-card">
+                <h4>🔩 最大扭矩</h4>
+                <p>工具输出的最大力矩，单位：<span class="value">N·m</span>，影响拧紧能力</p>
+            </div>
+            <div class="params-card">
+                <h4>🔄 转速</h4>
+                <p>工具空载或负载转速，单位：<span class="value">rpm</span>（转/分钟）</p>
+            </div>
+            <div class="params-card">
+                <h4>📏 冲击频率</h4>
+                <p>冲击工具每分钟冲击次数，单位：<span class="value">ipm</span>，影响冲击效率</p>
+            </div>
+            <div class="params-card">
+                <h4>⚖️ 重量</h4>
+                <p>工具整机重量，单位：<span class="value">kg</span>，影响使用舒适度</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🛡️</span> 安全与防护参数</h2>
+        <div class="params-grid">
+            <div class="params-card">
+                <h4>📦 防护等级</h4>
+                <p>IP等级，如<span class="value">IP54</span>，表示防尘防水能力</p>
+            </div>
+            <div class="params-card">
+                <h4>⚡ 绝缘等级</h4>
+                <p>双重绝缘、加强绝缘，保障电气安全</p>
+            </div>
+            <div class="params-card">
+                <h4>🌡️ 温升限值</h4>
+                <p>工作时允许的最高温度，防止过热损坏</p>
+            </div>
+            <div class="params-card">
+                <h4>🔒 安全认证</h4>
+                <p>CE、CCC、UL等安全认证标志</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📈</span> 性能参数</h2>
+        <div class="params-grid">
+            <div class="params-card">
+                <h4>💪 效率</h4>
+                <p>电能转换为机械能的效率，无刷电机通常更高</p>
+            </div>
+            <div class="params-card">
+                <h4>🔄 使用寿命</h4>
+                <p>工具设计使用寿命，通常以工作小时计</p>
+            </div>
+            <div class="params-card">
+                <h4>🎯 精度</h4>
+                <p>工具工作精度，如扭矩精度、转速稳定性</p>
+            </div>
+            <div class="params-card">
+                <h4>🔊 噪音</h4>
+                <p>工作时噪音水平，单位：<span class="value">dB(A)</span></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

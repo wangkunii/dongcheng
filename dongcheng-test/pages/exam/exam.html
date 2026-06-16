@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日考试 - 电动工具知识库</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: white; }
+        h1 { color: white; font-size: 28px; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #2c3e50; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #e67e22; }
+        .content-box h3 { color: #e67e22; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .exam-card { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #e67e22; cursor: pointer; transition: all 0.3s; }
+        .exam-card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .exam-card h4 { color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .exam-card p { font-size: 14px; color: #666; }
+        .tag { display: inline-block; padding: 5px 12px; background: #fff5e6; color: #e67e22; border-radius: 20px; font-size: 12px; margin-right: 8px; }
+        .icon { font-size: 20px; }
+        .start-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(230, 126, 34, 0.3);
+        }
+        .start-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 每日考试</h1>
+        <p>检验专业知识水平，题库规模：18000+道题目</p>
+    </header>
+
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 考试概述</h2>
+        <p><strong>每日考试</strong>系统提供多种题型的测试，帮助您检验和提升电动工具测试专业知识水平。所有题目均支持随机出题，每次考试题目不重复。</p>
+        <h3>题型分类</h3>
+        <ul>
+            <li><span class="tag">单选题</span> 8000+道</li>
+            <li><span class="tag">判断题</span> 5000+道</li>
+            <li><span class="tag">多选题</span> 3000+道</li>
+            <li><span class="tag">简答题</span> 2000+道</li>
+        </ul>
+        <h3>知识领域</h3>
+        <ul>
+            <li>🔧 电动工具基础知识</li>
+            <li>⚡ 安全测试</li>
+            <li>📡 EMC电磁兼容</li>
+            <li>🔋 电池技术</li>
+            <li>🔬 可靠性测试</li>
+            <li>🌿 环保法规（RoHS/REACH）</li>
+            <li>🏢 实验室管理（ISO 17025/CNAS）</li>
+            <li>📋 管理体系（ISO 9001/14001/45001）</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">✅</span> 选择题型开始考试</h2>
+        <div class="exam-grid">
+            <div class="exam-card" onclick="location.href='single.html'">
+                <h4>✅ 单选题</h4>
+                <p>从四个选项中选择正确答案。</p>
+                <a href="single.html" class="start-btn">开始测试 →</a>
+            </div>
+            <div class="exam-card" onclick="location.href='judge.html'">
+                <h4>❓ 判断题</h4>
+                <p>判断题目描述是否正确。</p>
+                <a href="judge.html" class="start-btn">开始测试 →</a>
+            </div>
+            <div class="exam-card" onclick="location.href='multiple.html'">
+                <h4>☑️ 多选题</h4>
+                <p>从多个选项中选择所有正确答案。</p>
+                <a href="multiple.html" class="start-btn">开始测试 →</a>
+            </div>
+            <div class="exam-card" onclick="location.href='essay.html'">
+                <h4>📝 简答题</h4>
+                <p>根据问题给出详细解答。</p>
+                <a href="essay.html" class="start-btn">开始测试 →</a>
+            </div>
+            <div class="exam-card" onclick="location.href='case.html'">
+                <h4>📊 案例分析</h4>
+                <p>分析实际案例并给出解决方案。</p>
+                <a href="case.html" class="start-btn">开始测试 →</a>
+            </div>
+            <div class="exam-card" onclick="location.href='simulation.html'">
+                <h4>🎯 模拟测试</h4>
+                <p>综合测试，涵盖多种题型。</p>
+                <a href="simulation.html" class="start-btn">开始测试 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

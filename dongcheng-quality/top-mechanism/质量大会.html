@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>质量大会 - 质量战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .back-link {
+            display: inline-block;
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .back-link:hover { opacity: 1; text-decoration: underline; }
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+        }
+        header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        .content {
+            background: rgba(255,255,255,0.98);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f0e6ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--color-primary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-content h2 {
+            color: var(--color-primary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        .tab-content p, .tab-content li {
+            color: #555;
+            line-height: 1.8;
+        }
+        .tab-content ul {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        .tab-content li { margin: 8px 0; }
+        .highlight-box {
+            background: linear-gradient(135deg, #f3e8ff, #e8d5ff);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .history-table th, .history-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .history-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .history-table tr:hover { background: #f9f5ff; }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .content { padding: 20px; }
+            .nav-tabs { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← 返回总览</a>
+        <header>
+            <h1>🏆 质量大会</h1>
+            <p>年度质量最高级别会议</p>
+        </header>
+        
+        <div class="content">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('purpose')">会议目的</button>
+                <button class="nav-tab" onclick="showTab('attendees')">参会人员</button>
+                <button class="nav-tab" onclick="showTab('agenda')">议程设置</button>
+                <button class="nav-tab" onclick="showTab('frequency')">召开频率</button>
+                <button class="nav-tab" onclick="showTab('history')">历史沿革</button>
+            </div>
+            
+            <div id="purpose" class="tab-content active">
+                <h2>📌 会议目的</h2>
+                <div class="highlight-box">
+                    <p>质量大会是公司质量管理的最高形式，旨在统一质量理念、审视质量绩效、表彰质量先进、部署质量战略。</p>
+                </div>
+                <h2>核心目标</h2>
+                <ul>
+                    <li><strong>战略审视</strong>：回顾年度质量战略执行情况，评估目标达成度</li>
+                    <li><strong>问题诊断</strong>：分析重大质量事件，总结经验教训</li>
+                    <li><strong>先进表彰</strong>：评选质量标杆团队和个人，激发质量热情</li>
+                    <li><strong>战略部署</strong>：发布下一年度质量战略重点和行动方案</li>
+                    <li><strong>文化宣贯</strong>：强化"质量第一"理念，塑造质量文化</li>
+                </ul>
+            </div>
+            
+            <div id="attendees" class="tab-content">
+                <h2>👥 参会人员</h2>
+                <h2>必须参会</h2>
+                <ul>
+                    <li>公司董事长、总裁、CEO等最高管理层</li>
+                    <li>各事业部/子公司总经理</li>
+                    <li>质量管理部负责人</li>
+                    <li>研发、生产、销售等关键部门负责人</li>
+                </ul>
+                <h2>列席参会</h2>
+                <ul>
+                    <li>质量管理体系内审员代表</li>
+                    <li>各业务单元质量经理</li>
+                    <li>特邀质量专家顾问</li>
+                </ul>
+            </div>
+            
+            <div id="agenda" class="tab-content">
+                <h2>📋 议程设置</h2>
+                <h2>上午：总结与反思</h2>
+                <ul>
+                    <li>08:30-09:00 签到入场</li>
+                    <li>09:00-09:15 开幕致辞（CEO）</li>
+                    <li>09:15-10:00 年度质量绩效报告</li>
+                    <li>10:00-10:30 重大质量事件复盘</li>
+                    <li>10:30-10:45 茶歇</li>
+                    <li>10:45-11:30 质量专项汇报（研发/供应链/售后）</li>
+                </ul>
+                <h2>下午：表彰与部署</h2>
+                <ul>
+                    <li>13:30-14:30 质量先进表彰颁奖</li>
+                    <li>14:30-15:15 质量战略发布</li>
+                    <li>15:15-15:30 茶歇</li>
+                    <li>15:30-16:30 分组讨论与承诺签署</li>
+                    <li>16:30-17:00 闭幕总结（董事长）</li>
+                </ul>
+            </div>
+            
+            <div id="frequency" class="tab-content">
+                <h2>📅 召开频率</h2>
+                <div class="highlight-box">
+                    <p><strong>年度大会</strong>：每年1次，一般在每年12月或次年1月召开</p>
+                </div>
+                <h2>临时会议</h2>
+                <p>遇重大质量危机或战略调整时，可由CEO提议召开临时质量大会</p>
+                <h2>会议时长</h2>
+                <ul>
+                    <li>年度大会：半天至一天</li>
+                    <li>临时会议：根据议题确定，一般不超过半天</li>
+                </ul>
+            </div>
+            
+            <div id="history" class="tab-content">
+                <h2>📜 历史沿革</h2>
+                <table class="history-table">
+                    <tr>
+                        <th>年份</th>
+                        <th>主题</th>
+                        <th>亮点</th>
+                    </tr>
+                    <tr>
+                        <td>2020</td>
+                        <td>质量筑基年</td>
+                        <td>首届质量大会召开，建立大会制度</td>
+                    </tr>
+                    <tr>
+                        <td>2021</td>
+                        <td>质量提升年</td>
+                        <td>引入质量红线制度，强化责任追究</td>
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <td>质量创新年</td>
+                        <td>启动数字化质量管理系统</td>
+                    </tr>
+                    <tr>
+                        <td>2023</td>
+                        <td>质量卓越年</td>
+                        <td>获得行业质量标杆称号</td>
+                    </tr>
+                    <tr>
+                        <td>2024</td>
+                        <td>质量引领年</td>
+                        <td>发布质量战略白皮书</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

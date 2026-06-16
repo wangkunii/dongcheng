@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSYS HFSS 使用教程</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        header { text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); border-radius: 10px; color: white; }
+        h1 { font-size: 28px; margin: 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background: rgba(255,255,255,0.3); }
+        .content-box { background: #fff; padding: 30px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .content-box h2 { color: #9b59b6; margin-top: 0; font-size: 22px; padding-bottom: 12px; border-bottom: 2px solid #9b59b6; }
+        .content-box h3 { color: #2c3e50; font-size: 18px; margin-bottom: 15px; }
+        .content-box p { color: #666; line-height: 1.8; margin-bottom: 15px; }
+        .content-box ul, .content-box ol { padding-left: 20px; }
+        .content-box li { margin-bottom: 10px; line-height: 1.6; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .warning p { color: #856404; margin: 0; }
+        .icon { font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background: #9b59b6; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+        .step { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .step-number { display: inline-block; width: 30px; height: 30px; background: #9b59b6; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold; }
+        .module-box { background: #f5eef8; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .module-box h4 { color: #9b59b6; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📡 ANSYS HFSS 使用教程</h1>
+        <p>高频电磁场仿真分析入门指南</p>
+    </header>
+    
+    <a href="../index.html" class="back-link">← 返回测试仪器与软件首页</a>
+    <a href="../../index.html" class="back-link">← 返回首页</a>
+
+    <div class="content-box">
+        <h2><span class="icon">📋</span> 软件介绍</h2>
+        <p><strong>ANSYS HFSS</strong>是专业的高频电磁场仿真软件，基于有限元方法，用于设计和分析高频电子设备。广泛应用于天线设计、微波器件、射频电路等领域。</p>
+        
+        <h3>主要功能模块</h3>
+        <div class="module-box">
+            <h4>天线设计</h4>
+            <p>支持各种天线类型的设计和优化</p>
+        </div>
+        <div class="module-box">
+            <h4>微波器件分析</h4>
+            <p>分析波导、滤波器、耦合器等</p>
+        </div>
+        <div class="module-box">
+            <h4>EMC/EMI分析</h4>
+            <p>电磁兼容性和电磁干扰分析</p>
+        </div>
+        <div class="module-box">
+            <h4>SI/PI分析</h4>
+            <p>信号完整性和电源完整性分析</p>
+        </div>
+        <div class="module-box">
+            <h4>参数化优化</h4>
+            <p>支持参数扫描和优化设计</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">🖥️</span> 软件界面</h2>
+        <h3>主界面布局</h3>
+        <ul>
+            <li><strong>菜单栏：</strong>包含所有操作命令</li>
+            <li><strong>工具栏：</strong>常用操作按钮</li>
+            <li><strong>图形窗口：</strong>显示几何模型和场分布</li>
+            <li><strong>Project Manager：</strong>项目管理面板</li>
+            <li><strong>Properties：</strong>属性设置面板</li>
+        </ul>
+
+        <h3>主要操作步骤</h3>
+        <table>
+            <tr><th>步骤</th><th>功能</th></tr>
+            <tr><td>Modeler</td><td>几何建模</td></tr>
+            <tr><td>Boundary Conditions</td><td>边界条件设置</td></tr>
+            <tr><td>Excitations</td><td>激励设置</td></tr>
+            <tr><td>Analysis Setup</td><td>分析设置</td></tr>
+            <tr><td>Results</td><td>结果查看</td></tr>
+        </table>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">📝</span> 使用步骤</h2>
+        
+        <h3>一、创建项目和建模</h3>
+        <div class="step">
+            <span class="step-number">1</span>打开ANSYS Electronics Desktop
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>创建HFSS项目
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置求解类型（Driven Modal/Driven Terminal）
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>创建或导入几何模型
+        </div>
+
+        <h3>二、设置材料和边界条件</h3>
+        <div class="step">
+            <span class="step-number">1</span>设置材料属性
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>添加边界条件（Perfect E、Perfect H等）
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置辐射边界条件
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>添加激励（Wave Port、Lumped Port等）
+        </div>
+
+        <h3>三、设置分析和求解</h3>
+        <div class="step">
+            <span class="step-number">1</span>创建分析设置
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>设置频率范围
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>设置求解选项
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>运行求解
+        </div>
+
+        <h3>四、后处理</h3>
+        <div class="step">
+            <span class="step-number">1</span>查看S参数结果
+        </div>
+        <div class="step">
+            <span class="step-number">2</span>查看场分布
+        </div>
+        <div class="step">
+            <span class="step-number">3</span>生成远场辐射图
+        </div>
+        <div class="step">
+            <span class="step-number">4</span>导出数据和报告
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">⚠️</span> 使用注意事项</h2>
+        <div class="warning">
+            <p><strong>⚠️ 重要提示：</strong>网格尺寸必须小于波长的1/8-1/10！</p>
+        </div>
+        <ul>
+            <li>合理设置辐射边界条件</li>
+            <li>选择合适的端口类型</li>
+            <li>确保网格满足精度要求</li>
+            <li>注意材料属性设置</li>
+            <li>验证计算结果</li>
+        </ul>
+    </div>
+
+    <div class="content-box">
+        <h2><span class="icon">💡</span> 常用技巧</h2>
+        <ul>
+            <li><strong>对称性：</strong>利用对称性减少计算量</li>
+            <li><strong>自适应网格：</strong>使用自适应网格细化</li>
+            <li><strong>频率扫描：</strong>合理设置频率范围和步长</li>
+            <li><strong>参数化设计：</strong>使用参数进行优化</li>
+            <li><strong>结果验证：</strong>与测量数据对比</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目经理 - 职业学习指南</title>
+  <style>
+:root {
+    --color-primary: #8B7355;      /* 咖啡色 - 主色调 */
+    --color-secondary: #D4A574;    /* 焦糖色 - 辅助色 */
+    --color-accent: #E8C4A0;       /* 桃米色 - 强调色 */
+    --color-accent2: #F5E6D3;      /* 奶油白 - 浅背景 */
+    --color-accent3: #C9A86C;      /* 金色 - 点缀 */
+    --color-accent4: #A67B5B;      /* 深咖啡色 */
+    --color-accent5: #FDF6E9;      /* 极浅奶油色 */
+    --bg-primary: #FFF8F0;         /* 奶油背景 */
+    --bg-secondary: #FDF6E9;       /* 奶油白背景 */
+    --bg-card: #FFFFFF;            /* 白卡 */
+    --text-primary: #4A3728;       /* 深咖啡色文字 */
+    --text-secondary: #7A6553;     /* 中咖啡色 */
+    --text-light: #B5A08A;         /* 浅咖啡色 */
+    --border-color: #E8D4C0;       /* 米色边框 */
+}
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    header { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; padding: 30px 20px; text-align: center; }
+    header h1 { font-size: 2.5rem; }
+    header p { font-size: 1.1rem; margin-top: 10px; opacity: 0.9; }
+    nav { background: var(--bg-card); padding: 15px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav a { color: var(--color-primary); text-decoration: none; padding: 8px 16px; border-radius: 20px; background: #f8f9fa; margin: 0 5px; }
+    nav a:hover { background: var(--color-primary); color: white; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .section h2 { color: var(--color-primary); margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 10px; }
+    .section p { line-height: 1.8; margin-bottom: 25px; }
+    .level-card { background: #f8f9fa; border-left: 4px solid var(--color-primary); padding: 20px; margin-bottom: 20px; border-radius: 0 8px 8px 0; }
+    .level-card h3 { color: var(--color-primary); margin-bottom: 15px; font-size: 1.3rem; }
+    .level-card ul { margin-left: 20px; }
+    .level-card li { margin-bottom: 10px; line-height: 1.6; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 20px; }
+    .resource-card { background: #f8f9fa; padding: 20px; border-radius: 8px; text-decoration: none; color: var(--text-primary); display: block; transition: transform 0.2s; }
+    .resource-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .resource-card h4 { color: var(--color-primary); margin-bottom: 8px; font-size: 1.1rem; }
+    .resource-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 20px; }
+    .back-link:hover { background: var(--color-accent4); }
+    footer { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent4) 100%); color: white; text-align: center; padding: 20px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👔 项目经理</h1>
+    <p>项目规划与执行的核心管理者</p>
+  </header>
+  
+  <nav>
+    <a href="index.html">← 返回首页</a>
+    <a href="product-manager.html">产品经理</a>
+    <a href="market-manager.html">市场经理</a>
+    <a href="account-manager.html">客户经理</a>
+    <a href="lean-engineer.html">精益工程师</a>
+    <a href="certification-engineer.html">认证工程师</a>
+  </nav>
+  
+  <div class="container">
+    <div class="section">
+      <h2>岗位定位</h2>
+      <p>项目经理负责规划、执行和监控项目，确保项目在规定的时间、成本和质量范围内完成。他们是项目团队的领导者，协调各方资源，解决项目中的问题，推动项目顺利进行。项目经理需要具备良好的组织能力、沟通能力和问题解决能力。</p>
+    </div>
+
+    <div class="section">
+      <h2>学习路径</h2>
+      
+      <div class="level-card">
+        <h3>🎓 初级项目经理</h3>
+        <ul>
+          <li><strong>职责：</strong>协助高级项目经理进行项目计划、进度跟踪、文档管理</li>
+          <li><strong>知识要求：</strong>项目管理基础知识、项目文档编写、基础沟通协调</li>
+          <li><strong>技能要求：</strong>Excel、项目管理工具基础、会议组织</li>
+          <li><strong>学习建议：</strong>学习PMP基础知识，参与小型项目实践</li>
+        </ul>
+      </div>
+
+      <div class="level-card">
+        <h3>📈 中级项目经理</h3>
+        <ul>
+          <li><strong>职责：</strong>独立负责中小型项目的全周期管理，带领团队完成项目目标</li>
+          <li><strong>知识要求：</strong>项目范围管理、进度管理、成本管理、风险管理</li>
+          <li><strong>技能要求：</strong>熟练使用项目管理工具、跨部门协调、问题解决</li>
+          <li><strong>学习建议：</strong>考取PMP证书，积累项目管理经验</li>
+        </ul>
+      </div>
+
+      <div class="level-card">
+        <h3>🚀 高级项目经理</h3>
+        <ul>
+          <li><strong>职责：</strong>负责大型复杂项目或项目集管理，制定项目战略</li>
+          <li><strong>知识要求：</strong>项目集管理、战略规划、组织变革管理</li>
+          <li><strong>技能要求：</strong>战略思维、高层沟通、资源整合</li>
+          <li><strong>学习建议：</strong>学习项目集管理知识，提升领导力</li>
+        </ul>
+      </div>
+
+      <div class="level-card">
+        <h3>👔 项目管理总监</h3>
+        <ul>
+          <li><strong>职责：</strong>负责公司整体项目管理体系建设和优化</li>
+          <li><strong>知识要求：</strong>组织级项目管理、PMO建设、战略管理</li>
+          <li><strong>技能要求：</strong>体系建设、团队管理、战略决策</li>
+          <li><strong>学习建议：</strong>深入学习组织级项目管理，积累管理经验</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>核心工具方法</h2>
+      <p>以下工具方法是项目经理必备的核心技能，按职级分类推荐学习：</p>
+      
+      <h3>🎓 初级入门工具</h3>
+      <div class="resource-grid">
+        <a href="tools/project-management.html" class="resource-card">
+          <h4>📋 项目计划制定</h4>
+          <p>项目范围定义、工作分解结构WBS、进度计划制定</p>
+        </a>
+        <a href="tools/excel-analysis.html" class="resource-card">
+          <h4>📊 项目文档管理</h4>
+          <p>项目章程、需求文档、会议纪要、状态报告</p>
+        </a>
+        <a href="tools/communication.html" class="resource-card">
+          <h4>💬 基础沟通协调</h4>
+          <p>会议组织、信息同步、问题上报</p>
+        </a>
+      </div>
+
+      <h3>📈 中级进阶工具</h3>
+      <div class="resource-grid">
+        <a href="tools/pdca.html" class="resource-card">
+          <h4>🔁 项目进度管理</h4>
+          <p>甘特图、关键路径法、进度跟踪与控制</p>
+        </a>
+        <a href="tools/risk-management.html" class="resource-card">
+          <h4>⚠️ 项目风险管理</h4>
+          <p>风险识别、评估、应对策略制定</p>
+        </a>
+        <a href="tools/scope-management.html" class="resource-card">
+          <h4>🎯 范围变更管理</h4>
+          <p>需求变更控制、范围基线管理</p>
+        </a>
+        <a href="tools/team-management.html" class="resource-card">
+          <h4>👥 团队管理</h4>
+          <p>团队建设、任务分配、绩效考核</p>
+        </a>
+      </div>
+
+      <h3>🚀 高级精通工具</h3>
+      <div class="resource-grid">
+        <a href="tools/roadmap-planning.html" class="resource-card">
+          <h4>📈 项目集管理</h4>
+          <p>多项目协调、资源优化、利益相关者管理</p>
+        </a>
+        <a href="tools/swot.html" class="resource-card">
+          <h4>🎯 战略决策</h4>
+          <p>战略分析、投资决策、优先级排序</p>
+        </a>
+        <a href="tools/change-management.html" class="resource-card">
+          <h4>🔄 变革管理</h4>
+          <p>组织变革、文化转型、沟通策略</p>
+        </a>
+      </div>
+
+      <h3>👔 管理者工具</h3>
+      <div class="resource-grid">
+        <a href="tools/pmo-setup.html" class="resource-card">
+          <h4>🏢 PMO建设</h4>
+          <p>项目管理办公室建设、流程标准化</p>
+        </a>
+        <a href="tools/team-management.html" class="resource-card">
+          <h4>👥 项目团队管理</h4>
+          <p>团队组建、人才培养、绩效考核</p>
+        </a>
+        <a href="tools/performance-metrics.html" class="resource-card">
+          <h4>📊 绩效指标体系</h4>
+          <p>项目KPI设计、绩效监控、持续改进</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>推荐学习课程</h2>
+      <p>以下课程帮助您系统提升项目管理能力</p>
+      <div class="resource-grid">
+        <a href="courses/project-management.html" class="resource-card">
+          <h4>📚 PMP项目管理认证</h4>
+          <p>项目管理专业人士认证考试培训</p>
+        </a>
+        <a href="courses/excel-advanced.html" class="resource-card">
+          <h4>📊 项目数据分析</h4>
+          <p>Excel高级应用、数据可视化、报表制作</p>
+        </a>
+        <a href="courses/communication.html" class="resource-card">
+          <h4>💬 商务沟通技巧</h4>
+          <p>高效沟通、演讲表达、谈判技巧</p>
+        </a>
+        <a href="courses/leadership.html" class="resource-card">
+          <h4>👔 领导力提升</h4>
+          <p>团队领导、冲突管理、决策能力</p>
+        </a>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← 返回首页</a>
+  </div>
+  
+  <footer>
+    <p>&copy; 2026 职业学习指南 - 助力职业发展</p>
+  </footer>
+</body>
+</html>

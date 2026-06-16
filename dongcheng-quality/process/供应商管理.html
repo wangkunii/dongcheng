@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应商管理 - 华为质量管理战略</title>
+    <style>
+        :root {
+            --color-primary: #FF6B6B;      /* 珊瑚红 */
+            --color-secondary: #4ECDC4;    /* 青绿 */
+            --color-accent: #FFE66D;       /* 柠檬黄 */
+            --color-accent2: #95E1D3;      /* 薄荷绿 */
+            --color-accent3: #F38181;      /* 浅珊瑚 */
+            --color-accent4: #AA96DA;      /* 薰衣草紫 */
+            --color-accent5: #FCBAD3;      /* 粉红 */
+            --bg-primary: #FFF5F5;         /* 浅粉红背景 */
+            --bg-secondary: #F0FFF4;       /* 浅绿背景 */
+            --bg-card: #FFFFFF;            /* 白卡 */
+            --text-primary: #2D3436;       /* 深灰黑 */
+            --text-secondary: #636E72;     /* 中灰 */
+            --text-light: #B2BEC3;         /* 浅灰 */
+            --border-color: #FFEAA7;       /* 淡黄边框 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+        }
+        .header h1 { font-size: 2rem; margin-bottom: 5px; }
+        .header p { opacity: 0.9; }
+        .nav-bar { background: rgba(255,255,255,0.1); padding: 12px 30px; text-align: center; }
+        .nav-bar a { color: white; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        .nav-bar a:hover { text-decoration: underline; }
+        .nav-bar a:last-child { margin-right: 0; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .section {
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .section-title { font-size: 1.5rem; color: #333; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 3px solid #667eea; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 50px; height: 3px; background: #764ba2; }
+        .footer {
+            background: linear-gradient(135deg, var(--color-accent4) 0%, #8B7BB4 100%);
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+        .footer p { opacity: 0.8; }
+        .back-btn { display: inline-block; padding: 10px 25px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; margin-bottom: 20px; transition: background 0.3s; }
+        .back-btn:hover { background: #764ba2; }
+        .module-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; }
+        .module-nav a { padding: 8px 16px; background: #f8f9fa; color: var(--color-primary); text-decoration: none; border-radius: 20px; font-size: 0.9rem; }
+        .module-nav a:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        .content-box { background: #f8f9fa; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+        .content-box h4 { color: #4a0080; margin-bottom: 15px; }
+        .content-box p { color: #555; line-height: 1.8; }
+        .content-box ul { list-style: none; padding-left: 0; }
+        .content-box li { padding: 8px 0; color: #555; border-bottom: 1px dotted #ddd; position: relative; padding-left: 20px; }
+        .content-box li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+        .content-box li:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>供应商管理</h1>
+        <p>Quality Process - Supplier Management</p>
+    </div>
+    <div class="nav-bar">
+        <a href="../index.html">首页</a>
+        <a href="需求分析.html">← 需求分析</a>
+        <a href="设计开发.html">← 设计开发</a>
+        <a href="生产制造.html">→ 生产制造</a>
+        <a href="检验测试.html">→ 检验测试</a>
+        <a href="交付售后.html">→ 交付售后</a>
+    </div>
+
+    <div class="container">
+        <a href="../index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="section">
+            <h2 class="section-title">概念定义</h2>
+            <div class="content-box">
+                <h4>什么是供应商管理？</h4>
+                <p>供应商管理是指对供应商进行选择、评估、合作和监控的过程。通过有效的供应商管理，可以确保原材料和零部件的质量，降低采购成本，提高供应链的稳定性和可靠性。</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">供应商管理步骤</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>供应商选择：</strong>根据需求选择合适的供应商</li>
+                    <li><strong>供应商评估：</strong>对供应商进行资质和能力评估</li>
+                    <li><strong>合同签订：</strong>与供应商签订采购合同</li>
+                    <li><strong>供货监控：</strong>监控供应商的供货质量和交期</li>
+                    <li><strong>绩效评估：</strong>定期评估供应商的绩效</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">供应商管理工具</h2>
+            <div class="content-box">
+                <ul>
+                    <li><strong>供应商评分卡：</strong>对供应商进行综合评分</li>
+                    <li><strong>供应商分级：</strong>根据绩效对供应商进行分级</li>
+                    <li><strong>来料检验：</strong>对来料进行质量检验</li>
+                    <li><strong>供应商改善：</strong>帮助供应商提升质量</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">质量控制点</h2>
+            <div class="content-box">
+                <ul>
+                    <li>供应商准入：建立供应商准入标准</li>
+                    <li>来料合格率：监控来料质量</li>
+                    <li>交付准时率：监控供应商交付</li>
+                    <li>供应商改善：推动供应商持续改进</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">流程导航</h2>
+            <div class="module-nav">
+                <a href="需求分析.html">需求分析</a>
+                <a href="设计开发.html">设计开发</a>
+                <a href="供应商管理.html">供应商管理</a>
+                <a href="生产制造.html">生产制造</a>
+                <a href="检验测试.html">检验测试</a>
+                <a href="交付售后.html">交付售后</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>华为质量管理战略 | 持续改进，追求卓越</p>
+    </div>
+</body>
+</html>

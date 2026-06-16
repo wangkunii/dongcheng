@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>敏捷工具 - Agile Tools</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; line-height: 1.8; color: #333; background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header { background: white; padding: 40px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .header h1 { color: #1b5e20; font-size: 2.2em; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .content-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .section-title { color: #1b5e20; font-size: 1.6em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #43a047; }
+        
+        .highlight-box { background: #e8f5e9; padding: 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin: 20px 0; }
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0; }
+        .tool-card { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 25px; border-radius: 12px; border-left: 5px solid #1976d2; }
+        .tool-card h4 { color: #1565c0; margin-bottom: 12px; font-size: 1.1em; }
+        .checklist { background: #fff3cd; padding: 20px; border-left: 5px solid #ffc107; border-radius: 5px; margin: 20px 0; }
+        
+        .back-links { text-align: center; margin-bottom: 20px; }
+        .back-links a { color: white; text-decoration: none; margin: 0 15px; }
+        .back-links a:hover { text-decoration: underline; }
+        
+        footer { text-align: center; color: white; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-links">
+            <a href="index.html">← 返回模块首页</a>
+            <span style="color: white;">|</span>
+            <a href="../index.html">← 返回总览</a>
+        </div>
+
+        <header class="header">
+            <h1>🛠️ 敏捷工具</h1>
+            <p>Agile Tools | 协作工具 | 可视化看板 | DevOps</p>
+        </header>
+
+        <div class="content-section">
+            <h2 class="section-title">📖 敏捷工具概述</h2>
+            <div class="highlight-box">
+                <p><strong>敏捷工具</strong>是支持敏捷实践的软件和技术手段。这些工具帮助团队更好地协作、可视化工作流、自动化流程，从而提高效率和质量。</p>
+            </div>
+
+            <h2 class="section-title">📋 常见敏捷工具分类</h2>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <h4>协作工具</h4>
+                    <p>支持团队沟通和协作，如Slack、Microsoft Teams、企业微信等。</p>
+                </div>
+                <div class="tool-card">
+                    <h4>项目管理工具</h4>
+                    <p>管理任务和项目进度，如Jira、Trello、Asana等。</p>
+                </div>
+                <div class="tool-card">
+                    <h4>版本控制</h4>
+                    <p>管理代码版本，如Git、GitHub、GitLab等。</p>
+                </div>
+                <div class="tool-card">
+                    <h4>持续集成</h4>
+                    <p>自动构建和测试，如Jenkins、GitLab CI、GitHub Actions等。</p>
+                </div>
+                <div class="tool-card">
+                    <h4>自动化测试</h4>
+                    <p>自动化测试框架，如JUnit、Selenium、Cypress等。</p>
+                </div>
+                <div class="tool-card">
+                    <h4>部署工具</h4>
+                    <p>自动化部署，如Docker、Kubernetes、Ansible等。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💡 工具选择建议</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">选择工具时的考虑因素：</h3>
+                <ul>
+                    <li><strong>团队规模</strong> - 小团队可选择简单工具，大团队需要更强大的协作功能</li>
+                    <li><strong>集成需求</strong> - 是否需要与现有系统集成</li>
+                    <li><strong>易用性</strong> - 工具是否易于学习和使用</li>
+                    <li><strong>成本</strong> - 考虑工具的成本和ROI</li>
+                    <li><strong>安全性</strong> - 数据安全和合规要求</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">🔄 DevOps工具链</h2>
+            <div class="highlight-box">
+                <h3 style="color: #1b5e20; margin-bottom: 15px;">DevOps工具链包含：</h3>
+                <ul>
+                    <li><strong>规划</strong> - Jira、Azure DevOps</li>
+                    <li><strong>编码</strong> - Git、VS Code</li>
+                    <li><strong>构建</strong> - Jenkins、Maven、Gradle</li>
+                    <li><strong>测试</strong> - JUnit、Selenium、SonarQube</li>
+                    <li><strong>部署</strong> - Docker、Kubernetes</li>
+                    <li><strong>监控</strong> - Prometheus、Grafana、ELK</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📝 工具实施检查清单</h2>
+            <div class="checklist">
+                <ul>
+                    <li>☐ 是否选择了适合团队规模的工具？</li>
+                    <li>☐ 是否实现了工具集成？</li>
+                    <li>☐ 是否对团队进行了工具培训？</li>
+                    <li>☐ 是否建立了工具使用规范？</li>
+                    <li>☐ 是否定期评估工具效果？</li>
+                    <li>☐ 是否考虑了数据安全？</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>敏捷工具 | 选择合适的工具支持敏捷实践</p>
+        </footer>
+    </div>
+</body>
+</html>
