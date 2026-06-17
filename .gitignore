@@ -1,5 +1,8 @@
 node_modules/
-dist/
+# 排除根目录 dist 和 node_modules 中的 dist，但保留子项目构建产物
+/dist/
+**/node_modules/**/dist/
+dist.zip
 .vercel
 .codebuddy/
 *.ps1
